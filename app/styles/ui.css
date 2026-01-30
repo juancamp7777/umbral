@@ -1,0 +1,52 @@
+/* CONTENEDORES */
+
+.section {
+  margin-bottom: 96px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* HERO */
+
+.hero {
+  padding: 120px 0 100px;
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  line-height: 1.1;
+  max-width: 720px;
+}
+
+.hero p {
+  margin-top: 20px;
+  font-size: 1.1rem;
+}
+
+/* BOTONES */
+
+.actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+/* LISTAS EDITORIALES */
+
+.editorial {
+  margin-top: 64px;
+}
+
+.editorial h3 {
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+
+.editorial p {
+  font-size: 0.95rem;
+  max-width: 520px;
+}
