@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { useAuth } from "../context/AuthContext";
 import UmbralLogo from "./UmbralLogo";
+import { useLang } from "../context/LanguageContext";
 
 export default function Header() {
   const { isLoggedIn, logout } = useAuth();
+  const { lang, setLang, t } = useLang();
 
   return (
     <header className="header">
@@ -33,7 +35,26 @@ export default function Header() {
             </button>
           </>
         )}
+
+        {/* 🌍 IDIOMAS */}
+        <div className="lang-switch">
+          <button
+            onClick={() => setLang("es")}
+            className={lang === "es" ? "active" : ""}
+            aria-label="Español"
+          >
+            🇪🇸
+          </button>
+          <button
+            onClick={() => setLang("en")}
+            className={lang === "en" ? "active" : ""}
+            aria-label="English"
+          >
+            🇺🇸
+          </button>
+        </div>
       </nav>
     </header>
   );
 }
+
