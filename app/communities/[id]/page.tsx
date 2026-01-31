@@ -22,7 +22,8 @@ export default function CommunityPage() {
   }
 
   const locked = community.isPremium && !isMember;
-  const posts = communityPosts[community.id] || [];
+  const posts: any[] = [];
+
 
   return (
     <main className="community-page">
