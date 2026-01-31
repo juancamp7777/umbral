@@ -30,7 +30,7 @@ supabase!.auth.getUser().then(({ data }) => {
   }, []);
 
   async function loadLikes() {
-    const { data } = await supabase.from("post_likes").select("post_id");
+    const { data } = await supabase!.from("post_likes").select("post_id");
     if (!data) return;
 
     const count: Record<string, number> = {};
@@ -45,7 +45,7 @@ supabase!.auth.getUser().then(({ data }) => {
 
     await loadLikes();
 
-    const { data } = await supabase
+    const { data } = await supabase!
       .from("posts")
       .select("*")
       .eq("community_slug", slug)
@@ -67,7 +67,7 @@ async function handleCreatePost() {
   const contentToSend = newPost;
   setNewPost(""); // limpia visualmente ANTES (sensación rápida)
 
-  const { error } = await supabase.from("posts").insert({
+  const { error } = await supabase!.from("posts").insert({
     community_slug: slug,
     title: "Publicación",
     content: contentToSend,
@@ -196,7 +196,7 @@ async function handleCreatePost() {
           <button
             className="like-button"
             onClick={async () => {
-              await supabase.from("post_likes").insert({
+              await supabase!.from("post_likes").insert({
                 post_id: post.id,
               });
               loadPosts();
@@ -231,7 +231,7 @@ function Comments({ postId }: { postId: string }) {
 
   useEffect(() => {
     async function loadComments() {
-      const { data } = await supabase
+      const { data } = await supabase!
         .from("comments")
         .select("*")
         .eq("post_id", postId)
@@ -247,7 +247,7 @@ function Comments({ postId }: { postId: string }) {
   async function handleAddComment() {
     if (!newComment.trim()) return;
 
-    const { error } = await supabase.from("comments").insert({
+    const { error } = await supabase!.from("comments").insert({
       post_id: postId,
       content: newComment,
       author: "Miembro de la comunidad",
