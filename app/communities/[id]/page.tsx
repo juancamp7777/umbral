@@ -22,7 +22,8 @@ export default function CommunityPage() {
   }
 
   const locked = community.isPremium && !isMember;
-  const posts: any[] = [];
+  const posts = [];
+
 
 
   return (
