@@ -2391,4 +2391,29 @@ button.button-primary:disabled:hover {
 .lang-switch button.active {
   opacity: 1;
 }
+/* ===== FIX CLICK BANDERAS ===== */
+.lang-switch {
+  display: flex;
+  gap: 8px;
+  margin-left: 16px;
+  z-index: 9999;
+  position: relative;
+}
+
+.lang-switch button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  padding: 4px;
+}
+
+.lang-switch button.active {
+  opacity: 1;
+}
+
+.lang-switch button:not(.active) {
+  opacity: 0.6;
+}
 
