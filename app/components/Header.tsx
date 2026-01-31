@@ -36,10 +36,14 @@ export default function Header() {
           </>
         )}
 
-        {/* 🌍 LANG */}
+        {/* 🌍 Idioma */}
         <div className="lang-switch">
-          <button onClick={() => setLang("es")}>🇪🇸</button>
-          <button onClick={() => setLang("en")}>🇺🇸</button>
+          <button onClick={() => setLang("es")} aria-label="Español">
+            🇪🇸
+          </button>
+          <button onClick={() => setLang("en")} aria-label="English">
+            🇺🇸
+          </button>
         </div>
       </nav>
     </header>
