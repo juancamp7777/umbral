@@ -2,7 +2,7 @@
 
 import { useParams } from "next/navigation";
 import Link from "next/link";
-import { communities, communityPosts } from "../../data/communities";
+import { communities } from "../../data/communities";
 import { useAuth } from "../../context/AuthContext";
 
 export default function CommunityPage() {
