@@ -22,7 +22,14 @@ export default function CommunityPage() {
   }
 
   const locked = community.isPremium && !isMember;
-  const posts = [];
+  const posts: {
+  id: string;
+  title: string;
+  preview: string;
+  author: string;
+  time: string;
+}[] = [];
+
 
 
 
