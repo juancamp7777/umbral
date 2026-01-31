@@ -23,9 +23,10 @@ export default function CommunityPage() {
   const community = communities.find((c) => c.slug === slug);
 
   useEffect(() => {
-    supabase.auth.getUser().then(({ data }) => {
-      setUser(data.user);
-    });
+supabase!.auth.getUser().then(({ data }) => {
+  setUser(data.user);
+});
+
   }, []);
 
   async function loadLikes() {

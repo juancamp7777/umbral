@@ -5,6 +5,15 @@ import Link from "next/link";
 import { communities } from "../../data/communities";
 import { useAuth } from "../../context/AuthContext";
 
+type CommunityPost = {
+  id: string;
+  title: string;
+  preview: string;
+  author: string;
+  time: string;
+};
+
+
 export default function CommunityPage() {
   const params = useParams();
   const { isMember } = useAuth();
@@ -22,13 +31,8 @@ export default function CommunityPage() {
   }
 
   const locked = community.isPremium && !isMember;
-  const posts: {
-  id: string;
-  title: string;
-  preview: string;
-  author: string;
-  time: string;
-}[] = [];
+const posts: CommunityPost[] = [];
+
 
 
 
