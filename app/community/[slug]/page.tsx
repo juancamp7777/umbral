@@ -130,92 +130,96 @@ async function handleCreatePost() {
             </div>
           </aside>
 
-        <section className="community-feed">
+  <section className="community-feed">
   {/* EDITOR */}
- <div className="post-editor">
-  <textarea
-  placeholder={t.postPlaceholder}
-    value={newPost}
-    onChange={(e) => setNewPost(e.target.value)}
-    rows={4}
-  />
+  <div className="post-editor">
+    <textarea
+      placeholder="Escribe algo que valga la pena leer…"
+      value={newPost}
+      onChange={(e) => setNewPost(e.target.value)}
+      rows={4}
+    />
 
-  {newPost.trim().length > 0 && (
-    <div className="post-editor-actions">
-    <span className="post-hint">{t.postHint}</span>
+    {newPost.trim().length > 0 && (
+      <div className="post-editor-actions">
+        <span className="post-hint">
+          La comunidad valora la claridad y la intención
+        </span>
 
+        <button
+          className="button-primary"
+          onClick={handleCreatePost}
+          disabled={posting}
+        >
+          {posting ? "Publicando…" : "Publicar"}
+        </button>
+      </div>
+    )}
+  </div>
 
-      <button
-        className="button-primary"
-        onClick={handleCreatePost}
-        disabled={posting}
-      >
-        {posting ? t.posting : t.publish}
-
-      </button>
-    </div>
+  {loadingPosts && (
+    <p className="feed-status">Cargando conversaciones…</p>
   )}
-</div>
-
-
-  {loadingPosts &&<p className="feed-status">{t.loadingPosts}</p>
-
 
   {!loadingPosts && posts.length === 0 && (
-    <p className="feed-status">{t.noPosts}</p>
-
+    <p className="feed-status">
+      Aún no hay conversaciones. Sé la primera voz.
+    </p>
   )}
 
-  {posts.map((post) => {
-    const isModerator =
-      post.author === "Equipo Umbral" ||
-      post.author_name === "Equipo Umbral";
+  {!loadingPosts &&
+    posts.map((post) => {
+      const isModerator =
+        post.author === "Equipo Umbral" ||
+        post.author_name === "Equipo Umbral";
 
-  return (
-  <article
-    key={post.id}
-    className={`post-card post-enter ${post.is_pinned ? "pinned" : ""}`}
-  >
+      return (
+        <article
+          key={post.id}
+          className={`post-card post-enter ${
+            post.is_pinned ? "pinned" : ""
+          }`}
+        >
+          <header className="post-header">
+            <span className="post-author">
+              {isModerator
+                ? "Equipo Umbral · Moderación"
+                : "Miembro de la comunidad"}
+            </span>
 
-        <header className="post-header">
-          <span className="post-author">
-            {isModerator
-              ? "Equipo Umbral · Moderación"
-              : "Miembro de la comunidad"}
-          </span>
+            {post.is_pinned && (
+              <span className="post-pin">📌 Fijado</span>
+            )}
+          </header>
 
-          {post.is_pinned && (
-            <span className="post-pin">📌 Fijado</span>
-          )}
-        </header>
+          <div className="post-body">
+            <p>{post.content}</p>
+          </div>
 
-        <div className="post-body">
-          <p>{post.content}</p>
-        </div>
+          <footer className="post-footer">
+            <button
+              className="like-button"
+              onClick={async () => {
+                await supabase!.from("post_likes").insert({
+                  post_id: post.id,
+                });
+                loadPosts();
+              }}
+            >
+              ❤️ {likes[post.id] || 0}
+            </button>
 
-        <footer className="post-footer">
-          <button
-            className="like-button"
-            onClick={async () => {
-              await supabase!.from("post_likes").insert({
-                post_id: post.id,
-              });
-              loadPosts();
-            }}
-          >
-            ❤️ {likes[post.id] || 0}
-          </button>
+            <span className="post-date">
+              {new Date(post.created_at).toLocaleDateString()}
+            </span>
+          </footer>
 
-          <span className="post-date">
-            {new Date(post.created_at).toLocaleDateString()}
-          </span>
-        </footer>
-
-        <Comments postId={post.id} />
-      </article>
-    );
-  })}
+          <Comments postId={post.id} />
+        </article>
+      );
+    })}
 </section>
+
         </section>
       )}
     </main>
