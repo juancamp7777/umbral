@@ -3,8 +3,10 @@
 import { useState } from "react";
 import { supabase } from "../lib/supabaseClient";
 import { useRouter } from "next/navigation";
+import { useLang } from "../context/LanguageContext";
 
 export default function LoginPage() {
+  const { t } = useLang();
   const router = useRouter();
 
   const [email, setEmail] = useState("");
@@ -15,56 +17,43 @@ export default function LoginPage() {
     e.preventDefault();
     setError("");
 
-    const { data, error } = await supabase.auth.signInWithPassword({
+    const { error } = await supabase.auth.signInWithPassword({
       email,
       password,
     });
 
-    if (error || !data.user) {
-      setError("Correo o contraseña incorrectos");
+    if (error) {
+      setError("Error");
       return;
     }
 
-    // ✅ Supabase inicia sesión
-    // ✅ AuthContext se actualiza SOLO
-    router.push("/membership");
+    router.push("/dashboard");
   }
 
   return (
     <main className="auth-layout">
       <section className="auth-card">
-        <h1>Entrar a Umbral</h1>
-        <p className="auth-description">
-          Accede a comunidades donde el conocimiento sí importa.
-        </p>
+        <h1>{t.loginTitle}</h1>
 
         <form onSubmit={handleSubmit} className="auth-form">
-          <div className="field">
-            <label>Correo</label>
-            <input
-              type="email"
-              placeholder="tu@email.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
-          </div>
+          <label>{t.email}</label>
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
 
-          <div className="field">
-            <label>Contraseña</label>
-            <input
-              type="password"
-              placeholder="••••••••"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-          </div>
+          <label>{t.password}</label>
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
 
           {error && <p className="auth-error">{error}</p>}
 
-          <button type="submit" className="button-primary button-large">
-            Entrar
+          <button type="submit" className="button-primary">
+            {t.loginButton}
           </button>
         </form>
       </section>

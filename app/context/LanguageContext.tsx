@@ -5,30 +5,71 @@ type Lang = "es" | "en";
 
 const texts = {
   es: {
-    membershipTitle: "Entrar a Umbral",
-    membershipIntro:
-      "Umbral es un espacio cuidado. Aquí no se consume contenido: se construye conocimiento en comunidad.",
-    membershipPlan: "Membresía Umbral",
-    benefit1: "Acceso completo a todas las comunidades",
-    benefit2: "Participación real en conversaciones",
-    benefit3: "Contenido creado por personas reales",
-    benefit4: "Apoyo directo a los creadores",
-    benefit5: "Un ecosistema justo y sin ruido",
-    cancelNote:
-      "Cancela cuando quieras. Aquí no se venden promesas, se construyen procesos reales.",
+    // HEADER
+    explore: "Explorar",
+    login: "Entrar",
+    register: "Crear cuenta",
+    dashboard: "Panel",
+    logout: "Salir",
+
+    // LANDING
+    heroTitle: "Un espacio para conversaciones con sentido",
+    heroSubtitle:
+      "Comunidades reales, personas reales, conocimiento sin ruido.",
+
+    // EXPLORE
+    exploreTitle: "Explorar comunidades",
+    exploreSubtitle:
+      "Encuentra espacios donde las ideas se construyen con intención.",
+
+    // COMMUNITY
+    recentPosts: "Conversaciones recientes",
+    noPosts: "Aún no hay publicaciones. Sé la primera voz.",
+    lockedTitle: "Contenido exclusivo",
+    lockedCta: "Activar membresía",
+
+    // LOGIN
+    loginTitle: "Entrar a Umbral",
+    email: "Correo",
+    password: "Contraseña",
+    loginButton: "Entrar",
+
+    // REGISTER
+    registerTitle: "Crear cuenta",
   },
+
   en: {
-    membershipTitle: "Join Umbral",
-    membershipIntro:
-      "Umbral is a curated space. Here you don’t consume content — you build knowledge in community.",
-    membershipPlan: "Umbral Membership",
-    benefit1: "Full access to all communities",
-    benefit2: "Real participation in conversations",
-    benefit3: "Content created by real people",
-    benefit4: "Direct support to creators",
-    benefit5: "A fair ecosystem without noise",
-    cancelNote:
-      "Cancel anytime. No promises are sold here — real processes are built.",
+    // HEADER
+    explore: "Explore",
+    login: "Login",
+    register: "Create account",
+    dashboard: "Dashboard",
+    logout: "Logout",
+
+    // LANDING
+    heroTitle: "A space for meaningful conversations",
+    heroSubtitle:
+      "Real communities, real people, knowledge without noise.",
+
+    // EXPLORE
+    exploreTitle: "Explore communities",
+    exploreSubtitle:
+      "Find spaces where ideas are built with intention.",
+
+    // COMMUNITY
+    recentPosts: "Recent conversations",
+    noPosts: "No posts yet. Be the first voice.",
+    lockedTitle: "Exclusive content",
+    lockedCta: "Activate membership",
+
+    // LOGIN
+    loginTitle: "Enter Umbral",
+    email: "Email",
+    password: "Password",
+    loginButton: "Login",
+
+    // REGISTER
+    registerTitle: "Create account",
   },
 };
 

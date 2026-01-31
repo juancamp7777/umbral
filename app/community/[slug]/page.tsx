@@ -6,12 +6,14 @@ import { useAuth } from "../../context/AuthContext";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { supabase } from "../../lib/supabaseClient";
+import { useLang } from "../../context/LanguageContext";
 
 export default function CommunityPage() {
   const params = useParams();
   const slug = Array.isArray(params.slug) ? params.slug[0] : params.slug;
 
   const { isMember } = useAuth();
+  const { t } = useLang();
 
   const [posts, setPosts] = useState<any[]>([]);
   const [loadingPosts, setLoadingPosts] = useState(true);
@@ -104,13 +106,12 @@ async function handleCreatePost() {
 
       {locked ? (
         <section className="community-locked">
-          <h2>Contenido exclusivo</h2>
-          <p>
-            Esta comunidad es parte del ecosistema premium de Umbral.
-          </p>
-          <Link href="/membership" className="button-primary">
-            Activar membresía
-          </Link>
+        <h2>{t.lockedTitle}</h2>
+<p>{t.lockedDescription}</p>
+<Link href="/membership" className="button-primary">
+  {t.activate}
+</Link>
+
         </section>
       ) : (
         <section className="community-layout">
@@ -133,7 +134,7 @@ async function handleCreatePost() {
   {/* EDITOR */}
  <div className="post-editor">
   <textarea
-    placeholder="Escribe algo que valga la pena leer…"
+  placeholder={t.postPlaceholder}
     value={newPost}
     onChange={(e) => setNewPost(e.target.value)}
     rows={4}
@@ -141,28 +142,28 @@ async function handleCreatePost() {
 
   {newPost.trim().length > 0 && (
     <div className="post-editor-actions">
-      <span className="post-hint">
-        La comunidad valora la claridad y la intención
-      </span>
+    <span className="post-hint">{t.postHint}</span>
+
 
       <button
         className="button-primary"
         onClick={handleCreatePost}
         disabled={posting}
       >
-        {posting ? "Publicando…" : "Publicar"}
+        {posting ? t.posting : t.publish}
+
       </button>
     </div>
   )}
 </div>
 
 
-  {loadingPosts && <p className="feed-status">Cargando conversaciones…</p>}
+  {loadingPosts &&<p className="feed-status">{t.loadingPosts}</p>
+
 
   {!loadingPosts && posts.length === 0 && (
-    <p className="feed-status">
-      Aún no hay conversaciones. Sé la primera voz.
-    </p>
+    <p className="feed-status">{t.noPosts}</p>
+
   )}
 
   {posts.map((post) => {
@@ -275,13 +276,15 @@ function Comments({ postId }: { postId: string }) {
   onClick={() => setOpen(!open)}
   className="comments-toggle"
 >
-  {open ? "Ocultar conversación" : "Ver conversación"}
+ {open ? t.hideComments : t.viewComments}
+
 </button>
 {open && (
   <>
 
       {loading && (
-        <p className="comments-status">Cargando respuestas…</p>
+        <p className="comments-status">{t.loadingComments}</p>
+
       )}
 
       {comments.map((c, i) => (
@@ -295,22 +298,25 @@ function Comments({ postId }: { postId: string }) {
       ))}
 
 {feedback && (
-  <div className="comment-feedback">
-    Gracias por aportar a la conversación
-  </div>
+ <div className="comment-feedback">
+  {t.thanks}
+</div>
+
 
 )}
 
       <div className="comment-editor">
-   <input
-  placeholder="Aporta algo que ayude a avanzar la conversación…"
+  <input
+  placeholder={t.commentPlaceholder}
+
   value={newComment}
   onChange={(e) => setNewComment(e.target.value)}
 />
 
-        <button onClick={handleAddComment}>
-          Responder
-        </button>
+      <button onClick={handleAddComment}>
+  {t.reply}
+</button>
+
       </div>
   </>
 )}

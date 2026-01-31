@@ -18,43 +18,30 @@ export default function Header() {
       </div>
 
       <nav className="nav">
-        <Link href="/explore">Explorar</Link>
+        <Link href="/explore">{t.explore}</Link>
 
         {!isLoggedIn ? (
           <>
-            <Link href="/login">Entrar</Link>
+            <Link href="/login">{t.login}</Link>
             <Link href="/register" className="button-primary">
-              Crear cuenta
+              {t.register}
             </Link>
           </>
         ) : (
           <>
-            <Link href="/dashboard">Dashboard</Link>
+            <Link href="/dashboard">{t.dashboard}</Link>
             <button onClick={logout} className="logout">
-              Salir
+              {t.logout}
             </button>
           </>
         )}
 
-        {/* 🌍 IDIOMAS */}
+        {/* 🌍 LANG */}
         <div className="lang-switch">
-          <button
-            onClick={() => setLang("es")}
-            className={lang === "es" ? "active" : ""}
-            aria-label="Español"
-          >
-            🇪🇸
-          </button>
-          <button
-            onClick={() => setLang("en")}
-            className={lang === "en" ? "active" : ""}
-            aria-label="English"
-          >
-            🇺🇸
-          </button>
+          <button onClick={() => setLang("es")}>🇪🇸</button>
+          <button onClick={() => setLang("en")}>🇺🇸</button>
         </div>
       </nav>
     </header>
   );
 }
-
