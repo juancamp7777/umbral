@@ -1,4 +1,3 @@
-
 "use client";
 
 import { createContext, useContext, useState } from "react";
@@ -21,14 +20,14 @@ const texts = {
       "Esta comunidad es parte del ecosistema premium de Umbral.",
 
     noPosts: "Aún no hay conversaciones. Sé la primera voz.",
+    loadingPosts: "Cargando conversaciones…",
 
     viewComments: "Ver conversación",
     hideComments: "Ocultar conversación",
     loadingComments: "Cargando respuestas…",
-    thanks: "Gracias por aportar a la conversación",
-    commentPlaceholder:
-      "Aporta algo que ayude a avanzar la conversación…",
+    commentPlaceholder: "Aporta algo que ayude a avanzar la conversación…",
     reply: "Responder",
+    thanks: "Gracias por aportar a la conversación",
   },
 
   en: {
@@ -43,27 +42,23 @@ const texts = {
 
     lockedTitle: "Exclusive content",
     lockedDescription:
-      "This community is part of Umbral’s premium ecosystem.",
+      "This community is part of the Umbral premium ecosystem.",
 
     noPosts: "No conversations yet. Be the first voice.",
+    loadingPosts: "Loading conversations…",
 
     viewComments: "View conversation",
     hideComments: "Hide conversation",
     loadingComments: "Loading replies…",
-    thanks: "Thanks for contributing to the conversation",
-    commentPlaceholder:
-      "Add something that helps move the conversation forward…",
+    commentPlaceholder: "Add something that moves the conversation forward…",
     reply: "Reply",
+    thanks: "Thanks for contributing to the conversation",
   },
 };
 
 const LangContext = createContext<any>(null);
 
-export function LanguageProvider({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLang] = useState<Lang>("es");
 
   return (
@@ -76,3 +71,4 @@ export function LanguageProvider({
 export function useLang() {
   return useContext(LangContext);
 }
+
