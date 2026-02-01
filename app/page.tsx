@@ -10,11 +10,11 @@ export default function HomePage() {
     <main className="landing">
       <section className="landing-hero">
         <h1>{t.heroTitle}</h1>
-        <p>{t.heroSubtitle}</p>
+        <p className="landing-subtitle">{t.heroSubtitle}</p>
 
         <div className="landing-actions">
           <Link href="/explore" className="button-primary">
-            {t.explore}
+            {t.heroCTA}
           </Link>
         </div>
       </section>

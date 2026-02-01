@@ -2491,3 +2491,35 @@ button.button-primary:disabled:hover {
   font-weight: 600;
   opacity: 1;
 }
+
+/* =========================
+   LANDING – CAPA 1
+========================= */
+
+.landing {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+}
+
+.landing-hero {
+  max-width: 720px;
+}
+
+.landing-hero h1 {
+  font-size: 3.4rem;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.landing-subtitle {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  margin-bottom: 36px;
+}
+
+.landing-actions {
+  display: flex;
+  gap: 16px;
+}
