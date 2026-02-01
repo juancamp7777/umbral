@@ -1,9 +1,8 @@
-
 "use client";
 
 import { createContext, useContext, useState } from "react";
 
-export type Lang = "es" | "en";
+type Lang = "es" | "en";
 
 type Translations = {
   explore: string;
@@ -11,7 +10,6 @@ type Translations = {
   register: string;
   dashboard: string;
   logout: string;
-
   activate: string;
   exclusive: string;
 
@@ -19,13 +17,12 @@ type Translations = {
   lockedDescription: string;
 
   noPosts: string;
-
+  loadingComments: string;
   viewComments: string;
   hideComments: string;
-  loadingComments: string;
-  thanks: string;
   commentPlaceholder: string;
   reply: string;
+  thanks: string;
 };
 
 const texts: Record<Lang, Translations> = {
@@ -35,7 +32,6 @@ const texts: Record<Lang, Translations> = {
     register: "Crear cuenta",
     dashboard: "Dashboard",
     logout: "Salir",
-
     activate: "Activar membresía",
     exclusive: "Contenido exclusivo",
 
@@ -44,14 +40,12 @@ const texts: Record<Lang, Translations> = {
       "Esta comunidad es parte del ecosistema premium de Umbral.",
 
     noPosts: "Aún no hay conversaciones. Sé la primera voz.",
-
+    loadingComments: "Cargando respuestas…",
     viewComments: "Ver conversación",
     hideComments: "Ocultar conversación",
-    loadingComments: "Cargando respuestas…",
-    thanks: "Gracias por aportar a la conversación",
-    commentPlaceholder:
-      "Aporta algo que ayude a avanzar la conversación…",
+    commentPlaceholder: "Aporta algo que ayude a avanzar la conversación…",
     reply: "Responder",
+    thanks: "Gracias por aportar a la conversación",
   },
 
   en: {
@@ -60,48 +54,42 @@ const texts: Record<Lang, Translations> = {
     register: "Create account",
     dashboard: "Dashboard",
     logout: "Logout",
-
     activate: "Activate membership",
     exclusive: "Exclusive content",
 
     lockedTitle: "Exclusive content",
     lockedDescription:
-      "This community is part of the Umbral premium ecosystem.",
+      "This community is part of Umbral’s premium ecosystem.",
 
-    noPosts: "No conversations yet. Be the first voice.",
-
+    noPosts: "There are no conversations yet. Be the first voice.",
+    loadingComments: "Loading replies…",
     viewComments: "View conversation",
     hideComments: "Hide conversation",
-    loadingComments: "Loading replies…",
-    thanks: "Thanks for contributing to the discussion",
-    commentPlaceholder:
-      "Add something that moves the conversation forward…",
+    commentPlaceholder: "Add something that moves the conversation forward…",
     reply: "Reply",
+    thanks: "Thanks for contributing to the conversation",
   },
 };
 
-const LanguageContext = createContext<{
+const LangContext = createContext<{
   lang: Lang;
   setLang: (l: Lang) => void;
   t: Translations;
 } | null>(null);
 
-export function LanguageProvider({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLang] = useState<Lang>("es");
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang, t: texts[lang] }}>
+    <LangContext.Provider value={{ lang, setLang, t: texts[lang] }}>
       {children}
-    </LanguageContext.Provider>
+    </LangContext.Provider>
   );
 }
 
 export function useLang() {
-  const ctx = useContext(LanguageContext);
+  const ctx = useContext(LangContext);
   if (!ctx) throw new Error("useLang must be used inside LanguageProvider");
   return ctx;
 }
+
