@@ -6,11 +6,16 @@ type Lang = "es" | "en";
 
 const texts = {
   es: {
-    explore: "Explorar",
+   heroTitle: "Comunidades donde el conocimiento sí importa",
+heroSubtitle:
+  "Aprende, crea y crece con personas reales. Sin humo. Sin promesas falsas.", 
+
+explore: "Explorar",
     login: "Entrar",
     register: "Crear cuenta",
     dashboard: "Dashboard",
     logout: "Salir",
+
 
     activate: "Activar membresía",
     exclusive: "Contenido exclusivo",
@@ -31,11 +36,16 @@ const texts = {
   },
 
   en: {
-    explore: "Explore",
+   heroTitle: "Communities where knowledge truly matters",
+heroSubtitle:
+  "Learn, build, and grow with real people. No hype. No empty promises.", 
+
+explore: "Explore",
     login: "Login",
     register: "Create account",
     dashboard: "Dashboard",
     logout: "Logout",
+
 
     activate: "Activate membership",
     exclusive: "Exclusive content",
