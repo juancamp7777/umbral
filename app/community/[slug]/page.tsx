@@ -227,7 +227,8 @@ async function handleCreatePost() {
 }
 
 function Comments({ postId }: { postId: string }) {
-  
+  const { t } = useLang();
+
   const [open, setOpen] = useState(false);
   const [comments, setComments] = useState<any[]>([]);
   const [newComment, setNewComment] = useState("");

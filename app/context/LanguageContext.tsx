@@ -1,3 +1,4 @@
+
 "use client";
 
 import { createContext, useContext, useState } from "react";
@@ -25,7 +26,8 @@ const texts = {
     hideComments: "Ocultar conversación",
     loadingComments: "Cargando respuestas…",
     thanks: "Gracias por aportar a la conversación",
-    commentPlaceholder: "Aporta algo que ayude a avanzar la conversación…",
+    commentPlaceholder:
+      "Aporta algo que ayude a avanzar la conversación…",
     reply: "Responder",
   },
 
@@ -39,7 +41,7 @@ const texts = {
     activate: "Activate membership",
     exclusive: "Exclusive content",
 
-    lockedTitle: "Members-only content",
+    lockedTitle: "Exclusive content",
     lockedDescription:
       "This community is part of Umbral’s premium ecosystem.",
 
@@ -49,20 +51,19 @@ const texts = {
     hideComments: "Hide conversation",
     loadingComments: "Loading replies…",
     thanks: "Thanks for contributing to the conversation",
-    commentPlaceholder: "Add something that moves the conversation forward…",
+    commentPlaceholder:
+      "Add something that helps move the conversation forward…",
     reply: "Reply",
   },
 };
 
-type LangContextType = {
-  lang: Lang;
-  setLang: (lang: Lang) => void;
-  t: typeof texts.es;
-};
+const LangContext = createContext<any>(null);
 
-const LangContext = createContext<LangContextType | null>(null);
-
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
+export function LanguageProvider({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const [lang, setLang] = useState<Lang>("es");
 
   return (
@@ -73,7 +74,5 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 }
 
 export function useLang() {
-  const ctx = useContext(LangContext);
-  if (!ctx) throw new Error("useLang must be used within LanguageProvider");
-  return ctx;
+  return useContext(LangContext);
 }
