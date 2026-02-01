@@ -3,7 +3,7 @@
 
 import { createContext, useContext, useState } from "react";
 
-type Lang = "es" | "en";
+export type Lang = "es" | "en";
 
 type Translations = {
   explore: string;
@@ -19,16 +19,16 @@ type Translations = {
   lockedDescription: string;
 
   noPosts: string;
-};
 
-const texts: Record<Lang, Translations & {
   viewComments: string;
   hideComments: string;
   loadingComments: string;
   thanks: string;
   commentPlaceholder: string;
   reply: string;
-}> = {
+};
+
+const texts: Record<Lang, Translations> = {
   es: {
     explore: "Explorar",
     login: "Entrar",
@@ -86,7 +86,11 @@ const LanguageContext = createContext<{
   t: Translations;
 } | null>(null);
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
+export function LanguageProvider({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const [lang, setLang] = useState<Lang>("es");
 
   return (
