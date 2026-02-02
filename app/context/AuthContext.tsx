@@ -3,14 +3,15 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { supabase } from "../lib/supabaseClient";
 
-type UserRole = "member" | "creator";
+export type UserRole = "user" | "creator";
 
 type AuthContextType = {
   user: any;
-  isLoggedIn: boolean;
-  role: UserRole | null;
-  isMember: boolean;
+  isAuthenticated: boolean;
   isLoading: boolean;
+  role: UserRole;
+  isCreator: boolean;
+  isMember: boolean;
   logout: () => Promise<void>;
 };
 
@@ -18,46 +19,93 @@ const AuthContext = createContext<AuthContextType | null>(null);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<any>(null);
-  const [role, setRole] = useState<UserRole | null>(null);
-  const [isMember, setIsMember] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
+  // flags futuras (NO rompen nada hoy)
+  const [isCreator, setIsCreator] = useState(false);
+  const [isMember, setIsMember] = useState(false);
+
+  // rol derivado (simple y robusto)
+  const role: UserRole = isCreator ? "creator" : "user";
+
+  // 🔎 Verificar membresía (premium / acceso)
   async function checkMembership(userId: string) {
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from("subscriptions")
       .select("id")
       .eq("user_id", userId)
       .eq("status", "active")
       .maybeSingle();
 
-    setIsMember(!!data);
-    setRole(data ? "creator" : "member");
+    setIsMember(!!data && !error);
   }
 
+  // 🔎 Verificar si el usuario es creador
+  async function checkCreator(userId: string) {
+    const { data } = await supabase
+      .from("creators")
+      .select("id")
+      .eq("user_id", userId)
+      .maybeSingle();
+
+    setIsCreator(!!data);
+  }
+
+  // 🔄 Cargar sesión inicial + escuchar cambios
   useEffect(() => {
+    let ignore = false;
+
+    async function loadSession() {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+
+      if (ignore) return;
+
+      if (user) {
+        setUser(user);
+        setIsAuthenticated(true);
+
+        // checks en paralelo
+        await Promise.all([
+          checkMembership(user.id),
+          checkCreator(user.id),
+        ]);
+      } else {
+        setUser(null);
+        setIsAuthenticated(false);
+        setIsCreator(false);
+        setIsMember(false);
+      }
+
+      setIsLoading(false);
+    }
+
+    loadSession();
+
     const { data: listener } = supabase.auth.onAuthStateChange(
       async (_event, session) => {
-        if (session?.user) {
-          setUser(session.user);
-          await checkMembership(session.user.id);
-        } else {
+        if (!session?.user) {
           setUser(null);
-          setRole(null);
+          setIsAuthenticated(false);
+          setIsCreator(false);
           setIsMember(false);
+          return;
         }
-        setIsLoading(false);
+
+        setUser(session.user);
+        setIsAuthenticated(true);
+
+        await Promise.all([
+          checkMembership(session.user.id),
+          checkCreator(session.user.id),
+        ]);
       }
     );
 
-    supabase.auth.getSession().then(({ data }) => {
-      if (data.session?.user) {
-        setUser(data.session.user);
-        checkMembership(data.session.user.id);
-      }
-      setIsLoading(false);
-    });
-
     return () => {
+      ignore = true;
       listener.subscription.unsubscribe();
     };
   }, []);
@@ -65,7 +113,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   async function logout() {
     await supabase.auth.signOut();
     setUser(null);
-    setRole(null);
+    setIsAuthenticated(false);
+    setIsCreator(false);
     setIsMember(false);
   }
 
@@ -73,10 +122,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     <AuthContext.Provider
       value={{
         user,
-        isLoggedIn: !!user,
-        role,
-        isMember,
+        isAuthenticated,
         isLoading,
+        role,
+        isCreator,
+        isMember,
         logout,
       }}
     >
