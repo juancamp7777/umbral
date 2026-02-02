@@ -3,13 +3,7 @@
 import { useAuth } from "../context/AuthContext";
 import RequireMembership from "../context/RequireMembership";
 
-function Card({
-  title,
-  description,
-}: {
-  title: string;
-  description: string;
-}) {
+function Card({ title, description }: { title: string; description: string }) {
   return (
     <div className="card">
       <h3>{title}</h3>
@@ -37,7 +31,7 @@ function DashboardMember() {
         />
         <Card
           title="Cursos"
-          description="Aprende con contenido creado por personas reales."
+          description="Aprende con contenido creado por expertos."
         />
       </div>
     </>
@@ -49,7 +43,7 @@ function DashboardCreator() {
     <>
       <h2 className="dashboard-title">Panel del creador</h2>
       <p className="dashboard-subtitle">
-        Construye comunidad, aporta valor y crece de forma justa.
+        Construye comunidad, aporta valor y crece.
       </p>
 
       <div className="grid">
@@ -59,7 +53,7 @@ function DashboardCreator() {
         />
         <Card
           title="Actividad"
-          description="Mantén viva tu comunidad."
+          description="Gestiona y haz crecer tu comunidad."
         />
       </div>
     </>
