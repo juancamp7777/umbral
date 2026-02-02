@@ -2607,3 +2607,23 @@ button.button-primary:disabled:hover {
   margin-top: 12px;
   align-self: flex-start; /* evita que flote encima */
 }
+
+/* ===============================
+   FIX FINAL — botón tapando texto
+   Card: "Umbral no es una red social"
+=============================== */
+
+.landing .info-highlight {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 40px; /* espacio real para el botón */
+}
+
+.landing .info-highlight p {
+  margin-bottom: 28px;
+}
+
+.landing .info-highlight .button-primary {
+  margin-top: auto;        /* empuja el botón abajo */
+  align-self: flex-start;  /* evita centrado raro */
+}
