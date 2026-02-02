@@ -2587,3 +2587,23 @@ button.button-primary:disabled:hover {
   margin-top: 12px;
   align-self: flex-start; /* evita que flote encima */
 }
+
+/* ===============================
+   FIX: botón tapando texto (landing card derecha)
+   =============================== */
+
+.landing .info-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.landing .info-card p {
+  margin-bottom: 24px; /* separa texto del botón */
+}
+
+.landing .info-card .button-primary,
+.landing .info-card a.button-primary,
+.landing .info-card button {
+  margin-top: 12px;
+  align-self: flex-start; /* evita que flote encima */
+}
