@@ -1,81 +1,16 @@
-
 "use client";
 
 import { useAuth } from "../context/AuthContext";
-import RequireMembership from "../context/RequireMembership";
-
-function Card({
-  title,
-  description,
-}: {
-  title: string;
-  description: string;
-}) {
-  return (
-    <div className="card">
-      <h3>{title}</h3>
-      <p>{description}</p>
-    </div>
-  );
-}
-
-function DashboardMiembro() {
-  return (
-    <>
-      <h2 className="dashboard-title">Explorar</h2>
-      <p className="dashboard-subtitle">
-        Encuentra comunidades alineadas con tus intereses.
-      </p>
-
-      <div className="grid">
-        <Card
-          title="Explorar comunidades"
-          description="Descubre espacios activos y nuevos creadores."
-        />
-        <Card
-          title="Mis comunidades"
-          description="Accede a los lugares donde ya participas."
-        />
-        <Card
-          title="Cursos"
-          description="Aprende con contenido creado por personas reales."
-        />
-      </div>
-    </>
-  );
-}
-
-function DashboardCreador() {
-  return (
-    <>
-      <h2 className="dashboard-title">Panel del creador</h2>
-      <p className="dashboard-subtitle">
-        Construye comunidad, aporta valor y crece de forma justa.
-      </p>
-
-      <div className="grid">
-        <Card
-          title="Crear comunidad"
-          description="Abre un nuevo espacio y define su propósito."
-        />
-        <Card
-          title="Actividad"
-          description="Mantén viva tu comunidad."
-        />
-      </div>
-    </>
-  );
-}
 
 export default function DashboardPage() {
-  const { role } = useAuth();
+  const { role, isLoading } = useAuth();
+
+  if (isLoading) return null;
 
   return (
-    <RequireMembership>
-      <main className="dashboard">
-        {role === "miembro" && <DashboardMiembro />}
-        {role === "creador" && <DashboardCreador />}
-      </main>
-    </RequireMembership>
+    <div>
+      <h1>Dashboard</h1>
+      <p>Rol: {role}</p>
+    </div>
   );
 }

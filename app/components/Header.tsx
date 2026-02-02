@@ -2,68 +2,60 @@
 
 import Link from "next/link";
 import { useAuth } from "../context/AuthContext";
-import UmbralLogo from "./UmbralLogo";
 import { useLang } from "../context/LanguageContext";
+import UmbralLogo from "./UmbralLogo";
 
 export default function Header() {
-  
-  const { isLoggedIn, user, logout } = useAuth();
+  const { isLoggedIn, role, logout } = useAuth();
   const { lang, setLang, t } = useLang();
 
   return (
     <header className="header">
-      <div className="header-left">
+      <div>
         <Link href="/" className="logo">
           <UmbralLogo />
         </Link>
-      </div>
 
-      <nav className="nav">
-        <Link href="/explore">{t.explore}</Link>
+        <nav className="nav">
+          <Link href="/explore">{t.explore}</Link>
 
-{isLoggedIn && (
-  <span className="welcome-text">
-    {lang === "es"
-      ? `Bienvenido, ${user?.role === "creator" ? "Creador" : "Miembro"}`
-      : `Welcome, ${user?.role === "creator" ? "Creator" : "Member"}`}
-  </span>
-)}
+          {isLoggedIn ? (
+            <>
+              <span className="welcome-text">
+                {role === "creator"
+                  ? t.welcomeCreator
+                  : t.welcomeMember}
+              </span>
 
-        {!isLoggedIn ? (
-          <>
-            <Link href="/login">{t.login}</Link>
-            <Link href="/register" className="button-primary">
-              {t.register}
-            </Link>
-          </>
-        ) : (
-          <>
-            <Link href="/dashboard">{t.dashboard}</Link>
-            <button onClick={logout} className="logout">
-              {t.logout}
+              <button onClick={logout} className="logout">
+                {t.logout}
+              </button>
+            </>
+          ) : (
+            <>
+              <Link href="/login">{t.login}</Link>
+              <Link href="/register" className="button-primary">
+                {t.register}
+              </Link>
+            </>
+          )}
+
+          <div className="lang-switch">
+            <button
+              onClick={() => setLang("es")}
+              className={lang === "es" ? "lang-active" : ""}
+            >
+              ES
             </button>
-          </>
-        )}
-
-        {/* 🌍 Idioma */}
-       <div className="lang-switch">
-  <button
-    onClick={() => setLang("es")}
-    className={lang === "es" ? "lang-active" : ""}
-    aria-label="Español"
-  >
-    ES
-  </button>
-  <button
-    onClick={() => setLang("en")}
-    className={lang === "en" ? "lang-active" : ""}
-    aria-label="English"
-  >
-    EN
-  </button>
-</div>
-
-      </nav>
+            <button
+              onClick={() => setLang("en")}
+              className={lang === "en" ? "lang-active" : ""}
+            >
+              EN
+            </button>
+          </div>
+        </nav>
+      </div>
     </header>
   );
 }

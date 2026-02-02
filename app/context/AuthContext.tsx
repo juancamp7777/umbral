@@ -3,27 +3,26 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { supabase } from "../lib/supabaseClient";
 
-type UserRole = "member" | "creator";
+export type UserRole = "member" | "creator";
 
-type AuthContextType = {
+export type AuthContextType = {
   user: any;
   isLoggedIn: boolean;
-  userRole: UserRole | null;
+  role: UserRole | null;
   isMember: boolean;
   isLoading: boolean;
   logout: () => Promise<void>;
 };
 
-const AuthContext = createContext<AuthContextType | null>(null);
+const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<any>(null);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [userRole, setUserRole] = useState<UserRole | null>(null);
+  const [role, setRole] = useState<UserRole | null>(null);
   const [isMember, setIsMember] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
-  // 🔑 Verificar membresía real
   async function checkMembership(userId: string) {
     const { data } = await supabase
       .from("subscriptions")
@@ -35,50 +34,34 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setIsMember(!!data);
   }
 
-  // 🔄 Sincronizar sesión REAL (login / logout / refresh)
   useEffect(() => {
-    const syncSession = async () => {
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
+    supabase.auth.getUser().then(async ({ data }) => {
+      const currentUser = data.user;
 
-      if (user) {
-        setUser(user);
+      if (currentUser) {
+        setUser(currentUser);
         setIsLoggedIn(true);
 
-        // ⚠️ Por ahora: default member
-        // luego se puede leer de profiles
-        setUserRole("member");
+        // 🔒 POR AHORA TODOS SON MEMBER
+        setRole("member");
 
-        await checkMembership(user.id);
+        await checkMembership(currentUser.id);
       } else {
         setUser(null);
         setIsLoggedIn(false);
-        setUserRole(null);
+        setRole(null);
         setIsMember(false);
       }
 
       setIsLoading(false);
-    };
-
-    syncSession();
-
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange(() => {
-      syncSession();
     });
-
-    return () => {
-      subscription.unsubscribe();
-    };
   }, []);
 
   async function logout() {
     await supabase.auth.signOut();
     setUser(null);
     setIsLoggedIn(false);
-    setUserRole(null);
+    setRole(null);
     setIsMember(false);
   }
 
@@ -87,7 +70,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       value={{
         user,
         isLoggedIn,
-        userRole,
+        role,
         isMember,
         isLoading,
         logout,
