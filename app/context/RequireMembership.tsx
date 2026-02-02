@@ -9,37 +9,17 @@ export default function RequireMembership({
 }: {
   children: React.ReactNode;
 }) {
-  const { isLoggedIn, isMember, isLoading } = useAuth();
+  const { isAuthenticated, isMember, isLoading } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
-    // ⛔ Mientras carga el estado, NO hacemos nada
-    if (isLoading) return;
-
-    // ❌ No logueado
-    if (!isLoggedIn) {
-      router.push("/login");
-      return;
-    }
-
-    // ❌ Logueado pero sin membresía
-    if (!isMember) {
+    if (!isLoading && (!isAuthenticated || !isMember)) {
       router.push("/membership");
-      return;
     }
-  }, [isLoggedIn, isMember, isLoading, router]);
+  }, [isLoading, isAuthenticated, isMember, router]);
 
-  // ⛔ Mientras carga, no renderizamos nada
-  if (isLoading) {
-    return null;
-  }
+  if (isLoading) return null;
+  if (!isAuthenticated || !isMember) return null;
 
-  // ⛔ Evita render si aún no cumple
-  if (!isLoggedIn || !isMember) {
-    return null;
-  }
-
-  // ✅ Todo bien
   return <>{children}</>;
 }
-

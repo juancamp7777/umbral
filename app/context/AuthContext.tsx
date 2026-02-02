@@ -5,10 +5,10 @@ import { supabase } from "../lib/supabaseClient";
 
 export type UserRole = "member" | "creator";
 
-export type AuthContextType = {
-  user: any | null;
-  role: UserRole | null;
+type AuthContextType = {
+  user: any;
   isAuthenticated: boolean;
+  role: UserRole | null;
   isMember: boolean;
   isLoading: boolean;
   logout: () => Promise<void>;
@@ -17,7 +17,8 @@ export type AuthContextType = {
 const AuthContext = createContext<AuthContextType | null>(null);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<any | null>(null);
+  const [user, setUser] = useState<any>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [role, setRole] = useState<UserRole | null>(null);
   const [isMember, setIsMember] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
@@ -34,31 +35,46 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }
 
   useEffect(() => {
-    supabase.auth.getUser().then(async ({ data }) => {
+    const loadSession = async () => {
+      const { data } = await supabase.auth.getUser();
       const currentUser = data.user;
 
       if (currentUser) {
         setUser(currentUser);
+        setIsAuthenticated(true);
 
-        // 🔑 LÓGICA DE ROL (SIMPLE Y CLARA)
-        // hoy: todos son member
-        // mañana: creator = member + tiene comunidad
+        // 🔒 LÓGICA ACTUAL (SIMPLE Y ESTABLE)
+        // TODO: luego lo conectamos a creators table
         setRole("member");
 
         await checkMembership(currentUser.id);
       } else {
         setUser(null);
+        setIsAuthenticated(false);
         setRole(null);
         setIsMember(false);
       }
 
       setIsLoading(false);
+    };
+
+    loadSession();
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange(() => {
+      loadSession();
     });
+
+    return () => {
+      subscription.unsubscribe();
+    };
   }, []);
 
   async function logout() {
     await supabase.auth.signOut();
     setUser(null);
+    setIsAuthenticated(false);
     setRole(null);
     setIsMember(false);
   }
@@ -67,8 +83,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     <AuthContext.Provider
       value={{
         user,
+        isAuthenticated,
         role,
-        isAuthenticated: !!user,
         isMember,
         isLoading,
         logout,

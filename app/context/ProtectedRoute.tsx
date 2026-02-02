@@ -18,17 +18,8 @@ export default function ProtectedRoute({
     }
   }, [isLoading, isAuthenticated, router]);
 
-  if (isLoading) {
-    return (
-      <main style={{ padding: "40px" }}>
-        <p>Cargando…</p>
-      </main>
-    );
-  }
-
-  if (!isAuthenticated) {
-    return null;
-  }
+  if (isLoading) return null;
+  if (!isAuthenticated) return null;
 
   return <>{children}</>;
 }
