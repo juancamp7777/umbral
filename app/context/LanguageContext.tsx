@@ -15,9 +15,11 @@ type Translations = {
 
   // AUTH
   loginTitle: string;
+  loginSubtitle: string;
   email: string;
   password: string;
   loginButton: string;
+  loginError: string;
   registerButton: string;
 
   // MEMBERSHIP
@@ -35,70 +37,167 @@ type Translations = {
   lockedTitle: string;
   lockedDescription: string;
   activate: string;
+
+  // COMMENTS (🔥 TODAS, SIN EXCEPCIÓN)
+  viewComments: string;
+  hideComments: string;
+  loadingComments: string;
+  commentPlaceholder: string;
+  reply: string;
+  thanks: string;
+  // EXPLORE
+  exploreTitle: string;
+  exploreSubtitle: string;
+  // LANDING
+  heroTitle: string;
+  heroSubtitle: string;
+  heroCTA: string;
+  // LANDING INFO BLOCKS
+  realCommunitiesTitle: string;
+  realCommunitiesDesc: string;
+  deepConversationsTitle: string;
+  deepConversationsDesc: string;
+  intentionalAccessTitle: string;
+  intentionalAccessDesc: string;
+  // LANDING HIGHLIGHT
+  notSocialTitle: string;
+  notSocialDesc: string;
+
 };
 
 const translations: Record<"es" | "en", Translations> = {
   es: {
-  explore: "Explorar",
-  login: "Entrar",
-  register: "Crear cuenta",
-  dashboard: "Dashboard",
-  logout: "Salir",
+    // NAV
+    explore: "Explorar",
+    login: "Entrar",
+    register: "Crear cuenta",
+    dashboard: "Dashboard",
+    logout: "Salir",
 
-  loginTitle: "Bienvenido de nuevo",
-  loginSubtitle: "Accede a tu cuenta para continuar.",
-  email: "Correo electrónico",
-  password: "Contraseña",
-  loginButton: "Entrar",
-  loginError: "Credenciales incorrectas",
+    welcomeMember: "Bienvenido",
+    welcomeCreator: "Bienvenido creador",
 
-  membershipTitle: "Acceso premium a Umbral",
-  membershipIntro:
-    "Accede a comunidades profundas, creadores reales y conversaciones con intención.",
-  membershipPlan: "Membresía mensual",
-  benefit1: "Acceso a comunidades privadas",
-  benefit2: "Contenido exclusivo de expertos",
-  benefit3: "Eventos y sesiones en vivo",
-  benefit4: "Participación en conversaciones reales",
-  benefit5: "Soporte prioritario",
-  cancelNote: "Cancela cuando quieras",
+    // AUTH
+    loginTitle: "Bienvenido de nuevo",
+    loginSubtitle: "Accede a tu cuenta para continuar",
+    email: "Correo electrónico",
+    password: "Contraseña",
+    loginButton: "Entrar",
+    loginError: "Credenciales incorrectas",
+    registerButton: "Crear cuenta",
 
-  lockedTitle: "Contenido exclusivo",
-  lockedDescription:
-    "Este contenido es solo para miembros activos de Umbral.",
-  activate: "Activar membresía",
-},
+    // MEMBERSHIP
+    membershipTitle: "Acceso premium a Umbral",
+    membershipIntro:
+      "Accede a comunidades profundas, creadores reales y conversaciones con intención.",
+    membershipPlan: "Membresía mensual",
+    benefit1: "Acceso a comunidades privadas",
+    benefit2: "Contenido exclusivo",
+    benefit3: "Conversaciones profundas",
+    benefit4: "Creadores reales",
+    benefit5: "Cancela cuando quieras",
+    cancelNote: "Puedes cancelar en cualquier momento",
+
+    // COMMUNITY LOCK
+    lockedTitle: "Contenido exclusivo",
+    lockedDescription: "Este contenido es solo para miembros premium.",
+    activate: "Activar membresía",
+
+    // COMMENTS
+    viewComments: "Ver comentarios",
+    hideComments: "Ocultar comentarios",
+    loadingComments: "Cargando comentarios...",
+    commentPlaceholder: "Escribe un comentario...",
+    reply: "Responder",
+    thanks: "Gracias por tu comentario 🙌",
+exploreTitle: "Explora comunidades con intención",
+exploreSubtitle: "Aprende, comparte y crece junto a personas reales.",
+heroTitle: "Comunidades donde el conocimiento sí importa",
+heroSubtitle:
+  "Aprende, crea y crece con personas reales. Sin humo. Sin promesas falsas.",
+heroCTA: "Explorar comunidades",
+realCommunitiesTitle: "Comunidades reales",
+realCommunitiesDesc:
+  "Personas que saben de lo que hablan. Sin gurús falsos ni humo.",
+
+deepConversationsTitle: "Conversaciones profundas",
+deepConversationsDesc:
+  "Aquí no se viene a scrollear. Se viene a pensar, escribir y crecer.",
+
+intentionalAccessTitle: "Acceso con intención",
+intentionalAccessDesc:
+  "El conocimiento valioso se cuida. Por eso algunas comunidades son premium.",
+notSocialTitle: "Esto no es una red social",
+notSocialDesc:
+  "Umbral no está diseñado para likes ni dopamina barata. Está diseñado para aprender, crear y conectar con intención.",
+
+  },
+
   en: {
+    // NAV
     explore: "Explore",
     login: "Login",
     register: "Create account",
     dashboard: "Dashboard",
     logout: "Logout",
 
-    welcomeMember: "Welcome, member",
-    welcomeCreator: "Welcome, creator",
+    welcomeMember: "Welcome",
+    welcomeCreator: "Welcome creator",
 
-    loginTitle: "Sign in to Umbral",
+    // AUTH
+    loginTitle: "Welcome back",
+    loginSubtitle: "Sign in to continue",
     email: "Email address",
     password: "Password",
     loginButton: "Login",
+    loginError: "Invalid credentials",
     registerButton: "Create account",
 
+    // MEMBERSHIP
     membershipTitle: "Premium access to Umbral",
     membershipIntro:
-      "Access deep communities, curated content, and real conversations.",
-    membershipPlan: "Umbral Membership",
-    benefit1: "Access to premium communities",
+      "Access deep communities, real creators, and meaningful conversations.",
+    membershipPlan: "Monthly membership",
+    benefit1: "Private communities",
     benefit2: "Exclusive content",
     benefit3: "Deep discussions",
-    benefit4: "Support independent creators",
+    benefit4: "Real people",
     benefit5: "Cancel anytime",
-    cancelNote: "You can cancel your subscription at any time.",
+    cancelNote: "You can cancel anytime",
 
+    // COMMUNITY LOCK
     lockedTitle: "Exclusive content",
-    lockedDescription:
-      "This content is available only to premium members.",
+    lockedDescription: "This content is for premium members only.",
     activate: "Activate membership",
+
+    // COMMENTS
+    viewComments: "View comments",
+    hideComments: "Hide comments",
+    loadingComments: "Loading comments...",
+    commentPlaceholder: "Write a comment...",
+    reply: "Reply",
+    thanks: "Thanks for your comment 🙌",
+exploreTitle: "Explore communities with intention",
+exploreSubtitle: "Learn, share, and grow with real people.",
+heroTitle: "Communities where knowledge truly matters",
+heroSubtitle:
+  "Learn, build, and grow with real people. No hype. No false promises.",
+heroCTA: "Explore communities",
+realCommunitiesTitle: "Real communities",
+realCommunitiesDesc:
+  "People who actually know what they are talking about. No fake gurus.",
+
+deepConversationsTitle: "Deep conversations",
+deepConversationsDesc:
+  "This is not a place to scroll endlessly. It’s a place to think and grow.",
+
+intentionalAccessTitle: "Intentional access",
+intentionalAccessDesc:
+  "Valuable knowledge is protected. That’s why some communities are premium.",
+notSocialTitle: "This is not a social network",
+notSocialDesc:
+  "Umbral is not built for likes or cheap dopamine. It’s built for learning, creating, and intentional connection.",
+
   },
 };
 
@@ -114,11 +213,7 @@ const LanguageContext = createContext<{
   t: translations.es,
 });
 
-export function LanguageProvider({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLang] = useState<Lang>("es");
 
   return (
