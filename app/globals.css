@@ -2550,3 +2550,20 @@ button.button-primary:disabled:hover {
   padding: 32px;
   border-radius: 16px;
 }
+
+/* FIX landing card button overlap */
+.landing-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: 32px; /* espacio para que el botón no tape texto */
+}
+
+.landing-card p {
+  margin-bottom: 24px;
+}
+
+.landing-card .button-primary {
+  margin-top: 16px;
+  align-self: flex-start;
+}
