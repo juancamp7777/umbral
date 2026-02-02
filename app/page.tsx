@@ -10,8 +10,13 @@ export default function HomePage() {
     <main className="landing">
       <section className="landing-hero">
         <h1>{t.heroTitle}</h1>
-        <p>{t.heroSubtitle}</p>
 
+        {/* ⬇️ SEPARACIÓN CLARA DEL SUBTÍTULO */}
+        <p className="landing-subtitle">
+          {t.heroSubtitle}
+        </p>
+
+        {/* ⬇️ ESPACIO EXTRA ANTES DEL BOTÓN */}
         <div className="landing-actions">
           <Link href="/explore" className="button-primary">
             {t.heroCTA}
@@ -19,31 +24,30 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* CONTENIDO ADICIONAL (NO TOCAR DISEÑO) */}
-      <section className="landing-values">
-        <div>
-          <h3>Comunidades reales</h3>
-          <p>
-            Personas que saben de lo que hablan. Sin gurús falsos ni humo.
-          </p>
+      {/* ================= INFO SECTION ================= */}
+      <section className="landing-info">
+        <div className="info-block">
+          <h3>{t.realCommunitiesTitle}</h3>
+          <p>{t.realCommunitiesDesc}</p>
+
+          <h3>{t.deepConversationsTitle}</h3>
+          <p>{t.deepConversationsDesc}</p>
+
+          <h3>{t.intentionalAccessTitle}</h3>
+          <p>{t.intentionalAccessDesc}</p>
         </div>
 
-        <div>
-          <h3>Conversaciones profundas</h3>
-          <p>
-            Aquí no se viene a scrollear. Se viene a pensar, escribir y crecer.
-          </p>
-        </div>
+        <div className="info-highlight">
+          <h2>{t.notSocialTitle}</h2>
+          <p>{t.notSocialDesc}</p>
 
-        <div>
-          <h3>Acceso con intención</h3>
-          <p>
-            El conocimiento valioso se cuida. Por eso algunas comunidades son
-            premium.
-          </p>
+          <Link href="/explore" className="button-primary">
+            {t.explore}
+          </Link>
         </div>
       </section>
     </main>
   );
 }
+
 

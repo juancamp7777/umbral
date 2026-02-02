@@ -2523,3 +2523,30 @@ button.button-primary:disabled:hover {
   display: flex;
   gap: 16px;
 }
+
+.landing-subtitle {
+  margin-top: 16px;
+  margin-bottom: 32px;
+  max-width: 520px;
+}
+
+.landing-actions {
+  margin-top: 24px;
+}
+
+.landing-info {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 64px;
+  margin-top: 120px;
+}
+
+.info-block h3 {
+  margin-top: 24px;
+}
+
+.info-highlight {
+  background: rgba(255,255,255,0.03);
+  padding: 32px;
+  border-radius: 16px;
+}

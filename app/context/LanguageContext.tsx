@@ -6,6 +6,22 @@ type Lang = "es" | "en";
 
 const texts = {
   es: {
+realCommunitiesTitle: "Comunidades reales",
+realCommunitiesDesc:
+  "Personas que saben de lo que hablan. Sin gurús falsos ni humo.",
+
+deepConversationsTitle: "Conversaciones profundas",
+deepConversationsDesc:
+  "Aquí no se viene a scrollear. Se viene a pensar, escribir y crecer.",
+
+intentionalAccessTitle: "Acceso con intención",
+intentionalAccessDesc:
+  "El conocimiento valioso se cuida. Por eso algunas comunidades son premium.",
+
+notSocialTitle: "Umbral no es una red social",
+notSocialDesc:
+  "Es un espacio para quienes se toman el aprendizaje en serio. Si eso resuena contigo, estás en el lugar correcto.",
+
 /* ================= LANDING EXTRA ================= */
 valueRealTitle: "Comunidades reales",
 valueRealDesc:
@@ -77,7 +93,24 @@ editorialDesc:
   },
 
   en: {
- /* ================= LANDING EXTRA ================= */
+ 
+realCommunitiesTitle: "Real communities",
+realCommunitiesDesc:
+  "People who actually know what they’re talking about. No fake gurus. No hype.",
+
+deepConversationsTitle: "Deep conversations",
+deepConversationsDesc:
+  "This is not a place to scroll. It’s a place to think, write, and grow.",
+
+intentionalAccessTitle: "Intentional access",
+intentionalAccessDesc:
+  "Valuable knowledge is protected. That’s why some communities are premium.",
+
+notSocialTitle: "Umbral is not a social network",
+notSocialDesc:
+  "It’s a space for people who take learning seriously. If that resonates with you, you’re in the right place.",
+
+/* ================= LANDING EXTRA ================= */
 valueRealTitle: "Real communities",
 valueRealDesc:
   "People who actually know what they’re talking about. No fake gurus. No hype.",
