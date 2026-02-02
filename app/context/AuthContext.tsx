@@ -3,9 +3,9 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { supabase } from "../lib/supabaseClient";
 
-export type UserRole = "member" | "creator";
+type UserRole = "member" | "creator";
 
-export type AuthContextType = {
+type AuthContextType = {
   user: any;
   isLoggedIn: boolean;
   role: UserRole | null;
@@ -14,11 +14,10 @@ export type AuthContextType = {
   logout: () => Promise<void>;
 };
 
-const AuthContext = createContext<AuthContextType | undefined>(undefined);
+const AuthContext = createContext<AuthContextType | null>(null);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<any>(null);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [role, setRole] = useState<UserRole | null>(null);
   const [isMember, setIsMember] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
@@ -32,35 +31,40 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       .maybeSingle();
 
     setIsMember(!!data);
+    setRole(data ? "creator" : "member");
   }
 
   useEffect(() => {
-    supabase.auth.getUser().then(async ({ data }) => {
-      const currentUser = data.user;
-
-      if (currentUser) {
-        setUser(currentUser);
-        setIsLoggedIn(true);
-
-        // 🔒 POR AHORA TODOS SON MEMBER
-        setRole("member");
-
-        await checkMembership(currentUser.id);
-      } else {
-        setUser(null);
-        setIsLoggedIn(false);
-        setRole(null);
-        setIsMember(false);
+    const { data: listener } = supabase.auth.onAuthStateChange(
+      async (_event, session) => {
+        if (session?.user) {
+          setUser(session.user);
+          await checkMembership(session.user.id);
+        } else {
+          setUser(null);
+          setRole(null);
+          setIsMember(false);
+        }
+        setIsLoading(false);
       }
+    );
 
+    supabase.auth.getSession().then(({ data }) => {
+      if (data.session?.user) {
+        setUser(data.session.user);
+        checkMembership(data.session.user.id);
+      }
       setIsLoading(false);
     });
+
+    return () => {
+      listener.subscription.unsubscribe();
+    };
   }, []);
 
   async function logout() {
     await supabase.auth.signOut();
     setUser(null);
-    setIsLoggedIn(false);
     setRole(null);
     setIsMember(false);
   }
@@ -69,7 +73,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     <AuthContext.Provider
       value={{
         user,
-        isLoggedIn,
+        isLoggedIn: !!user,
         role,
         isMember,
         isLoading,
