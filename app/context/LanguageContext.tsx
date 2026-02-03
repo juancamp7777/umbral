@@ -62,6 +62,13 @@ type Translations = {
   // LANDING HIGHLIGHT
   notSocialTitle: string;
   notSocialDesc: string;
+// REGISTER
+registerTitle: string;
+registerSubtitle: string;
+memberTitle: string;
+memberDesc: string;
+creatorTitle: string;
+creatorDesc: string;
 
 };
 
@@ -130,6 +137,12 @@ intentionalAccessDesc:
 notSocialTitle: "Esto no es una red social",
 notSocialDesc:
   "Umbral no está diseñado para likes ni dopamina barata. Está diseñado para aprender, crear y conectar con intención.",
+registerTitle: "¿Cómo quieres entrar a Umbral?",
+registerSubtitle: "Elige el rol que mejor representa tu intención.",
+memberTitle: "Miembro",
+memberDesc: "Explora comunidades, participa y aprende con personas reales.",
+creatorTitle: "Creador",
+creatorDesc: "Crea comunidades y comparte conocimiento con propósito.",
 
   },
 
@@ -197,6 +210,12 @@ intentionalAccessDesc:
 notSocialTitle: "This is not a social network",
 notSocialDesc:
   "Umbral is not built for likes or cheap dopamine. It’s built for learning, creating, and intentional connection.",
+registerTitle: "How do you want to join Umbral?",
+registerSubtitle: "Choose the role that best represents your intention.",
+memberTitle: "Member",
+memberDesc: "Explore communities and learn with real people.",
+creatorTitle: "Creator",
+creatorDesc: "Create communities and share knowledge with purpose.",
 
   },
 };

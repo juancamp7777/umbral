@@ -19,19 +19,21 @@ export default function MembershipPage() {
 
       clearInterval(interval);
 
-      window.paypal.Buttons({
-        style: {
-          layout: "vertical",
-          color: "blue",
-          shape: "pill",
-          label: "subscribe",
-        },
-        createSubscription(_: any, actions: any) {
-          return actions.subscription.create({
-            plan_id: "P-2BR930629W6318011NF5YDGA",
-          });
-        },
-      }).render("#paypal-button-container");
+      window.paypal
+        .Buttons({
+          style: {
+            layout: "vertical",
+            color: "blue",
+            shape: "pill",
+            label: "subscribe",
+          },
+          createSubscription(_: any, actions: any) {
+            return actions.subscription.create({
+              plan_id: "P-2BR930629W6318011NF5YDGA",
+            });
+          },
+        })
+        .render("#paypal-button-container");
     }, 300);
 
     return () => clearInterval(interval);
@@ -40,24 +42,21 @@ export default function MembershipPage() {
   return (
     <main className="membership-page">
       <section className="membership-hero">
-        <h1>Acceso premium a Umbral</h1>
-        <p className="membership-intro">
-          Accede a comunidades cerradas, debates profundos y contenido curado
-          por personas que saben de lo que hablan.
-        </p>
+        <h1>{t.membershipTitle}</h1>
+        <p className="membership-intro">{t.membershipIntro}</p>
       </section>
 
       <section className="membership-box">
         <div className="membership-plan">
-          <h2>Membresía mensual</h2>
-          <p className="membership-price">$29 USD / mes</p>
+          <h2>{t.membershipPlan}</h2>
+          <p className="membership-price">$29 USD / month</p>
 
           <ul className="membership-list">
-            <li>✦ Acceso a comunidades premium</li>
-            <li>✦ Publicaciones exclusivas</li>
-            <li>✦ Comentarios y debates privados</li>
-            <li>✦ Sin ruido ni spam</li>
-            <li>✦ Cancela cuando quieras</li>
+            <li>✦ {t.benefit1}</li>
+            <li>✦ {t.benefit2}</li>
+            <li>✦ {t.benefit3}</li>
+            <li>✦ {t.benefit4}</li>
+            <li>✦ {t.benefit5}</li>
           </ul>
 
           <Script
@@ -67,9 +66,7 @@ export default function MembershipPage() {
 
           <div id="paypal-button-container" />
 
-          <p className="membership-note">
-            Puedes cancelar tu suscripción en cualquier momento.
-          </p>
+          <p className="membership-note">{t.cancelNote}</p>
         </div>
       </section>
     </main>
