@@ -36,9 +36,10 @@ export default function LoginPage() {
         {/* LOGO */}
         <div style={{ textAlign: "center", marginBottom: 32 }}>
           <h1 style={{ fontSize: "3rem", fontWeight: 700 }}>Umbral</h1>
-          <p style={{ opacity: 0.7, marginTop: 8 }}>
-            Comunidades donde el conocimiento sí importa
-          </p>
+        <p style={{ opacity: 0.7, marginTop: 8 }}>
+  {t.heroSubtitle}
+</p>
+
         </div>
 
         <form onSubmit={handleSubmit} className="auth-form">
