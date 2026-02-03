@@ -10,6 +10,7 @@ type AuthContextType = {
   isAuthenticated: boolean;
   role: UserRole | null;
   isMember: boolean;
+  isAdmin: boolean;
   isLoading: boolean;
   logout: () => Promise<void>;
 };
@@ -22,6 +23,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [role, setRole] = useState<UserRole | null>(null);
   const [isMember, setIsMember] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   async function checkMembership(userId: string) {
     const { data } = await supabase
@@ -42,6 +44,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (currentUser) {
         setUser(currentUser);
         setIsAuthenticated(true);
+const adminFlag =
+  currentUser.user_metadata?.is_admin === true;
+
+setIsAdmin(adminFlag);
 
         // 🔒 LÓGICA ACTUAL (SIMPLE Y ESTABLE)
         // TODO: luego lo conectamos a creators table
@@ -49,11 +55,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
         await checkMembership(currentUser.id);
       } else {
-        setUser(null);
-        setIsAuthenticated(false);
-        setRole(null);
-        setIsMember(false);
-      }
+  setUser(null);
+  setIsAuthenticated(false);
+  setRole(null);
+  setIsMember(false);
+  setIsAdmin(false);
+}
 
       setIsLoading(false);
     };
@@ -80,16 +87,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <AuthContext.Provider
-      value={{
-        user,
-        isAuthenticated,
-        role,
-        isMember,
-        isLoading,
-        logout,
-      }}
-    >
+   <AuthContext.Provider
+  value={{
+    user,
+    isAuthenticated,
+    role,
+    isMember,
+    isAdmin,
+    isLoading,
+    logout,
+  }}
+>
       {children}
     </AuthContext.Provider>
   );

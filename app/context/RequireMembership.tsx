@@ -9,17 +9,23 @@ export default function RequireMembership({
 }: {
   children: React.ReactNode;
 }) {
-  const { isAuthenticated, isMember, isLoading } = useAuth();
+  const { isAuthenticated, isMember, isAdmin, isLoading } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
-    if (!isLoading && (!isAuthenticated || !isMember)) {
+    if (!isLoading && !isAuthenticated) {
+      router.push("/login");
+      return;
+    }
+
+    if (!isLoading && !isMember && !isAdmin) {
       router.push("/membership");
     }
-  }, [isLoading, isAuthenticated, isMember, router]);
+  }, [isLoading, isAuthenticated, isMember, isAdmin, router]);
 
   if (isLoading) return null;
-  if (!isAuthenticated || !isMember) return null;
+  if (!isAuthenticated) return null;
+  if (!isMember && !isAdmin) return null;
 
   return <>{children}</>;
 }
