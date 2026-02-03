@@ -4,11 +4,13 @@ import { useState } from "react";
 import { supabase } from "../lib/supabaseClient";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { useLang } from "../context/LanguageContext";
 
-type Role = "miembro" | "creador";
+type Role = "member" | "creator";
 
 export default function RegisterPage() {
   const router = useRouter();
+  const { t } = useLang();
 
   const [step, setStep] = useState<1 | 2>(1);
   const [role, setRole] = useState<Role | null>(null);
@@ -43,60 +45,56 @@ export default function RegisterPage() {
 
   return (
     <main className="register">
+      {/* ───────── STEP 1 ───────── */}
       {step === 1 && (
         <section className="register-step">
-          <h1>¿Cómo quieres entrar a Umbral?</h1>
-          <p className="subtitle">
-            Elige el rol que mejor representa tu intención.
-          </p>
+          <h1>{t.registerTitle}</h1>
+          <p className="subtitle">{t.registerSubtitle}</p>
 
           <div className="role-grid">
             <button
               className="role-card"
               onClick={() => {
-                setRole("miembro");
+                setRole("member");
                 setStep(2);
               }}
             >
-              <h3>Miembro</h3>
-              <p>
-                Explora comunidades, participa en conversaciones y aprende con
-                personas reales.
-              </p>
+              <h3>{t.memberTitle}</h3>
+              <p>{t.memberDesc}</p>
             </button>
 
             <button
               className="role-card"
               onClick={() => {
-                setRole("creador");
+                setRole("creator");
                 setStep(2);
               }}
             >
-              <h3>Creador</h3>
-              <p>
-                Crea comunidades, comparte conocimiento y construye un espacio
-                con propósito.
-              </p>
+              <h3>{t.creatorTitle}</h3>
+              <p>{t.creatorDesc}</p>
             </button>
           </div>
 
           <p className="hint">
-            ¿Ya tienes cuenta?{" "}
-            <Link href="/login">Entrar</Link>
+            {t.loginSubtitle}{" "}
+            <Link href="/login">{t.login}</Link>
           </p>
         </section>
       )}
 
+      {/* ───────── STEP 2 ───────── */}
       {step === 2 && role && (
         <section className="register-step">
           <h1>
-            Crear cuenta como{" "}
-            <span className="accent">{role}</span>
+            {t.registerButton}{" "}
+            <span className="accent">
+              {role === "member" ? t.memberTitle : t.creatorTitle}
+            </span>
           </h1>
 
           <form className="register-form" onSubmit={handleRegister}>
             <div className="form-group">
-              <label>Email</label>
+              <label>{t.email}</label>
               <input
                 type="email"
                 required
@@ -106,7 +104,7 @@ export default function RegisterPage() {
             </div>
 
             <div className="form-group">
-              <label>Contraseña</label>
+              <label>{t.password}</label>
               <input
                 type="password"
                 required
@@ -116,12 +114,10 @@ export default function RegisterPage() {
               />
             </div>
 
-            {error && (
-              <p className="error">{error}</p>
-            )}
+            {error && <p className="error">{error}</p>}
 
             <button className="button-primary" disabled={loading}>
-              {loading ? "Creando cuenta…" : "Crear cuenta"}
+              {loading ? "…" : t.registerButton}
             </button>
 
             <button
@@ -129,7 +125,7 @@ export default function RegisterPage() {
               className="back"
               onClick={() => setStep(1)}
             >
-              ← Volver
+              ← {t.explore}
             </button>
           </form>
         </section>
@@ -137,6 +133,3 @@ export default function RegisterPage() {
     </main>
   );
 }
-
-
-
