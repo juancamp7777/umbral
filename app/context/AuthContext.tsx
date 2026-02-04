@@ -3,7 +3,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { supabase } from "../lib/supabaseClient";
 
-export type UserRole = "member" | "creator";
+export type UserRole = "member" | "creator" | "admin";
 
 type AuthContextType = {
   user: any;
@@ -22,8 +22,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [role, setRole] = useState<UserRole | null>(null);
   const [isMember, setIsMember] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
   async function checkMembership(userId: string) {
     const { data } = await supabase
@@ -44,23 +44,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (currentUser) {
         setUser(currentUser);
         setIsAuthenticated(true);
-const adminFlag =
-  currentUser.user_metadata?.is_admin === true;
 
-setIsAdmin(adminFlag);
+        const metadata = currentUser.user_metadata || {};
 
-        // 🔒 LÓGICA ACTUAL (SIMPLE Y ESTABLE)
-        // TODO: luego lo conectamos a creators table
-        setRole("member");
+        if (metadata.is_admin === true) {
+          setRole("admin");
+          setIsAdmin(true);
+        } else {
+          setRole("member");
+          setIsAdmin(false);
+        }
 
         await checkMembership(currentUser.id);
       } else {
-  setUser(null);
-  setIsAuthenticated(false);
-  setRole(null);
-  setIsMember(false);
-  setIsAdmin(false);
-}
+        setUser(null);
+        setIsAuthenticated(false);
+        setRole(null);
+        setIsMember(false);
+        setIsAdmin(false);
+      }
 
       setIsLoading(false);
     };
@@ -73,9 +75,7 @@ setIsAdmin(adminFlag);
       loadSession();
     });
 
-    return () => {
-      subscription.unsubscribe();
-    };
+    return () => subscription.unsubscribe();
   }, []);
 
   async function logout() {
@@ -84,20 +84,21 @@ setIsAdmin(adminFlag);
     setIsAuthenticated(false);
     setRole(null);
     setIsMember(false);
+    setIsAdmin(false);
   }
 
   return (
-   <AuthContext.Provider
-  value={{
-    user,
-    isAuthenticated,
-    role,
-    isMember,
-    isAdmin,
-    isLoading,
-    logout,
-  }}
->
+    <AuthContext.Provider
+      value={{
+        user,
+        isAuthenticated,
+        role,
+        isMember,
+        isAdmin,
+        isLoading,
+        logout,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );
@@ -105,8 +106,6 @@ setIsAdmin(adminFlag);
 
 export function useAuth() {
   const ctx = useContext(AuthContext);
-  if (!ctx) {
-    throw new Error("useAuth debe usarse dentro de AuthProvider");
-  }
+  if (!ctx) throw new Error("useAuth debe usarse dentro de AuthProvider");
   return ctx;
 }
