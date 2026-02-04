@@ -12,7 +12,7 @@ export default function CommunityPage() {
   const params = useParams();
   const slug = Array.isArray(params.slug) ? params.slug[0] : params.slug;
 
-  const { isMember } = useAuth();
+  const { isMember, isAdmin } = useAuth();
   const { t } = useLang();
 
   const [posts, setPosts] = useState<any[]>([]);
@@ -94,7 +94,7 @@ async function handleCreatePost() {
     );
   }
 
-  const locked = community.isPremium && !isMember;
+  const locked = community.isPremium && !isMember && !isAdmin;
 
   return (
     <main className="community-page">
