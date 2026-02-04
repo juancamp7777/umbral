@@ -13,13 +13,22 @@ export default function RequireMembership({
   const router = useRouter();
 
   useEffect(() => {
-    if (!isLoading && (!isAuthenticated || (!isMember && !isAdmin))) {
+    if (isLoading) return;
+
+    if (!isAuthenticated) {
+      router.push("/login");
+      return;
+    }
+
+    if (!isMember && !isAdmin) {
       router.push("/membership");
+      return;
     }
   }, [isLoading, isAuthenticated, isMember, isAdmin, router]);
 
   if (isLoading) return null;
-  if (!isAuthenticated || (!isMember && !isAdmin)) return null;
+  if (!isAuthenticated) return null;
+  if (!isMember && !isAdmin) return null;
 
   return <>{children}</>;
 }

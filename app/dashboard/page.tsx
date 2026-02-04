@@ -68,8 +68,9 @@ export default function DashboardPage() {
   return (
     <RequireMembership>
       <main className="dashboard">
-        {role === "member" && <DashboardMember />}
-        {role === "creator" && <DashboardCreator />}
+        {(role === "member" || role === "admin") && <DashboardMember />}
+{role === "creator" && <DashboardCreator />}
+
       </main>
     </RequireMembership>
   );
