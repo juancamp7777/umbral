@@ -1,7 +1,6 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { communities } from "../../data/communities";
 import { useAuth } from "../../context/AuthContext";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -16,22 +15,23 @@ export default function CommunityPage() {
   const { isMember, isAdmin } = useAuth();
   const { t } = useLang();
 
+  const [community, setCommunity] = useState<any>(null);
   const [posts, setPosts] = useState<any[]>([]);
   const [loadingPosts, setLoadingPosts] = useState(true);
   const [newPost, setNewPost] = useState("");
   const [posting, setPosting] = useState(false);
   const [likes, setLikes] = useState<Record<string, number>>({});
 
-  const community = communities.find((c) => c.slug === slug);
-
   async function loadLikes() {
-    const { data } = await supabase!.from("post_likes").select("post_id");
+    const { data } = await supabase.from("post_likes").select("post_id");
+
     if (!data) return;
 
     const count: Record<string, number> = {};
     data.forEach((l) => {
       count[l.post_id] = (count[l.post_id] || 0) + 1;
     });
+
     setLikes(count);
   }
 
@@ -40,18 +40,34 @@ export default function CommunityPage() {
 
     await loadLikes();
 
-    const { data } = await supabase!
+    const { data } = await supabase
       .from("posts")
       .select("*")
       .eq("community_slug", slug)
       .order("created_at", { ascending: false });
 
     if (data) setPosts(data);
+
     setLoadingPosts(false);
   }
 
   useEffect(() => {
-    loadPosts();
+    async function loadCommunity() {
+      if (!slug) return;
+
+      const { data } = await supabase
+        .from("communities")
+        .select("*")
+        .eq("slug", slug)
+        .single();
+
+      if (data) {
+        setCommunity(data);
+        loadPosts();
+      }
+    }
+
+    loadCommunity();
   }, [slug]);
 
   async function handleCreatePost() {
@@ -59,7 +75,7 @@ export default function CommunityPage() {
 
     setPosting(true);
 
-    const { error } = await supabase!.from("posts").insert({
+    const { error } = await supabase.from("posts").insert({
       community_slug: slug,
       title: "Publicación",
       content: newPost,
@@ -75,32 +91,33 @@ export default function CommunityPage() {
   }
 
   if (!community) {
-    return <main><h1>Comunidad no encontrada</h1></main>;
+    return <p style={{ opacity: 0.6 }}>Cargando comunidad…</p>;
   }
 
-  const locked = community.isPremium && !isMember && !isAdmin;
+  const locked = community.is_premium && !isMember && !isAdmin;
 
   return (
     <main className="community-page">
-
       <section className="community-hero">
         <h1>{community.title}</h1>
         <p>{community.description}</p>
-        {community.isPremium && <span className="community-badge">Premium</span>}
+
+        {community.is_premium && (
+          <span className="community-badge">Premium</span>
+        )}
       </section>
 
       {locked ? (
         <section className="community-locked">
           <h2>{t.lockedTitle}</h2>
           <p>{t.lockedDescription}</p>
+
           <Link href="/membership" className="button-primary">
             {t.activate}
           </Link>
         </section>
       ) : (
-
         <section className="community-layout">
-
           <aside className="community-sidebar">
             <div className="sidebar-block">
               <h3>Sobre la comunidad</h3>
@@ -110,12 +127,9 @@ export default function CommunityPage() {
 
           <CommunityTabs>
             {(tab) => {
-
               if (tab === "feed") {
                 return (
                   <section className="community-feed">
-
-                    {/* EDITOR */}
                     <div className="post-editor">
                       <textarea
                         placeholder="Escribe algo que valga la pena leer…"
@@ -139,8 +153,10 @@ export default function CommunityPage() {
                     {loadingPosts && <p>Cargando conversaciones…</p>}
 
                     {posts.map((post) => (
-                      <article key={post.id} className="post-card post-enter">
-
+                      <article
+                        key={post.id}
+                        className="post-card post-enter"
+                      >
                         <header className="post-header">
                           <span className="post-author">
                             {post.author}
@@ -155,9 +171,10 @@ export default function CommunityPage() {
                           <button
                             className="like-button"
                             onClick={async () => {
-                              await supabase!.from("post_likes").insert({
+                              await supabase.from("post_likes").insert({
                                 post_id: post.id,
                               });
+
                               loadPosts();
                             }}
                           >
@@ -170,7 +187,6 @@ export default function CommunityPage() {
                         </footer>
 
                         <Comments postId={post.id} />
-
                       </article>
                     ))}
                   </section>
@@ -184,10 +200,8 @@ export default function CommunityPage() {
               return null;
             }}
           </CommunityTabs>
-
         </section>
       )}
-
     </main>
   );
 }
@@ -200,7 +214,7 @@ function Comments({ postId }: { postId: string }) {
 
   useEffect(() => {
     async function loadComments() {
-      const { data } = await supabase!
+      const { data } = await supabase
         .from("comments")
         .select("*")
         .eq("post_id", postId)
@@ -215,7 +229,7 @@ function Comments({ postId }: { postId: string }) {
   async function handleAddComment() {
     if (!newComment.trim()) return;
 
-    await supabase!.from("comments").insert({
+    await supabase.from("comments").insert({
       post_id: postId,
       content: newComment,
       author: "Miembro de la comunidad",
@@ -235,10 +249,10 @@ function Comments({ postId }: { postId: string }) {
 
   return (
     <div className="comments">
-
       {comments.map((c, i) => (
         <div key={i} className="comment">
           <div className="comment-body">{c.content}</div>
+
           <div className="comment-meta">
             {c.author} · {new Date(c.created_at).toLocaleDateString()}
           </div>
@@ -252,11 +266,8 @@ function Comments({ postId }: { postId: string }) {
           onChange={(e) => setNewComment(e.target.value)}
         />
 
-        <button onClick={handleAddComment}>
-          {t.reply}
-        </button>
+        <button onClick={handleAddComment}>{t.reply}</button>
       </div>
-
     </div>
   );
 }
