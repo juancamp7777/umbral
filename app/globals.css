@@ -2675,3 +2675,29 @@ button.button-primary:disabled:hover {
     margin-bottom: 40px;
   }
 }
+
+.community-tabs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.tab {
+  background: transparent;
+  border: none;
+  padding: 10px 18px;
+  font-size: 15px;
+  cursor: pointer;
+  opacity: 0.6;
+  border-bottom: 2px solid transparent;
+}
+
+.tab.active {
+  opacity: 1;
+  border-bottom: 2px solid white;
+}
+
+.community-placeholder {
+  padding: 40px;
+  opacity: 0.6;
+}

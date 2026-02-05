@@ -70,6 +70,11 @@ memberDesc: string;
 creatorTitle: string;
 creatorDesc: string;
 
+tabFeed: string;
+tabEvents: string;
+tabResources: string;
+tabMembers: string;
+
 };
 
 const translations: Record<"es" | "en", Translations> = {
@@ -144,6 +149,11 @@ memberDesc: "Explora comunidades, participa y aprende con personas reales.",
 creatorTitle: "Creador",
 creatorDesc: "Crea comunidades y comparte conocimiento con propósito.",
 
+tabFeed: "Feed",
+tabEvents: "Eventos",
+tabResources: "Recursos",
+tabMembers: "Miembros",
+
   },
 
   en: {
@@ -216,6 +226,11 @@ memberTitle: "Member",
 memberDesc: "Explore communities and learn with real people.",
 creatorTitle: "Creator",
 creatorDesc: "Create communities and share knowledge with purpose.",
+
+tabFeed: "Feed",
+tabEvents: "Events",
+tabResources: "Resources",
+tabMembers: "Members",
 
   },
 };
