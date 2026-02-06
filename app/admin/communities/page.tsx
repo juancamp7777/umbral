@@ -25,6 +25,20 @@ export default function AdminCommunitiesPage() {
     }
   }, [isAdmin]);
 
+  // 🧠 Generador automático de slug
+  function generateSlug(text: string) {
+    return text
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/\s+/g, "-");
+  }
+
+  // 👉 cada vez que cambie el título
+  useEffect(() => {
+    setSlug(generateSlug(title));
+  }, [title]);
+
   async function handleCreateCommunity() {
 
     if (!title || !slug) return;
@@ -67,10 +81,10 @@ export default function AdminCommunitiesPage() {
           onChange={(e) => setTitle(e.target.value)}
         />
 
-        <label>Slug (URL)</label>
+        <label>Slug (automático)</label>
         <input
           value={slug}
-          onChange={(e) => setSlug(e.target.value)}
+          disabled
         />
 
         <label>Descripción</label>
