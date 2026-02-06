@@ -17,7 +17,8 @@ export default function ExplorePage() {
       <section className="explore-grid">
         {communities.map((c) => (
           <Link
-            key={c.id}
+            key={c.slug}
+
             href={`/community/${c.slug}`}
             className="community-card"
           >

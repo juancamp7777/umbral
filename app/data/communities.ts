@@ -1,33 +1,51 @@
 export const communities = [
   {
-    id: "design-purpose",
     slug: "diseno-con-proposito",
     title: "Diseño con propósito",
     description:
-      "Diseñar no para vender más, sino para impactar mejor. Comunidad para diseñadores conscientes.",
+      "Diseñar no para vender más, sino para impactar mejor.",
     category: "Diseño",
-    members: 128,
     isPremium: true,
+    members: 128,
   },
+
   {
-    id: "code-zero",
-    slug: "programacion-desde-cero",
-    title: "Programación desde cero",
+    slug: "aprende-programacion",
+    title: "Aprende programación desde cero",
     description:
-      "Aprende a programar sin tecnicismos, paso a paso y con personas reales.",
+      "Código explicado paso a paso sin tecnicismos.",
     category: "Programación",
-    members: 342,
-    isPremium: false,
+    isPremium: true,
+    members: 64,
   },
+
   {
-    id: "business-no-smoke",
-    slug: "emprender-sin-humo",
+    slug: "negocios-sin-humo",
     title: "Emprender sin humo",
     description:
-      "Negocios reales, sin promesas falsas ni gurús vacíos.",
+      "Negocios reales, sin promesas falsas.",
     category: "Negocios",
-    members: 210,
+    isPremium: false,
+    members: 52,
+  },
+
+  {
+    slug: "filosofia-actual",
+    title: "Filosofía actual",
+    description:
+      "Pensamiento profundo aplicado a la vida contemporánea.",
+    category: "Filosofía",
+    isPremium: false,
+    members: 41,
+  },
+
+  {
+    slug: "programacion-consciente",
+    title: "Programación consciente",
+    description:
+      "Crear tecnología que respete al ser humano.",
+    category: "Tecnología",
     isPremium: true,
+    members: 35,
   },
 ];
-

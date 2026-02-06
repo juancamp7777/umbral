@@ -23,21 +23,25 @@ export default function CommunityPage() {
   const [likes, setLikes] = useState<Record<string, number>>({});
 
   // ===== Cargar comunidad =====
-  useEffect(() => {
-    async function loadCommunity() {
-      if (!slug) return;
+useEffect(() => {
+  async function loadCommunity() {
+    if (!slug) return;
 
-      const { data } = await supabase
-        .from("communities")
-        .select("*")
-        .eq("slug", slug)
-        .maybeSingle();
+    const { data } = await supabase
+      .from("communities")
+      .select("*")
+      .eq("slug", slug)
+      .single();
 
-      setCommunity(data || null);
+    if (data) {
+      setCommunity(data);
+      loadPosts();   // 🔥 ESTA LÍNEA ARREGLA TODO
     }
+  }
 
-    loadCommunity();
-  }, [slug]);
+  loadCommunity();
+}, [slug]);
+
 
   // ===== Cargar likes =====
   async function loadLikes() {
