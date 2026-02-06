@@ -16,15 +16,41 @@ export default function CommunityPage() {
   const { t } = useLang();
 
   const [community, setCommunity] = useState<any>(null);
+  const [loadingCommunity, setLoadingCommunity] = useState(true);
+
   const [posts, setPosts] = useState<any[]>([]);
   const [loadingPosts, setLoadingPosts] = useState(true);
   const [newPost, setNewPost] = useState("");
   const [posting, setPosting] = useState(false);
   const [likes, setLikes] = useState<Record<string, number>>({});
 
+  /* ---------------- COMMUNITY LOAD ---------------- */
+
+  useEffect(() => {
+    async function loadCommunity() {
+      if (!slug) return;
+
+      const { data, error } = await supabase
+        .from("communities")
+        .select("*")
+        .eq("slug", slug)
+        .maybeSingle();
+
+      if (error || !data) {
+        console.error("Community not found:", slug);
+      }
+
+      setCommunity(data || null);
+      setLoadingCommunity(false);
+    }
+
+    loadCommunity();
+  }, [slug]);
+
+  /* ---------------- POSTS ---------------- */
+
   async function loadLikes() {
     const { data } = await supabase.from("post_likes").select("post_id");
-
     if (!data) return;
 
     const count: Record<string, number> = {};
@@ -47,61 +73,51 @@ export default function CommunityPage() {
       .order("created_at", { ascending: false });
 
     if (data) setPosts(data);
-
     setLoadingPosts(false);
   }
 
   useEffect(() => {
-    async function loadCommunity() {
-      if (!slug) return;
-
-      const { data } = await supabase
-        .from("communities")
-        .select("*")
-        .eq("slug", slug)
-        .single();
-
-      if (data) {
-        setCommunity(data);
-        loadPosts();
-      }
-    }
-
-    loadCommunity();
+    loadPosts();
   }, [slug]);
+
+  /* ---------------- CREATE POST ---------------- */
 
   async function handleCreatePost() {
     if (!newPost.trim()) return;
 
     setPosting(true);
 
-    const { error } = await supabase.from("posts").insert({
+    await supabase.from("posts").insert({
       community_slug: slug,
       title: "Publicación",
       content: newPost,
       author: "Miembro de la comunidad",
     });
 
-    if (!error) {
-      setNewPost("");
-      setTimeout(loadPosts, 300);
-    }
-
+    setNewPost("");
+    loadPosts();
     setPosting(false);
   }
 
-  if (!community) {
+  /* ---------------- STATES ---------------- */
+
+  if (loadingCommunity) {
     return <p style={{ opacity: 0.6 }}>Cargando comunidad…</p>;
   }
 
+  if (!community) {
+    return <p style={{ opacity: 0.6 }}>Comunidad no encontrada</p>;
+  }
+
   const locked = community.is_premium && !isMember && !isAdmin;
+
+  /* ---------------- UI ---------------- */
 
   return (
     <main className="community-page">
       <section className="community-hero">
         <h1>{community.title}</h1>
         <p>{community.description}</p>
-
         {community.is_premium && (
           <span className="community-badge">Premium</span>
         )}
@@ -110,85 +126,47 @@ export default function CommunityPage() {
       {locked ? (
         <section className="community-locked">
           <h2>{t.lockedTitle}</h2>
-          <p>{t.lockedDescription}</p>
-
           <Link href="/membership" className="button-primary">
             {t.activate}
           </Link>
         </section>
       ) : (
         <section className="community-layout">
-          <aside className="community-sidebar">
-            <div className="sidebar-block">
-              <h3>Sobre la comunidad</h3>
-              <p>{community.description}</p>
-            </div>
-          </aside>
-
           <CommunityTabs>
             {(tab) => {
               if (tab === "feed") {
                 return (
                   <section className="community-feed">
+
                     <div className="post-editor">
                       <textarea
-                        placeholder="Escribe algo que valga la pena leer…"
+                        placeholder="Escribe algo..."
                         value={newPost}
                         onChange={(e) => setNewPost(e.target.value)}
                       />
 
-                      {newPost.trim() && (
-                        <div className="post-editor-actions">
-                          <button
-                            className="button-primary"
-                            onClick={handleCreatePost}
-                            disabled={posting}
-                          >
-                            {posting ? "Publicando…" : "Publicar"}
-                          </button>
-                        </div>
+                      {newPost && (
+                        <button
+                          className="button-primary"
+                          onClick={handleCreatePost}
+                        >
+                          Publicar
+                        </button>
                       )}
                     </div>
 
                     {loadingPosts && <p>Cargando conversaciones…</p>}
 
                     {posts.map((post) => (
-                      <article
-                        key={post.id}
-                        className="post-card post-enter"
-                      >
-                        <header className="post-header">
-                          <span className="post-author">
-                            {post.author}
-                          </span>
-                        </header>
-
-                        <div className="post-body">
-                          <p>{post.content}</p>
-                        </div>
+                      <article key={post.id} className="post-card">
+                        <p>{post.content}</p>
 
                         <footer className="post-footer">
-                          <button
-                            className="like-button"
-                            onClick={async () => {
-                              await supabase.from("post_likes").insert({
-                                post_id: post.id,
-                              });
-
-                              loadPosts();
-                            }}
-                          >
-                            ❤️ {likes[post.id] || 0}
-                          </button>
-
-                          <span className="post-date">
-                            {new Date(post.created_at).toLocaleDateString()}
-                          </span>
+                          ❤️ {likes[post.id] || 0}
                         </footer>
-
-                        <Comments postId={post.id} />
                       </article>
                     ))}
+
                   </section>
                 );
               }
@@ -206,68 +184,3 @@ export default function CommunityPage() {
   );
 }
 
-function Comments({ postId }: { postId: string }) {
-  const { t } = useLang();
-
-  const [comments, setComments] = useState<any[]>([]);
-  const [newComment, setNewComment] = useState("");
-
-  useEffect(() => {
-    async function loadComments() {
-      const { data } = await supabase
-        .from("comments")
-        .select("*")
-        .eq("post_id", postId)
-        .order("created_at", { ascending: true });
-
-      if (data) setComments(data);
-    }
-
-    loadComments();
-  }, [postId]);
-
-  async function handleAddComment() {
-    if (!newComment.trim()) return;
-
-    await supabase.from("comments").insert({
-      post_id: postId,
-      content: newComment,
-      author: "Miembro de la comunidad",
-    });
-
-    setComments((prev) => [
-      ...prev,
-      {
-        content: newComment,
-        author: "Miembro de la comunidad",
-        created_at: new Date().toISOString(),
-      },
-    ]);
-
-    setNewComment("");
-  }
-
-  return (
-    <div className="comments">
-      {comments.map((c, i) => (
-        <div key={i} className="comment">
-          <div className="comment-body">{c.content}</div>
-
-          <div className="comment-meta">
-            {c.author} · {new Date(c.created_at).toLocaleDateString()}
-          </div>
-        </div>
-      ))}
-
-      <div className="comment-editor">
-        <input
-          placeholder={t.commentPlaceholder}
-          value={newComment}
-          onChange={(e) => setNewComment(e.target.value)}
-        />
-
-        <button onClick={handleAddComment}>{t.reply}</button>
-      </div>
-    </div>
-  );
-}
