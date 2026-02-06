@@ -1,65 +1,68 @@
 "use client";
 
 import Link from "next/link";
-import { useAuth } from "../context/AuthContext";
-import { useLang } from "../context/LanguageContext";
-import UmbralLogo from "./UmbralLogo";
+import { useAuth } from "@/context/AuthContext";
+import { useLang } from "@/context/LanguageContext";
 
 export default function Header() {
-  const { isAuthenticated, role, logout, isLoading } = useAuth();
-  const { lang, setLang, t } = useLang();
 
-  if (isLoading) return null;
+  const { isAuthenticated, isAdmin, logout } = useAuth();
+  const { lang, setLang } = useLang();
 
   return (
     <header className="header">
-      <div className="header-left">
-        <Link href="/" className="logo">
-          <UmbralLogo />
-        </Link>
-      </div>
 
       <nav className="nav">
-        <Link href="/explore">{t.explore}</Link>
 
-        {!isAuthenticated ? (
-          <>
-            <Link href="/login">{t.login}</Link>
-            <Link href="/register" className="button-primary">
-              {t.register}
+        <Link href="/" className="logo">
+          Umbral
+        </Link>
+
+        <div className="nav-links">
+
+          <Link href="/explore">Explorar</Link>
+
+          {isAuthenticated && (
+            <Link href="/dashboard">Dashboard</Link>
+          )}
+
+          {/* 🔥 ADMIN SOLO SI ES ADMIN */}
+          {isAdmin && (
+            <Link href="/admin/communities">
+              Admin
             </Link>
-          </>
-        ) : (
-          <>
-            <span className="welcome-text">
-              {role === "creator"
-                ? t.welcomeCreator
-                : t.welcomeMember}
-            </span>
+          )}
 
-            <Link href="/dashboard">{t.dashboard}</Link>
+        </div>
 
-            <button onClick={logout} className="logout">
-              {t.logout}
-            </button>
-          </>
-        )}
+        <div className="nav-right">
 
-        <div className="lang-switch">
+          {/* Idioma */}
           <button
             onClick={() => setLang("es")}
             className={lang === "es" ? "lang-active" : ""}
           >
             ES
           </button>
+
           <button
             onClick={() => setLang("en")}
             className={lang === "en" ? "lang-active" : ""}
           >
             EN
           </button>
+
+          {/* Logout */}
+          {isAuthenticated && (
+            <button onClick={logout} className="logout">
+              Salir
+            </button>
+          )}
+
         </div>
+
       </nav>
+
     </header>
   );
 }

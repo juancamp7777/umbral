@@ -7,7 +7,7 @@ import { supabase } from "@/lib/supabaseClient";
 
 export default function AdminCommunitiesPage() {
 
-  const { isAdmin } = useAuth();
+  const { isAdmin, isLoading } = useAuth();
   const router = useRouter();
 
   const [title, setTitle] = useState("");
@@ -18,23 +18,23 @@ export default function AdminCommunitiesPage() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState("");
 
-  // 🔒 Protección admin
+  // 🔒 Esperar carga del auth
   useEffect(() => {
-    if (!isAdmin) {
+    if (!isLoading && !isAdmin) {
       router.push("/");
     }
-  }, [isAdmin]);
+  }, [isAdmin, isLoading]);
 
-  // 🧠 Generador automático de slug
+  // 🧠 Generador slug profesional
   function generateSlug(text: string) {
     return text
       .toLowerCase()
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9\s-]/g, "")
       .replace(/\s+/g, "-");
   }
 
-  // 👉 cada vez que cambie el título
   useEffect(() => {
     setSlug(generateSlug(title));
   }, [title]);
@@ -58,6 +58,7 @@ export default function AdminCommunitiesPage() {
 
     if (!error) {
       setSuccess("Comunidad creada correctamente");
+
       setTitle("");
       setSlug("");
       setDescription("");
@@ -66,6 +67,11 @@ export default function AdminCommunitiesPage() {
     }
 
     setLoading(false);
+  }
+
+  // 🔥 Spinner mientras carga auth
+  if (isLoading) {
+    return <p style={{ padding: 40 }}>Cargando panel admin...</p>;
   }
 
   return (
