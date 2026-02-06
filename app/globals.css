@@ -2786,3 +2786,13 @@ button.button-primary:disabled:hover {
   font-size: 14px;
   margin-top: 10px;
 }
+
+.admin-link {
+  color: #7dd3fc;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.admin-link:hover {
+  color: #38bdf8;
+}

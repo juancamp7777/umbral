@@ -1,43 +1,59 @@
 "use client";
 
 import Link from "next/link";
-import { useAuth } from "@/context/AuthContext";
-import { useLang } from "@/context/LanguageContext";
+import { useAuth } from "../context/AuthContext";
+import { useLang } from "../context/LanguageContext";
+import UmbralLogo from "./UmbralLogo";
 
 export default function Header() {
+  const { isAuthenticated, role, logout, isLoading, isAdmin } = useAuth();
+  const { lang, setLang, t } = useLang();
 
-  const { isAuthenticated, isAdmin, logout } = useAuth();
-  const { lang, setLang } = useLang();
+  if (isLoading) return null;
 
   return (
     <header className="header">
+      {/* LOGO */}
+      <div className="header-left">
+        <Link href="/" className="logo">
+          <UmbralLogo />
+        </Link>
+      </div>
 
+      {/* NAV */}
       <nav className="nav">
 
-        <Link href="/" className="logo">
-          Umbral
-        </Link>
+        <Link href="/explore">{t.explore}</Link>
 
-        <div className="nav-links">
+        {isAuthenticated && (
+          <Link href="/dashboard">{t.dashboard}</Link>
+        )}
 
-          <Link href="/explore">Explorar</Link>
+        {/* ADMIN SOLO PARA ADMIN */}
+        {isAdmin && (
+          <Link href="/admin/communities" className="admin-link">
+            Admin
+          </Link>
+        )}
 
-          {isAuthenticated && (
-            <Link href="/dashboard">Dashboard</Link>
-          )}
+        {!isAuthenticated ? (
+          <>
+            <Link href="/login">{t.login}</Link>
 
-          {/* 🔥 ADMIN SOLO SI ES ADMIN */}
-          {isAdmin && (
-            <Link href="/admin/communities">
-              Admin
+            <Link href="/register" className="button-primary">
+              {t.register}
             </Link>
-          )}
+          </>
+        ) : (
+          <>
+            <button onClick={logout} className="logout">
+              {t.logout}
+            </button>
+          </>
+        )}
 
-        </div>
-
-        <div className="nav-right">
-
-          {/* Idioma */}
+        {/* IDIOMA */}
+        <div className="lang-switch">
           <button
             onClick={() => setLang("es")}
             className={lang === "es" ? "lang-active" : ""}
@@ -51,18 +67,9 @@ export default function Header() {
           >
             EN
           </button>
-
-          {/* Logout */}
-          {isAuthenticated && (
-            <button onClick={logout} className="logout">
-              Salir
-            </button>
-          )}
-
         </div>
 
       </nav>
-
     </header>
   );
 }
