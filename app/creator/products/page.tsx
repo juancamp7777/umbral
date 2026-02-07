@@ -1,0 +1,118 @@
+"use client";
+
+import { useAuth } from "@/context/AuthContext";
+import { useEffect, useState } from "react";
+import { supabase } from "@/lib/supabaseClient";
+
+export default function CreatorProductsPage() {
+  const { user, isAuthenticated } = useAuth();
+
+  const [communities, setCommunities] = useState<any[]>([]);
+  const [selectedCommunity, setSelectedCommunity] = useState("");
+  const [name, setName] = useState("");
+  const [description, setDescription] = useState("");
+  const [price, setPrice] = useState("");
+  const [billingType, setBillingType] = useState("subscription");
+  const [success, setSuccess] = useState("");
+
+  // 🔥 Cargar comunidades del creador
+  useEffect(() => {
+    if (!user) return;
+
+    async function loadCommunities() {
+      const { data } = await supabase
+        .from("communities")
+        .select("id, title")
+        .eq("creator_id", user.id);
+
+      if (data) setCommunities(data);
+    }
+
+    loadCommunities();
+  }, [user]);
+
+  async function handleCreateProduct() {
+    if (!selectedCommunity || !name || !price) return;
+
+    const { error } = await supabase
+      .from("community_products")
+      .insert({
+        community_id: selectedCommunity,
+        name,
+        description,
+        price: Number(price),
+        billing_type: billingType
+      });
+
+    if (!error) {
+      setSuccess("Producto creado correctamente");
+      setName("");
+      setDescription("");
+      setPrice("");
+    }
+  }
+
+  if (!isAuthenticated) return null;
+
+  return (
+    <main className="admin-page">
+
+      <h1>Crear Producto</h1>
+
+      <div className="admin-form">
+
+        <label>Comunidad</label>
+        <select
+          value={selectedCommunity}
+          onChange={(e) => setSelectedCommunity(e.target.value)}
+        >
+          <option value="">Selecciona comunidad</option>
+
+          {communities.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.title}
+            </option>
+          ))}
+        </select>
+
+        <label>Nombre del producto</label>
+        <input
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
+
+        <label>Descripción</label>
+        <textarea
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+        />
+
+        <label>Precio USD</label>
+        <input
+          type="number"
+          value={price}
+          onChange={(e) => setPrice(e.target.value)}
+        />
+
+        <label>Tipo de cobro</label>
+        <select
+          value={billingType}
+          onChange={(e) => setBillingType(e.target.value)}
+        >
+          <option value="subscription">Suscripción</option>
+          <option value="one_time">Pago único</option>
+        </select>
+
+        <button
+          className="button-primary"
+          onClick={handleCreateProduct}
+        >
+          Crear producto
+        </button>
+
+        {success && <p className="admin-success">{success}</p>}
+
+      </div>
+    </main>
+  );
+}

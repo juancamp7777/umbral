@@ -13,6 +13,7 @@ export default function Header() {
 
   return (
     <header className="header">
+
       {/* LOGO */}
       <div className="header-left">
         <Link href="/" className="logo">
@@ -25,17 +26,26 @@ export default function Header() {
 
         <Link href="/explore">{t.explore}</Link>
 
+        {/* USUARIO LOGUEADO */}
         {isAuthenticated && (
-          <Link href="/dashboard">{t.dashboard}</Link>
+          <>
+            <Link href="/dashboard">{t.dashboard}</Link>
+
+            {/* CREADOR */}
+            {role === "creator" && (
+              <Link href="/creator/products">Productos</Link>
+            )}
+
+            {/* ADMIN */}
+            {isAdmin && (
+              <Link href="/admin/communities" className="admin-link">
+                Admin
+              </Link>
+            )}
+          </>
         )}
 
-        {/* ADMIN SOLO PARA ADMIN */}
-        {isAdmin && (
-          <Link href="/admin/communities" className="admin-link">
-            Admin
-          </Link>
-        )}
-
+        {/* NO LOGUEADO */}
         {!isAuthenticated ? (
           <>
             <Link href="/login">{t.login}</Link>
@@ -45,11 +55,9 @@ export default function Header() {
             </Link>
           </>
         ) : (
-          <>
-            <button onClick={logout} className="logout">
-              {t.logout}
-            </button>
-          </>
+          <button onClick={logout} className="logout">
+            {t.logout}
+          </button>
         )}
 
         {/* IDIOMA */}
