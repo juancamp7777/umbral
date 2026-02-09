@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
 
 export default function CreatorProductsPage() {
-  const { user, isAuthenticated } = useAuth();
+  const { user, isAuthenticated, role } = useAuth();
 
   const [communities, setCommunities] = useState<any[]>([]);
   const [selectedCommunity, setSelectedCommunity] = useState("");
@@ -16,6 +16,12 @@ export default function CreatorProductsPage() {
   const [success, setSuccess] = useState("");
 
   // 🔥 Cargar comunidades del creador
+  useEffect(() => {
+    if (isAuthenticated && role !== "creator") {
+      window.location.href = "/";
+    }
+  }, [isAuthenticated, role]);
+
   useEffect(() => {
     if (!user) return;
 
@@ -34,15 +40,13 @@ export default function CreatorProductsPage() {
   async function handleCreateProduct() {
     if (!selectedCommunity || !name || !price) return;
 
-    const { error } = await supabase
-      .from("community_products")
-      .insert({
-        community_id: selectedCommunity,
-        name,
-        description,
-        price: Number(price),
-        billing_type: billingType
-      });
+    const { error } = await supabase.from("community_products").insert({
+      community_id: selectedCommunity,
+      name,
+      description,
+      price: Number(price),
+      billing_type: billingType,
+    });
 
     if (!error) {
       setSuccess("Producto creado correctamente");
@@ -56,11 +60,9 @@ export default function CreatorProductsPage() {
 
   return (
     <main className="admin-page">
-
       <h1>Crear Producto</h1>
 
       <div className="admin-form">
-
         <label>Comunidad</label>
         <select
           value={selectedCommunity}
@@ -76,10 +78,7 @@ export default function CreatorProductsPage() {
         </select>
 
         <label>Nombre del producto</label>
-        <input
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-        />
+        <input value={name} onChange={(e) => setName(e.target.value)} />
 
         <label>Descripción</label>
         <textarea
@@ -103,15 +102,11 @@ export default function CreatorProductsPage() {
           <option value="one_time">Pago único</option>
         </select>
 
-        <button
-          className="button-primary"
-          onClick={handleCreateProduct}
-        >
+        <button className="button-primary" onClick={handleCreateProduct}>
           Crear producto
         </button>
 
         {success && <p className="admin-success">{success}</p>}
-
       </div>
     </main>
   );
