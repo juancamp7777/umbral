@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
     const captureId = capture.id;
 
     const [productId, userId] = capture.custom_id.split("|");
-    const price = capture.amount?.value;
+    const price = Number(capture.amount?.value);
 
     if (!productId || !userId) return NextResponse.json({ ok: true });
 
@@ -29,6 +29,19 @@ export async function POST(req: NextRequest) {
       .single();
 
     if (!product) return NextResponse.json({ ok: true });
+    // Obtener creador del producto
+    const { data: productData } = await supabase
+      .from("community_products")
+      .select("creator_id")
+      .eq("id", productId)
+      .single();
+
+    if (productData) {
+      await supabase.rpc("increment_creator_balance", {
+        creator_id_input: productData.creator_id,
+        amount_input: price,
+      });
+    }
 
     await supabase.from("purchases_products").insert({
       product_id: productId,

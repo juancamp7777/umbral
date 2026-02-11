@@ -2,11 +2,29 @@
 
 import { useAuth } from "@/context/AuthContext";
 import { useEffect, useState } from "react";
+import { supabase } from "@/lib/supabaseClient"; // 👈 AGREGAR ESTO
 
 export default function CreatorDashboard() {
   const { user } = useAuth();
 
   const [stats, setStats] = useState<any>(null);
+  const [balance, setBalance] = useState<any>(null);
+
+  useEffect(() => {
+    async function loadBalance() {
+      if (!user) return;
+
+      const { data } = await supabase
+        .from("creator_balances")
+        .select("*")
+        .eq("creator_id", user.id)
+        .single();
+
+      setBalance(data);
+    }
+
+    loadBalance();
+  }, [user]);
 
   useEffect(() => {
     if (!user) return;
@@ -36,6 +54,19 @@ export default function CreatorDashboard() {
       <h1>Dashboard del Creador</h1>
 
       <div className="dashboard-grid">
+        {balance && (
+          <>
+            <div className="dashboard-card">
+              <h3>Balance Disponible</h3>
+              <strong>${balance.available_balance}</strong>
+            </div>
+
+            <div className="dashboard-card">
+              <h3>Total Ganado</h3>
+              <strong>${balance.total_earned}</strong>
+            </div>
+          </>
+        )}
         <div className="dashboard-card">
           <h3>Ingresos Totales</h3>
           <strong>${stats.totalRevenue}</strong>
