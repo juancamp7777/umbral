@@ -13,7 +13,6 @@ export default function Header() {
 
   return (
     <header className="header">
-
       {/* LOGO */}
       <div className="header-left">
         <Link href="/" className="logo">
@@ -23,7 +22,6 @@ export default function Header() {
 
       {/* NAV */}
       <nav className="nav">
-
         <Link href="/explore">{t.explore}</Link>
 
         {/* USUARIO LOGUEADO */}
@@ -32,8 +30,12 @@ export default function Header() {
             <Link href="/dashboard">{t.dashboard}</Link>
 
             {/* CREADOR */}
+
             {role === "creator" && (
-              <Link href="/creator/products">Productos</Link>
+              <>
+                <Link href="/creator/dashboard">Dashboard</Link>
+                <Link href="/creator/products">Productos</Link>
+              </>
             )}
 
             {/* ADMIN */}
@@ -76,7 +78,6 @@ export default function Header() {
             EN
           </button>
         </div>
-
       </nav>
     </header>
   );

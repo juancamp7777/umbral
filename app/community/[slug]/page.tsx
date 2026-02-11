@@ -11,18 +11,28 @@ import CommunityTabs from "../components/CommunityTabs";
 export default function CommunityPage() {
   const params = useParams();
   const slug = Array.isArray(params.slug) ? params.slug[0] : params.slug;
-
-  const { isAdmin } = useAuth();
+  const { user, isAdmin } = useAuth();
   const { t } = useLang();
-
   const [community, setCommunity] = useState<any>(null);
   const [posts, setPosts] = useState<any[]>([]);
   const [loadingPosts, setLoadingPosts] = useState(true);
   const [newPost, setNewPost] = useState("");
   const [posting, setPosting] = useState(false);
   const [likes, setLikes] = useState<Record<string, number>>({});
-
+  const [products, setProducts] = useState<any[]>([]);
+  const [unlockedProducts, setUnlockedProducts] = useState<string[]>([]);
   // ================= COMMUNITY =================
+
+  async function loadProducts() {
+    if (!community) return;
+
+    const { data } = await supabase
+      .from("community_products")
+      .select("*")
+      .eq("community_id", community.id);
+
+    setProducts(data || []);
+  }
 
   useEffect(() => {
     async function loadCommunity() {
@@ -44,13 +54,32 @@ export default function CommunityPage() {
     loadCommunity();
   }, [slug]);
 
+  async function loadUnlockedProducts() {
+    if (!community || !user) return;
+
+    const { data } = await supabase
+      .from("purchases_products")
+      .select("product_id")
+      .eq("community_id", community.id)
+      .eq("user_id", user.id)
+      .eq("status", "active");
+
+    setUnlockedProducts(data?.map((p) => p.product_id) || []);
+  }
+
   // ================= POSTS =================
+  useEffect(() => {
+    if (community) {
+      loadPosts();
+      loadProducts();
+    }
+  }, [community]);
 
   useEffect(() => {
-    if (!community) return;
-
-    loadPosts();
-  }, [community]);
+    if (community && user) {
+      loadUnlockedProducts();
+    }
+  }, [community, user]);
 
   async function loadPosts() {
     if (!slug) return;
@@ -112,6 +141,23 @@ export default function CommunityPage() {
 
     setPosting(false);
   }
+  async function handlePurchase(product: any) {
+    if (!user) return;
+    const res = await fetch("/api/paypal/create-order", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        productId: product.id,
+        price: product.price,
+        userId: user.id,
+      }),
+    });
+
+    const data = await res.json();
+    window.location.href = data.approvalUrl;
+  }
 
   // ================= STATES =================
 
@@ -143,14 +189,16 @@ export default function CommunityPage() {
         .from("purchases")
         .select("*")
         .eq("community_id", community.id)
+        .eq("user_id", user?.id)
         .eq("status", "active")
+
         .maybeSingle();
 
       setHasAccess(!!data);
     }
 
     checkAccess();
-  }, [community, isAdmin]);
+  }, [community, isAdmin, user]);
 
   // ================= UI =================
 
@@ -170,9 +218,24 @@ export default function CommunityPage() {
           <h2>{t.lockedTitle}</h2>
           <p>{t.lockedDescription}</p>
 
-          <Link href="/membership" className="button-primary">
-            {t.activate}
-          </Link>
+          {products.map((product) => (
+            <div key={product.id} className="product-card">
+              <h3>{product.name}</h3>
+              <p>{product.description}</p>
+              <strong>${product.price}</strong>
+
+              {unlockedProducts.includes(product.id) ? (
+                <span className="product-unlocked">✔ Acceso desbloqueado</span>
+              ) : (
+                <button
+                  className="button-primary"
+                  onClick={() => handlePurchase(product)}
+                >
+                  Comprar acceso
+                </button>
+              )}
+            </div>
+          ))}
         </section>
       ) : (
         <section className="community-layout">
