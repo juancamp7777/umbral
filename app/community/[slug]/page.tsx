@@ -76,12 +76,6 @@ export default function CommunityPage() {
     loadUnlockedProducts();
   }, [community]);
 
-  useEffect(() => {
-    if (community && user) {
-      loadUnlockedProducts();
-    }
-  }, [community, user]);
-
   async function loadPosts() {
     if (!slug) return;
 
@@ -165,18 +159,6 @@ export default function CommunityPage() {
   // ================= STATES =================
 
   const [hasAccess, setHasAccess] = useState(false);
-
-  if (!community) {
-    return (
-      <main className="community-page">
-        <p style={{ opacity: 0.6 }}>Cargando comunidad…</p>
-      </main>
-    );
-  }
-
-  // 🔥 CONTROL DE ACCESO PREMIUM REAL
-  const locked = community.is_premium && !hasAccess && !isAdmin;
-
   useEffect(() => {
     async function checkAccess() {
       if (!community) return;
@@ -200,6 +182,17 @@ export default function CommunityPage() {
 
     checkAccess();
   }, [community, isAdmin, user]);
+
+  if (!community) {
+    return (
+      <main className="community-page">
+        <p style={{ opacity: 0.6 }}>Cargando comunidad…</p>
+      </main>
+    );
+  }
+
+  // 🔥 CONTROL DE ACCESO PREMIUM REAL
+  const locked = community.is_premium && !hasAccess && !isAdmin;
 
   // ================= UI =================
 
