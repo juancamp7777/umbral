@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
     const captureId = capture.id;
 
     const [productId, userId] = capture.custom_id.split("|");
-    const price = Number(capture.amount?.value);
+    const price = Number(capture.amount?.value || 0);
 
     if (!productId || !userId) return NextResponse.json({ ok: true });
 
