@@ -69,10 +69,11 @@ export default function CommunityPage() {
 
   // ================= POSTS =================
   useEffect(() => {
-    if (community) {
-      loadPosts();
-      loadProducts();
-    }
+    if (!community) return;
+
+    loadPosts();
+    loadProducts();
+    loadUnlockedProducts();
   }, [community]);
 
   useEffect(() => {
@@ -165,7 +166,7 @@ export default function CommunityPage() {
 
   const [hasAccess, setHasAccess] = useState(false);
 
-  if (community === null) {
+  if (!community) {
     return (
       <main className="community-page">
         <p style={{ opacity: 0.6 }}>Cargando comunidad…</p>
