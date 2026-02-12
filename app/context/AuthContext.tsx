@@ -1,16 +1,16 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
-import { supabase } from "@/lib/supabaseClient";
+import { supabase } from "../lib/supabaseClient";
 
 export type UserRole = "member" | "creator" | "admin";
 
 type AuthContextType = {
   user: any;
-  role: UserRole | null;
   isAuthenticated: boolean;
+  role: UserRole | null;
+  isMember: boolean;
   isAdmin: boolean;
-  isCreator: boolean;
   isLoading: boolean;
   logout: () => Promise<void>;
 };
@@ -20,52 +20,68 @@ const AuthContext = createContext<AuthContextType | null>(null);
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<any>(null);
   const [role, setRole] = useState<UserRole | null>(null);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isMember, setIsMember] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
+  async function loadUserData(currentUser: any) {
+    // 👉 Buscar rol en profiles
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("role")
+      .eq("id", currentUser.id)
+      .single();
+
+    const userRole = profile?.role || "member";
+
+    setRole(userRole);
+    setIsMember(
+      userRole === "member" || userRole === "creator" || userRole === "admin",
+    );
+  }
+
   useEffect(() => {
-    async function loadUser() {
+    async function loadSession() {
       const { data } = await supabase.auth.getUser();
       const currentUser = data.user;
 
-      if (!currentUser) {
+      if (currentUser) {
+        setUser(currentUser);
+        await loadUserData(currentUser);
+      } else {
         setUser(null);
-        setIsAuthenticated(false);
         setRole(null);
-        setIsLoading(false);
-        return;
+        setIsMember(false);
       }
 
-      setUser(currentUser);
-      setIsAuthenticated(true);
-
-      // 🔥 ESTE ES EL CORAZÓN DEL SISTEMA
-      const { data: profile } = await supabase
-        .from("profiles")
-        .select("role")
-        .eq("id", currentUser.id)
-        .single();
-
-      setRole(profile?.role ?? "member");
       setIsLoading(false);
     }
 
-    loadUser();
+    loadSession();
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange(() => {
+      loadSession();
+    });
+
+    return () => subscription.unsubscribe();
   }, []);
 
   async function logout() {
     await supabase.auth.signOut();
-    location.reload();
+    setUser(null);
+    setRole(null);
+    setIsMember(false);
   }
 
   return (
     <AuthContext.Provider
       value={{
         user,
+        isAuthenticated: !!user,
         role,
-        isAuthenticated,
+        isMember,
         isAdmin: role === "admin",
-        isCreator: role === "creator" || role === "admin",
         isLoading,
         logout,
       }}
