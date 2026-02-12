@@ -17,7 +17,9 @@ export default function CreatorProductsPage() {
 
   // 🔥 Cargar comunidades del creador
   useEffect(() => {
-    if (!isAuthenticated || role !== "creator") return;
+    if (isAuthenticated && role !== "creator") {
+      window.location.href = "/";
+    }
   }, [isAuthenticated, role]);
 
   useEffect(() => {
