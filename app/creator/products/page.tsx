@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
 
 export default function CreatorProductsPage() {
-  const { user, isAuthenticated, role } = useAuth();
+  const { user, isAuthenticated, role, isLoading } = useAuth();
 
   const [communities, setCommunities] = useState<any[]>([]);
   const [selectedCommunity, setSelectedCommunity] = useState("");
@@ -15,13 +15,19 @@ export default function CreatorProductsPage() {
   const [billingType, setBillingType] = useState("subscription");
   const [success, setSuccess] = useState("");
 
-  // 🔥 Cargar comunidades del creador
+  // 🔥 Seguridad acceso
   useEffect(() => {
-    if (isAuthenticated && role !== "creator") {
+    if (
+      !isLoading &&
+      isAuthenticated &&
+      role !== "creator" &&
+      role !== "admin"
+    ) {
       window.location.href = "/";
     }
-  }, [isAuthenticated, role]);
+  }, [isAuthenticated, role, isLoading]);
 
+  // 🔥 Cargar comunidades
   useEffect(() => {
     if (!user) return;
 
@@ -37,12 +43,13 @@ export default function CreatorProductsPage() {
     loadCommunities();
   }, [user]);
 
+  // 🔥 Crear producto
   async function handleCreateProduct() {
     if (!selectedCommunity || !name || !price || !user) return;
 
     const { error } = await supabase.from("community_products").insert({
       community_id: selectedCommunity,
-      creator_id: user.id, // 🔥 NUEVO
+      creator_id: user.id,
       name,
       description,
       price: Number(price),
@@ -57,6 +64,7 @@ export default function CreatorProductsPage() {
     }
   }
 
+  if (isLoading) return null;
   if (!isAuthenticated) return null;
 
   return (

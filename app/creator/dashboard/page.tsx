@@ -5,12 +5,13 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
 
 export default function CreatorDashboard() {
-  const { user } = useAuth();
+  const { user, role, isLoading } = useAuth();
 
   const [stats, setStats] = useState<any>(null);
   const [balance, setBalance] = useState<any>(null);
   const [communities, setCommunities] = useState<any[]>([]);
 
+  // ✅ BORRAR COMUNIDAD
   async function deleteCommunity(id: string) {
     await fetch("/api/community/delete", {
       method: "POST",
@@ -21,45 +22,55 @@ export default function CreatorDashboard() {
     location.reload();
   }
 
+  // ✅ PROTEGER RUTA
+  useEffect(() => {
+    if (!isLoading && user && role !== "creator" && role !== "admin") {
+      window.location.href = "/";
+    }
+  }, [user, role, isLoading]);
+
+  // ✅ CARGAR DATA
   useEffect(() => {
     if (!user) return;
 
-    async function loadBalance() {
-      const { data } = await supabase
+    async function loadAll() {
+      // 🔥 BALANCE
+      const { data: balanceData } = await supabase
         .from("creator_balances")
         .select("*")
         .eq("creator_id", user.id)
         .single();
 
-      setBalance(data);
-    }
+      setBalance(balanceData);
 
-    async function loadCommunities() {
-      const { data } = await supabase
+      // 🔥 COMUNIDADES
+      const { data: communitiesData } = await supabase
         .from("communities")
         .select("*")
         .eq("creator_id", user.id);
 
-      setCommunities(data || []);
-    }
+      setCommunities(communitiesData || []);
 
-    async function loadStats() {
+      // 🔥 STATS
       const res = await fetch("/api/dashboard/creator", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ creatorId: user.id }),
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          creatorId: user.id,
+        }),
       });
 
-      const data = await res.json();
-      setStats(data);
+      const statsData = await res.json();
+      setStats(statsData);
     }
 
-    loadBalance();
-    loadStats();
-    loadCommunities();
+    loadAll();
   }, [user]);
 
-  if (!stats) return <p>Cargando...</p>;
+  if (isLoading) return <p>Cargando sesión...</p>;
+  if (!stats) return <p>Cargando dashboard...</p>;
 
   return (
     <main className="admin-page">
@@ -67,21 +78,26 @@ export default function CreatorDashboard() {
 
       <div className="dashboard-grid">
         {balance && (
-          <>
-            <div className="dashboard-card">
-              <h3>Balance Disponible</h3>
-              <strong>${balance.available_balance}</strong>
-            </div>
-          </>
+          <div className="dashboard-card">
+            <h3>Balance Disponible</h3>
+            <strong>${balance.available_balance}</strong>
+          </div>
         )}
 
         <div className="dashboard-card">
           <h3>Ingresos Totales</h3>
           <strong>${stats.totalRevenue}</strong>
         </div>
+
+        <div className="dashboard-card">
+          <h3>Miembros Activos</h3>
+          <strong>{stats.activeMembers}</strong>
+        </div>
       </div>
 
       <h2>Mis Comunidades</h2>
+
+      {communities.length === 0 && <p>No tienes comunidades aún.</p>}
 
       {communities.map((c) => (
         <div key={c.id} className="dashboard-card">
