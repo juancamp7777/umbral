@@ -9,13 +9,9 @@ const supabase = createClient(
 export async function POST(req: NextRequest) {
   const { communityId } = await req.json();
 
-  if (!communityId)
-    return NextResponse.json({ error: "Missing id" }, { status: 400 });
-
-  await supabase
-    .from("community_products")
-    .delete()
-    .eq("community_id", communityId);
+  if (!communityId) {
+    return NextResponse.json({ error: "Missing communityId" }, { status: 400 });
+  }
 
   await supabase.from("communities").delete().eq("id", communityId);
 

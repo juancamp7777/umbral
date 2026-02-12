@@ -9,8 +9,9 @@ export default function CreatorDashboard() {
 
   const [stats, setStats] = useState<any>(null);
   const [balance, setBalance] = useState<any>(null);
+  const [communities, setCommunities] = useState<any[]>([]);
 
-  // ✅ FUNCIÓN BORRAR COMUNIDAD (FUERA DE useEffect)
+  // 🔥 BORRAR COMUNIDAD
   async function deleteCommunity(id: string) {
     await fetch("/api/community/delete", {
       method: "POST",
@@ -21,7 +22,23 @@ export default function CreatorDashboard() {
     location.reload();
   }
 
-  // ✅ CARGAR BALANCE
+  // 🔥 Cargar comunidades del creador
+  useEffect(() => {
+    async function loadCommunities() {
+      if (!user) return;
+
+      const { data } = await supabase
+        .from("communities")
+        .select("*")
+        .eq("creator_id", user.id);
+
+      setCommunities(data || []);
+    }
+
+    loadCommunities();
+  }, [user]);
+
+  // 🔥 Cargar balance
   useEffect(() => {
     async function loadBalance() {
       if (!user) return;
@@ -38,16 +55,14 @@ export default function CreatorDashboard() {
     loadBalance();
   }, [user]);
 
-  // ✅ CARGAR STATS
+  // 🔥 Cargar stats
   useEffect(() => {
     if (!user) return;
 
     async function loadStats() {
       const res = await fetch("/api/dashboard/creator", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           creatorId: user.id,
         }),
@@ -66,6 +81,7 @@ export default function CreatorDashboard() {
     <main className="admin-page">
       <h1>Dashboard del Creador</h1>
 
+      {/* ===== BALANCES ===== */}
       <div className="dashboard-grid">
         {balance && (
           <>
@@ -106,6 +122,22 @@ export default function CreatorDashboard() {
           <strong>{stats.totalSales}</strong>
         </div>
       </div>
+
+      {/* ===== MIS COMUNIDADES ===== */}
+      <h2 style={{ marginTop: 40 }}>Mis Comunidades</h2>
+
+      {communities.map((c) => (
+        <div key={c.id} className="dashboard-card">
+          <strong>{c.title}</strong>
+
+          <button
+            style={{ background: "red", marginTop: 10 }}
+            onClick={() => deleteCommunity(c.id)}
+          >
+            Eliminar comunidad
+          </button>
+        </div>
+      ))}
     </main>
   );
 }

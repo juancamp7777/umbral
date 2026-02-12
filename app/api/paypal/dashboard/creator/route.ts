@@ -13,7 +13,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Missing creatorId" }, { status: 400 });
   }
 
-  // 👉 Comunidades del creador
+  // Obtener comunidades del creador
   const { data: communities } = await supabase
     .from("communities")
     .select("id")
@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
     });
   }
 
-  // 👉 Ingresos membresías
+  // Membresías
   const { data: memberships } = await supabase
     .from("purchases")
     .select("price")
@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
   const membershipRevenue =
     memberships?.reduce((sum, m) => sum + Number(m.price || 0), 0) || 0;
 
-  // 👉 Ingresos productos
+  // Productos
   const { data: products } = await supabase
     .from("purchases_products")
     .select("price")
@@ -51,17 +51,11 @@ export async function POST(req: NextRequest) {
   const productRevenue =
     products?.reduce((sum, p) => sum + Number(p.price || 0), 0) || 0;
 
-  // 👉 Miembros activos
-  const activeMembers = memberships?.length || 0;
-
-  // 👉 Total ventas
-  const totalSales = products?.length || 0;
-
   return NextResponse.json({
     totalRevenue: membershipRevenue + productRevenue,
     membershipRevenue,
     productRevenue,
-    activeMembers,
-    totalSales,
+    activeMembers: memberships?.length || 0,
+    totalSales: products?.length || 0,
   });
 }
