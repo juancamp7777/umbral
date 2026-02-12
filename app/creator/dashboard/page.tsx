@@ -2,7 +2,7 @@
 
 import { useAuth } from "@/context/AuthContext";
 import { useEffect, useState } from "react";
-import { supabase } from "@/lib/supabaseClient"; // 👈 AGREGAR ESTO
+import { supabase } from "@/lib/supabaseClient";
 
 export default function CreatorDashboard() {
   const { user } = useAuth();
@@ -10,6 +10,18 @@ export default function CreatorDashboard() {
   const [stats, setStats] = useState<any>(null);
   const [balance, setBalance] = useState<any>(null);
 
+  // ✅ FUNCIÓN BORRAR COMUNIDAD (FUERA DE useEffect)
+  async function deleteCommunity(id: string) {
+    await fetch("/api/community/delete", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ communityId: id }),
+    });
+
+    location.reload();
+  }
+
+  // ✅ CARGAR BALANCE
   useEffect(() => {
     async function loadBalance() {
       if (!user) return;
@@ -26,6 +38,7 @@ export default function CreatorDashboard() {
     loadBalance();
   }, [user]);
 
+  // ✅ CARGAR STATS
   useEffect(() => {
     if (!user) return;
 
@@ -67,6 +80,7 @@ export default function CreatorDashboard() {
             </div>
           </>
         )}
+
         <div className="dashboard-card">
           <h3>Ingresos Totales</h3>
           <strong>${stats.totalRevenue}</strong>

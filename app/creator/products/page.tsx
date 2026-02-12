@@ -38,10 +38,11 @@ export default function CreatorProductsPage() {
   }, [user]);
 
   async function handleCreateProduct() {
-    if (!selectedCommunity || !name || !price) return;
+    if (!selectedCommunity || !name || !price || !user) return;
 
     const { error } = await supabase.from("community_products").insert({
       community_id: selectedCommunity,
+      creator_id: user.id, // 🔥 NUEVO
       name,
       description,
       price: Number(price),
