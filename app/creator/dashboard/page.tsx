@@ -11,7 +11,6 @@ export default function CreatorDashboard() {
   const [balance, setBalance] = useState<any>(null);
   const [communities, setCommunities] = useState<any[]>([]);
 
-  // 🔥 BORRAR COMUNIDAD
   async function deleteCommunity(id: string) {
     await fetch("/api/community/delete", {
       method: "POST",
@@ -22,27 +21,10 @@ export default function CreatorDashboard() {
     location.reload();
   }
 
-  // 🔥 Cargar comunidades del creador
   useEffect(() => {
-    async function loadCommunities() {
-      if (!user) return;
+    if (!user) return;
 
-      const { data } = await supabase
-        .from("communities")
-        .select("*")
-        .eq("creator_id", user.id);
-
-      setCommunities(data || []);
-    }
-
-    loadCommunities();
-  }, [user]);
-
-  // 🔥 Cargar balance
-  useEffect(() => {
     async function loadBalance() {
-      if (!user) return;
-
       const { data } = await supabase
         .from("creator_balances")
         .select("*")
@@ -52,47 +34,43 @@ export default function CreatorDashboard() {
       setBalance(data);
     }
 
-    loadBalance();
-  }, [user]);
+    async function loadCommunities() {
+      const { data } = await supabase
+        .from("communities")
+        .select("*")
+        .eq("creator_id", user.id);
 
-  // 🔥 Cargar stats
-  useEffect(() => {
-    if (!user) return;
+      setCommunities(data || []);
+    }
 
     async function loadStats() {
       const res = await fetch("/api/dashboard/creator", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          creatorId: user.id,
-        }),
+        body: JSON.stringify({ creatorId: user.id }),
       });
 
       const data = await res.json();
       setStats(data);
     }
 
+    loadBalance();
     loadStats();
+    loadCommunities();
   }, [user]);
 
-  if (!stats) return <p>Cargando analytics...</p>;
+  if (!stats) return <p>Cargando...</p>;
 
   return (
     <main className="admin-page">
       <h1>Dashboard del Creador</h1>
 
-      {/* ===== BALANCES ===== */}
       <div className="dashboard-grid">
         {balance && (
           <>
             <div className="dashboard-card">
               <h3>Balance Disponible</h3>
               <strong>${balance.available_balance}</strong>
-            </div>
-
-            <div className="dashboard-card">
-              <h3>Total Ganado</h3>
-              <strong>${balance.total_earned}</strong>
             </div>
           </>
         )}
@@ -101,30 +79,9 @@ export default function CreatorDashboard() {
           <h3>Ingresos Totales</h3>
           <strong>${stats.totalRevenue}</strong>
         </div>
-
-        <div className="dashboard-card">
-          <h3>Ingresos Membresías</h3>
-          <strong>${stats.membershipRevenue}</strong>
-        </div>
-
-        <div className="dashboard-card">
-          <h3>Ingresos Productos</h3>
-          <strong>${stats.productRevenue}</strong>
-        </div>
-
-        <div className="dashboard-card">
-          <h3>Miembros Activos</h3>
-          <strong>{stats.activeMembers}</strong>
-        </div>
-
-        <div className="dashboard-card">
-          <h3>Ventas Productos</h3>
-          <strong>{stats.totalSales}</strong>
-        </div>
       </div>
 
-      {/* ===== MIS COMUNIDADES ===== */}
-      <h2 style={{ marginTop: 40 }}>Mis Comunidades</h2>
+      <h2>Mis Comunidades</h2>
 
       {communities.map((c) => (
         <div key={c.id} className="dashboard-card">
