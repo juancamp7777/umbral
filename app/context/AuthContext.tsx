@@ -45,8 +45,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setUser(null);
         setIsAuthenticated(false);
         setRole(null);
-        setIsMember(false);
-        setIsAdmin(false);
         setIsLoading(false);
         return;
       }
@@ -54,20 +52,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setUser(currentUser);
       setIsAuthenticated(true);
 
-      // 🔥 ESTE ES EL FIX REAL
       const { data: profile } = await supabase
         .from("profiles")
         .select("role")
         .eq("id", currentUser.id)
         .single();
 
-      const dbRole = profile?.role || "member";
-
-      setRole(dbRole);
-
-      if (dbRole === "admin") setIsAdmin(true);
-
-      await checkMembership(currentUser.id);
+      if (profile?.role === "admin") {
+        setRole("admin");
+        setIsAdmin(true);
+      } else if (profile?.role === "creator") {
+        setRole("creator");
+      } else {
+        setRole("member");
+      }
 
       setIsLoading(false);
     };
