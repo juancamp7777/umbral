@@ -41,28 +41,33 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const { data } = await supabase.auth.getUser();
       const currentUser = data.user;
 
-      if (currentUser) {
-        setUser(currentUser);
-        setIsAuthenticated(true);
-
-        const metadata = currentUser.user_metadata || {};
-
-        if (metadata.is_admin === true) {
-          setRole("admin");
-          setIsAdmin(true);
-        } else {
-          setRole("member");
-          setIsAdmin(false);
-        }
-
-        await checkMembership(currentUser.id);
-      } else {
+      if (!currentUser) {
         setUser(null);
         setIsAuthenticated(false);
         setRole(null);
         setIsMember(false);
         setIsAdmin(false);
+        setIsLoading(false);
+        return;
       }
+
+      setUser(currentUser);
+      setIsAuthenticated(true);
+
+      // 🔥 ESTE ES EL FIX REAL
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", currentUser.id)
+        .single();
+
+      const dbRole = profile?.role || "member";
+
+      setRole(dbRole);
+
+      if (dbRole === "admin") setIsAdmin(true);
+
+      await checkMembership(currentUser.id);
 
       setIsLoading(false);
     };
@@ -80,11 +85,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   async function logout() {
     await supabase.auth.signOut();
-    setUser(null);
-    setIsAuthenticated(false);
-    setRole(null);
-    setIsMember(false);
-    setIsAdmin(false);
   }
 
   return (
