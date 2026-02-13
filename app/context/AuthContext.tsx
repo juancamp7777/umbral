@@ -7,10 +7,11 @@ export type UserRole = "member" | "creator" | "admin";
 
 type AuthContextType = {
   user: any;
-  isAuthenticated: boolean;
   role: UserRole | null;
-  isMember: boolean;
+  isAuthenticated: boolean;
   isAdmin: boolean;
+  isCreator: boolean;
+  isMember: boolean;
   isLoading: boolean;
   logout: () => Promise<void>;
 };
@@ -23,34 +24,38 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const loadSession = async () => {
+    const loadUser = async () => {
       const { data } = await supabase.auth.getUser();
       const currentUser = data.user;
 
-      if (currentUser) {
-        setUser(currentUser);
-
-        const { data: profile } = await supabase
-          .from("profiles")
-          .select("role")
-          .eq("id", currentUser.id)
-          .single();
-
-        setRole(profile?.role || "member");
-      } else {
+      if (!currentUser) {
         setUser(null);
         setRole(null);
+        setIsLoading(false);
+        return;
       }
+
+      setUser(currentUser);
+
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", currentUser.id)
+        .single();
+
+      if (profile?.role === "admin") setRole("admin");
+      else if (profile?.role === "creator") setRole("creator");
+      else setRole("member");
 
       setIsLoading(false);
     };
 
-    loadSession();
+    loadUser();
 
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange(() => {
-      loadSession();
+      loadUser();
     });
 
     return () => subscription.unsubscribe();
@@ -66,10 +71,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     <AuthContext.Provider
       value={{
         user,
-        isAuthenticated: !!user,
         role,
-        isMember: role === "member" || role === "creator" || role === "admin",
+        isAuthenticated: !!user,
         isAdmin: role === "admin",
+        isCreator: role === "creator" || role === "admin",
+        isMember: role === "member" || role === "creator" || role === "admin",
         isLoading,
         logout,
       }}
