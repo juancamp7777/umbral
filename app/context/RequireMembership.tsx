@@ -20,16 +20,16 @@ export default function RequireMembership({
       return;
     }
 
-    // 🔥 Permitir member, creator y admin
+    if (!role) return;
+
     if (role !== "member" && role !== "creator" && role !== "admin") {
-      router.push("/membership");
-      return;
+      router.push("/");
     }
-  }, [isLoading, isAuthenticated, role, router]);
+  }, [isAuthenticated, role, isLoading, router]);
 
   if (isLoading) return null;
   if (!isAuthenticated) return null;
-  if (role !== "member" && role !== "creator" && role !== "admin") return null;
+  if (!role) return null;
 
   return <>{children}</>;
 }
