@@ -9,7 +9,7 @@ export default function RequireMembership({
 }: {
   children: React.ReactNode;
 }) {
-  const { isAuthenticated, isMember, isAdmin, isLoading } = useAuth();
+  const { isAuthenticated, role, isLoading } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
@@ -20,15 +20,16 @@ export default function RequireMembership({
       return;
     }
 
-    if (!isMember && !isAdmin) {
+    // 🔥 Permitir member, creator y admin
+    if (role !== "member" && role !== "creator" && role !== "admin") {
       router.push("/membership");
       return;
     }
-  }, [isLoading, isAuthenticated, isMember, isAdmin, router]);
+  }, [isLoading, isAuthenticated, role, router]);
 
   if (isLoading) return null;
   if (!isAuthenticated) return null;
-  if (!isMember && !isAdmin) return null;
+  if (role !== "member" && role !== "creator" && role !== "admin") return null;
 
   return <>{children}</>;
 }
