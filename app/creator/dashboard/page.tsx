@@ -5,65 +5,75 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
 
 export default function CreatorDashboard() {
-  const { user, role, isCreator, isLoading } = useAuth();
+  const { user, isCreator, isLoading } = useAuth();
 
-  const [stats, setStats] = useState<any>(null);
   const [communities, setCommunities] = useState<any[]>([]);
+  const [balance, setBalance] = useState<any>(null);
 
   useEffect(() => {
-    if (!user || !isCreator) return;
+    if (!isLoading && !isCreator) {
+      window.location.href = "/";
+    }
+  }, [isLoading, isCreator]);
 
-    async function loadCommunities() {
-      let query = supabase.from("communities").select("*");
+  useEffect(() => {
+    if (!user) return;
 
-      if (role !== "admin") {
-        query = query.eq("creator_id", user.id);
-      }
+    async function loadData() {
+      const { data: comms } = await supabase
+        .from("communities")
+        .select("*")
+        .eq("creator_id", user.id);
 
-      const { data } = await query;
-      setCommunities(data || []);
+      setCommunities(comms || []);
+
+      const { data: bal } = await supabase
+        .from("creator_balances")
+        .select("*")
+        .eq("creator_id", user.id)
+        .single();
+
+      setBalance(bal);
     }
 
-    async function loadStats() {
-      try {
-        const res = await fetch("/api/dashboard/creator", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ creatorId: user.id }),
-        });
+    loadData();
+  }, [user]);
 
-        const data = await res.json();
-        setStats(data);
-      } catch {
-        setStats(null);
-      }
-    }
+  async function deleteCommunity(id: string) {
+    await fetch("/api/community/delete", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ communityId: id }),
+    });
 
-    loadCommunities();
-    loadStats();
-  }, [user, role, isCreator]);
+    location.reload();
+  }
 
   if (isLoading) return <p>Cargando sesión...</p>;
-  if (!isCreator) return <p>No autorizado</p>;
 
   return (
     <main className="admin-page">
       <h1>Dashboard Creador</h1>
 
-      {stats && (
+      {balance && (
         <div className="dashboard-card">
-          <h3>Ingresos Totales</h3>
-          <strong>${stats.totalRevenue}</strong>
+          <h3>Balance</h3>
+          <strong>${balance.available_balance}</strong>
         </div>
       )}
 
       <h2>Mis Comunidades</h2>
 
-      {communities.length === 0 && <p>No tienes comunidades creadas.</p>}
-
       {communities.map((c) => (
         <div key={c.id} className="dashboard-card">
           <strong>{c.title}</strong>
+
+          <button
+            style={{ background: "red", marginTop: 10 }}
+            onClick={() => deleteCommunity(c.id)}
+          >
+            Eliminar comunidad
+          </button>
         </div>
       ))}
     </main>

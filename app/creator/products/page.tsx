@@ -15,19 +15,25 @@ export default function CreatorProductsPage() {
   const [success, setSuccess] = useState("");
 
   useEffect(() => {
-    if (!user || !isCreator) return;
+    if (!isLoading && !isCreator) {
+      window.location.href = "/";
+    }
+  }, [isLoading, isCreator]);
+
+  useEffect(() => {
+    if (!user) return;
 
     async function loadCommunities() {
       const { data } = await supabase
         .from("communities")
-        .select("id, title")
+        .select("id,title")
         .eq("creator_id", user.id);
 
       setCommunities(data || []);
     }
 
     loadCommunities();
-  }, [user, isCreator]);
+  }, [user]);
 
   async function handleCreateProduct() {
     if (!selectedCommunity || !name || !price) return;
@@ -42,21 +48,18 @@ export default function CreatorProductsPage() {
     });
 
     if (!error) {
-      setSuccess("Producto creado correctamente");
+      setSuccess("Producto creado");
       setName("");
       setDescription("");
       setPrice("");
     }
   }
 
-  if (isLoading) return <p>Cargando...</p>;
-  if (!isCreator) return <p>No autorizado</p>;
+  if (isLoading) return null;
 
   return (
     <main className="admin-page">
       <h1>Crear Producto</h1>
-
-      {communities.length === 0 && <p>No tienes comunidades creadas.</p>}
 
       <div className="admin-form">
         <select
@@ -64,6 +67,7 @@ export default function CreatorProductsPage() {
           onChange={(e) => setSelectedCommunity(e.target.value)}
         >
           <option value="">Selecciona comunidad</option>
+
           {communities.map((c) => (
             <option key={c.id} value={c.id}>
               {c.title}
@@ -84,8 +88,8 @@ export default function CreatorProductsPage() {
         />
 
         <input
-          type="number"
           placeholder="Precio"
+          type="number"
           value={price}
           onChange={(e) => setPrice(e.target.value)}
         />

@@ -7,11 +7,11 @@ export type UserRole = "member" | "creator" | "admin";
 
 type AuthContextType = {
   user: any;
-  role: UserRole | null;
   isAuthenticated: boolean;
+  role: UserRole | null;
+  isMember: boolean;
   isAdmin: boolean;
   isCreator: boolean;
-  isMember: boolean;
   isLoading: boolean;
   logout: () => Promise<void>;
 };
@@ -24,7 +24,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const loadUser = async () => {
+    async function loadSession() {
       const { data } = await supabase.auth.getUser();
       const currentUser = data.user;
 
@@ -37,25 +37,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       setUser(currentUser);
 
+      // 🔥 leer rol desde profiles
       const { data: profile } = await supabase
         .from("profiles")
         .select("role")
         .eq("id", currentUser.id)
         .single();
 
-      if (profile?.role === "admin") setRole("admin");
-      else if (profile?.role === "creator") setRole("creator");
-      else setRole("member");
-
+      setRole(profile?.role || "member");
       setIsLoading(false);
-    };
+    }
 
-    loadUser();
+    loadSession();
 
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange(() => {
-      loadUser();
+      loadSession();
     });
 
     return () => subscription.unsubscribe();
@@ -73,9 +71,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         user,
         role,
         isAuthenticated: !!user,
+        isMember: !!user,
         isAdmin: role === "admin",
         isCreator: role === "creator" || role === "admin",
-        isMember: role === "member" || role === "creator" || role === "admin",
         isLoading,
         logout,
       }}
