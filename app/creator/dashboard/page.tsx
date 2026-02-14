@@ -3,40 +3,40 @@
 import { useAuth } from "@/context/AuthContext";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
+import { useRouter } from "next/navigation";
 
 export default function CreatorDashboard() {
-  const { user, isCreator, isLoading } = useAuth();
+  const { user, role, isAuthenticated, isLoading } = useAuth();
+  const router = useRouter();
 
   const [communities, setCommunities] = useState<any[]>([]);
-  const [balance, setBalance] = useState<any>(null);
 
   useEffect(() => {
-    if (!isLoading && !isCreator) {
-      window.location.href = "/";
+    if (!isLoading) {
+      if (!isAuthenticated) {
+        router.replace("/login");
+        return;
+      }
+
+      if (role !== "creator" && role !== "admin") {
+        router.replace("/");
+      }
     }
-  }, [isLoading, isCreator]);
+  }, [isAuthenticated, role, isLoading, router]);
 
   useEffect(() => {
     if (!user) return;
 
-    async function loadData() {
-      const { data: comms } = await supabase
+    async function loadCommunities() {
+      const { data } = await supabase
         .from("communities")
         .select("*")
         .eq("creator_id", user.id);
 
-      setCommunities(comms || []);
-
-      const { data: bal } = await supabase
-        .from("creator_balances")
-        .select("*")
-        .eq("creator_id", user.id)
-        .single();
-
-      setBalance(bal);
+      setCommunities(data || []);
     }
 
-    loadData();
+    loadCommunities();
   }, [user]);
 
   async function deleteCommunity(id: string) {
@@ -46,21 +46,15 @@ export default function CreatorDashboard() {
       body: JSON.stringify({ communityId: id }),
     });
 
-    location.reload();
+    setCommunities((prev) => prev.filter((c) => c.id !== id));
   }
 
-  if (isLoading) return <p>Cargando sesión...</p>;
+  if (isLoading) return <p>Cargando...</p>;
+  if (!isAuthenticated) return null;
 
   return (
     <main className="admin-page">
       <h1>Dashboard Creador</h1>
-
-      {balance && (
-        <div className="dashboard-card">
-          <h3>Balance</h3>
-          <strong>${balance.available_balance}</strong>
-        </div>
-      )}
 
       <h2>Mis Comunidades</h2>
 

@@ -3,22 +3,33 @@
 import { useAuth } from "@/context/AuthContext";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
+import { useRouter } from "next/navigation";
 
 export default function CreatorProductsPage() {
-  const { user, isCreator, isLoading } = useAuth();
+  const { user, isAuthenticated, role, isLoading } = useAuth();
+  const router = useRouter();
 
   const [communities, setCommunities] = useState<any[]>([]);
   const [selectedCommunity, setSelectedCommunity] = useState("");
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [price, setPrice] = useState("");
+  const [billingType, setBillingType] = useState("subscription");
   const [success, setSuccess] = useState("");
 
+  // 🔥 PROTECCIÓN CORRECTA
   useEffect(() => {
-    if (!isLoading && !isCreator) {
-      window.location.href = "/";
+    if (!isLoading) {
+      if (!isAuthenticated) {
+        router.replace("/login");
+        return;
+      }
+
+      if (role !== "creator" && role !== "admin") {
+        router.replace("/");
+      }
     }
-  }, [isLoading, isCreator]);
+  }, [isAuthenticated, role, isLoading, router]);
 
   useEffect(() => {
     if (!user) return;
@@ -26,7 +37,7 @@ export default function CreatorProductsPage() {
     async function loadCommunities() {
       const { data } = await supabase
         .from("communities")
-        .select("id,title")
+        .select("id, title")
         .eq("creator_id", user.id);
 
       setCommunities(data || []);
@@ -36,7 +47,7 @@ export default function CreatorProductsPage() {
   }, [user]);
 
   async function handleCreateProduct() {
-    if (!selectedCommunity || !name || !price) return;
+    if (!selectedCommunity || !name || !price || !user) return;
 
     const { error } = await supabase.from("community_products").insert({
       community_id: selectedCommunity,
@@ -44,24 +55,26 @@ export default function CreatorProductsPage() {
       name,
       description,
       price: Number(price),
-      billing_type: "subscription",
+      billing_type: billingType,
     });
 
     if (!error) {
-      setSuccess("Producto creado");
+      setSuccess("Producto creado correctamente");
       setName("");
       setDescription("");
       setPrice("");
     }
   }
 
-  if (isLoading) return null;
+  if (isLoading) return <p>Cargando...</p>;
+  if (!isAuthenticated) return null;
 
   return (
     <main className="admin-page">
       <h1>Crear Producto</h1>
 
       <div className="admin-form">
+        <label>Comunidad</label>
         <select
           value={selectedCommunity}
           onChange={(e) => setSelectedCommunity(e.target.value)}
@@ -75,26 +88,34 @@ export default function CreatorProductsPage() {
           ))}
         </select>
 
-        <input
-          placeholder="Nombre"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-        />
+        <label>Nombre del producto</label>
+        <input value={name} onChange={(e) => setName(e.target.value)} />
 
+        <label>Descripción</label>
         <textarea
-          placeholder="Descripción"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
         />
 
+        <label>Precio USD</label>
         <input
-          placeholder="Precio"
           type="number"
           value={price}
           onChange={(e) => setPrice(e.target.value)}
         />
 
-        <button onClick={handleCreateProduct}>Crear producto</button>
+        <label>Tipo de cobro</label>
+        <select
+          value={billingType}
+          onChange={(e) => setBillingType(e.target.value)}
+        >
+          <option value="subscription">Suscripción</option>
+          <option value="one_time">Pago único</option>
+        </select>
+
+        <button className="button-primary" onClick={handleCreateProduct}>
+          Crear producto
+        </button>
 
         {success && <p>{success}</p>}
       </div>
