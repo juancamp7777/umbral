@@ -7,8 +7,10 @@ export type UserRole = "member" | "creator" | "admin";
 
 type AuthContextType = {
   user: any;
-  role: UserRole | null;
   isAuthenticated: boolean;
+  role: UserRole | null;
+  isMember: boolean;
+  isAdmin: boolean;
   isLoading: boolean;
   logout: () => Promise<void>;
 };
@@ -22,8 +24,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const loadSession = async () => {
-      setIsLoading(true);
-
       const { data } = await supabase.auth.getUser();
       const currentUser = data.user;
 
@@ -42,9 +42,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         .eq("id", currentUser.id)
         .single();
 
-      if (profile?.role === "admin") setRole("admin");
-      else if (profile?.role === "creator") setRole("creator");
-      else setRole("member");
+      if (profile?.role === "admin") {
+        setRole("admin");
+      } else if (profile?.role === "creator") {
+        setRole("creator");
+      } else {
+        setRole("member");
+      }
 
       setIsLoading(false);
     };
@@ -66,12 +70,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setRole(null);
   }
 
+  const isAuthenticated = !!user;
+  const isAdmin = role === "admin";
+  const isMember = role === "member" || role === "creator" || role === "admin";
+
   return (
     <AuthContext.Provider
       value={{
         user,
+        isAuthenticated,
         role,
-        isAuthenticated: !!user,
+        isMember,
+        isAdmin,
         isLoading,
         logout,
       }}
