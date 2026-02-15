@@ -3,27 +3,28 @@
 import { useAuth } from "@/context/AuthContext";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
-import { useRouter } from "next/navigation";
 
 export default function CreatorDashboard() {
-  const { user, role, isAuthenticated, isLoading } = useAuth();
-  const router = useRouter();
+  const { user, role, isLoading } = useAuth();
 
   const [communities, setCommunities] = useState<any[]>([]);
 
+  // 🔥 PROTECCIÓN SIMPLE Y LIMPIA
   useEffect(() => {
-    if (!isLoading) {
-      if (!isAuthenticated) {
-        router.replace("/login");
-        return;
-      }
+    if (isLoading) return;
 
-      if (role !== "creator" && role !== "admin") {
-        router.replace("/");
-      }
+    if (!user) {
+      window.location.href = "/login";
+      return;
     }
-  }, [isAuthenticated, role, isLoading, router]);
 
+    if (role !== "creator" && role !== "admin") {
+      window.location.href = "/";
+      return;
+    }
+  }, [user, role, isLoading]);
+
+  // 🔥 CARGAR COMUNIDADES
   useEffect(() => {
     if (!user) return;
 
@@ -33,41 +34,27 @@ export default function CreatorDashboard() {
         .select("*")
         .eq("creator_id", user.id);
 
-      setCommunities(data || []);
+      if (data) setCommunities(data);
     }
 
     loadCommunities();
   }, [user]);
 
-  async function deleteCommunity(id: string) {
-    await fetch("/api/community/delete", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ communityId: id }),
-    });
-
-    setCommunities((prev) => prev.filter((c) => c.id !== id));
-  }
-
   if (isLoading) return <p>Cargando...</p>;
-  if (!isAuthenticated) return null;
+  if (!user) return null;
+  if (role !== "creator" && role !== "admin") return null;
 
   return (
     <main className="admin-page">
-      <h1>Dashboard Creador</h1>
+      <h1>Dashboard Creator</h1>
 
       <h2>Mis Comunidades</h2>
+
+      {communities.length === 0 && <p>No tienes comunidades aún.</p>}
 
       {communities.map((c) => (
         <div key={c.id} className="dashboard-card">
           <strong>{c.title}</strong>
-
-          <button
-            style={{ background: "red", marginTop: 10 }}
-            onClick={() => deleteCommunity(c.id)}
-          >
-            Eliminar comunidad
-          </button>
         </div>
       ))}
     </main>
