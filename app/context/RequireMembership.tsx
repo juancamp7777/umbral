@@ -20,16 +20,16 @@ export default function RequireMembership({
       return;
     }
 
-    if (!role) return;
-
-    if (role !== "member" && role !== "creator" && role !== "admin") {
-      router.push("/");
+    // SOLO miembros normales necesitan suscripción
+    if (role === "member") {
+      router.push("/membership");
+      return;
     }
-  }, [isAuthenticated, role, isLoading, router]);
+  }, [isLoading, isAuthenticated, role, router]);
 
   if (isLoading) return null;
   if (!isAuthenticated) return null;
-  if (!role) return null;
+  if (role === "member") return null;
 
   return <>{children}</>;
 }
