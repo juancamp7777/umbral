@@ -8,23 +8,13 @@ export default function CreatorProductsPage() {
   const { user, role, isLoading } = useAuth();
 
   const [communities, setCommunities] = useState<any[]>([]);
-  const [selectedCommunity, setSelectedCommunity] = useState("");
-  const [name, setName] = useState("");
-  const [price, setPrice] = useState("");
 
-  useEffect(() => {
-    if (isLoading) return;
+  // 🔒 PROTECCIÓN SIMPLE SIN REDIRECTS
+  if (isLoading) return null;
 
-    if (!user) {
-      window.location.href = "/login";
-      return;
-    }
-
-    if (role !== "creator" && role !== "admin") {
-      window.location.href = "/";
-      return;
-    }
-  }, [user, role, isLoading]);
+  if (role !== "creator" && role !== "admin") {
+    return <p style={{ padding: 40 }}>No autorizado</p>;
+  }
 
   useEffect(() => {
     if (!user) return;
@@ -35,61 +25,23 @@ export default function CreatorProductsPage() {
         .select("id, title")
         .eq("creator_id", user.id);
 
-      if (data) setCommunities(data);
+      setCommunities(data || []);
     }
 
     loadCommunities();
   }, [user]);
 
-  async function handleCreate() {
-    if (!selectedCommunity || !name || !price || !user) return;
-
-    await supabase.from("community_products").insert({
-      community_id: selectedCommunity,
-      creator_id: user.id,
-      name,
-      price: Number(price),
-    });
-
-    setName("");
-    setPrice("");
-  }
-
-  if (isLoading) return <p>Cargando...</p>;
-  if (!user) return null;
-  if (role !== "creator" && role !== "admin") return null;
-
   return (
     <main className="admin-page">
       <h1>Crear Producto</h1>
 
-      <select
-        value={selectedCommunity}
-        onChange={(e) => setSelectedCommunity(e.target.value)}
-      >
-        <option value="">Selecciona comunidad</option>
+      <h2>Comunidades disponibles:</h2>
 
-        {communities.map((c) => (
-          <option key={c.id} value={c.id}>
-            {c.title}
-          </option>
-        ))}
-      </select>
-
-      <input
-        placeholder="Nombre"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-      />
-
-      <input
-        placeholder="Precio"
-        type="number"
-        value={price}
-        onChange={(e) => setPrice(e.target.value)}
-      />
-
-      <button onClick={handleCreate}>Crear</button>
+      {communities.map((c) => (
+        <div key={c.id} className="dashboard-card">
+          {c.title}
+        </div>
+      ))}
     </main>
   );
 }

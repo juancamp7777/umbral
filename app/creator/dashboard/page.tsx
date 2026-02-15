@@ -9,22 +9,13 @@ export default function CreatorDashboard() {
 
   const [communities, setCommunities] = useState<any[]>([]);
 
-  // 🔥 PROTECCIÓN SIMPLE Y LIMPIA
-  useEffect(() => {
-    if (isLoading) return;
+  // 🔒 PROTECCIÓN SIMPLE SIN REDIRECTS
+  if (isLoading) return null;
 
-    if (!user) {
-      window.location.href = "/login";
-      return;
-    }
+  if (role !== "creator" && role !== "admin") {
+    return <p style={{ padding: 40 }}>No autorizado</p>;
+  }
 
-    if (role !== "creator" && role !== "admin") {
-      window.location.href = "/";
-      return;
-    }
-  }, [user, role, isLoading]);
-
-  // 🔥 CARGAR COMUNIDADES
   useEffect(() => {
     if (!user) return;
 
@@ -34,23 +25,17 @@ export default function CreatorDashboard() {
         .select("*")
         .eq("creator_id", user.id);
 
-      if (data) setCommunities(data);
+      setCommunities(data || []);
     }
 
     loadCommunities();
   }, [user]);
-
-  if (isLoading) return <p>Cargando...</p>;
-  if (!user) return null;
-  if (role !== "creator" && role !== "admin") return null;
 
   return (
     <main className="admin-page">
       <h1>Dashboard Creator</h1>
 
       <h2>Mis Comunidades</h2>
-
-      {communities.length === 0 && <p>No tienes comunidades aún.</p>}
 
       {communities.map((c) => (
         <div key={c.id} className="dashboard-card">
