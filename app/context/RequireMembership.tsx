@@ -9,7 +9,7 @@ export default function RequireMembership({
 }: {
   children: React.ReactNode;
 }) {
-  const { isAuthenticated, role, isLoading } = useAuth();
+  const { isAuthenticated, isMember, isLoading } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
@@ -20,16 +20,15 @@ export default function RequireMembership({
       return;
     }
 
-    // SOLO miembros normales necesitan suscripción
-    if (role === "member") {
+    if (!isMember) {
       router.push("/membership");
       return;
     }
-  }, [isLoading, isAuthenticated, role, router]);
+  }, [isLoading, isAuthenticated, isMember, router]);
 
   if (isLoading) return null;
   if (!isAuthenticated) return null;
-  if (role === "member") return null;
+  if (!isMember) return null;
 
   return <>{children}</>;
 }
