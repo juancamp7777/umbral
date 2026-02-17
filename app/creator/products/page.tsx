@@ -5,19 +5,11 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
 
 export default function CreatorProductsPage() {
-  const { user, role, isLoading } = useAuth();
-
+  const { user } = useAuth();
   const [communities, setCommunities] = useState<any[]>([]);
 
-  // 🔒 PROTECCIÓN SIMPLE SIN REDIRECTS
-  if (isLoading) return null;
-
-  if (role !== "creator" && role !== "admin") {
-    return <p style={{ padding: 40 }}>No autorizado</p>;
-  }
-
   useEffect(() => {
-    if (!user) return;
+    if (!user?.id) return;
 
     async function loadCommunities() {
       const { data } = await supabase
@@ -29,12 +21,11 @@ export default function CreatorProductsPage() {
     }
 
     loadCommunities();
-  }, [user]);
+  }, [user?.id]);
 
   return (
     <main className="admin-page">
       <h1>Crear Producto</h1>
-
       <h2>Comunidades disponibles:</h2>
 
       {communities.map((c) => (

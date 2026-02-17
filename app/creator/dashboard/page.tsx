@@ -5,43 +5,43 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
 
 export default function CreatorDashboard() {
-  const { user, role, isLoading } = useAuth();
-
+  const { user } = useAuth();
   const [communities, setCommunities] = useState<any[]>([]);
 
-  // 🔒 PROTECCIÓN SIMPLE SIN REDIRECTS
-  if (isLoading) return null;
-
-  if (role !== "creator" && role !== "admin") {
-    return <p style={{ padding: 40 }}>No autorizado</p>;
-  }
-
   useEffect(() => {
-    if (!user) return;
+    // Si no hay ID de usuario aún, no pedimos nada a Supabase
+    if (!user?.id) return;
 
     async function loadCommunities() {
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from("communities")
         .select("*")
         .eq("creator_id", user.id);
 
+      if (error) {
+        console.error("Error cargando comunidades:", error.message);
+        return;
+      }
       setCommunities(data || []);
     }
 
     loadCommunities();
-  }, [user]);
+  }, [user?.id]); // Usamos el ID como dependencia para que sea exacto
 
   return (
     <main className="admin-page">
       <h1>Dashboard Creator</h1>
-
       <h2>Mis Comunidades</h2>
 
-      {communities.map((c) => (
-        <div key={c.id} className="dashboard-card">
-          <strong>{c.title}</strong>
-        </div>
-      ))}
+      {communities.length === 0 ? (
+        <p>Aún no tienes comunidades creadas.</p>
+      ) : (
+        communities.map((c) => (
+          <div key={c.id} className="dashboard-card">
+            <strong>{c.title}</strong>
+          </div>
+        ))
+      )}
     </main>
   );
 }
