@@ -14,6 +14,7 @@ type AuthContextType = {
   isCreator: boolean;
   isMember: boolean;
   logout: () => Promise<void>;
+  refreshAuth: () => Promise<void>;
 };
 
 const AuthContext = createContext<AuthContextType | null>(null);
@@ -25,11 +26,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const loadUser = async () => {
     try {
-      setIsLoading(true); // Bloqueamos el estado de carga mientras verificamos
-
-      const { data: authData, error: authError } =
-        await supabase.auth.getUser();
-      const currentUser = authData?.user;
+      // No ponemos isLoading(true) aquí para evitar bucles visuales innecesarios
+      const {
+        data: { user: currentUser },
+        error: authError,
+      } = await supabase.auth.getUser();
 
       if (authError || !currentUser) {
         setUser(null);
@@ -38,7 +39,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         return;
       }
 
-      // 1. Buscamos el rol en la tabla profiles
+      // Intentamos obtener el perfil con el rol
       const { data: profile, error: profileError } = await supabase
         .from("profiles")
         .select("role")
@@ -46,46 +47,52 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         .single();
 
       if (profileError) {
-        console.error("Error al obtener perfil:", profileError.message);
+        console.error(
+          "Error obteniendo perfil en Vercel:",
+          profileError.message,
+        );
+        // Si hay error, por defecto es member para no romper la app
+        setRole("member");
+      } else {
+        setRole((profile?.role as UserRole) || "member");
       }
 
-      const userRole = profile?.role as UserRole;
-
-      // 2. ACTUALIZACIÓN SIMULTÁNEA
-      // Establecemos primero los datos y AL FINAL el estado de carga
       setUser(currentUser);
-      setRole(userRole || "member");
-    } catch (error) {
-      console.error("Error crítico en AuthContext:", error);
+    } catch (err) {
+      console.error("Error crítico en AuthContext:", err);
     } finally {
-      // Solo después de tener usuario y rol (o fallar), liberamos la carga
+      // Solo al final de todo liberamos la pantalla de carga
       setIsLoading(false);
     }
   };
 
   useEffect(() => {
+    // Ejecución inicial
     loadUser();
 
+    // Escuchar cambios de sesión
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((event) => {
-      // Si el usuario cierra sesión, reseteamos todo inmediatamente
-      if (event === "SIGNED_OUT") {
+    } = supabase.auth.onAuthStateChange(async (event, session) => {
+      if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED") {
+        await loadUser();
+      } else if (event === "SIGNED_OUT") {
         setUser(null);
         setRole(null);
         setIsLoading(false);
-      } else {
-        loadUser();
       }
     });
 
-    return () => subscription.unsubscribe();
+    return () => {
+      subscription.unsubscribe();
+    };
   }, []);
 
   async function logout() {
     await supabase.auth.signOut();
     setUser(null);
     setRole(null);
+    window.location.href = "/"; // Limpieza total redireccionando al home
   }
 
   return (
@@ -99,6 +106,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         isCreator: role === "creator",
         isMember: role === "member" || role === "creator" || role === "admin",
         logout,
+        refreshAuth: loadUser,
       }}
     >
       {children}
