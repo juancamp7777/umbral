@@ -1,7 +1,7 @@
 "use client";
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 export default function CreatorLayout({
   children,
@@ -10,34 +10,50 @@ export default function CreatorLayout({
 }) {
   const { user, role, isLoading } = useAuth();
   const router = useRouter();
+  const [isVerifying, setIsVerifying] = useState(true);
 
   useEffect(() => {
-    // Solo actuamos cuando ya sabemos quién es el usuario (isLoading: false)
+    // Si terminó de cargar el Auth inicial
     if (!isLoading) {
-      if (!user) {
-        router.push("/login");
-      } else if (role !== "creator" && role !== "admin") {
-        // Si es un "miembro" intentando entrar a zona de creadores, lo mandamos fuera
-        router.push("/");
-      }
+      // Damos un pequeño margen de 500ms para que el rol se asiente
+      const timer = setTimeout(() => {
+        if (!user) {
+          router.push("/login");
+        } else if (role !== "creator" && role !== "admin") {
+          console.log("Acceso denegado. Rol detectado:", role);
+          router.push("/"); // Aquí es donde te está mandando ahora
+        } else {
+          setIsVerifying(false); // Todo OK, dejamos de verificar
+        }
+      }, 500);
+
+      return () => clearTimeout(timer);
     }
   }, [user, role, isLoading, router]);
 
-  // Mientras carga la sesión, mostramos un estado neutro para no romper el diseño
-  if (isLoading) {
+  // Si está cargando el Auth o estamos en la cámara de espera, no mostramos nada aún
+  if (isLoading || isVerifying) {
     return (
       <div
-        style={{ padding: "100px", textAlign: "center", minHeight: "100vh" }}
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          height: "100vh",
+          flexDirection: "column",
+        }}
       >
-        <p>Verificando permisos de creador...</p>
+        <p>Verificando permisos de seguridad...</p>
+        {/* Esto te ayudará a debuguear en Vercel */}
+        <span style={{ fontSize: "10px", color: "#ccc" }}>
+          Status:{" "}
+          {isLoading
+            ? "Cargando Auth"
+            : `Validando Rol: ${role || "buscando..."}`}
+        </span>
       </div>
     );
   }
 
-  // Solo si es creador o admin permitimos que se renderice el contenido
-  if (user && (role === "creator" || role === "admin")) {
-    return <>{children}</>;
-  }
-
-  return null;
+  return <>{children}</>;
 }

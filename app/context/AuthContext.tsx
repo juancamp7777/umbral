@@ -23,39 +23,60 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [role, setRole] = useState<UserRole | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
-    const loadUser = async () => {
-      const { data } = await supabase.auth.getUser();
-      const currentUser = data.user;
+  const loadUser = async () => {
+    try {
+      setIsLoading(true); // Bloqueamos el estado de carga mientras verificamos
 
-      if (!currentUser) {
+      const { data: authData, error: authError } =
+        await supabase.auth.getUser();
+      const currentUser = authData?.user;
+
+      if (authError || !currentUser) {
         setUser(null);
         setRole(null);
         setIsLoading(false);
         return;
       }
 
-      setUser(currentUser);
-
-      // 🔥 LEER ROL DESDE PROFILES
-      const { data: profile } = await supabase
+      // 1. Buscamos el rol en la tabla profiles
+      const { data: profile, error: profileError } = await supabase
         .from("profiles")
         .select("role")
         .eq("id", currentUser.id)
         .single();
 
+      if (profileError) {
+        console.error("Error al obtener perfil:", profileError.message);
+      }
+
       const userRole = profile?.role as UserRole;
 
+      // 2. ACTUALIZACIÓN SIMULTÁNEA
+      // Establecemos primero los datos y AL FINAL el estado de carga
+      setUser(currentUser);
       setRole(userRole || "member");
+    } catch (error) {
+      console.error("Error crítico en AuthContext:", error);
+    } finally {
+      // Solo después de tener usuario y rol (o fallar), liberamos la carga
       setIsLoading(false);
-    };
+    }
+  };
 
+  useEffect(() => {
     loadUser();
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange(() => {
-      loadUser();
+    } = supabase.auth.onAuthStateChange((event) => {
+      // Si el usuario cierra sesión, reseteamos todo inmediatamente
+      if (event === "SIGNED_OUT") {
+        setUser(null);
+        setRole(null);
+        setIsLoading(false);
+      } else {
+        loadUser();
+      }
     });
 
     return () => subscription.unsubscribe();
