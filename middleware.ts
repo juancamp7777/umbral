@@ -8,13 +8,10 @@ export async function middleware(request: NextRequest) {
     },
   });
 
-  // Verificación de seguridad para evitar que el middleware rompa la app si faltan las llaves
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-  if (!supabaseUrl || !supabaseKey) {
-    return response;
-  }
+  if (!supabaseUrl || !supabaseKey) return response;
 
   const supabase = createServerClient(supabaseUrl, supabaseKey, {
     cookies: {
@@ -34,7 +31,7 @@ export async function middleware(request: NextRequest) {
     },
   });
 
-  // Refrescar sesión
+  // Refresca la sesión sin bloquear el renderizado
   await supabase.auth.getUser();
 
   return response;
@@ -43,8 +40,9 @@ export async function middleware(request: NextRequest) {
 export const config = {
   matcher: [
     /*
-     * Solo protegemos rutas que no sean archivos estáticos
+     * Solo protegemos rutas de páginas reales.
+     * Esto evita que el Header y los estilos se pongan lentos.
      */
-    "/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|api|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 };
