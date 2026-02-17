@@ -6,7 +6,8 @@ import { useLang } from "../context/LanguageContext";
 import UmbralLogo from "./UmbralLogo";
 
 export default function Header() {
-  const { isAuthenticated, role, logout, isLoading, isAdmin } = useAuth();
+  const { isAuthenticated, role, logout, isLoading, isAdmin, isCreator } =
+    useAuth();
   const { lang, setLang, t } = useLang();
 
   if (isLoading) return null;
@@ -29,16 +30,14 @@ export default function Header() {
           <>
             <Link href="/dashboard">{t.dashboard}</Link>
 
-            {/* CREADOR */}
-
-            {role === "creator" && (
-              <>
-                <Link href="/creator/dashboard">Dashboard</Link>
-                <Link href="/creator/products">Productos</Link>
-              </>
+            {/* BOTÓN CREADOR (Azul Umbral) */}
+            {isCreator && (
+              <Link href="/creator/communities" className="admin-link">
+                Creador
+              </Link>
             )}
 
-            {/* ADMIN */}
+            {/* BOTÓN ADMIN (Azul Umbral) */}
             {isAdmin && (
               <Link href="/admin/communities" className="admin-link">
                 Admin
@@ -51,7 +50,6 @@ export default function Header() {
         {!isAuthenticated ? (
           <>
             <Link href="/login">{t.login}</Link>
-
             <Link href="/register" className="button-primary">
               {t.register}
             </Link>
