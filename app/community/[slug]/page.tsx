@@ -416,7 +416,7 @@ function Comments({ postId }: { postId: string }) {
       setComments(data || []);
     }
     load();
-  }, [postId]);
+  }, [postId, isLoading]); // <--- Agregamos isLoading aquí para que re-renderice al reconocer al admin
 
   // 2. Función para añadir comentario (Faltaba en tu error)
   async function add() {
