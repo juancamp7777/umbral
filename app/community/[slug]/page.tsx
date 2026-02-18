@@ -405,7 +405,6 @@ function Comments({ postId }: { postId: string }) {
   const [comments, setComments] = useState<any[]>([]);
   const [newComment, setNewComment] = useState("");
 
-  // 1. Cargar comentarios
   useEffect(() => {
     async function load() {
       const { data } = await supabase
@@ -416,9 +415,8 @@ function Comments({ postId }: { postId: string }) {
       setComments(data || []);
     }
     load();
-  }, [postId, isLoading]); // <--- Agregamos isLoading aquí para que re-renderice al reconocer al admin
+  }, [postId, isLoading]);
 
-  // 2. Función para añadir comentario (Faltaba en tu error)
   async function add() {
     if (!newComment.trim() || !user) return;
     const name =
@@ -443,7 +441,6 @@ function Comments({ postId }: { postId: string }) {
     }
   }
 
-  // 3. Función para borrar comentario
   async function handleDeleteComment(commentId: string) {
     if (!confirm("¿Borrar este comentario?")) return;
     try {
@@ -461,56 +458,59 @@ function Comments({ postId }: { postId: string }) {
   }
 
   if (isLoading)
-    return <div className="text-xs text-gray-400">Verificando permisos...</div>;
+    return <div className="text-xs text-gray-400 p-2">Verificando...</div>;
 
   return (
     <div
       style={{
         marginTop: "15px",
         background: "#f8f9fa",
-        padding: "10px",
-        borderRadius: "8px",
+        padding: "15px",
+        borderRadius: "12px",
       }}
     >
+      {/* MAPA DE COMENTARIOS */}
       {comments.map((c) => (
         <div
           key={c.id}
           style={{
             fontSize: "13px",
-            marginBottom: "8px",
+            marginBottom: "10px",
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
+            borderBottom: "1px solid #eee",
+            paddingBottom: "5px",
           }}
         >
           <div style={{ color: "#333" }}>
             <strong style={{ color: "#000" }}>{c.author}:</strong> {c.content}
           </div>
 
-          {isAdmin && (
-            <button
-              onClick={() => handleDeleteComment(c.id)}
-              style={{
-                background: "#fee2e2",
-                border: "1px solid #ef4444",
-                color: "#ef4444",
-                cursor: "pointer",
-                fontSize: "10px",
-                padding: "2px 8px",
-                borderRadius: "4px",
-                fontWeight: "bold",
-              }}
-            >
-              ELIMINAR
-            </button>
-          )}
+          <button
+            onClick={() => handleDeleteComment(c.id)}
+            style={{
+              display: "block",
+              background: "#fee2e2",
+              border: "1px solid #ef4444",
+              color: "#ef4444",
+              cursor: "pointer",
+              fontSize: "10px",
+              padding: "2px 8px",
+              borderRadius: "4px",
+              fontWeight: "bold",
+            }}
+          >
+            ELIMINAR
+          </button>
         </div>
       ))}
 
-      <div style={{ display: "flex", gap: "5px", marginTop: "10px" }}>
+      {/* INPUT PARA NUEVO COMENTARIO */}
+      <div style={{ display: "flex", gap: "5px", marginTop: "15px" }}>
         <input
-          className="flex-1 p-1 border rounded text-black"
-          style={{ fontSize: "12px", color: "black" }}
+          className="flex-1 p-2 border rounded text-black bg-white"
+          style={{ fontSize: "12px" }}
           value={newComment}
           onChange={(e) => setNewComment(e.target.value)}
           placeholder="Escribe un comentario..."
@@ -521,10 +521,11 @@ function Comments({ postId }: { postId: string }) {
             background: "#3b82f6",
             color: "white",
             border: "none",
-            borderRadius: "4px",
-            padding: "4px 8px",
+            borderRadius: "8px",
+            padding: "5px 12px",
             fontSize: "12px",
             cursor: "pointer",
+            fontWeight: "bold",
           }}
         >
           Enviar
