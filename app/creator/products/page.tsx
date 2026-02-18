@@ -1,82 +1,106 @@
 "use client";
-import { useAuth } from "@/context/AuthContext";
+import { useState, useEffect } from "react";
 import { supabase } from "@/lib/supabaseClient";
-import { useEffect, useState } from "react";
+import { useAuth } from "@/context/AuthContext";
 
-export default function CreatorProducts() {
-  const { user, isLoading } = useAuth();
-  const [products, setProducts] = useState<any[]>([]);
-  const [fetching, setFetching] = useState(true);
+export default function CreatorProductsPage() {
+  const { user } = useAuth();
+  const [myCommunities, setMyCommunities] = useState<any[]>([]);
+  const [name, setName] = useState("");
+  const [price, setPrice] = useState("");
+  const [selectedComm, setSelectedComm] = useState("");
 
   useEffect(() => {
-    async function getMyProducts() {
+    async function loadComms() {
       if (!user) return;
-
-      try {
-        const { data, error } = await supabase
-          .from("products")
-          .select("*")
-          .eq("user_id", user.id); // FILTRO CRÍTICO: Solo mis productos
-
-        if (error) throw error;
-        setProducts(data || []);
-      } catch (err) {
-        console.error("Error cargando productos:", err);
-      } finally {
-        setFetching(false);
-      }
+      const { data } = await supabase
+        .from("communities")
+        .select("*")
+        .eq("owner_id", user.id);
+      setMyCommunities(data || []);
     }
+    loadComms();
+  }, [user]);
 
-    if (!isLoading && user) {
-      getMyProducts();
+  const handleCreateProduct = async () => {
+    if (!name || !price || !selectedComm)
+      return alert("Llena todos los campos");
+
+    const { error } = await supabase.from("community_products").insert({
+      name,
+      price: parseFloat(price),
+      community_id: selectedComm,
+      owner_id: user?.id,
+    });
+
+    if (!error) {
+      alert(
+        "¡Producto creado! El botón de pago ya es visible para tus miembros.",
+      );
+      window.location.href = "/creator/dashboard";
     }
-  }, [user, isLoading]);
-
-  if (isLoading || fetching)
-    return <div className="p-10 text-center">Cargando tu catálogo...</div>;
+  };
 
   return (
-    <div className="p-8 max-w-6xl mx-auto">
-      <div className="flex justify-between items-center mb-8">
-        <h1 className="text-3xl font-bold text-gray-800">Mis Productos</h1>
-        <button className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
-          + Nuevo Producto
+    <div
+      style={{
+        padding: "40px",
+        maxWidth: "600px",
+        margin: "0 auto",
+        color: "white",
+      }}
+    >
+      <h1 style={{ fontSize: "24px", marginBottom: "20px" }}>
+        Configurar Precio de tu Comunidad
+      </h1>
+
+      <div style={{ display: "flex", flexDirection: "column", gap: "15px" }}>
+        <label>¿Para qué comunidad es este precio?</label>
+        <select
+          onChange={(e) => setSelectedComm(e.target.value)}
+          style={{ padding: "10px", borderRadius: "8px", color: "black" }}
+        >
+          <option value="">Selecciona una comunidad</option>
+          {myCommunities.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.title}
+            </option>
+          ))}
+        </select>
+
+        <label>Nombre del acceso (ej: Acceso Total Mensual)</label>
+        <input
+          type="text"
+          placeholder="Ej: Membresía VIP"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          style={{ padding: "10px", borderRadius: "8px", color: "black" }}
+        />
+
+        <label>Precio (USD)</label>
+        <input
+          type="number"
+          placeholder="Ej: 19.99"
+          value={price}
+          onChange={(e) => setPrice(e.target.value)}
+          style={{ padding: "10px", borderRadius: "8px", color: "black" }}
+        />
+
+        <button
+          onClick={handleCreateProduct}
+          style={{
+            backgroundColor: "#3b82f6",
+            padding: "15px",
+            borderRadius: "8px",
+            fontWeight: "bold",
+            cursor: "pointer",
+            border: "none",
+            color: "white",
+          }}
+        >
+          Activar Cobro en la Comunidad
         </button>
       </div>
-
-      {products.length === 0 ? (
-        <div className="bg-gray-50 border-2 border-dashed border-gray-200 rounded-xl p-12 text-center text-gray-500">
-          Aún no has publicado ningún producto.
-        </div>
-      ) : (
-        <div className="overflow-x-auto bg-white rounded-xl shadow-sm border">
-          <table className="w-full text-left">
-            <thead className="bg-gray-50 border-b">
-              <tr>
-                <th className="p-4 font-semibold text-gray-700">Nombre</th>
-                <th className="p-4 font-semibold text-gray-700">Precio</th>
-                <th className="p-4 font-semibold text-gray-700">Estado</th>
-              </tr>
-            </thead>
-            <tbody>
-              {products.map((p) => (
-                <tr
-                  key={p.id}
-                  className="border-b last:border-0 hover:bg-gray-50"
-                >
-                  <td className="p-4">{p.name}</td>
-                  <td className="p-4">${p.price}</td>
-                  <td className="p-4">
-                    <span className="px-2 py-1 text-xs bg-green-100 text-green-700 rounded-full">
-                      Activo
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
     </div>
   );
 }
