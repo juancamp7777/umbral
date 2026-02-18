@@ -23,6 +23,8 @@ export default function CommunityPage() {
   const [products, setProducts] = useState<any[]>([]);
   const [hasAccess, setHasAccess] = useState(false);
 
+  // ================= CARGA DE DATOS =================
+
   useEffect(() => {
     async function loadCommunity() {
       if (!slug) return;
@@ -80,8 +82,25 @@ export default function CommunityPage() {
       .order("created_at", { ascending: false });
 
     setPosts(data || []);
+    if (data) loadLikes(data);
     setLoadingPosts(false);
   }
+
+  async function loadLikes(postsData: any[]) {
+    const ids = postsData.map((p) => p.id);
+    const { data } = await supabase
+      .from("post_likes")
+      .select("post_id")
+      .in("post_id", ids);
+
+    const count: Record<string, number> = {};
+    data?.forEach((l) => {
+      count[l.post_id] = (count[l.post_id] || 0) + 1;
+    });
+    setLikes(count);
+  }
+
+  // ================= ACCIONES =================
 
   async function handleCreatePost() {
     if (!newPost.trim() || !user) return;
@@ -137,6 +156,7 @@ export default function CommunityPage() {
 
   return (
     <main className="community-page">
+      {/* SECCIÓN HERO */}
       <section
         className="community-hero"
         style={{
@@ -150,7 +170,11 @@ export default function CommunityPage() {
         <div>
           <h1 className="text-3xl font-bold">{community.title}</h1>
           <p className="text-gray-400">{community.description}</p>
+          {community.is_premium && (
+            <span className="community-badge mt-2 inline-block">Premium</span>
+          )}
         </div>
+
         {(isAdmin || user?.id === community.owner_id) && (
           <div style={{ display: "flex", gap: "10px" }}>
             <Link href="/creator/products">
@@ -198,70 +222,119 @@ export default function CommunityPage() {
             }}
           >
             <h2 className="text-2xl font-bold text-white mb-4">
-              Contenido Privado
+              {t.lockedTitle || "Contenido Privado"}
             </h2>
-            {products.map((p) => (
-              <button
-                key={p.id}
-                onClick={() => handlePurchase(p)}
-                className="w-full bg-blue-600 mt-4 py-2 rounded-lg text-white font-bold"
-              >
-                Comprar por ${p.price}
-              </button>
-            ))}
+            <p className="text-gray-400 mb-8">
+              Esta comunidad requiere membresía activa.
+            </p>
+
+            {products.length > 0 ? (
+              <div style={{ display: "grid", gap: "15px" }}>
+                {products.map((product) => (
+                  <div
+                    key={product.id}
+                    style={{
+                      background: "#2d3748",
+                      padding: "20px",
+                      borderRadius: "12px",
+                      border: "1px solid #3b82f6",
+                    }}
+                  >
+                    <h3 className="text-white font-bold">{product.name}</h3>
+                    <button
+                      className="w-full bg-blue-600 mt-4 py-2 rounded-lg text-white font-bold"
+                      onClick={() => handlePurchase(product)}
+                    >
+                      Comprar por ${product.price}
+                    </button>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-yellow-500">
+                Aún no hay productos configurados.
+              </p>
+            )}
           </div>
         </section>
       ) : (
         <section className="community-layout">
+          <aside className="community-sidebar">
+            <div className="sidebar-block">
+              <h3>Sobre nosotros</h3>
+              <p>{community.description}</p>
+            </div>
+          </aside>
+
           <CommunityTabs>
-            {(tab) =>
-              tab === "feed" && (
-                <section className="community-feed">
-                  <div className="post-editor">
-                    <textarea
-                      value={newPost}
-                      onChange={(e) => setNewPost(e.target.value)}
-                      placeholder="¿Qué estás pensando?"
-                    />
-                    <button
-                      onClick={handleCreatePost}
-                      disabled={posting}
-                      className="button-primary"
-                    >
-                      Publicar
-                    </button>
-                  </div>
-                  {posts.map((post) => (
-                    <article
-                      key={post.id}
-                      className="post-card"
-                      style={{
-                        background: "white",
-                        padding: "20px",
-                        borderRadius: "12px",
-                        marginBottom: "15px",
-                        border: "1px solid #eee",
-                      }}
-                    >
-                      <header
+            {(tab) => {
+              if (tab === "feed") {
+                return (
+                  <section className="community-feed">
+                    <div className="post-editor">
+                      <textarea
+                        placeholder="¿Qué estás pensando?"
+                        value={newPost}
+                        onChange={(e) => setNewPost(e.target.value)}
+                      />
+                      {newPost.trim() && (
+                        <button
+                          className="button-primary"
+                          onClick={handleCreatePost}
+                          disabled={posting}
+                        >
+                          {posting ? "..." : "Publicar"}
+                        </button>
+                      )}
+                    </div>
+                    {posts.map((post) => (
+                      <article
+                        key={post.id}
+                        className="post-card"
                         style={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: "10px",
-                          marginBottom: "10px",
+                          background: "white",
+                          padding: "20px",
+                          borderRadius: "12px",
+                          marginBottom: "15px",
+                          border: "1px solid #eee",
                         }}
                       >
-                        <span style={{ fontWeight: "bold", color: "#333" }}>
-                          {post.author}
-                        </span>
-                      </header>
-                      <div style={{ color: "#444" }}>{post.content}</div>
-                      <Comments postId={post.id} />
-                    </article>
-                  ))}
-                </section>
-              )
-            }
+                        <header
+                          style={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: "10px",
+                            marginBottom: "10px",
+                          }}
+                        >
+                          <div
+                            style={{
+                              width: "32px",
+                              height: "32px",
+                              borderRadius: "50%",
+                              background: "#3b82f6",
+                              color: "white",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              fontWeight: "bold",
+                            }}
+                          >
+                            {post.author?.[0]?.toUpperCase()}
+                          </div>
+                          <span style={{ fontWeight: "bold", color: "#333" }}>
+                            {post.author}
+                          </span>
+                        </header>
+                        <div style={{ color: "#444" }}>{post.content}</div>
+                        <Comments postId={post.id} />
+                      </article>
+                    ))}
+                  </section>
+                );
+              }
+              return <div className="p-10 text-white">Próximamente...</div>;
+            }}
           </CommunityTabs>
         </section>
       )}
@@ -269,11 +342,16 @@ export default function CommunityPage() {
   );
 }
 
+// ================= COMPONENTE DE COMENTARIOS =================
+
+// ================= COMPONENTE DE COMENTARIOS CORREGIDO =================
+
 function Comments({ postId }: { postId: string }) {
   const { user, isAdmin, isLoading } = useAuth();
   const [comments, setComments] = useState<any[]>([]);
   const [newComment, setNewComment] = useState("");
 
+  // 1. Cargar comentarios
   useEffect(() => {
     async function load() {
       const { data } = await supabase
@@ -286,12 +364,14 @@ function Comments({ postId }: { postId: string }) {
     load();
   }, [postId]);
 
+  // 2. Función para añadir comentario (Faltaba en tu error)
   async function add() {
     if (!newComment.trim() || !user) return;
     const name =
       user.user_metadata?.display_name ||
       user.email?.split("@")[0] ||
       "Miembro";
+
     const { data } = await supabase
       .from("comments")
       .insert({
@@ -302,23 +382,32 @@ function Comments({ postId }: { postId: string }) {
       })
       .select()
       .single();
+
     if (data) {
-      setComments([...comments, data]);
+      setComments((prev) => [...prev, data]);
       setNewComment("");
     }
   }
 
+  // 3. Función para borrar comentario
   async function handleDeleteComment(commentId: string) {
-    if (!confirm("¿Borrar?")) return;
-    const res = await fetch("/api/comments/delete", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ commentId }),
-    });
-    if (res.ok) setComments((prev) => prev.filter((c) => c.id !== commentId));
+    if (!confirm("¿Borrar este comentario?")) return;
+    try {
+      const res = await fetch("/api/comments/delete", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ commentId }),
+      });
+      if (res.ok) {
+        setComments((prev) => prev.filter((c) => c.id !== commentId));
+      }
+    } catch (err) {
+      console.error("Error al borrar");
+    }
   }
 
-  if (isLoading) return <p className="text-xs">Cargando...</p>;
+  if (isLoading)
+    return <div className="text-xs text-gray-400">Verificando permisos...</div>;
 
   return (
     <div
@@ -337,22 +426,25 @@ function Comments({ postId }: { postId: string }) {
             marginBottom: "8px",
             display: "flex",
             justifyContent: "space-between",
+            alignItems: "center",
           }}
         >
           <div style={{ color: "#333" }}>
-            <strong>{c.author}:</strong> {c.content}
+            <strong style={{ color: "#000" }}>{c.author}:</strong> {c.content}
           </div>
+
           {isAdmin && (
             <button
               onClick={() => handleDeleteComment(c.id)}
               style={{
-                color: "red",
-                fontSize: "10px",
-                fontWeight: "bold",
-                border: "1px solid red",
-                padding: "2px 5px",
-                borderRadius: "4px",
+                background: "#fee2e2",
+                border: "1px solid #ef4444",
+                color: "#ef4444",
                 cursor: "pointer",
+                fontSize: "10px",
+                padding: "2px 8px",
+                borderRadius: "4px",
+                fontWeight: "bold",
               }}
             >
               ELIMINAR
@@ -360,21 +452,23 @@ function Comments({ postId }: { postId: string }) {
           )}
         </div>
       ))}
+
       <div style={{ display: "flex", gap: "5px", marginTop: "10px" }}>
         <input
           className="flex-1 p-1 border rounded text-black"
-          style={{ fontSize: "12px" }}
+          style={{ fontSize: "12px", color: "black" }}
           value={newComment}
           onChange={(e) => setNewComment(e.target.value)}
-          placeholder="Comentar..."
+          placeholder="Escribe un comentario..."
         />
         <button
           onClick={add}
           style={{
             background: "#3b82f6",
             color: "white",
-            padding: "4px 8px",
+            border: "none",
             borderRadius: "4px",
+            padding: "4px 8px",
             fontSize: "12px",
             cursor: "pointer",
           }}
