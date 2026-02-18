@@ -11,7 +11,7 @@ import CommunityTabs from "../components/CommunityTabs";
 export default function CommunityPage() {
   const params = useParams();
   const slug = Array.isArray(params.slug) ? params.slug[0] : params.slug;
-  const { user, isAdmin } = useAuth();
+  const { user, isAdmin, isLoading: authLoading } = useAuth();
   const { t } = useLang();
 
   const [community, setCommunity] = useState<any>(null);
@@ -20,10 +20,7 @@ export default function CommunityPage() {
   const [newPost, setNewPost] = useState("");
   const [posting, setPosting] = useState(false);
   const [likes, setLikes] = useState<Record<string, number>>({});
-  const [products, setProducts] = useState<any[]>([]);
   const [hasAccess, setHasAccess] = useState(false);
-
-  // ================= CARGA DE DATOS =================
 
   useEffect(() => {
     async function loadCommunity() {
@@ -33,17 +30,13 @@ export default function CommunityPage() {
         .select("*")
         .eq("slug", slug)
         .single();
-
-      if (!error && data) {
-        setCommunity(data);
-      }
+      if (!error && data) setCommunity(data);
     }
     loadCommunity();
   }, [slug]);
 
   useEffect(() => {
     if (!community) return;
-
     async function checkAccess() {
       if (isAdmin) {
         setHasAccess(true);
@@ -58,17 +51,7 @@ export default function CommunityPage() {
         .maybeSingle();
       setHasAccess(!!data);
     }
-
-    async function loadProducts() {
-      const { data } = await supabase
-        .from("community_products")
-        .select("*")
-        .eq("community_id", community.id);
-      setProducts(data || []);
-    }
-
     checkAccess();
-    loadProducts();
     loadPosts();
   }, [community, isAdmin, user]);
 
@@ -80,44 +63,36 @@ export default function CommunityPage() {
       .select("*")
       .eq("community_slug", slug)
       .order("created_at", { ascending: false });
-
-    setPosts(data || []);
-    if (data) loadLikes(data);
+    if (data) {
+      setPosts(data);
+      const ids = data.map((p) => p.id);
+      const { data: likesData } = await supabase
+        .from("post_likes")
+        .select("post_id")
+        .in("post_id", ids);
+      const count: Record<string, number> = {};
+      likesData?.forEach((l) => {
+        count[l.post_id] = (count[l.post_id] || 0) + 1;
+      });
+      setLikes(count);
+    }
     setLoadingPosts(false);
   }
-
-  async function loadLikes(postsData: any[]) {
-    const ids = postsData.map((p) => p.id);
-    const { data } = await supabase
-      .from("post_likes")
-      .select("post_id")
-      .in("post_id", ids);
-
-    const count: Record<string, number> = {};
-    data?.forEach((l) => {
-      count[l.post_id] = (count[l.post_id] || 0) + 1;
-    });
-    setLikes(count);
-  }
-
-  // ================= ACCIONES =================
 
   async function handleCreatePost() {
     if (!newPost.trim() || !user) return;
     setPosting(true);
-    const authorName =
+    const name =
       user.user_metadata?.display_name ||
       user.email?.split("@")[0] ||
       "Miembro";
-
     const { error } = await supabase.from("posts").insert({
       community_slug: slug,
-      title: "Publicación",
+      title: "Post",
       content: newPost,
-      author: authorName,
+      author: name,
       author_id: user.id,
     });
-
     if (!error) {
       setNewPost("");
       loadPosts();
@@ -125,233 +100,102 @@ export default function CommunityPage() {
     setPosting(false);
   }
 
-  async function handleDeleteCommunity() {
-    if (!confirm("¿Eliminar esta comunidad para siempre?")) return;
-    const res = await fetch("/api/community/delete", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ communityId: community.id }),
-    });
-    if (res.ok) window.location.href = "/explore";
-  }
-
-  async function handlePurchase(product: any) {
-    if (!user) return;
-    const res = await fetch("/api/paypal/create-order", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        productId: product.id,
-        price: product.price,
-        userId: user.id,
-      }),
-    });
-    const data = await res.json();
-    if (data.approvalUrl) window.location.href = data.approvalUrl;
-  }
-
-  if (!community) return <main className="p-10 text-white">Cargando...</main>;
-
+  if (!community)
+    return (
+      <div className="min-h-screen bg-black flex items-center justify-center text-white">
+        Cargando Umbral...
+      </div>
+    );
   const locked = community.is_premium && !hasAccess && !isAdmin;
 
   return (
-    <main className="community-page">
-      {/* SECCIÓN HERO */}
-      <section
-        className="community-hero"
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          padding: "40px 20px",
-          borderBottom: "1px solid #2d3748",
-        }}
-      >
+    <main className="min-h-screen bg-black text-white">
+      <header className="p-10 max-w-6xl mx-auto flex justify-between items-center border-b border-white/10">
         <div>
-          <h1 className="text-3xl font-bold">{community.title}</h1>
-          <p className="text-gray-400">{community.description}</p>
-          {community.is_premium && (
-            <span className="community-badge mt-2 inline-block">Premium</span>
-          )}
+          <h1 className="text-4xl font-black italic uppercase tracking-tighter">
+            {community.title}
+          </h1>
+          <p className="text-gray-500 mt-2">{community.description}</p>
         </div>
-
         {(isAdmin || user?.id === community.owner_id) && (
-          <div style={{ display: "flex", gap: "10px" }}>
-            <Link href="/creator/products">
-              <button
-                style={{
-                  background: "#3b82f6",
-                  color: "white",
-                  padding: "8px 16px",
-                  borderRadius: "8px",
-                  border: "none",
-                  cursor: "pointer",
-                  fontWeight: "bold",
-                }}
-              >
-                💰 Precio
-              </button>
-            </Link>
-            <button
-              onClick={handleDeleteCommunity}
-              style={{
-                background: "#ef4444",
-                color: "white",
-                padding: "8px 16px",
-                borderRadius: "8px",
-                border: "none",
-                cursor: "pointer",
-              }}
-            >
-              🗑️ Borrar
+          <Link href="/creator/products">
+            <button className="bg-white text-black px-6 py-2 rounded-full font-bold hover:scale-105 transition">
+              GESTIONAR PRECIO
             </button>
-          </div>
+          </Link>
         )}
-      </section>
+      </header>
 
       {locked ? (
-        <section style={{ textAlign: "center", padding: "50px" }}>
-          <div
-            style={{
-              background: "#1a202c",
-              padding: "40px",
-              borderRadius: "20px",
-              border: "1px solid #2d3748",
-              maxWidth: "600px",
-              margin: "0 auto",
-            }}
-          >
-            <h2 className="text-2xl font-bold text-white mb-4">
-              {t.lockedTitle || "Contenido Privado"}
-            </h2>
-            <p className="text-gray-400 mb-8">
-              Esta comunidad requiere membresía activa.
-            </p>
-
-            {products.length > 0 ? (
-              <div style={{ display: "grid", gap: "15px" }}>
-                {products.map((product) => (
-                  <div
-                    key={product.id}
-                    style={{
-                      background: "#2d3748",
-                      padding: "20px",
-                      borderRadius: "12px",
-                      border: "1px solid #3b82f6",
-                    }}
-                  >
-                    <h3 className="text-white font-bold">{product.name}</h3>
-                    <button
-                      className="w-full bg-blue-600 mt-4 py-2 rounded-lg text-white font-bold"
-                      onClick={() => handlePurchase(product)}
-                    >
-                      Comprar por ${product.price}
-                    </button>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <p className="text-yellow-500">
-                Aún no hay productos configurados.
-              </p>
-            )}
-          </div>
-        </section>
+        <div className="p-20 text-center">
+          <h2 className="text-2xl font-bold">Contenido Premium 🔒</h2>
+        </div>
       ) : (
-        <section className="community-layout">
-          <aside className="community-sidebar">
-            <div className="sidebar-block">
-              <h3>Sobre nosotros</h3>
-              <p>{community.description}</p>
-            </div>
-          </aside>
-
+        <div className="max-w-3xl mx-auto py-10 px-6">
           <CommunityTabs>
-            {(tab) => {
-              if (tab === "feed") {
-                return (
-                  <section className="community-feed">
-                    <div className="post-editor">
-                      <textarea
-                        placeholder="¿Qué estás pensando?"
-                        value={newPost}
-                        onChange={(e) => setNewPost(e.target.value)}
-                      />
-                      {newPost.trim() && (
-                        <button
-                          className="button-primary"
-                          onClick={handleCreatePost}
-                          disabled={posting}
-                        >
-                          {posting ? "..." : "Publicar"}
-                        </button>
-                      )}
-                    </div>
-                    {posts.map((post) => (
-                      <article
-                        key={post.id}
-                        className="post-card"
-                        style={{
-                          background: "white",
-                          padding: "20px",
-                          borderRadius: "12px",
-                          marginBottom: "15px",
-                          border: "1px solid #eee",
-                        }}
+            {(tab) =>
+              tab === "feed" && (
+                <div className="space-y-8">
+                  <div className="bg-[#111] p-6 rounded-[30px] border border-white/10 shadow-2xl">
+                    <textarea
+                      className="w-full bg-transparent border-none text-white text-lg placeholder-gray-700 focus:ring-0 resize-none"
+                      placeholder="Escribe algo..."
+                      value={newPost}
+                      onChange={(e) => setNewPost(e.target.value)}
+                    />
+                    <div className="flex justify-end mt-4">
+                      <button
+                        onClick={handleCreatePost}
+                        disabled={posting}
+                        className="bg-blue-600 px-8 py-2 rounded-full font-bold transition hover:scale-105"
                       >
-                        <header
-                          style={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: "10px",
-                            marginBottom: "10px",
-                          }}
-                        >
-                          <div
-                            style={{
-                              width: "32px",
-                              height: "32px",
-                              borderRadius: "50%",
-                              background: "#3b82f6",
-                              color: "white",
-                              display: "flex",
-                              alignItems: "center",
-                              justifyContent: "center",
-                              fontWeight: "bold",
-                            }}
-                          >
-                            {post.author?.[0]?.toUpperCase()}
-                          </div>
-                          <span style={{ fontWeight: "bold", color: "#333" }}>
-                            {post.author}
+                        {posting ? "..." : "Publicar"}
+                      </button>
+                    </div>
+                  </div>
+
+                  {posts.map((post) => (
+                    <article
+                      key={post.id}
+                      className="bg-white rounded-[30px] p-8 shadow-xl transition-all"
+                    >
+                      <div className="flex items-center gap-3 mb-4">
+                        <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center text-white font-bold">
+                          {post.author?.[0]?.toUpperCase()}
+                        </div>
+                        <span className="font-black text-black text-lg">
+                          {post.author}
+                        </span>
+                      </div>
+                      <p className="text-gray-800 text-xl font-medium mb-6">
+                        {post.content}
+                      </p>
+                      <div className="flex items-center gap-4 text-gray-400 mb-6 border-t border-gray-100 pt-4">
+                        <button className="flex items-center gap-1 hover:text-red-500 transition-colors font-bold">
+                          ❤️{" "}
+                          <span className="text-black">
+                            {likes[post.id] || 0}
                           </span>
-                        </header>
-                        <div style={{ color: "#444" }}>{post.content}</div>
-                        <Comments postId={post.id} />
-                      </article>
-                    ))}
-                  </section>
-                );
-              }
-              return <div className="p-10 text-white">Próximamente...</div>;
-            }}
+                        </button>
+                      </div>
+                      <Comments postId={post.id} />
+                    </article>
+                  ))}
+                </div>
+              )
+            }
           </CommunityTabs>
-        </section>
+        </div>
       )}
     </main>
   );
 }
 
-// ================= COMPONENTE DE COMENTARIOS =================
-
-// ================= COMPONENTE DE COMENTARIOS CORREGIDO =================
-
 function Comments({ postId }: { postId: string }) {
-  const { user, isAdmin, isLoading } = useAuth();
+  const { user, isAdmin, isLoading: authLoading } = useAuth();
   const [comments, setComments] = useState<any[]>([]);
   const [newComment, setNewComment] = useState("");
 
-  // 1. Cargar comentarios
   useEffect(() => {
     async function load() {
       const { data } = await supabase
@@ -364,15 +208,13 @@ function Comments({ postId }: { postId: string }) {
     load();
   }, [postId]);
 
-  // 2. Función para añadir comentario (Faltaba en tu error)
   async function add() {
     if (!newComment.trim() || !user) return;
     const name =
       user.user_metadata?.display_name ||
       user.email?.split("@")[0] ||
       "Miembro";
-
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from("comments")
       .insert({
         post_id: postId,
@@ -382,96 +224,54 @@ function Comments({ postId }: { postId: string }) {
       })
       .select()
       .single();
-
-    if (data) {
+    if (!error && data) {
       setComments((prev) => [...prev, data]);
       setNewComment("");
     }
   }
 
-  // 3. Función para borrar comentario
-  async function handleDeleteComment(commentId: string) {
-    if (!confirm("¿Borrar este comentario?")) return;
-    try {
-      const res = await fetch("/api/comments/delete", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ commentId }),
-      });
-      if (res.ok) {
-        setComments((prev) => prev.filter((c) => c.id !== commentId));
-      }
-    } catch (err) {
-      console.error("Error al borrar");
-    }
+  async function handleDelete(id: string) {
+    if (!confirm("¿Borrar comentario?")) return;
+    const res = await fetch("/api/comments/delete", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ commentId: id }),
+    });
+    if (res.ok) setComments((prev) => prev.filter((c) => c.id !== id));
   }
 
-  if (isLoading)
-    return <div className="text-xs text-gray-400">Verificando permisos...</div>;
-
   return (
-    <div
-      style={{
-        marginTop: "15px",
-        background: "#f8f9fa",
-        padding: "10px",
-        borderRadius: "8px",
-      }}
-    >
+    <div className="mt-4 space-y-3">
       {comments.map((c) => (
         <div
           key={c.id}
-          style={{
-            fontSize: "13px",
-            marginBottom: "8px",
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-          }}
+          className="flex justify-between items-center bg-gray-50 p-3 rounded-xl border border-gray-100 group"
         >
-          <div style={{ color: "#333" }}>
-            <strong style={{ color: "#000" }}>{c.author}:</strong> {c.content}
-          </div>
-
-          {isAdmin && (
+          <p className="text-sm text-gray-700">
+            <span className="font-bold text-black">{c.author}:</span>{" "}
+            {c.content}
+          </p>
+          {/* Si aún está cargando el Auth, no mostramos nada. Si ya cargó y es Admin, mostramos el botón */}
+          {!authLoading && isAdmin && (
             <button
-              onClick={() => handleDeleteComment(c.id)}
-              style={{
-                background: "#fee2e2",
-                border: "1px solid #ef4444",
-                color: "#ef4444",
-                cursor: "pointer",
-                fontSize: "10px",
-                padding: "2px 8px",
-                borderRadius: "4px",
-                fontWeight: "bold",
-              }}
+              onClick={() => handleDelete(c.id)}
+              className="bg-red-50 text-red-500 px-3 py-1 rounded-md text-[10px] font-black border border-red-100 hover:bg-red-500 hover:text-white transition-all opacity-0 group-hover:opacity-100"
             >
               ELIMINAR
             </button>
           )}
         </div>
       ))}
-
-      <div style={{ display: "flex", gap: "5px", marginTop: "10px" }}>
+      <div className="flex gap-2 mt-4">
         <input
-          className="flex-1 p-1 border rounded text-black"
-          style={{ fontSize: "12px", color: "black" }}
+          className="flex-1 bg-white border border-gray-200 p-2 rounded-xl text-sm text-black outline-none focus:border-blue-500 transition-all"
+          placeholder="Escribe un comentario..."
           value={newComment}
           onChange={(e) => setNewComment(e.target.value)}
-          placeholder="Escribe un comentario..."
         />
         <button
           onClick={add}
-          style={{
-            background: "#3b82f6",
-            color: "white",
-            border: "none",
-            borderRadius: "4px",
-            padding: "4px 8px",
-            fontSize: "12px",
-            cursor: "pointer",
-          }}
+          className="bg-black text-white px-4 py-2 rounded-xl text-xs font-bold"
         >
           Enviar
         </button>
