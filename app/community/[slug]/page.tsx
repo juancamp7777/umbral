@@ -345,14 +345,15 @@ export default function CommunityPage() {
 // ================= COMPONENTE DE COMENTARIOS =================
 
 function Comments({ postId }: { postId: string }) {
-  const { user, isAdmin } = useAuth();
+  // 1. Extraemos 'isLoading' para saber cuándo el sistema terminó de verificar tu rol
+  const { user, isAdmin, isLoading } = useAuth();
   const [comments, setComments] = useState<any[]>([]);
   const [newComment, setNewComment] = useState("");
 
-  // Debug para ver en la consola si el sistema te reconoce como admin
-  useEffect(() => {
-    console.log("¿Es Admin?:", isAdmin);
-  }, [isAdmin]);
+  // 2. Si el sistema de Auth está cargando, detenemos el renderizado
+  // Esto evita que el botón "desaparezca" por error al cargar la página
+  if (isLoading)
+    return <p className="text-gray-500 text-xs">Cargando comentarios...</p>;
 
   useEffect(() => {
     async function load() {
@@ -366,18 +367,30 @@ function Comments({ postId }: { postId: string }) {
     load();
   }, [postId]);
 
+  // ... (aquí sigue tu función handleDeleteComment y add igual que antes)
+
   async function handleDeleteComment(commentId: string) {
     if (!confirm("¿Borrar este comentario?")) return;
 
-    const res = await fetch("/api/comments/delete", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ commentId }),
-    });
+    try {
+      const res = await fetch("/api/comments/delete", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ commentId }),
+      });
 
-    if (res.ok) {
-      // 'prev' asegura que borramos sobre la lista más reciente
-      setComments((prev) => prev.filter((c) => c.id !== commentId));
+      const data = await res.json();
+
+      if (res.ok) {
+        // Esto actualiza la lista en tiempo real
+        setComments((prev) => prev.filter((c) => c.id !== commentId));
+      } else {
+        alert("Error de la base de datos: " + (data.error || "No autorizado"));
+      }
+    } catch (err) {
+      alert(
+        "Error de conexión con la API. Revisa que el archivo existe en /api/comments/delete/route.ts",
+      );
     }
   }
 
