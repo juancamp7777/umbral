@@ -300,20 +300,29 @@ export default function CommunityPage() {
               if (tab === "feed") {
                 return (
                   <section className="community-feed p-4">
-                    <div className="post-editor bg-gray-800 p-4 rounded-xl mb-6">
+                    <div
+                      className="bg-gradient-to-br from-[#111827] to-[#0f172a]
+border border-white/10 rounded-2xl p-6 mb-8
+backdrop-blur-xl shadow-lg shadow-black/30"
+                    >
                       <textarea
-                        className="w-full bg-transparent text-white outline-none resize-none"
-                        placeholder="¿Qué estás pensando?"
+                        className="w-full bg-transparent text-white placeholder-gray-500
+    outline-none resize-none text-lg"
+                        placeholder="¿Qué estás construyendo hoy?"
                         value={newPost}
                         onChange={(e) => setNewPost(e.target.value)}
                       />
-                      <div className="flex justify-end mt-2">
+
+                      <div className="flex justify-end mt-4">
                         <button
-                          className="bg-blue-600 px-6 py-1 rounded-full text-white font-bold disabled:opacity-50"
                           onClick={handleCreatePost}
                           disabled={posting || !newPost.trim()}
+                          className="px-6 py-2 rounded-full bg-blue-600 text-white font-medium
+      hover:bg-blue-500 hover:scale-105 active:scale-95
+      transition-all duration-200 shadow-lg shadow-blue-500/20
+      disabled:opacity-40"
                         >
-                          {posting ? "..." : "Publicar"}
+                          {posting ? "Publicando..." : "Publicar"}
                         </button>
                       </div>
                     </div>
@@ -321,50 +330,52 @@ export default function CommunityPage() {
                     {posts.map((post) => (
                       <article
                         key={post.id}
-                        className="post-card bg-white p-6 rounded-2xl mb-4 shadow-sm border border-gray-200"
+                        className="bg-gradient-to-br from-[#111827] to-[#0f172a]
+  border border-white/10 rounded-2xl p-6 mb-6
+  shadow-xl shadow-black/40 backdrop-blur-xl
+  transition-all duration-300 hover:scale-[1.01]"
                       >
                         <header className="flex justify-between items-center mb-4">
                           <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold">
+                            <div
+                              className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-blue-700
+      text-white flex items-center justify-center font-semibold shadow-md shadow-blue-500/30"
+                            >
                               {post.author?.[0]?.toUpperCase()}
                             </div>
-                            <span className="font-bold text-gray-800">
+
+                            <span className="font-semibold text-white">
                               {post.author}
                             </span>
                           </div>
 
-                          {/* BOTÓN DE BORRAR POST AQUÍ */}
                           {isAdmin && (
                             <button
                               onClick={() => handleDeletePost(post.id)}
-                              style={{
-                                color: "red",
-                                fontSize: "12px",
-                                cursor: "pointer",
-                                border: "1px solid #ffcccc",
-                                padding: "2px 8px",
-                                borderRadius: "4px",
-                              }}
+                              className="text-xs text-red-400 border border-red-400/30 px-3 py-1 rounded-full
+        hover:bg-red-500/10 transition-all duration-200"
                             >
-                              ELIMINAR POST
+                              Eliminar
                             </button>
                           )}
                         </header>
 
-                        <div className="text-gray-700 mb-4 whitespace-pre-wrap">
+                        <div className="text-gray-300 mb-6 whitespace-pre-wrap leading-relaxed">
                           {post.content}
                         </div>
 
-                        <div className="flex items-center gap-2 mb-4 border-t pt-4">
+                        <div className="flex items-center gap-3 border-t border-white/10 pt-4">
                           <button
                             onClick={() => handleLike(post.id)}
-                            className="hover:scale-125 transition-transform text-xl"
+                            className="group flex items-center gap-2 text-gray-400 hover:text-red-400 transition-all duration-200"
                           >
-                            ❤️
+                            <span className="text-xl group-hover:scale-125 group-hover:-rotate-6 transition-transform duration-200">
+                              ❤️
+                            </span>
+                            <span className="text-sm font-medium">
+                              {likes[post.id] || 0}
+                            </span>
                           </button>
-                          <span className="text-sm font-bold text-gray-600">
-                            {likes[post.id] || 0}
-                          </span>
                         </div>
 
                         <Comments postId={post.id} isAdmin={isAdmin} />
@@ -397,10 +408,11 @@ function Comments({ postId, isAdmin }: { postId: string; isAdmin: boolean }) {
       setComments(data || []);
     }
     load();
-  }, [postId, isLoading]);
+  }, [postId]);
 
   async function add() {
     if (!newComment.trim() || !user) return;
+
     const name =
       user.user_metadata?.display_name ||
       user.email?.split("@")[0] ||
@@ -416,9 +428,7 @@ function Comments({ postId, isAdmin }: { postId: string; isAdmin: boolean }) {
       .select()
       .single();
 
-    if (error) {
-      alert("Error en comentario: " + error.message);
-    } else if (data) {
+    if (!error && data) {
       setComments((prev) => [...prev, data]);
       setNewComment("");
     }
@@ -426,40 +436,45 @@ function Comments({ postId, isAdmin }: { postId: string; isAdmin: boolean }) {
 
   async function handleDeleteComment(commentId: string) {
     if (!confirm("¿Borrar este comentario?")) return;
-    try {
-      const res = await fetch("/api/comments/delete", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ commentId }),
-      });
-      if (res.ok) {
-        setComments((prev) => prev.filter((c) => c.id !== commentId));
-      }
-    } catch (err) {
-      console.error("Error al borrar");
+
+    const res = await fetch("/api/comments/delete", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ commentId }),
+    });
+
+    if (res.ok) {
+      setComments((prev) => prev.filter((c) => c.id !== commentId));
     }
   }
 
   if (isLoading)
-    return <div className="text-xs text-gray-400 p-2">Verificando...</div>;
+    return <div className="text-xs text-gray-400 mt-4">Verificando...</div>;
 
   return (
-    <div className="mt-4 bg-gray-50 p-4 rounded-xl">
+    <div
+      className="mt-6 bg-[#0f172a]/60 border border-white/10
+    rounded-xl p-4 backdrop-blur-lg"
+    >
       {comments.map((c) => (
         <div
           key={c.id}
-          className="flex justify-between items-center text-sm mb-3 border-b border-gray-100 pb-2"
+          className="flex justify-between items-start text-sm mb-3 pb-3
+          border-b border-white/5 last:border-0"
         >
-          <div className="text-gray-800">
-            <strong className="text-black">{c.author}:</strong> {c.content}
+          <div className="text-gray-300">
+            <span className="font-semibold text-white mr-1">{c.author}</span>
+            {c.content}
           </div>
 
           {isAdmin && (
             <button
               onClick={() => handleDeleteComment(c.id)}
-              className="text-red-500 text-[10px] font-bold border border-red-200 px-2 py-1 rounded bg-red-50 hover:bg-red-100"
+              className="text-xs text-red-400 border border-red-400/30
+              px-3 py-1 rounded-full hover:bg-red-500/10
+              transition-all duration-200"
             >
-              ELIMINAR
+              Eliminar
             </button>
           )}
         </div>
@@ -467,19 +482,25 @@ function Comments({ postId, isAdmin }: { postId: string; isAdmin: boolean }) {
 
       <div className="flex gap-2 mt-4">
         <input
-          className="flex-1 p-2 border rounded-lg text-sm text-black bg-white outline-none focus:ring-1 focus:ring-blue-400"
+          className="flex-1 bg-[#111827] border border-white/10
+          rounded-full px-4 py-2 text-sm text-white
+          placeholder-gray-500 focus:ring-1
+          focus:ring-blue-500 outline-none transition"
           value={newComment}
           onChange={(e) => setNewComment(e.target.value)}
           placeholder="Escribe un comentario..."
         />
+
         <button
           onClick={add}
-          className="bg-blue-500 text-white px-4 py-1 rounded-lg text-sm font-bold hover:bg-blue-600"
+          className="px-4 py-2 rounded-full bg-blue-600 text-white text-sm font-medium
+          hover:bg-blue-500 hover:scale-105 active:scale-95
+          transition-all duration-200"
         >
-          Ok
+          Enviar
         </button>
       </div>
     </div>
   );
 }
-//fix
+//ultimate
