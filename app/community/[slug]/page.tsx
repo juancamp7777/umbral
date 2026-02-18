@@ -345,7 +345,7 @@ export default function CommunityPage() {
 // ================= COMPONENTE DE COMENTARIOS =================
 
 function Comments({ postId }: { postId: string }) {
-  const { user } = useAuth();
+  const { user, isAdmin } = useAuth(); // Necesitamos isAdmin aquí también
   const [comments, setComments] = useState<any[]>([]);
   const [newComment, setNewComment] = useState("");
 
@@ -361,6 +361,20 @@ function Comments({ postId }: { postId: string }) {
     load();
   }, [postId]);
 
+  async function handleDeleteComment(commentId: string) {
+    if (!confirm("¿Borrar este comentario?")) return;
+
+    const res = await fetch("/api/comments/delete", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ commentId }),
+    });
+
+    if (res.ok) {
+      setComments(comments.filter((c) => c.id !== commentId));
+    }
+  }
+
   async function add() {
     if (!newComment.trim() || !user) return;
     const name =
@@ -369,9 +383,15 @@ function Comments({ postId }: { postId: string }) {
       "Miembro";
     const { data } = await supabase
       .from("comments")
-      .insert({ post_id: postId, content: newComment, author: name })
+      .insert({
+        post_id: postId,
+        content: newComment,
+        author: name,
+        author_id: user.id, // Asegúrate de tener esta columna en tu tabla de comentarios
+      })
       .select()
       .single();
+
     if (data) {
       setComments([...comments, data]);
       setNewComment("");
@@ -388,18 +408,61 @@ function Comments({ postId }: { postId: string }) {
       }}
     >
       {comments.map((c, i) => (
-        <div key={i} style={{ fontSize: "13px", marginBottom: "5px" }}>
-          <strong>{c.author}:</strong> {c.content}
+        <div
+          key={i}
+          style={{
+            fontSize: "13px",
+            marginBottom: "8px",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
+          <div>
+            <strong style={{ color: "#333" }}>{c.author}:</strong>{" "}
+            <span style={{ color: "#555" }}>{c.content}</span>
+          </div>
+
+          {/* BOTÓN BORRAR COMENTARIO (Solo Admin o el que escribió el comentario si quieres añadir esa lógica) */}
+          {isAdmin && (
+            <button
+              onClick={() => handleDeleteComment(c.id)}
+              style={{
+                background: "transparent",
+                border: "none",
+                color: "#ef4444",
+                cursor: "pointer",
+                fontSize: "10px",
+                marginLeft: "10px",
+              }}
+              title="Borrar comentario"
+            >
+              ✕
+            </button>
+          )}
         </div>
       ))}
+
       <div style={{ display: "flex", gap: "5px", marginTop: "10px" }}>
         <input
           className="flex-1 p-1 border rounded text-black"
+          style={{ fontSize: "12px" }}
           value={newComment}
           onChange={(e) => setNewComment(e.target.value)}
-          placeholder="Comentar..."
+          placeholder="Escribe un comentario..."
         />
-        <button onClick={add} className="bg-gray-200 px-2 rounded">
+        <button
+          onClick={add}
+          style={{
+            background: "#3b82f6",
+            color: "white",
+            border: "none",
+            borderRadius: "4px",
+            padding: "2px 8px",
+            fontSize: "12px",
+            cursor: "pointer",
+          }}
+        >
           Enviar
         </button>
       </div>
