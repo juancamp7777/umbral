@@ -1,12 +1,57 @@
 "use client";
+
 import { useAuth } from "@/context/AuthContext";
+import { supabase } from "@/lib/supabaseClient";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
 export default function CreatorDashboard() {
-  const { user } = useAuth();
+  const { user, isLoading } = useAuth();
+
+  const [balance, setBalance] = useState<any>(null);
+  const [transactions, setTransactions] = useState<any[]>([]);
+  const [loadingData, setLoadingData] = useState(true);
+
+  useEffect(() => {
+    async function loadFinancialData() {
+      if (!user) return;
+
+      try {
+        // Balance
+        const { data: balanceData } = await supabase
+          .from("creator_balances")
+          .select("*")
+          .eq("creator_id", user.id)
+          .single();
+
+        setBalance(balanceData);
+
+        // Transacciones
+        const { data: transactionsData } = await supabase
+          .from("creator_transactions")
+          .select("*")
+          .eq("creator_id", user.id)
+          .order("created_at", { ascending: false });
+
+        setTransactions(transactionsData || []);
+      } catch (err) {
+        console.error("Error cargando datos financieros:", err);
+      } finally {
+        setLoadingData(false);
+      }
+    }
+
+    if (!isLoading && user) {
+      loadFinancialData();
+    }
+  }, [user, isLoading]);
+
+  if (isLoading || loadingData)
+    return <div className="p-10 text-center">Cargando Dashboard...</div>;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10 p-8 max-w-6xl mx-auto">
+      {/* HEADER */}
       <div>
         <h1 className="text-3xl font-bold text-gray-900">
           Bienvenido, {user?.email?.split("@")[0]}
@@ -16,39 +61,36 @@ export default function CreatorDashboard() {
         </p>
       </div>
 
-      {/* TARJETAS DE ESTADO */}
+      {/* TARJETAS FINANCIERAS */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-          <p className="text-sm font-medium text-gray-500 uppercase">
-            Estado de Cuenta
-          </p>
+        <div className="bg-white p-6 rounded-2xl shadow-sm border">
+          <p className="text-sm text-gray-500 uppercase">Balance Disponible</p>
           <p className="text-2xl font-bold text-green-600 mt-1">
-            Activo (Premium)
+            ${balance?.available_balance || 0}
           </p>
         </div>
-        <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-          <p className="text-sm font-medium text-gray-500 uppercase">
-            Comunidades
+
+        <div className="bg-white p-6 rounded-2xl shadow-sm border">
+          <p className="text-sm text-gray-500 uppercase">Total Ganado</p>
+          <p className="text-2xl font-bold text-blue-600 mt-1">
+            ${balance?.total_earned || 0}
           </p>
+        </div>
+
+        <div className="bg-white p-6 rounded-2xl shadow-sm border">
+          <p className="text-sm text-gray-500 uppercase">Transacciones</p>
           <p className="text-2xl font-bold text-gray-900 mt-1">
-            Gestionar Espacios
+            {transactions.length}
           </p>
-        </div>
-        <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-          <p className="text-sm font-medium text-gray-500 uppercase">
-            Ventas totales
-          </p>
-          <p className="text-2xl font-bold text-blue-600 mt-1">$0.00 USD</p>
         </div>
       </div>
 
       {/* ACCIONES RÁPIDAS */}
-      <div className="bg-blue-600 rounded-2xl p-8 text-white flex flex-col md:flex-row items-center justify-between shadow-lg shadow-blue-200">
+      <div className="bg-blue-600 rounded-2xl p-8 text-white flex flex-col md:flex-row items-center justify-between shadow-lg">
         <div>
-          <h2 className="text-2xl font-bold">¿Listo para expandirte?</h2>
+          <h2 className="text-2xl font-bold">Expande tu Imperio</h2>
           <p className="opacity-90">
-            Crea una nueva comunidad o añade productos digitales para tus
-            miembros.
+            Crea una comunidad o añade productos digitales.
           </p>
         </div>
         <div className="mt-6 md:mt-0 flex gap-4">
@@ -65,6 +107,42 @@ export default function CreatorDashboard() {
             Subir Producto
           </Link>
         </div>
+      </div>
+
+      {/* HISTORIAL DE INGRESOS */}
+      <div>
+        <h2 className="text-xl font-bold mb-4">Historial de Ingresos</h2>
+
+        {transactions.length === 0 ? (
+          <div className="bg-gray-50 border-2 border-dashed rounded-xl p-8 text-center text-gray-500">
+            Aún no tienes transacciones registradas.
+          </div>
+        ) : (
+          <div className="overflow-x-auto bg-white rounded-xl shadow-sm border">
+            <table className="w-full text-left">
+              <thead className="bg-gray-50 border-b">
+                <tr>
+                  <th className="p-4">Fecha</th>
+                  <th className="p-4">Tipo</th>
+                  <th className="p-4">Monto</th>
+                  <th className="p-4">Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                {transactions.map((t) => (
+                  <tr key={t.id} className="border-b">
+                    <td className="p-4">
+                      {new Date(t.created_at).toLocaleDateString()}
+                    </td>
+                    <td className="p-4">{t.type}</td>
+                    <td className="p-4 font-semibold">${t.amount}</td>
+                    <td className="p-4">{t.status}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
     </div>
   );

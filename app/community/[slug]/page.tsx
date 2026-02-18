@@ -124,6 +124,25 @@ export default function CommunityPage() {
     }
     setPosting(false);
   }
+  async function handleLike(postId: string) {
+    if (!user) return;
+
+    const { data } = await supabase
+      .from("post_likes")
+      .select("*")
+      .eq("post_id", postId)
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (data) return; // ya dio like
+
+    await supabase.from("post_likes").insert({
+      post_id: postId,
+      user_id: user.id,
+    });
+
+    loadPosts();
+  }
 
   async function handleDeleteCommunity() {
     if (!confirm("¿Eliminar esta comunidad para siempre?")) return;
@@ -326,7 +345,42 @@ export default function CommunityPage() {
                             {post.author}
                           </span>
                         </header>
-                        <div style={{ color: "#444" }}>{post.content}</div>
+                        <div style={{ color: "#444", marginBottom: "10px" }}>
+                          {post.content}
+                        </div>
+
+                        <div
+                          style={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: "10px",
+                            marginBottom: "10px",
+                          }}
+                        >
+                          <button
+                            onClick={() => handleLike(post.id)}
+                            style={{
+                              background: "none",
+                              border: "none",
+                              cursor: "pointer",
+                              fontSize: "18px",
+                              transition: "transform 0.15s ease",
+                            }}
+                            onMouseDown={(e) => {
+                              e.currentTarget.style.transform = "scale(1.3)";
+                            }}
+                            onMouseUp={(e) => {
+                              e.currentTarget.style.transform = "scale(1)";
+                            }}
+                          >
+                            ❤️
+                          </button>
+
+                          <span style={{ fontSize: "14px", color: "#555" }}>
+                            {likes[post.id] || 0}
+                          </span>
+                        </div>
+
                         <Comments postId={post.id} />
                       </article>
                     ))}
