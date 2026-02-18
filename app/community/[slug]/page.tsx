@@ -23,6 +23,22 @@ export default function CommunityPage() {
   const [products, setProducts] = useState<any[]>([]);
   const [hasAccess, setHasAccess] = useState(false);
 
+  // FUNCIÓN PARA ELIMINAR POSTS (Movida fuera del useEffect para que funcione)
+  async function handleDeletePost(postId: string) {
+    if (
+      !confirm("¿Estás seguro de eliminar este post y todos sus comentarios?")
+    )
+      return;
+
+    const { error } = await supabase.from("posts").delete().eq("id", postId);
+
+    if (error) {
+      alert("Error al borrar post: " + error.message);
+    } else {
+      setPosts(posts.filter((p) => p.id !== postId));
+    }
+  }
+
   useEffect(() => {
     async function loadCommunity() {
       if (!slug) return;
@@ -108,7 +124,6 @@ export default function CommunityPage() {
       user.email?.split("@")[0] ||
       "Miembro";
 
-    // QUITAMOS author_id porque Supabase dice que no existe
     const { error } = await supabase.from("posts").insert({
       community_slug: slug,
       title: "Publicación",
@@ -127,9 +142,6 @@ export default function CommunityPage() {
 
   async function handleLike(postId: string) {
     if (!user) return alert("Debes iniciar sesión");
-
-    // QUITAMOS user_id de la búsqueda y el insert porque Supabase dice que no existe
-    // Nota: Esto permitirá likes infinitos por ahora, pero hará que el botón FUNCIONE
     const { error } = await supabase.from("post_likes").insert({
       post_id: postId,
     });
@@ -310,14 +322,34 @@ export default function CommunityPage() {
                         key={post.id}
                         className="post-card bg-white p-6 rounded-2xl mb-4 shadow-sm border border-gray-200"
                       >
-                        <header className="flex items-center gap-3 mb-4">
-                          <div className="w-10 h-10 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold">
-                            {post.author?.[0]?.toUpperCase()}
+                        <header className="flex justify-between items-center mb-4">
+                          <div className="flex items-center gap-3">
+                            <div className="w-10 h-10 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold">
+                              {post.author?.[0]?.toUpperCase()}
+                            </div>
+                            <span className="font-bold text-gray-800">
+                              {post.author}
+                            </span>
                           </div>
-                          <span className="font-bold text-gray-800">
-                            {post.author}
-                          </span>
+
+                          {/* BOTÓN DE BORRAR POST AQUÍ */}
+                          {isAdmin && (
+                            <button
+                              onClick={() => handleDeletePost(post.id)}
+                              style={{
+                                color: "red",
+                                fontSize: "12px",
+                                cursor: "pointer",
+                                border: "1px solid #ffcccc",
+                                padding: "2px 8px",
+                                borderRadius: "4px",
+                              }}
+                            >
+                              ELIMINAR POST
+                            </button>
+                          )}
                         </header>
+
                         <div className="text-gray-700 mb-4 whitespace-pre-wrap">
                           {post.content}
                         </div>
@@ -334,7 +366,7 @@ export default function CommunityPage() {
                           </span>
                         </div>
 
-                        <Comments postId={post.id} />
+                        <Comments postId={post.id} isAdmin={isAdmin} />
                       </article>
                     ))}
                   </section>
@@ -349,8 +381,8 @@ export default function CommunityPage() {
   );
 }
 
-function Comments({ postId }: { postId: string }) {
-  const { user, isAdmin, isLoading } = useAuth();
+function Comments({ postId, isAdmin }: { postId: string; isAdmin: boolean }) {
+  const { user, isLoading } = useAuth();
   const [comments, setComments] = useState<any[]>([]);
   const [newComment, setNewComment] = useState("");
 
@@ -373,7 +405,6 @@ function Comments({ postId }: { postId: string }) {
       user.email?.split("@")[0] ||
       "Miembro";
 
-    // QUITAMOS author_id de comments porque seguro tampoco existe
     const { data, error } = await supabase
       .from("comments")
       .insert({
@@ -421,6 +452,7 @@ function Comments({ postId }: { postId: string }) {
           <div className="text-gray-800">
             <strong className="text-black">{c.author}:</strong> {c.content}
           </div>
+
           {isAdmin && (
             <button
               onClick={() => handleDeleteComment(c.id)}
