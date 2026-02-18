@@ -25,18 +25,18 @@ export default function CommunityPage() {
 
   // FUNCIÓN PARA ELIMINAR POSTS (Movida fuera del useEffect para que funcione)
   async function handleDeletePost(postId: string) {
-    if (!confirm("¿Estás seguro de eliminar este post?")) return;
+    if (!confirm("¿Eliminar este post definitivamente?")) return;
 
-    // 1. Intentamos borrar en la base de datos
     const { error } = await supabase.from("posts").delete().eq("id", postId);
 
     if (error) {
-      // Si sale este mensaje, es que la política de Supabase está mal configurada
-      alert("No se pudo borrar de la base de datos: " + error.message);
+      // Si ves este alert, la política de Supabase sigue bloqueándote
+      alert("Supabase no permitió el borrado: " + error.message);
+      console.error("Error de RLS:", error);
     } else {
-      // 2. Solo si se borró en DB, lo quitamos de la vista
+      // Solo si Supabase confirma éxito, actualizamos la interfaz
       setPosts((prev) => prev.filter((p) => p.id !== postId));
-      alert("Post eliminado definitivamente.");
+      alert("Post eliminado con éxito de la base de datos.");
     }
   }
 
