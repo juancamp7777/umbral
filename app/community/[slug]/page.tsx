@@ -118,20 +118,29 @@ export default function CommunityPage() {
   // ================= CREATE POST =================
 
   async function handleCreatePost() {
-    if (!newPost.trim()) return;
+    if (!newPost.trim() || !user) return; // Verificamos que haya usuario
 
     setPosting(true);
 
+    // Usamos el display_name si existe, si no, la primera parte del email
+    const authorName =
+      user.user_metadata?.display_name ||
+      user.email?.split("@")[0] ||
+      "Miembro";
+
     const { error } = await supabase.from("posts").insert({
       community_slug: slug,
-      title: "Publicación",
+      title: "Publicación", // Podrías añadir un input de título si quisieras
       content: newPost,
-      author: "Miembro de la comunidad",
+      author: authorName, // <--- Identidad Real
+      author_id: user.id, // Es vital guardar el ID para saber quién puede borrarlo luego
     });
 
     if (!error) {
       setNewPost("");
-      loadPosts();
+      loadPosts(); // Recargamos para ver el post de inmediato
+    } else {
+      console.error("Error al publicar:", error.message);
     }
 
     setPosting(false);
@@ -267,19 +276,78 @@ export default function CommunityPage() {
                     {loadingPosts && <p>Cargando conversaciones…</p>}
 
                     {posts.map((post) => (
-                      <article key={post.id} className="post-card">
-                        <header className="post-header">{post.author}</header>
+                      <article
+                        key={post.id}
+                        className="post-card"
+                        style={{
+                          background: "white",
+                          padding: "20px",
+                          borderRadius: "12px",
+                          marginBottom: "15px",
+                          border: "1px solid #eee",
+                        }}
+                      >
+                        <header
+                          className="post-header"
+                          style={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: "10px",
+                            marginBottom: "10px",
+                          }}
+                        >
+                          <div
+                            style={{
+                              width: "32px",
+                              height: "32px",
+                              borderRadius: "50%",
+                              background: "#3b82f6",
+                              color: "white",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              fontSize: "12px",
+                              fontWeight: "bold",
+                            }}
+                          >
+                            {post.author?.[0]?.toUpperCase()}
+                          </div>
+                          <span style={{ fontWeight: "bold", color: "#333" }}>
+                            {post.author}
+                          </span>
+                          <span style={{ fontSize: "12px", color: "#999" }}>
+                            {new Date(post.created_at).toLocaleDateString()}
+                          </span>
+                        </header>
 
-                        <div className="post-body">{post.content}</div>
+                        <div
+                          className="post-body"
+                          style={{ color: "#444", lineHeight: "1.5" }}
+                        >
+                          {post.content}
+                        </div>
 
-                        <footer className="post-footer">
+                        <footer
+                          className="post-footer"
+                          style={{
+                            marginTop: "15px",
+                            paddingTop: "10px",
+                            borderTop: "1px solid #f9f9f9",
+                          }}
+                        >
                           <button
                             className="like-button"
+                            style={{
+                              background: "transparent",
+                              border: "none",
+                              cursor: "pointer",
+                              fontSize: "14px",
+                            }}
                             onClick={async () => {
+                              if (!user) return;
                               await supabase
                                 .from("post_likes")
-                                .insert({ post_id: post.id });
-
+                                .insert({ post_id: post.id, user_id: user.id });
                               loadPosts();
                             }}
                           >
