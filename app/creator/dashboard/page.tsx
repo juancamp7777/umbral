@@ -1,82 +1,71 @@
 "use client";
 import { useAuth } from "@/context/AuthContext";
-import { supabase } from "@/lib/supabaseClient";
-import { useEffect, useState } from "react";
+import Link from "next/link";
 
-export default function CreatorProducts() {
-  const { user, isLoading } = useAuth();
-  const [products, setProducts] = useState<any[]>([]);
-  const [fetching, setFetching] = useState(true);
-
-  useEffect(() => {
-    async function getMyProducts() {
-      if (!user) return;
-
-      try {
-        const { data, error } = await supabase
-          .from("products")
-          .select("*")
-          .eq("user_id", user.id); // FILTRO CRÍTICO: Solo mis productos
-
-        if (error) throw error;
-        setProducts(data || []);
-      } catch (err) {
-        console.error("Error cargando productos:", err);
-      } finally {
-        setFetching(false);
-      }
-    }
-
-    if (!isLoading && user) {
-      getMyProducts();
-    }
-  }, [user, isLoading]);
-
-  if (isLoading || fetching)
-    return <div className="p-10 text-center">Cargando tu catálogo...</div>;
+export default function CreatorDashboard() {
+  const { user } = useAuth();
 
   return (
-    <div className="p-8 max-w-6xl mx-auto">
-      <div className="flex justify-between items-center mb-8">
-        <h1 className="text-3xl font-bold text-gray-800">Mis Productos</h1>
-        <button className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
-          + Nuevo Producto
-        </button>
+    <div className="space-y-8">
+      <div>
+        <h1 className="text-3xl font-bold text-gray-900">
+          Bienvenido, {user?.email?.split("@")[0]}
+        </h1>
+        <p className="text-gray-500">
+          Aquí tienes el control total de tu ecosistema en Umbral.
+        </p>
       </div>
 
-      {products.length === 0 ? (
-        <div className="bg-gray-50 border-2 border-dashed border-gray-200 rounded-xl p-12 text-center text-gray-500">
-          Aún no has publicado ningún producto.
+      {/* TARJETAS DE ESTADO */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+          <p className="text-sm font-medium text-gray-500 uppercase">
+            Estado de Cuenta
+          </p>
+          <p className="text-2xl font-bold text-green-600 mt-1">
+            Activo (Premium)
+          </p>
         </div>
-      ) : (
-        <div className="overflow-x-auto bg-white rounded-xl shadow-sm border">
-          <table className="w-full text-left">
-            <thead className="bg-gray-50 border-b">
-              <tr>
-                <th className="p-4 font-semibold text-gray-700">Nombre</th>
-                <th className="p-4 font-semibold text-gray-700">Precio</th>
-                <th className="p-4 font-semibold text-gray-700">Estado</th>
-              </tr>
-            </thead>
-            <tbody>
-              {products.map((p) => (
-                <tr
-                  key={p.id}
-                  className="border-b last:border-0 hover:bg-gray-50"
-                >
-                  <td className="p-4">{p.name}</td>
-                  <td className="p-4">${p.price}</td>
-                  <td className="p-4">
-                    <span className="px-2 py-1 text-xs bg-green-100 text-green-700 rounded-full">
-                      Activo
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+          <p className="text-sm font-medium text-gray-500 uppercase">
+            Comunidades
+          </p>
+          <p className="text-2xl font-bold text-gray-900 mt-1">
+            Gestionar Espacios
+          </p>
         </div>
-      )}
+        <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+          <p className="text-sm font-medium text-gray-500 uppercase">
+            Ventas totales
+          </p>
+          <p className="text-2xl font-bold text-blue-600 mt-1">$0.00 USD</p>
+        </div>
+      </div>
+
+      {/* ACCIONES RÁPIDAS */}
+      <div className="bg-blue-600 rounded-2xl p-8 text-white flex flex-col md:flex-row items-center justify-between shadow-lg shadow-blue-200">
+        <div>
+          <h2 className="text-2xl font-bold">¿Listo para expandirte?</h2>
+          <p className="opacity-90">
+            Crea una nueva comunidad o añade productos digitales para tus
+            miembros.
+          </p>
+        </div>
+        <div className="mt-6 md:mt-0 flex gap-4">
+          <Link
+            href="/creator/communities"
+            className="bg-white text-blue-600 px-6 py-3 rounded-xl font-bold hover:bg-gray-100 transition"
+          >
+            Nueva Comunidad
+          </Link>
+          <Link
+            href="/creator/products"
+            className="bg-blue-800 text-white px-6 py-3 rounded-xl font-bold hover:bg-blue-900 transition border border-blue-400"
+          >
+            Subir Producto
+          </Link>
+        </div>
+      </div>
     </div>
   );
 }
