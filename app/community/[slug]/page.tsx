@@ -217,28 +217,55 @@ export default function CommunityPage() {
       </section>
 
       {locked ? (
-        <section className="community-locked">
-          <h2>{t.lockedTitle}</h2>
-          <p>{t.lockedDescription}</p>
+        <section
+          className="community-locked"
+          style={{ textAlign: "center", padding: "50px" }}
+        >
+          <div
+            style={{
+              background: "#1a202c",
+              padding: "40px",
+              borderRadius: "20px",
+              border: "1px solid #2d3748",
+            }}
+          >
+            <h2 className="text-2xl font-bold text-white mb-4">
+              {t.lockedTitle || "Contenido Privado"}
+            </h2>
+            <p className="text-gray-400 mb-8">
+              {t.lockedDescription ||
+                "Esta comunidad requiere una membresía activa para ver las publicaciones."}
+            </p>
 
-          {products.map((product) => (
-            <div key={product.id} className="product-card">
-              <h3>{product.name}</h3>
-              <p>{product.description}</p>
-              <strong>${product.price}</strong>
-
-              {unlockedProducts.includes(product.id) ? (
-                <span className="product-unlocked">✔ Acceso desbloqueado</span>
-              ) : (
-                <button
-                  className="button-primary"
-                  onClick={() => handlePurchase(product)}
-                >
-                  Comprar acceso
-                </button>
-              )}
-            </div>
-          ))}
+            {products.length > 0 ? (
+              <div className="grid gap-4">
+                {products.map((product) => (
+                  <div
+                    key={product.id}
+                    className="bg-gray-800 p-6 rounded-xl border border-blue-500/30"
+                  >
+                    <h3 className="text-white font-bold">{product.name}</h3>
+                    <p className="text-sm text-gray-400 mb-4">
+                      {product.description}
+                    </p>
+                    <button
+                      className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg transition"
+                      onClick={() => handlePurchase(product)}
+                    >
+                      Comprar Acceso por ${product.price}
+                    </button>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="p-4 bg-yellow-900/20 border border-yellow-700/50 rounded-lg">
+                <p className="text-yellow-500 text-sm">
+                  Esta comunidad aún no tiene productos configurados para la
+                  venta.
+                </p>
+              </div>
+            )}
+          </div>
         </section>
       ) : (
         <section className="community-layout">
