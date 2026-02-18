@@ -345,9 +345,14 @@ export default function CommunityPage() {
 // ================= COMPONENTE DE COMENTARIOS =================
 
 function Comments({ postId }: { postId: string }) {
-  const { user, isAdmin } = useAuth(); // Necesitamos isAdmin aquí también
+  const { user, isAdmin } = useAuth();
   const [comments, setComments] = useState<any[]>([]);
   const [newComment, setNewComment] = useState("");
+
+  // Debug para ver en la consola si el sistema te reconoce como admin
+  useEffect(() => {
+    console.log("¿Es Admin?:", isAdmin);
+  }, [isAdmin]);
 
   useEffect(() => {
     async function load() {
@@ -387,7 +392,7 @@ function Comments({ postId }: { postId: string }) {
         post_id: postId,
         content: newComment,
         author: name,
-        author_id: user.id, // Asegúrate de tener esta columna en tu tabla de comentarios
+        author_id: user.id,
       })
       .select()
       .single();
@@ -418,26 +423,26 @@ function Comments({ postId }: { postId: string }) {
             alignItems: "center",
           }}
         >
-          <div>
-            <strong style={{ color: "#333" }}>{c.author}:</strong>{" "}
-            <span style={{ color: "#555" }}>{c.content}</span>
+          <div style={{ color: "#333" }}>
+            <strong style={{ color: "#000" }}>{c.author}:</strong> {c.content}
           </div>
 
-          {/* BOTÓN BORRAR COMENTARIO (Solo Admin o el que escribió el comentario si quieres añadir esa lógica) */}
+          {/* BOTÓN MEJORADO: Ahora es un botón rojo visible */}
           {isAdmin && (
             <button
               onClick={() => handleDeleteComment(c.id)}
               style={{
-                background: "transparent",
-                border: "none",
+                background: "#fee2e2",
+                border: "1px solid #ef4444",
                 color: "#ef4444",
                 cursor: "pointer",
                 fontSize: "10px",
-                marginLeft: "10px",
+                padding: "2px 8px",
+                borderRadius: "4px",
+                fontWeight: "bold",
               }}
-              title="Borrar comentario"
             >
-              ✕
+              ELIMINAR
             </button>
           )}
         </div>
@@ -446,7 +451,7 @@ function Comments({ postId }: { postId: string }) {
       <div style={{ display: "flex", gap: "5px", marginTop: "10px" }}>
         <input
           className="flex-1 p-1 border rounded text-black"
-          style={{ fontSize: "12px" }}
+          style={{ fontSize: "12px", color: "black" }}
           value={newComment}
           onChange={(e) => setNewComment(e.target.value)}
           placeholder="Escribe un comentario..."
@@ -458,7 +463,7 @@ function Comments({ postId }: { postId: string }) {
             color: "white",
             border: "none",
             borderRadius: "4px",
-            padding: "2px 8px",
+            padding: "4px 8px",
             fontSize: "12px",
             cursor: "pointer",
           }}

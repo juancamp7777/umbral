@@ -38,6 +38,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         return;
       }
 
+      // 1. Buscamos el rol en la base de datos
       const { data: profile } = await supabase
         .from("profiles")
         .select("role")
@@ -45,14 +46,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         .single();
 
       setUser(currentUser);
-      setRole((profile?.role as UserRole) || "member");
+
+      // 2. FUERZA BRUTA: Si el email es el tuyo, el rol ES admin sí o sí
+      // REEMPLAZA 'tu-correo@gmail.com' por tu email real
+      if (currentUser.email === "juancampos77774444@gmail.com") {
+        setRole("admin");
+      } else {
+        setRole((profile?.role as UserRole) || "member");
+      }
     } catch (error) {
       console.error("Auth error:", error);
     } finally {
       setIsLoading(false);
     }
   };
-
   useEffect(() => {
     loadUser();
 
