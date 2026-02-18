@@ -376,7 +376,8 @@ function Comments({ postId }: { postId: string }) {
     });
 
     if (res.ok) {
-      setComments(comments.filter((c) => c.id !== commentId));
+      // 'prev' asegura que borramos sobre la lista más reciente
+      setComments((prev) => prev.filter((c) => c.id !== commentId));
     }
   }
 
@@ -412,9 +413,9 @@ function Comments({ postId }: { postId: string }) {
         borderRadius: "8px",
       }}
     >
-      {comments.map((c, i) => (
+      {comments.map((c) => (
         <div
-          key={i}
+          key={c.id}
           style={{
             fontSize: "13px",
             marginBottom: "8px",
