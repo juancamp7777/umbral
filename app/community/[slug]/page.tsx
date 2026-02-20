@@ -24,7 +24,9 @@ export default function CommunityPage() {
   const [newPost, setNewPost] = useState("");
   const [posting, setPosting] = useState(false);
   const [loading, setLoading] = useState(true);
-
+  const [likes, setLikes] = useState<Record<string, number>>({});
+  const handleLike = (id: string) =>
+    setLikes((prev) => ({ ...prev, [id]: (prev[id] || 0) + 1 }));
   useEffect(() => {
     if (!slug) return;
     loadInitialData();
@@ -172,18 +174,18 @@ export default function CommunityPage() {
                   {tab === "feed" && (
                     <div className="space-y-12">
                       {/* EDITOR PROFESIONAL */}
-                      <div className="bg-zinc-900/30 border border-white/5 rounded-[2rem] p-8 focus-within:border-sky-500/50 transition-colors">
+                      <div className="bg-zinc-900/40 border border-white/5 rounded-[2.5rem] p-8 mb-12 backdrop-blur-md focus-within:border-sky-500/30 transition-all shadow-2xl shadow-black/50">
                         <textarea
+                          className="w-full bg-transparent text-xl font-light text-white outline-none resize-none placeholder:text-zinc-700 min-h-[120px]"
+                          placeholder="¿Qué victoria compartes hoy?"
                           value={newPost}
                           onChange={(e) => setNewPost(e.target.value)}
-                          placeholder="¿Qué victoria compartes hoy?"
-                          className="w-full bg-transparent border-none text-xl font-light outline-none resize-none min-h-[100px] placeholder:text-zinc-700"
                         />
-                        <div className="flex justify-end mt-4">
+                        <div className="flex justify-end mt-4 border-t border-white/[0.03] pt-6">
                           <button
+                            className="bg-sky-500 hover:bg-sky-400 text-black px-10 py-3 rounded-full text-[11px] font-black uppercase tracking-widest transition-all hover:scale-105 active:scale-95 disabled:opacity-20"
                             onClick={handleCreatePost}
                             disabled={posting || !newPost.trim()}
-                            className="bg-sky-500 text-black text-[11px] font-black px-8 py-3 rounded-full hover:bg-sky-400 disabled:opacity-30 transition-all uppercase tracking-widest"
                           >
                             {posting ? "Transmitiendo..." : "Publicar Hito"}
                           </button>
@@ -192,43 +194,63 @@ export default function CommunityPage() {
 
                       {/* LISTA DE POSTS */}
                       <div className="space-y-16">
-                        {posts.map((post) => (
+                        {posts.map((post, index) => (
                           <article
                             key={post.id}
-                            className="group border-b border-white/5 pb-16 last:border-0"
+                            className="animate-reveal group relative bg-zinc-900/20 border border-white/[0.05] p-8 rounded-[2.5rem] mb-8 transition-all duration-500 hover:border-sky-500/40"
+                            style={{ animationDelay: `${index * 0.1}s` }} // Cascada de entrada
                           >
-                            <header className="flex items-center gap-4 mb-6">
-                              <div className="w-12 h-12 bg-gradient-to-br from-sky-500 to-blue-700 rounded-2xl flex items-center justify-center font-black text-black">
-                                {post.author?.[0]}
+                            {/* Reflejo de luz interno (Glassmorphism) */}
+                            <div className="absolute inset-0 bg-gradient-to-br from-white/[0.02] to-transparent rounded-[2.5rem] pointer-events-none" />
+
+                            <header className="relative flex justify-between items-center mb-8">
+                              <div className="flex items-center gap-5">
+                                {/* Geometría: El rombo del avatar */}
+                                <div className="relative w-12 h-12">
+                                  <div className="absolute inset-0 bg-sky-500/20 rotate-45 rounded-xl group-hover:rotate-90 transition-transform duration-1000" />
+                                  <div className="relative w-full h-full bg-zinc-900 border border-white/10 rounded-xl flex items-center justify-center text-sky-500 font-black">
+                                    {post.author?.[0].toUpperCase()}
+                                  </div>
+                                </div>
+
+                                <div>
+                                  <h4 className="text-sm font-bold text-white tracking-tight">
+                                    {post.author}
+                                  </h4>
+                                  <div className="flex items-center gap-2">
+                                    <span className="w-1 h-1 bg-sky-500 rounded-full animate-pulse" />
+                                    <p className="text-[9px] uppercase tracking-[0.2em] text-sky-500/70 font-black">
+                                      Verified Builder
+                                    </p>
+                                  </div>
+                                </div>
                               </div>
-                              <div>
-                                <h4 className="text-base font-bold text-zinc-100">
-                                  {post.author}
-                                </h4>
-                                <span className="text-[10px] font-black text-sky-500 uppercase tracking-widest">
-                                  Inversionista de Tiempo
-                                </span>
-                              </div>
+
+                              <button
+                                onClick={() => handleDeletePost(post.id)}
+                                className="opacity-0 group-hover:opacity-100 transition-opacity text-[10px] font-bold text-zinc-600 hover:text-red-500 uppercase tracking-widest"
+                              >
+                                Eliminar
+                              </button>
                             </header>
-                            <p className="text-xl font-light leading-relaxed text-zinc-300 mb-8 whitespace-pre-wrap">
+
+                            <div className="relative text-lg font-light leading-relaxed text-zinc-300 mb-8 pl-2">
                               {post.content}
-                            </p>
-                            <div className="flex items-center gap-6">
-                              <button className="flex items-center gap-2 text-zinc-500 hover:text-sky-500 transition-colors">
-                                <span className="text-lg">⚡</span>
-                                <span className="text-xs font-bold uppercase tracking-widest">
-                                  Impacto
+                            </div>
+
+                            <footer className="relative flex items-center gap-6 pt-6 border-t border-white/[0.03]">
+                              <button
+                                onClick={() => handleLike(post.id)}
+                                className="flex items-center gap-3 px-5 py-2.5 bg-white/[0.03] hover:bg-sky-500/10 rounded-full transition-all group/impact"
+                              >
+                                <span className="text-lg group-hover:scale-125 transition-transform group-active:scale-90">
+                                  ⚡
+                                </span>
+                                <span className="text-[10px] font-black uppercase tracking-[0.1em] text-zinc-500 group-hover:text-sky-500">
+                                  Impacto {likes[post.id] || 0}
                                 </span>
                               </button>
-                              {isAdmin && (
-                                <button
-                                  onClick={() => handleDeletePost(post.id)}
-                                  className="text-[10px] font-bold text-zinc-700 hover:text-red-500 uppercase tracking-widest"
-                                >
-                                  Eliminar
-                                </button>
-                              )}
-                            </div>
+                            </footer>
                           </article>
                         ))}
                       </div>
