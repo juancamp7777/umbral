@@ -37,7 +37,26 @@ export default function CommunityPage() {
     { id: "recursos", label: "RECURSOS", icon: "📂" },
     { id: "miembros", label: "MIEMBROS", icon: "👥" },
   ];
+  // ESTA ES LA LÓGICA QUE SEPARA LOS RANGOS DE VERDAD
+  useEffect(() => {
+    if (!user) {
+      setUserRole("INVITADO");
+      return;
+    }
 
+    // 1. ¿Es el DUEÑO TOTAL de la plataforma?
+    if (isAdmin) {
+      setUserRole("ADMIN");
+    }
+    // 2. ¿Es el DUEÑO de esta comunidad específica?
+    else if (community && user.id === community.owner_id) {
+      setUserRole("CREADOR");
+    }
+    // 3. ¿Es alguien que solo viene a ver?
+    else {
+      setUserRole("MIEMBRO");
+    }
+  }, [user, isAdmin, community]);
   useEffect(() => {
     if (!user) {
       setUserRole("INVITADO");
@@ -123,14 +142,12 @@ export default function CommunityPage() {
       user.user_metadata?.display_name ||
       user.email?.split("@")[0] ||
       "Iniciado";
-    const { error } = await supabase
-      .from("posts")
-      .insert({
-        community_slug: slug,
-        content: newPost,
-        author: authorName,
-        title: "Transmisión",
-      });
+    const { error } = await supabase.from("posts").insert({
+      community_slug: slug,
+      content: newPost,
+      author: authorName,
+      title: "Transmisión",
+    });
     if (!error) {
       setNewPost("");
       await loadPosts(slug);
