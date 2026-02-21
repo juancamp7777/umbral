@@ -155,13 +155,26 @@ export default function CommunityPage() {
                   <button
                     key={p.id}
                     onClick={() => handlePurchase(p)}
-                    className="group relative bg-white text-black p-5 rounded-3xl font-bold transition-all hover:scale-[1.02] active:scale-95 shadow-2xl shadow-sky-500/10"
+                    className="group relative overflow-hidden bg-gradient-to-b from-white/[0.07] to-transparent border border-white/10 p-8 rounded-[3rem] transition-all hover:scale-[1.03] hover:border-sky-500/50 text-left"
                   >
-                    <div className="flex justify-between items-center">
-                      <span className="text-sm uppercase tracking-widest">
-                        {p.name}
-                      </span>
-                      <span className="text-xl">${p.price}</span>
+                    {/* Destello de luz al pasar el mouse */}
+                    <div className="absolute -inset-full bg-gradient-to-r from-transparent via-white/5 to-transparent -rotate-45 group-hover:animate-[shimmer_2s_infinite] pointer-events-none" />
+
+                    <div className="relative flex justify-between items-end">
+                      <div>
+                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-sky-500 mb-2 block">
+                          Acceso Ilimitado
+                        </span>
+                        <h3 className="text-2xl font-bold tracking-tighter">
+                          {p.name}
+                        </h3>
+                      </div>
+                      <div className="text-right">
+                        <span className="text-3xl font-black">${p.price}</span>
+                        <span className="text-[10px] block opacity-40 uppercase">
+                          USD
+                        </span>
+                      </div>
                     </div>
                   </button>
                 ))}
@@ -197,7 +210,7 @@ export default function CommunityPage() {
                         {posts.map((post, index) => (
                           <article
                             key={post.id}
-                            className="animate-reveal group relative bg-zinc-900/20 border border-white/[0.05] p-8 rounded-[2.5rem] mb-8 transition-all duration-500 hover:border-sky-500/40"
+                            className="group relative bg-[#0A0A0A] border border-white/[0.08] p-10 rounded-[3.5rem] mb-10 transition-all duration-500 hover:shadow-[0_0_60px_-15px_rgba(56,189,248,0.15)] overflow-hidden"
                             style={{ animationDelay: `${index * 0.1}s` }} // Cascada de entrada
                           >
                             {/* Reflejo de luz interno (Glassmorphism) */}
