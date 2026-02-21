@@ -22,7 +22,51 @@ export default function CommunityPage() {
   const [likes, setLikes] = useState<Record<string, number>>({});
   const [products, setProducts] = useState<any[]>([]);
   const [hasAccess, setHasAccess] = useState(false);
+  const [loading, setLoading] = useState(true); // <--- ESTA ES LA QUE FALTA
+  async function loadInitialData() {
+    setLoading(true);
+    // 1. Cargar datos de la comunidad por el slug
+    const { data: comm } = await supabase
+      .from("communities")
+      .select("*")
+      .eq("slug", slug)
+      .single();
 
+    if (comm) {
+      setCommunity(comm);
+
+      // 2. Verificar si el usuario tiene permiso (Dueño o Compra activa)
+      if (isAdmin || user?.id === comm.owner_id) {
+        setHasAccess(true);
+      } else if (user) {
+        const { data: purchase } = await supabase
+          .from("purchases")
+          .select("*")
+          .eq("community_id", comm.id)
+          .eq("user_id", user.id)
+          .eq("status", "active")
+          .maybeSingle();
+        setHasAccess(!!purchase);
+      }
+
+      // 3. Cargar productos (Tienda) y publicaciones (Muro) en paralelo
+      const [prodRes, postRes] = await Promise.all([
+        supabase
+          .from("community_products")
+          .select("*")
+          .eq("community_id", comm.id),
+        supabase
+          .from("posts")
+          .select("*")
+          .eq("community_slug", slug)
+          .order("created_at", { ascending: false }),
+      ]);
+
+      setProducts(prodRes.data || []);
+      setPosts(postRes.data || []);
+    }
+    setLoading(false);
+  }
   // FUNCIÓN PARA ELIMINAR POSTS (Movida fuera del useEffect para que funcione)
   async function handleDeletePost(postId: string) {
     if (!confirm("¿Eliminar este post definitivamente?")) return;
@@ -39,53 +83,6 @@ export default function CommunityPage() {
       alert("Post eliminado con éxito de la base de datos.");
     }
   }
-
-  useEffect(() => {
-    async function loadCommunity() {
-      if (!slug) return;
-      const { data, error } = await supabase
-        .from("communities")
-        .select("*")
-        .eq("slug", slug)
-        .single();
-
-      if (!error && data) {
-        setCommunity(data);
-      }
-    }
-    loadCommunity();
-  }, [slug]);
-
-  useEffect(() => {
-    if (!community) return;
-
-    async function checkAccess() {
-      if (isAdmin) {
-        setHasAccess(true);
-        return;
-      }
-      const { data } = await supabase
-        .from("purchases")
-        .select("*")
-        .eq("community_id", community.id)
-        .eq("user_id", user?.id)
-        .eq("status", "active")
-        .maybeSingle();
-      setHasAccess(!!data);
-    }
-
-    async function loadProducts() {
-      const { data } = await supabase
-        .from("community_products")
-        .select("*")
-        .eq("community_id", community.id);
-      setProducts(data || []);
-    }
-
-    checkAccess();
-    loadProducts();
-    loadPosts();
-  }, [community, isAdmin, user]);
 
   async function loadPosts() {
     if (!slug) return;
@@ -117,43 +114,6 @@ export default function CommunityPage() {
     setLikes(count);
   }
 
-  async function handleCreatePost() {
-    if (!newPost.trim() || !user) return;
-    setPosting(true);
-    const authorName =
-      user.user_metadata?.display_name ||
-      user.email?.split("@")[0] ||
-      "Miembro";
-
-    const { error } = await supabase.from("posts").insert({
-      community_slug: slug,
-      title: "Publicación",
-      content: newPost,
-      author: authorName,
-    });
-
-    if (error) {
-      alert("Error al publicar: " + error.message);
-    } else {
-      setNewPost("");
-      loadPosts();
-    }
-    setPosting(false);
-  }
-
-  async function handleLike(postId: string) {
-    if (!user) return alert("Debes iniciar sesión");
-    const { error } = await supabase.from("post_likes").insert({
-      post_id: postId,
-    });
-
-    if (error) {
-      alert("Error al dar like: " + error.message);
-    } else {
-      loadPosts();
-    }
-  }
-
   async function handleDeleteCommunity() {
     if (!confirm("¿Eliminar esta comunidad para siempre?")) return;
     const res = await fetch("/api/community/delete", {
@@ -163,6 +123,37 @@ export default function CommunityPage() {
     });
     if (res.ok) window.location.href = "/explore";
   }
+
+  // --- COPIA Y PEGA ESTAS DOS FUNCIONES AQUÍ ---
+  async function handleCreatePost() {
+    if (!newPost.trim() || !user) return;
+    setPosting(true);
+    const authorName =
+      user.user_metadata?.display_name ||
+      user.email?.split("@")[0] ||
+      "Miembro";
+    const { error } = await supabase.from("posts").insert({
+      community_slug: slug,
+      title: "Publicación",
+      content: newPost,
+      author: authorName,
+    });
+    if (error) alert("Error: " + error.message);
+    else {
+      setNewPost("");
+      await loadInitialData();
+    }
+    setPosting(false);
+  }
+
+  async function handleLike(postId: string) {
+    if (!user) return alert("Debes iniciar sesión");
+    const { error } = await supabase
+      .from("post_likes")
+      .insert({ post_id: postId });
+    if (!error) loadInitialData();
+  }
+  // ---------------------------------------------
 
   async function handlePurchase(product: any) {
     if (!user) return;
@@ -179,7 +170,22 @@ export default function CommunityPage() {
     if (data.approvalUrl) window.location.href = data.approvalUrl;
   }
 
-  if (!community) return <main className="p-10 text-white">Cargando...</main>;
+  useEffect(() => {
+    if (slug) {
+      loadInitialData();
+    }
+  }, [slug, user, isAdmin]);
+  // Reemplaza el if (!community) anterior por este:
+  if (loading || !community) {
+    return (
+      <div className="min-h-screen bg-[#050505] flex flex-col items-center justify-center">
+        <div className="w-10 h-10 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mb-4" />
+        <p className="text-gray-400 animate-pulse text-sm">
+          Cargando comunidad...
+        </p>
+      </div>
+    );
+  }
 
   const locked = community.is_premium && !hasAccess && !isAdmin;
 
