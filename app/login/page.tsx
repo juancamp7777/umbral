@@ -25,6 +25,10 @@ export default function LoginPage() {
       alert("Acceso denegado: " + error.message);
       setLoading(false);
     } else {
+      const role = data.user?.user_metadata?.role || "miembro";
+      setWelcomeMsg(
+        `Bienvenido, ${role.toUpperCase()} ${role === "creador" ? "💎" : "⚡"}`,
+      );
       // Lógica de bienvenida según el email o metadata
       const isSystemAdmin = email === "tu-email-admin@gmail.com"; // Ajusta esto a tu email
       const msg = isSystemAdmin
