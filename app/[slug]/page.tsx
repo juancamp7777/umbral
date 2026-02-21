@@ -263,7 +263,40 @@ export default function CommunityPage() {
             {community.description}
           </p>
         </header>
+        {/* --- PANEL DE AUTORIDAD (CON BOTÓN DE PRODUCTOS) --- */}
+        {(isAdmin || user?.id === community?.owner_id) && (
+          <section className="mb-16 p-8 bg-white/[0.02] border border-white/10 rounded-[40px] shadow-2xl animate-in fade-in zoom-in duration-700">
+            <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+              <div className="space-y-1">
+                <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-blue-500 italic text-center md:text-left">
+                  Panel de Control
+                </h3>
+                <div className="flex gap-4 text-[9px] font-bold text-gray-500 uppercase tracking-widest justify-center md:justify-start">
+                  <span>{stats.totalPosts} PUBLICACIONES</span>
+                  <span className="text-blue-400">
+                    ⚡ {stats.totalLikes} ENERGÍA
+                  </span>
+                </div>
+              </div>
 
+              {/* BOTONES DE ACCIÓN GESTIÓN */}
+              <div className="flex gap-3 w-full md:w-auto">
+                <Link
+                  href="/creator/products"
+                  className="flex-1 md:flex-none bg-white text-black px-8 py-3 rounded-2xl font-black uppercase text-[10px] tracking-widest hover:bg-blue-600 hover:text-white transition-all text-center shadow-lg active:scale-95"
+                >
+                  💎 GESTIONAR PRECIOS
+                </Link>
+                <button
+                  onClick={handleDeleteCommunity}
+                  className="flex-1 md:flex-none bg-red-600/10 text-red-500 border border-red-500/20 px-8 py-3 rounded-2xl font-black uppercase text-[10px] tracking-widest hover:bg-red-600 hover:text-white transition-all active:scale-95"
+                >
+                  ELIMINAR
+                </button>
+              </div>
+            </div>
+          </section>
+        )}
         {/* --- PANEL DE AUTORIDAD (RECUPERADO) --- */}
         {(isAdmin || user?.id === community.owner_id) && (
           <section className="mb-16 p-8 bg-white/[0.02] border border-white/10 rounded-[40px] shadow-2xl">
