@@ -71,7 +71,28 @@ export default function CommunityPage() {
     loadProducts();
     loadPosts();
   }, [community, isAdmin, user]);
-
+  async function handlePurchase(product: any) {
+    if (!user) return alert("Debes iniciar sesión para comprar");
+    try {
+      const res = await fetch("/api/paypal/create-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          productId: product.id,
+          price: product.price,
+          userId: user.id,
+        }),
+      });
+      const data = await res.json();
+      if (data.approvalUrl) {
+        window.location.href = data.approvalUrl;
+      } else {
+        alert("No se pudo generar la orden de pago");
+      }
+    } catch (err) {
+      alert("Hubo un error al procesar el pago");
+    }
+  }
   async function loadPosts() {
     if (!slug) return;
     setLoadingPosts(true);
@@ -153,33 +174,52 @@ export default function CommunityPage() {
       <div className="max-w-7xl mx-auto px-6 py-10">
         {locked ? (
           /* 2. VISTA BLOQUEADA (Muro de Pago Pro) */
-          <div className="max-w-2xl mx-auto text-center py-20 bg-white/5 border border-white/10 rounded-[40px] px-10">
-            <div className="text-5xl mb-6">🔒</div>
-            <h2 className="text-3xl font-black mb-4">
-              {t.lockedTitle || "Contenido Protegido"}
-            </h2>
-            <p className="text-gray-400 mb-10">
-              Accede a esta comunidad exclusiva adquiriendo una de sus
-              membresías.
-            </p>
+          <div className="max-w-4xl mx-auto py-20 px-6">
+            <div className="relative overflow-hidden bg-white/[0.02] border border-white/10 rounded-[50px] p-12 text-center backdrop-blur-3xl shadow-2xl">
+              {/* Efecto de luz interna */}
+              <div className="absolute -top-24 -left-24 h-64 w-64 bg-blue-600/20 blur-[80px] rounded-full" />
 
-            <div className="grid gap-4 text-left">
-              {products.map((product) => (
-                <div
-                  key={product.id}
-                  className="bg-[#0a0a0a] border border-blue-500/30 p-6 rounded-3xl flex justify-between items-center group hover:border-blue-500 transition-all"
-                >
-                  <div>
-                    <h4 className="font-bold text-lg">{product.name}</h4>
-                    <p className="text-blue-400 font-black text-xl">
-                      ${product.price}
-                    </p>
-                  </div>
-                  <button className="bg-blue-600 text-white px-6 py-3 rounded-2xl font-black hover:scale-105 transition-all shadow-lg shadow-blue-600/20">
-                    Obtener Acceso
-                  </button>
+              <div className="relative z-10">
+                <div className="inline-flex items-center justify-center h-20 w-20 rounded-3xl bg-gradient-to-br from-blue-600 to-indigo-700 shadow-2xl shadow-blue-600/40 mb-8 transform -rotate-6">
+                  <span className="text-3xl">💎</span>
                 </div>
-              ))}
+
+                <h2 className="text-4xl md:text-5xl font-black tracking-tighter mb-4 italic">
+                  Acceso Exclusivo
+                </h2>
+                <p className="text-gray-400 text-lg max-w-md mx-auto mb-12">
+                  Estás a un paso de entrar a una de las mentes más brillantes
+                  de Umbral. Elige tu pase de entrada:
+                </p>
+
+                <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto text-left">
+                  {products.map((product) => (
+                    <div
+                      key={product.id}
+                      className="group relative bg-[#0a0a0a] border border-white/5 p-8 rounded-[40px] hover:border-blue-500/50 transition-all shadow-xl hover:shadow-blue-600/10"
+                    >
+                      <h4 className="text-sm font-black text-gray-500 uppercase tracking-widest mb-1">
+                        {product.name}
+                      </h4>
+                      <div className="flex items-baseline gap-1 mb-6">
+                        <span className="text-3xl font-black text-white">
+                          ${product.price}
+                        </span>
+                        <span className="text-gray-600 text-xs font-bold">
+                          / Único pago
+                        </span>
+                      </div>
+
+                      <button
+                        onClick={() => handlePurchase(product)}
+                        className="w-full bg-blue-600 group-hover:bg-blue-500 text-white py-4 rounded-2xl font-black text-sm transition-all shadow-lg shadow-blue-600/20 active:scale-95"
+                      >
+                        Desbloquear Ahora
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         ) : (
