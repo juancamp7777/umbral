@@ -7,10 +7,12 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
 import { useLang } from "@/context/LanguageContext";
 import CommunityTabs from "../components/CommunityTabs";
+import CreatePost from "@/components/CreatePost";
 
 export default function CommunityPage() {
   const params = useParams();
-  const slug = Array.isArray(params.slug) ? params.slug[0] : params.slug;
+  const slug =
+    (Array.isArray(params.slug) ? params.slug[0] : params.slug) || "";
   const { user, isAdmin } = useAuth();
   const { t } = useLang();
 
@@ -300,23 +302,12 @@ export default function CommunityPage() {
               if (tab === "feed") {
                 return (
                   <section className="community-feed p-4">
-                    <div className="post-editor bg-gray-800 p-4 rounded-xl mb-6">
-                      <textarea
-                        className="w-full bg-transparent text-white outline-none resize-none"
-                        placeholder="¿Qué estás pensando?"
-                        value={newPost}
-                        onChange={(e) => setNewPost(e.target.value)}
-                      />
-                      <div className="flex justify-end mt-2">
-                        <button
-                          className="bg-blue-600 px-6 py-1 rounded-full text-white font-bold disabled:opacity-50"
-                          onClick={handleCreatePost}
-                          disabled={posting || !newPost.trim()}
-                        >
-                          {posting ? "..." : "Publicar"}
-                        </button>
-                      </div>
-                    </div>
+                    {/* 1. ESTO REEMPLAZA AL EDITOR VIEJO */}
+                    <CreatePost
+                      communitySlug={slug}
+                      user={user}
+                      onPostCreated={loadPosts} // <--- Cambia 'loadInitialData' por 'loadPosts'
+                    />
 
                     {posts.map((post) => (
                       <article
