@@ -186,7 +186,7 @@ export default function CommunityPage() {
   const locked = community.is_premium && !hasAccess && !isAdmin;
 
   return (
-    <main className="community-page text-black">
+    <main className="community-page bg-[#050505] min-h-screen text-white">
       <section
         className="community-hero"
         style={{
@@ -312,53 +312,54 @@ export default function CommunityPage() {
                     {posts.map((post) => (
                       <article
                         key={post.id}
-                        className="post-card bg-white p-6 rounded-2xl mb-4 shadow-sm border border-gray-200"
+                        className="bg-[#0a0a0a] border border-[#1a1a1a] p-8 rounded-[32px] shadow-xl hover:border-[#222] transition-all"
                       >
-                        <header className="flex justify-between items-center mb-4">
-                          <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold">
+                        <header className="flex justify-between items-start mb-6">
+                          <div className="flex items-center gap-4">
+                            {/* Círculo del autor con gradiente */}
+                            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center font-bold text-white shadow-lg">
                               {post.author?.[0]?.toUpperCase()}
                             </div>
-                            <span className="font-bold text-gray-800">
-                              {post.author}
-                            </span>
+                            <div>
+                              <h4 className="font-bold text-white text-lg">
+                                {post.author}
+                              </h4>
+                              <span className="text-xs text-gray-500 uppercase tracking-tighter">
+                                Miembro de Umbral
+                              </span>
+                            </div>
                           </div>
-
-                          {/* BOTÓN DE BORRAR POST AQUÍ */}
                           {isAdmin && (
                             <button
                               onClick={() => handleDeletePost(post.id)}
-                              style={{
-                                color: "red",
-                                fontSize: "12px",
-                                cursor: "pointer",
-                                border: "1px solid #ffcccc",
-                                padding: "2px 8px",
-                                borderRadius: "4px",
-                              }}
+                              className="text-red-400/40 hover:text-red-400 text-[10px] font-bold py-1 px-3 rounded-lg border border-red-400/20 transition-all uppercase"
                             >
-                              ELIMINAR POST
+                              Eliminar
                             </button>
                           )}
                         </header>
 
-                        <div className="text-gray-700 mb-4 whitespace-pre-wrap">
+                        <div className="text-gray-300 leading-relaxed text-md mb-8 px-2 whitespace-pre-wrap">
                           {post.content}
                         </div>
 
-                        <div className="flex items-center gap-2 mb-4 border-t pt-4">
+                        <div className="flex items-center gap-6 border-t border-[#1a1a1a] pt-6">
                           <button
                             onClick={() => handleLike(post.id)}
-                            className="hover:scale-125 transition-transform text-xl"
+                            className="group flex items-center gap-2 bg-[#121212] hover:bg-blue-600/10 px-6 py-2 rounded-2xl transition-all border border-[#1a1a1a] hover:border-blue-500/50"
                           >
-                            ⚡
+                            <span className="text-xl group-hover:scale-125 transition-transform">
+                              ⚡
+                            </span>
+                            <span className="font-bold text-gray-400 group-hover:text-blue-400">
+                              {likes[post.id] || 0}
+                            </span>
                           </button>
-                          <span className="text-sm font-bold text-gray-600">
-                            {likes[post.id] || 0}
-                          </span>
                         </div>
 
-                        <Comments postId={post.id} isAdmin={isAdmin} />
+                        <div className="mt-8">
+                          <Comments postId={post.id} isAdmin={isAdmin} />
+                        </div>
                       </article>
                     ))}
                   </section>
@@ -388,7 +389,7 @@ function Comments({ postId, isAdmin }: { postId: string; isAdmin: boolean }) {
       setComments(data || []);
     }
     load();
-  }, [postId, isLoading]);
+  }, [postId]);
 
   async function add() {
     if (!newComment.trim() || !user) return;
@@ -399,17 +400,11 @@ function Comments({ postId, isAdmin }: { postId: string; isAdmin: boolean }) {
 
     const { data, error } = await supabase
       .from("comments")
-      .insert({
-        post_id: postId,
-        content: newComment,
-        author: name,
-      })
+      .insert({ post_id: postId, content: newComment, author: name })
       .select()
       .single();
 
-    if (error) {
-      alert("Error en comentario: " + error.message);
-    } else if (data) {
+    if (data) {
       setComments((prev) => [...prev, data]);
       setNewComment("");
     }
@@ -417,60 +412,51 @@ function Comments({ postId, isAdmin }: { postId: string; isAdmin: boolean }) {
 
   async function handleDeleteComment(commentId: string) {
     if (!confirm("¿Borrar este comentario?")) return;
-    try {
-      const res = await fetch("/api/comments/delete", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ commentId }),
-      });
-      if (res.ok) {
-        setComments((prev) => prev.filter((c) => c.id !== commentId));
-      }
-    } catch (err) {
-      console.error("Error al borrar");
-    }
+    const res = await fetch("/api/comments/delete", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ commentId }),
+    });
+    if (res.ok) setComments((prev) => prev.filter((c) => c.id !== commentId));
   }
 
-  if (isLoading)
-    return <div className="text-xs text-gray-400 p-2">Verificando...</div>;
+  if (isLoading) return null;
 
   return (
-    <div className="mt-4 bg-gray-50 p-4 rounded-xl">
+    <div className="mt-6 space-y-4">
       {comments.map((c) => (
         <div
           key={c.id}
-          className="flex justify-between items-center text-sm mb-3 border-b border-gray-100 pb-2"
+          className="group flex justify-between items-start bg-[#121212] p-4 rounded-2xl border border-[#1a1a1a] hover:border-[#222]"
         >
-          <div className="text-gray-800">
-            <strong className="text-black">{c.author}:</strong> {c.content}
+          <div className="text-sm">
+            <span className="font-bold text-blue-400 mr-2">{c.author}</span>
+            <span className="text-gray-400">{c.content}</span>
           </div>
-
           {isAdmin && (
             <button
               onClick={() => handleDeleteComment(c.id)}
-              className="text-red-500 text-[10px] font-bold border border-red-200 px-2 py-1 rounded bg-red-50 hover:bg-red-100"
+              className="opacity-0 group-hover:opacity-100 text-[9px] text-red-500 font-bold transition-opacity"
             >
-              ELIMINAR
+              BORRAR
             </button>
           )}
         </div>
       ))}
-
-      <div className="flex gap-2 mt-4">
+      <div className="flex gap-2 mt-6">
         <input
-          className="flex-1 p-2 border rounded-lg text-sm text-black bg-white outline-none focus:ring-1 focus:ring-blue-400"
+          className="flex-1 bg-[#0a0a0a] border border-[#1a1a1a] p-3 rounded-xl text-sm text-white focus:border-blue-500 outline-none transition-all placeholder:text-gray-700"
           value={newComment}
           onChange={(e) => setNewComment(e.target.value)}
           placeholder="Escribe un comentario..."
         />
         <button
           onClick={add}
-          className="bg-blue-500 text-white px-4 py-1 rounded-lg text-sm font-bold hover:bg-blue-600"
+          className="bg-blue-600 hover:bg-blue-500 text-white px-5 rounded-xl text-sm font-bold transition-all"
         >
-          Ok
+          Enviar
         </button>
       </div>
     </div>
   );
 }
-//fixS
