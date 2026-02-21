@@ -326,7 +326,6 @@ export default function CommunityPage() {
                         <header className="flex justify-between items-center mb-4">
                           <div className="flex items-center gap-3">
                             <div className="w-10 h-10 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold">
-                              <span className="text-lg">⚡</span>
                               {post.author?.[0]?.toUpperCase()}
                             </div>
                             <span className="font-bold text-gray-800">
@@ -363,6 +362,26 @@ export default function CommunityPage() {
                           >
                             ❤️
                           </button>
+                          <footer className="relative flex items-center gap-6 pt-6 border-t border-white/[0.03]">
+                            <button
+                              onClick={() => handleLike(post.id)}
+                              className="group/impact flex items-center gap-3 px-6 py-3 bg-white/[0.03] hover:bg-sky-500/10 border border-white/5 hover:border-sky-500/30 rounded-full transition-all duration-300"
+                            >
+                              {/* El Rayo con animación */}
+                              <span className="text-xl group-hover/impact:scale-125 group-hover/impact:drop-shadow-[0_0_8px_rgba(56,189,248,0.8)] transition-transform duration-300">
+                                ⚡
+                              </span>
+
+                              <div className="flex flex-col items-start">
+                                <span className="text-[9px] font-black uppercase tracking-[0.15em] text-zinc-500 group-hover/impact:text-sky-500 transition-colors">
+                                  Impacto
+                                </span>
+                                <span className="text-xs font-bold text-white">
+                                  {likes[post.id] || 0}
+                                </span>
+                              </div>
+                            </button>
+                          </footer>
                           <span className="text-sm font-bold text-gray-600">
                             {likes[post.id] || 0}
                           </span>
