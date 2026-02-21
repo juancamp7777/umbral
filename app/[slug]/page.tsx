@@ -120,6 +120,30 @@ export default function CommunityPage() {
         setProducts(prods || []);
         if (isAdmin) {
           setHasAccess(true);
+          // Dentro de loadInitialData, busca la parte de setHasAccess
+          if (comm) {
+            setCommunity(comm);
+            loadPosts(slug);
+
+            // --- LÓGICA DE ACCESO TOTAL ---
+            const esGratis = comm.slug === "filosofia-actual"; // Única comunidad abierta
+
+            if (isAdmin || user?.id === comm.owner_id || esGratis) {
+              setHasAccess(true); // Admin, Creador y visitantes de Filosofía tienen pase libre
+            } else if (user) {
+              // Para todas las demás, verificamos si pagó
+              const { data: purchase } = await supabase
+                .from("purchases")
+                .select("*")
+                .eq("community_id", comm.id)
+                .eq("user_id", user.id)
+                .eq("status", "active")
+                .maybeSingle();
+              setHasAccess(!!purchase);
+            } else {
+              setHasAccess(false); // Invitados sin cuenta en comunidades premium
+            }
+          }
         } else if (user) {
           const { data: purchase } = await supabase
             .from("purchases")
@@ -303,27 +327,44 @@ export default function CommunityPage() {
           ))}
         </nav>
 
-        {isLocked ? (
-          <div className="py-24 bg-white/[0.02] border border-white/10 rounded-[60px] text-center px-10">
-            <h2 className="text-4xl font-black uppercase italic mb-6">
-              Acceso Restringido
+        {isLocked || !hasAccess ? (
+          /* --- MURO DE PAGO (PAYWALL) --- */
+          <div className="py-24 bg-white/[0.02] border border-white/10 rounded-[60px] text-center px-10 backdrop-blur-3xl animate-in fade-in zoom-in duration-1000">
+            <span className="text-5xl mb-6 block">💎</span>
+            <h2 className="text-4xl font-black uppercase italic mb-4 tracking-tighter">
+              Contenido Encriptado
             </h2>
+            <p className="text-gray-500 text-sm mb-12 uppercase tracking-[0.3em] font-bold">
+              Este umbral requiere una suscripción activa
+            </p>
+
             <div className="grid gap-4 max-w-sm mx-auto">
-              {products.map((p) => (
+              {products.length > 0 ? (
+                products.map((p) => (
+                  <button
+                    key={p.id}
+                    onClick={() => router.push("/dashboard/checkout")}
+                    className="bg-white text-black py-5 rounded-2xl font-black uppercase text-xs tracking-widest hover:bg-blue-600 hover:text-white transition-all shadow-2xl active:scale-95"
+                  >
+                    ADQUIRIR {p.name} — ${p.price}
+                  </button>
+                ))
+              ) : (
                 <button
-                  key={p.id}
-                  className="bg-white text-black py-5 rounded-2xl font-black uppercase text-xs tracking-widest hover:invert transition-all"
+                  onClick={() => router.push("/dashboard")}
+                  className="bg-blue-600 text-white py-5 rounded-2xl font-black uppercase text-xs tracking-widest hover:bg-white hover:text-black transition-all shadow-2xl"
                 >
-                  ADQUIRIR {p.name} — ${p.price}
+                  IR AL DASHBOARD DE PAGO
                 </button>
-              ))}
+              )}
             </div>
           </div>
         ) : (
+          /* --- CONTENIDO ABIERTO (FEED) --- */
           <div className="space-y-12">
             {activeTab === "feed" && (
               <>
-                {/* EDITOR MÁS CLARO */}
+                {/* EDITOR */}
                 <div className="bg-[#0c0c0c] border border-white/10 p-8 rounded-[40px] shadow-2xl focus-within:border-blue-500/50 transition-all duration-500">
                   <textarea
                     className="w-full bg-transparent text-white outline-none resize-none text-xl italic placeholder:text-gray-800"
