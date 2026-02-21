@@ -14,6 +14,7 @@ type AuthContextType = {
   isAdmin: boolean;
   isCreator: boolean;
   isMember: boolean;
+  hasActiveSubscription: boolean; // <-- NUEVO: Control de los $29
   logout: () => Promise<void>;
 };
 
@@ -22,6 +23,7 @@ const AuthContext = createContext<AuthContextType | null>(null);
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<any>(null);
   const [role, setRole] = useState<UserRole | null>(null);
+  const [hasActiveSub, setHasActiveSub] = useState(false); // <-- NUEVO
   const [isLoading, setIsLoading] = useState(true);
   const router = useRouter();
 
@@ -34,25 +36,29 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (!currentUser) {
         setUser(null);
         setRole(null);
+        setHasActiveSub(false);
         setIsLoading(false);
         return;
       }
 
-      // 1. Buscamos el rol en la base de datos
+      // 1. Buscamos el ROL y la SUSCRIPCIÓN en el perfil
       const { data: profile } = await supabase
         .from("profiles")
-        .select("role")
+        .select("role, has_active_subscription") // <-- Traemos ambos
         .eq("id", currentUser.id)
         .single();
 
       setUser(currentUser);
 
-      // 2. FUERZA BRUTA: Si el email es el tuyo, el rol ES admin sí o sí
-      // REEMPLAZA 'tu-correo@gmail.com' por tu email real
+      // 2. LÓGICA DE ROLES Y PRIVILEGIOS
       if (currentUser.email === "juancampos77774444@gmail.com") {
         setRole("admin");
+        setHasActiveSub(true); // El admin no paga
       } else {
-        setRole((profile?.role as UserRole) || "member");
+        const userRole = (profile?.role as UserRole) || "member";
+        setRole(userRole);
+        // Si es creador, verificamos si pagó los $29
+        setHasActiveSub(profile?.has_active_subscription || false);
       }
     } catch (error) {
       console.error("Auth error:", error);
@@ -60,6 +66,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setIsLoading(false);
     }
   };
+
   useEffect(() => {
     loadUser();
 
@@ -71,6 +78,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       } else if (event === "SIGNED_OUT") {
         setUser(null);
         setRole(null);
+        setHasActiveSub(false);
         setIsLoading(false);
         router.push("/");
       }
@@ -92,7 +100,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         isLoading,
         isAdmin: role === "admin",
         isCreator: role === "creator",
-        isMember: ["member", "creator", "admin"].includes(role || ""),
+        isMember: role === "member",
+        hasActiveSubscription: hasActiveSub, // <-- Exportamos el estado de pago
         logout,
       }}
     >

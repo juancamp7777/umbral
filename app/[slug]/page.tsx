@@ -37,6 +37,7 @@ export default function CommunityPage() {
     { id: "recursos", label: "RECURSOS", icon: "📂" },
     { id: "miembros", label: "MIEMBROS", icon: "👥" },
   ];
+
   // ESTA ES LA LÓGICA QUE SEPARA LOS RANGOS DE VERDAD
   useEffect(() => {
     if (!user) {
@@ -44,24 +45,6 @@ export default function CommunityPage() {
       return;
     }
 
-    // 1. ¿Es el DUEÑO TOTAL de la plataforma?
-    if (isAdmin) {
-      setUserRole("ADMIN");
-    }
-    // 2. ¿Es el DUEÑO de esta comunidad específica?
-    else if (community && user.id === community.owner_id) {
-      setUserRole("CREADOR");
-    }
-    // 3. ¿Es alguien que solo viene a ver?
-    else {
-      setUserRole("MIEMBRO");
-    }
-  }, [user, isAdmin, community]);
-  useEffect(() => {
-    if (!user) {
-      setUserRole("INVITADO");
-      return;
-    }
     if (isAdmin) {
       setUserRole("ADMIN");
     } else if (community && user.id === community.owner_id) {
@@ -116,21 +99,17 @@ export default function CommunityPage() {
         setCommunity(comm);
         loadPosts(slug);
 
-        // Cargamos los productos para el paywall
         const { data: prods } = await supabase
           .from("community_products")
           .select("*")
           .eq("community_id", comm.id);
         setProducts(prods || []);
 
-        // --- LÓGICA DE ACCESO ÚNICA Y LIMPIA ---
         const esGratis = comm.slug.toLowerCase().trim() === "filosofia-actual";
 
         if (isAdmin || user?.id === comm.owner_id || esGratis) {
-          // Admin, Dueño o Comunidad de Filosofía -> PASAN
           setHasAccess(true);
         } else if (user) {
-          // Miembro en comunidad Premium -> REVISAMOS PAGO
           const { data: purchase } = await supabase
             .from("purchases")
             .select("*")
@@ -141,11 +120,10 @@ export default function CommunityPage() {
 
           setHasAccess(!!purchase);
         } else {
-          // Sin login y no es gratis -> BLOQUEO
           setHasAccess(false);
         }
       }
-    } // <--- ESTA ES LA ÚNICA LLAVE QUE CIERRA LA FUNCIÓN
+    }
     loadInitialData();
   }, [slug, user, isAdmin, loadPosts]);
 
@@ -216,11 +194,12 @@ export default function CommunityPage() {
       </div>
     );
 
-  const isLocked = community.is_premium && !hasAccess && !isAdmin;
+  const isFilosofia = community?.slug?.toLowerCase() === "filosofia-actual";
+  const isLocked =
+    community.is_premium && !hasAccess && !isAdmin && !isFilosofia;
 
   return (
     <main className="min-h-screen bg-[#050505] text-white selection:bg-blue-500/30 font-sans">
-      {/* NAVBAR */}
       <nav className="fixed top-0 w-full z-50 bg-black/60 backdrop-blur-xl border-b border-white/5 h-20">
         <div className="max-w-5xl mx-auto px-6 h-full flex justify-between items-center">
           <Link
@@ -271,7 +250,6 @@ export default function CommunityPage() {
           </p>
         </header>
 
-        {/* PANEL DE CONTROL */}
         {(isAdmin || user?.id === community.owner_id) && (
           <section className="mb-12 p-8 bg-white/[0.02] border border-white/10 rounded-[32px] shadow-2xl backdrop-blur-md">
             <div className="flex flex-col md:flex-row justify-between items-center gap-6">
@@ -317,64 +295,79 @@ export default function CommunityPage() {
           ))}
         </nav>
 
-        {isLocked || !hasAccess ? (
-          /* --- MURO DE PAGO (PAYWALL) --- */
-          <div className="py-24 bg-white/[0.02] border border-white/10 rounded-[60px] text-center px-10 backdrop-blur-3xl animate-in fade-in zoom-in duration-1000">
-            <span className="text-5xl mb-6 block">💎</span>
+        {isLocked ? (
+          <div className="py-24 bg-white/[0.02] border border-white/10 rounded-[60px] text-center px-10 backdrop-blur-3xl animate-in fade-in zoom-in duration-1000 relative overflow-hidden">
+            <div className="absolute -top-24 -left-24 w-64 h-64 bg-blue-600/10 rounded-full blur-[100px]"></div>
+
+            <span className="text-6xl mb-6 block drop-shadow-[0_0_15px_rgba(59,130,246,0.3)]">
+              💎
+            </span>
             <h2 className="text-4xl font-black uppercase italic mb-4 tracking-tighter">
-              Contenido Encriptado
+              Contenido Bajo Umbral
             </h2>
-            <p className="text-gray-500 text-sm mb-12 uppercase tracking-[0.3em] font-bold">
-              Este umbral requiere una suscripción activa
+            <p className="text-gray-500 text-xs mb-12 uppercase tracking-[0.3em] font-bold max-w-sm mx-auto leading-relaxed">
+              Para visualizar los secretos y productos de este espacio, se
+              requiere una llave de acceso activa.
             </p>
 
-            <div className="grid gap-4 max-w-sm mx-auto">
-              {products.length > 0 ? (
-                products.map((p) => (
-                  <button
-                    key={p.id}
-                    onClick={() => router.push("/dashboard/checkout")}
-                    className="bg-white text-black py-5 rounded-2xl font-black uppercase text-xs tracking-widest hover:bg-blue-600 hover:text-white transition-all shadow-2xl active:scale-95"
-                  >
-                    ADQUIRIR {p.name} — ${p.price}
-                  </button>
-                ))
-              ) : (
-                <button
-                  onClick={() => router.push("/dashboard")}
-                  className="bg-blue-600 text-white py-5 rounded-2xl font-black uppercase text-xs tracking-widest hover:bg-white hover:text-black transition-all shadow-2xl"
-                >
-                  IR AL DASHBOARD DE PAGO
-                </button>
-              )}
+            <div className="grid gap-6 max-w-sm mx-auto relative z-10">
+              <button
+                onClick={() => {
+                  if (!user) {
+                    router.push(
+                      `/register?redirect=${slug}&commId=${community.id}&price=${community.price || "29.00"}`,
+                    );
+                  } else {
+                    router.push(
+                      `/membership?price=${community.price || "29.00"}&commId=${community.id}`,
+                    );
+                  }
+                }}
+                className="group relative bg-white text-black py-6 rounded-2xl font-black uppercase text-xs tracking-[0.2em] hover:bg-blue-600 hover:text-white transition-all duration-500 shadow-2xl active:scale-95 overflow-hidden"
+              >
+                <span className="relative z-10">
+                  ADQUIRIR ACCESO — ${community.price || "29.00"} USD
+                </span>
+                <div className="absolute inset-0 bg-gradient-to-r from-blue-400 to-blue-800 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              </button>
+
+              <p className="text-[8px] text-gray-700 uppercase font-black tracking-widest mt-4">
+                Pago único • Acceso inmediato • Protocolo Umbral
+              </p>
             </div>
           </div>
         ) : (
-          /* --- CONTENIDO ABIERTO (FEED) --- */
           <div className="space-y-12">
             {activeTab === "feed" && (
               <>
-                {/* EDITOR */}
-                <div className="bg-[#0c0c0c] border border-white/10 p-8 rounded-[40px] shadow-2xl focus-within:border-blue-500/50 transition-all duration-500">
-                  <textarea
-                    className="w-full bg-transparent text-white outline-none resize-none text-xl italic placeholder:text-gray-800"
-                    placeholder="Escribe en el umbral..."
-                    rows={3}
-                    value={newPost}
-                    onChange={(e) => setNewPost(e.target.value)}
-                  />
-                  <div className="flex justify-end mt-6">
-                    <button
-                      onClick={handleCreatePost}
-                      disabled={posting || !newPost.trim()}
-                      className="bg-blue-600 text-white px-10 py-3 rounded-full font-black uppercase text-[10px] tracking-widest hover:shadow-[0_0_20px_rgba(37,99,235,0.4)] transition-all active:scale-95 disabled:opacity-20"
-                    >
-                      {posting ? "..." : "PUBLICAR"}
-                    </button>
+                {/* CANDADO ANTI-SPAM */}
+                {isAdmin || (slug !== "filosofia-actual" && hasAccess) ? (
+                  <div className="bg-[#0c0c0c] border border-white/10 p-8 rounded-[40px] shadow-2xl focus-within:border-blue-500/50 transition-all duration-500 mb-12">
+                    <textarea
+                      className="w-full bg-transparent text-white outline-none resize-none text-xl italic placeholder:text-gray-800"
+                      placeholder="Escribe en el umbral..."
+                      rows={3}
+                      value={newPost}
+                      onChange={(e) => setNewPost(e.target.value)}
+                    />
+                    <div className="flex justify-end mt-6">
+                      <button
+                        onClick={handleCreatePost}
+                        disabled={posting || !newPost.trim()}
+                        className="bg-blue-600 text-white px-10 py-3 rounded-full font-black uppercase text-[10px] tracking-widest hover:shadow-[0_0_20px_rgba(37,99,235,0.4)] transition-all active:scale-95 disabled:opacity-20"
+                      >
+                        {posting ? "..." : "PUBLICAR"}
+                      </button>
+                    </div>
                   </div>
-                </div>
+                ) : (
+                  slug === "filosofia-actual" && (
+                    <div className="text-center py-6 border border-white/5 rounded-2xl opacity-30 uppercase text-[9px] font-black tracking-widest mb-12">
+                      Solo la autoridad de Umbral puede transmitir aquí
+                    </div>
+                  )
+                )}
 
-                {/* POSTS MÁS PROFESIONALES */}
                 <div className="space-y-10">
                   {posts.map((post) => (
                     <article
@@ -440,7 +433,6 @@ export default function CommunityPage() {
   );
 }
 
-// --- COMPONENTE DE COMENTARIOS MEJORADO ---
 function Comments({ postId, isAdmin }: { postId: string; isAdmin: boolean }) {
   const { user } = useAuth();
   const [comments, setComments] = useState<any[]>([]);
