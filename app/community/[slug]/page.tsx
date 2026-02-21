@@ -326,6 +326,7 @@ export default function CommunityPage() {
                         <header className="flex justify-between items-center mb-4">
                           <div className="flex items-center gap-3">
                             <div className="w-10 h-10 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold">
+                              <span className="text-lg">⚡</span>
                               {post.author?.[0]?.toUpperCase()}
                             </div>
                             <span className="font-bold text-gray-800">
