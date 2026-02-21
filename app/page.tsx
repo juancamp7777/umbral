@@ -1,17 +1,37 @@
 "use client";
 
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { supabase } from "@/lib/supabaseClient";
 import Link from "next/link";
-import { useLang } from "./context/LanguageContext";
+import { useLang } from "@/context/LanguageContext"; // Corregí la ruta de importación si es necesario
 
 export default function HomePage() {
   const { t } = useLang();
+  const router = useRouter();
+
+  // --- EL CEREBRO QUE ROMPE EL BUCLE ---
+  useEffect(() => {
+    // Escuchamos cambios en la autenticación
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      // Si el evento es un inicio de sesión exitoso (como al venir del Magic Link)
+      if (session) {
+        router.push("/explore");
+      }
+    });
+
+    return () => subscription.unsubscribe();
+  }, [router]);
+  // -------------------------------------
 
   return (
     <main className="relative min-h-screen bg-[#050505] text-white overflow-hidden">
-      {/* 1. EL RESPLANDOR (Glow effect) - Ahora unificado y optimizado */}
+      {/* 1. EL RESPLANDOR (Glow effect) */}
       <div className="absolute top-[-10%] left-1/2 -z-0 h-[500px] w-[600px] -translate-x-1/2 rounded-full bg-blue-600/20 blur-[120px] opacity-50" />
 
-      {/* 2. CONTENIDO PRINCIPAL - Con z-10 para estar por encima del brillo */}
+      {/* 2. CONTENIDO PRINCIPAL */}
       <section className="relative z-10 pt-32 px-6 flex flex-col items-center text-center">
         <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight leading-tight max-w-4xl">
           {t.heroTitle}
