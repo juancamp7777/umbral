@@ -7,28 +7,32 @@ export default function HomePage() {
   const { t } = useLang();
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white px-6 py-20 flex flex-col items-center">
-      <section className="max-w-4xl text-center space-y-8">
-        <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight leading-tight">
+    <main className="relative min-h-screen bg-[#050505] text-white overflow-hidden">
+      {/* 1. EL RESPLANDOR (Glow effect) - Ahora unificado y optimizado */}
+      <div className="absolute top-[-10%] left-1/2 -z-0 h-[500px] w-[600px] -translate-x-1/2 rounded-full bg-blue-600/20 blur-[120px] opacity-50" />
+
+      {/* 2. CONTENIDO PRINCIPAL - Con z-10 para estar por encima del brillo */}
+      <section className="relative z-10 pt-32 px-6 flex flex-col items-center text-center">
+        <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight leading-tight max-w-4xl">
           {t.heroTitle}
         </h1>
 
-        <p className="text-xl md:text-2xl text-gray-400 max-w-2xl mx-auto">
+        <p className="mt-6 text-xl md:text-2xl text-gray-400 max-w-2xl">
           {t.heroSubtitle}
         </p>
 
-        <div className="pt-4">
+        <div className="mt-10">
           <Link
             href="/explore"
-            className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-full font-bold text-lg transition-all inline-block"
+            className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-full font-bold text-lg transition-all shadow-[0_0_20px_rgba(37,99,235,0.4)] inline-block"
           >
             {t.heroCTA}
           </Link>
         </div>
       </section>
 
-      {/* ================= INFO SECTION ================= */}
-      <section className="max-w-5xl mt-32 grid md:grid-cols-2 gap-16 items-start">
+      {/* 3. SECCIÓN DE INFORMACIÓN (Tarjetas) */}
+      <section className="relative z-10 max-w-5xl mx-auto mt-32 grid md:grid-cols-2 gap-16 px-6 pb-20 items-start">
         <div className="space-y-12">
           <div>
             <h3 className="text-2xl font-bold mb-2 text-blue-400">
@@ -58,7 +62,8 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="bg-white/5 border border-white/10 p-10 rounded-3xl space-y-6">
+        {/* Tarjeta con efecto Glassmorphism */}
+        <div className="bg-white/5 border border-white/10 p-10 rounded-3xl backdrop-blur-sm space-y-6">
           <h2 className="text-3xl font-bold">{t.notSocialTitle}</h2>
           <p className="text-gray-400 leading-relaxed">{t.notSocialDesc}</p>
 
