@@ -213,17 +213,27 @@ export default function CommunityPage() {
 
   return (
     <main className="min-h-screen bg-[#050505] text-white pt-10 pb-32 selection:bg-blue-500/30 font-sans">
-      <div className="max-w-6xl mx-auto px-6">
-        {/* --- NAVEGACIÓN DE USUARIO (EL BOTÓN BRILLANTE) --- */}
-        <div className="flex justify-end mb-12 items-center gap-6">
-          {!user ? (
-            <Link
-              href="/login"
-              className="bg-blue-600 hover:bg-blue-400 text-white px-10 py-4 rounded-full font-black uppercase text-[10px] tracking-[0.25em] shadow-[0_0_30px_rgba(37,99,235,0.4)] border border-blue-400/50 transition-all hover:scale-105 active:scale-95"
-            >
-              ⚡ INGRESAR AL UMBRAL
-            </Link>
-          ) : (
+      <div className="flex justify-end mb-12 items-center gap-4">
+        {!user ? (
+          <Link
+            href="/login"
+            className="bg-blue-600 hover:bg-blue-400 text-white px-10 py-4 rounded-full font-black uppercase text-[10px] tracking-[0.25em] shadow-[0_0_30px_rgba(37,99,235,0.4)] border border-blue-400/50 transition-all hover:scale-105 active:scale-95"
+          >
+            ⚡ INGRESAR AL UMBRAL
+          </Link>
+        ) : (
+          <div className="flex items-center gap-4">
+            {/* BOTÓN CREATOR PRODUCTS */}
+            {(isAdmin || user?.id === community?.owner_id) && (
+              <Link
+                href="/creator/products"
+                className="bg-white/5 hover:bg-white/10 text-white border border-white/10 px-6 py-3 rounded-2xl font-black uppercase text-[9px] tracking-[0.2em] transition-all flex items-center gap-2"
+              >
+                💎 PRODUCTOS
+              </Link>
+            )}
+
+            {/* PERFIL Y ROL */}
             <div className="flex items-center gap-5 bg-white/[0.03] border border-white/10 px-6 py-3 rounded-2xl backdrop-blur-xl">
               <div className="flex flex-col items-end">
                 <span
@@ -241,15 +251,20 @@ export default function CommunityPage() {
                   {user.email}
                 </span>
               </div>
+
+              {/* BOTÓN SALIR */}
               <button
                 onClick={handleLogout}
-                className="bg-red-500/10 hover:bg-red-500 text-red-500 hover:text-white w-8 h-8 rounded-lg transition-all flex items-center justify-center border border-red-500/20"
+                className="bg-red-500/10 hover:bg-red-600 text-red-500 hover:text-white w-10 h-10 rounded-xl transition-all flex items-center justify-center border border-red-500/20 group"
+                title="Cerrar Sesión"
               >
-                ✕
+                <span className="text-sm font-black group-hover:scale-110 transition-transform">
+                  OFF
+                </span>
               </button>
             </div>
-          )}
-        </div>
+          </div>
+        )}
 
         {/* --- HEADER DE COMUNIDAD --- */}
         <section className="mb-16 border-b border-white/5 pb-16 relative">
