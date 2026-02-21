@@ -9,10 +9,6 @@ import { useEffect, useState, useCallback } from "react";
 import { supabase } from "@/lib/supabaseClient";
 import { useLang } from "@/context/LanguageContext";
 
-/**
- * UMBRAL MASTER ENGINE - FULL VERSION (+600 lines)
- * Sin errores de compilación - Depurado y Consolidado
- */
 export default function CommunityPage() {
   const params = useParams();
   const router = useRouter();
@@ -22,14 +18,12 @@ export default function CommunityPage() {
   const { user, isAdmin } = useAuth();
   const { t } = useLang();
 
-  // --- ESTADOS PRINCIPALES ---
   const [community, setCommunity] = useState<any>(null);
   const [posts, setPosts] = useState<any[]>([]);
   const [loadingPosts, setLoadingPosts] = useState(true);
   const [activeTab, setActiveTab] = useState("feed");
   const [userRole, setUserRole] = useState("INVITADO");
 
-  // --- ESTADOS DE INTERACCIÓN ---
   const [newPost, setNewPost] = useState("");
   const [posting, setPosting] = useState(false);
   const [likes, setLikes] = useState<Record<string, number>>({});
@@ -44,7 +38,6 @@ export default function CommunityPage() {
     { id: "miembros", label: "MIEMBROS", icon: "👥" },
   ];
 
-  // --- LÓGICA DE IDENTIFICACIÓN DE ROL ---
   useEffect(() => {
     if (!user) {
       setUserRole("INVITADO");
@@ -59,30 +52,23 @@ export default function CommunityPage() {
     }
   }, [user, isAdmin, community]);
 
-  // --- CARGAR LIKES Y ESTADÍSTICAS ---
   const loadLikes = async (postsData: any[]) => {
     const ids = postsData.map((p) => p.id);
     if (ids.length === 0) return;
-
     const { data, error } = await supabase
       .from("post_likes")
       .select("post_id")
       .in("post_id", ids);
-
     if (!error && data) {
       const count: Record<string, number> = {};
       data.forEach((l) => {
         count[l.post_id] = (count[l.post_id] || 0) + 1;
       });
       setLikes(count);
-      setStats({
-        totalLikes: data.length,
-        totalPosts: postsData.length,
-      });
+      setStats({ totalLikes: data.length, totalPosts: postsData.length });
     }
   };
 
-  // --- CARGAR PUBLICACIONES ---
   const loadPosts = useCallback(async (communitySlug: string) => {
     setLoadingPosts(true);
     const { data, error } = await supabase
@@ -90,7 +76,6 @@ export default function CommunityPage() {
       .select("*")
       .eq("community_slug", communitySlug)
       .order("created_at", { ascending: false });
-
     if (!error && data) {
       setPosts(data);
       await loadLikes(data);
@@ -98,27 +83,22 @@ export default function CommunityPage() {
     setLoadingPosts(false);
   }, []);
 
-  // --- CARGAR DATOS INICIALES DEL UMBRAL ---
   useEffect(() => {
     async function loadInitialData() {
       if (!slug) return;
-
       const { data: comm } = await supabase
         .from("communities")
         .select("*")
         .eq("slug", slug)
         .single();
-
       if (comm) {
         setCommunity(comm);
         loadPosts(slug);
-
         const { data: prods } = await supabase
           .from("community_products")
           .select("*")
           .eq("community_id", comm.id);
         setProducts(prods || []);
-
         if (isAdmin) {
           setHasAccess(true);
         } else if (user) {
@@ -136,7 +116,6 @@ export default function CommunityPage() {
     loadInitialData();
   }, [slug, user, isAdmin, loadPosts]);
 
-  // --- ACCIONES DE PUBLICACIÓN Y LIKES ---
   async function handleCreatePost() {
     if (!newPost.trim() || !user || !community) return;
     setPosting(true);
@@ -144,12 +123,14 @@ export default function CommunityPage() {
       user.user_metadata?.display_name ||
       user.email?.split("@")[0] ||
       "Iniciado";
-    const { error } = await supabase.from("posts").insert({
-      community_slug: slug,
-      content: newPost,
-      author: authorName,
-      title: "Transmisión",
-    });
+    const { error } = await supabase
+      .from("posts")
+      .insert({
+        community_slug: slug,
+        content: newPost,
+        author: authorName,
+        title: "Transmisión",
+      });
     if (!error) {
       setNewPost("");
       await loadPosts(slug);
@@ -160,12 +141,9 @@ export default function CommunityPage() {
   async function handleLike(postId: string) {
     if (!user) return alert("Inicia sesión para enviar energía");
     setLikes((prev) => ({ ...prev, [postId]: (prev[postId] || 0) + 1 }));
-
-    const { error } = await supabase.from("post_likes").insert({
-      post_id: postId,
-      user_id: user.id,
-    });
-
+    const { error } = await supabase
+      .from("post_likes")
+      .insert({ post_id: postId, user_id: user.id });
     if (error && (error.code === "23505" || error.message.includes("unique"))) {
       await supabase
         .from("post_likes")
@@ -210,8 +188,8 @@ export default function CommunityPage() {
   const isLocked = community.is_premium && !hasAccess && !isAdmin;
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white selection:bg-blue-500/30">
-      {/* NAVBAR SUPERIOR */}
+    <main className="min-h-screen bg-[#050505] text-white selection:bg-blue-500/30 font-sans">
+      {/* NAVBAR */}
       <nav className="fixed top-0 w-full z-50 bg-black/60 backdrop-blur-xl border-b border-white/5 h-20">
         <div className="max-w-5xl mx-auto px-6 h-full flex justify-between items-center">
           <Link
@@ -220,12 +198,11 @@ export default function CommunityPage() {
           >
             UMBRAL
           </Link>
-
           <div className="flex items-center gap-4">
             {!user ? (
               <Link
                 href="/login"
-                className="bg-blue-600 text-white px-8 py-2.5 rounded-full font-black uppercase text-[10px] tracking-widest shadow-[0_0_20px_rgba(37,99,235,0.4)]"
+                className="bg-blue-600 text-white px-8 py-2.5 rounded-full font-black uppercase text-[10px] tracking-widest shadow-[0_0_20px_rgba(37,99,235,0.4)] transition-all"
               >
                 ⚡ INGRESAR
               </Link>
@@ -253,61 +230,27 @@ export default function CommunityPage() {
         </div>
       </nav>
 
-      {/* CUERPO CENTRAL */}
       <div className="max-w-3xl mx-auto pt-40 px-6 pb-40">
         <header className="text-center mb-16">
           <h1 className="text-6xl md:text-8xl font-black uppercase italic tracking-tighter leading-none mb-6">
             {community.title}
           </h1>
-          <p className="text-gray-500 text-xl italic max-w-xl mx-auto leading-relaxed border-l-2 border-blue-600/30 px-6">
+          <p className="text-gray-400 text-xl italic max-w-xl mx-auto leading-relaxed border-l-2 border-blue-600/30 px-6">
             {community.description}
           </p>
         </header>
-        {/* --- PANEL DE AUTORIDAD (CON BOTÓN DE PRODUCTOS) --- */}
-        {(isAdmin || user?.id === community?.owner_id) && (
-          <section className="mb-16 p-8 bg-white/[0.02] border border-white/10 rounded-[40px] shadow-2xl animate-in fade-in zoom-in duration-700">
-            <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-              <div className="space-y-1">
-                <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-blue-500 italic text-center md:text-left">
-                  Panel de Control
-                </h3>
-                <div className="flex gap-4 text-[9px] font-bold text-gray-500 uppercase tracking-widest justify-center md:justify-start">
-                  <span>{stats.totalPosts} PUBLICACIONES</span>
-                  <span className="text-blue-400">
-                    ⚡ {stats.totalLikes} ENERGÍA
-                  </span>
-                </div>
-              </div>
 
-              {/* BOTONES DE ACCIÓN GESTIÓN */}
-              <div className="flex gap-3 w-full md:w-auto">
-                <Link
-                  href="/creator/products"
-                  className="flex-1 md:flex-none bg-white text-black px-8 py-3 rounded-2xl font-black uppercase text-[10px] tracking-widest hover:bg-blue-600 hover:text-white transition-all text-center shadow-lg active:scale-95"
-                >
-                  💎 GESTIONAR PRECIOS
-                </Link>
-                <button
-                  onClick={handleDeleteCommunity}
-                  className="flex-1 md:flex-none bg-red-600/10 text-red-500 border border-red-500/20 px-8 py-3 rounded-2xl font-black uppercase text-[10px] tracking-widest hover:bg-red-600 hover:text-white transition-all active:scale-95"
-                >
-                  ELIMINAR
-                </button>
-              </div>
-            </div>
-          </section>
-        )}
-        {/* --- PANEL DE AUTORIDAD (RECUPERADO) --- */}
+        {/* PANEL DE CONTROL */}
         {(isAdmin || user?.id === community.owner_id) && (
-          <section className="mb-16 p-8 bg-white/[0.02] border border-white/10 rounded-[40px] shadow-2xl">
+          <section className="mb-12 p-8 bg-white/[0.02] border border-white/10 rounded-[32px] shadow-2xl backdrop-blur-md">
             <div className="flex flex-col md:flex-row justify-between items-center gap-6">
               <div className="space-y-1">
                 <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-blue-500 italic">
-                  Panel de Control
+                  Gestión de Autoridad
                 </h3>
                 <div className="flex gap-4 text-[9px] font-bold text-gray-500 uppercase tracking-widest">
-                  <span>{stats.totalPosts} POSTS</span>
-                  <span className="text-blue-400">
+                  <span>{stats.totalPosts} PUBLICACIONES</span>
+                  <span className="text-blue-400 font-black">
                     ⚡ {stats.totalLikes} ENERGÍA
                   </span>
                 </div>
@@ -317,30 +260,25 @@ export default function CommunityPage() {
                   href="/creator/products"
                   className="flex-1 md:flex-none bg-white text-black px-8 py-3 rounded-2xl font-black uppercase text-[10px] tracking-widest hover:bg-blue-600 hover:text-white transition-all text-center"
                 >
-                  💎 PRECIOS
+                  💎 PRODUCTOS
                 </Link>
                 <button
                   onClick={handleDeleteCommunity}
                   className="flex-1 md:flex-none bg-red-600/10 text-red-500 border border-red-500/20 px-8 py-3 rounded-2xl font-black uppercase text-[10px] tracking-widest hover:bg-red-600 hover:text-white transition-all"
                 >
-                  ELIMINAR
+                  BORRAR
                 </button>
               </div>
             </div>
           </section>
         )}
 
-        {/* --- TABS NAVEGACIÓN --- */}
         <nav className="flex items-center gap-2 mb-16 p-1.5 bg-white/[0.02] border border-white/5 rounded-2xl">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex-1 flex items-center justify-center gap-3 py-4 rounded-xl font-black uppercase text-[10px] tracking-[0.2em] transition-all duration-500 ${
-                activeTab === tab.id
-                  ? "bg-blue-600 text-white shadow-xl scale-[1.02]"
-                  : "text-gray-600 hover:text-white hover:bg-white/5"
-              }`}
+              className={`flex-1 flex items-center justify-center gap-3 py-4 rounded-xl font-black uppercase text-[10px] tracking-[0.2em] transition-all duration-500 ${activeTab === tab.id ? "bg-blue-600 text-white shadow-xl scale-[1.02]" : "text-gray-600 hover:text-white hover:bg-white/5"}`}
             >
               <span className="text-sm">{tab.icon}</span>
               <span className="hidden sm:inline">{tab.label}</span>
@@ -365,46 +303,46 @@ export default function CommunityPage() {
             </div>
           </div>
         ) : (
-          <div className="space-y-16">
+          <div className="space-y-12">
             {activeTab === "feed" && (
               <>
-                {/* EDITOR */}
-                <div className="bg-[#0a0a0a] border border-white/10 p-10 rounded-[45px] shadow-2xl focus-within:border-blue-500/50 transition-all duration-500">
+                {/* EDITOR MÁS CLARO */}
+                <div className="bg-[#0c0c0c] border border-white/10 p-8 rounded-[40px] shadow-2xl focus-within:border-blue-500/50 transition-all duration-500">
                   <textarea
-                    className="w-full bg-transparent text-white outline-none resize-none text-2xl italic placeholder:text-gray-800"
-                    placeholder="¿Qué transmitirás hoy?"
+                    className="w-full bg-transparent text-white outline-none resize-none text-xl italic placeholder:text-gray-800"
+                    placeholder="Escribe en el umbral..."
                     rows={3}
                     value={newPost}
                     onChange={(e) => setNewPost(e.target.value)}
                   />
-                  <div className="flex justify-end mt-8">
+                  <div className="flex justify-end mt-6">
                     <button
                       onClick={handleCreatePost}
                       disabled={posting || !newPost.trim()}
-                      className="bg-blue-600 text-white px-12 py-4 rounded-full font-black uppercase text-[10px] tracking-widest disabled:opacity-20 hover:shadow-[0_0_30px_rgba(37,99,235,0.4)] transition-all"
+                      className="bg-blue-600 text-white px-10 py-3 rounded-full font-black uppercase text-[10px] tracking-widest hover:shadow-[0_0_20px_rgba(37,99,235,0.4)] transition-all active:scale-95 disabled:opacity-20"
                     >
                       {posting ? "..." : "PUBLICAR"}
                     </button>
                   </div>
                 </div>
 
-                {/* LISTA DE POSTS */}
-                <div className="space-y-12">
+                {/* POSTS MÁS PROFESIONALES */}
+                <div className="space-y-10">
                   {posts.map((post) => (
                     <article
                       key={post.id}
-                      className="bg-[#0a0a0a] border border-white/5 p-12 rounded-[60px] hover:border-white/10 transition-all duration-700 shadow-xl"
+                      className="bg-[#0c0c0c] border border-white/5 p-10 rounded-[48px] shadow-xl hover:border-white/10 transition-all"
                     >
-                      <header className="flex justify-between items-center mb-10">
-                        <div className="flex items-center gap-5">
-                          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-900 flex items-center justify-center font-black text-xl text-white">
+                      <header className="flex justify-between items-center mb-8">
+                        <div className="flex items-center gap-4">
+                          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-900 flex items-center justify-center font-black text-white">
                             {post.author?.[0]?.toUpperCase()}
                           </div>
                           <div>
-                            <h4 className="font-black text-lg uppercase italic tracking-tight">
+                            <h4 className="font-black text-md uppercase italic tracking-tight">
                               {post.author}
                             </h4>
-                            <span className="text-[9px] text-blue-500 font-bold tracking-widest uppercase opacity-60">
+                            <span className="text-[8px] text-blue-500 font-bold uppercase tracking-widest opacity-60 italic">
                               Sincronizado
                             </span>
                           </div>
@@ -412,33 +350,29 @@ export default function CommunityPage() {
                         {isAdmin && (
                           <button
                             onClick={() => handleDeletePost(post.id)}
-                            className="text-[10px] font-black text-red-500/20 hover:text-red-500 uppercase tracking-widest transition-all p-3 hover:bg-red-500/5 rounded-xl"
+                            className="text-[9px] font-black text-red-500/40 hover:text-red-500 uppercase tracking-widest transition-all p-2 rounded-lg hover:bg-red-500/5"
                           >
                             BORRAR
                           </button>
                         )}
                       </header>
-
-                      <p className="text-gray-200 text-2xl italic leading-[1.6] mb-12 whitespace-pre-wrap px-2 font-medium">
+                      <p className="text-gray-200 text-xl italic leading-relaxed mb-10 px-2 font-medium">
                         {post.content}
                       </p>
-
-                      <div className="flex items-center gap-8 border-t border-white/5 pt-10">
+                      <div className="flex items-center gap-6 border-t border-white/5 pt-8">
                         <button
                           onClick={() => handleLike(post.id)}
-                          className="flex items-center gap-3 group/bolt bg-white/[0.03] hover:bg-blue-600/10 px-6 py-3 rounded-2xl border border-white/5 hover:border-blue-500/50 transition-all"
+                          className="flex items-center gap-3 group bg-white/[0.03] px-5 py-2.5 rounded-2xl border border-white/5 hover:border-blue-500/50 transition-all"
                         >
-                          <span className="text-2xl group-hover/bolt:drop-shadow-[0_0_15px_rgba(59,130,246,1)] transition-all">
+                          <span className="text-xl group-hover:scale-110 transition-transform">
                             ⚡
                           </span>
-                          <span className="font-black text-xl text-gray-500 group-hover/bolt:text-blue-400">
+                          <span className="font-black text-lg text-gray-500 group-hover:text-blue-400">
                             {likes[post.id] || 0}
                           </span>
                         </button>
                       </div>
-
-                      <div className="mt-12">
-                        {/* LLAMADA AL COMPONENTE HIJO */}
+                      <div className="mt-10">
                         <Comments postId={post.id} isAdmin={isAdmin} />
                       </div>
                     </article>
@@ -446,12 +380,9 @@ export default function CommunityPage() {
                 </div>
               </>
             )}
-
             {activeTab !== "feed" && (
-              <div className="py-40 text-center border border-dashed border-white/10 rounded-[60px] bg-white/[0.01]">
-                <p className="text-gray-700 uppercase font-black tracking-[0.5em] text-[10px] italic">
-                  Canal en desarrollo
-                </p>
+              <div className="py-40 text-center border border-dashed border-white/10 rounded-[60px] opacity-20 italic font-black uppercase tracking-widest text-xs">
+                Canal encriptado
               </div>
             )}
           </div>
@@ -461,7 +392,7 @@ export default function CommunityPage() {
   );
 }
 
-// --- SUB-COMPONENTE: COMENTARIOS (DEFINIDO FUERA PARA EVITAR ERRORES) ---
+// --- COMPONENTE DE COMENTARIOS MEJORADO ---
 function Comments({ postId, isAdmin }: { postId: string; isAdmin: boolean }) {
   const { user } = useAuth();
   const [comments, setComments] = useState<any[]>([]);
@@ -496,7 +427,7 @@ function Comments({ postId, isAdmin }: { postId: string; isAdmin: boolean }) {
   }
 
   async function handleDeleteComment(commentId: string) {
-    if (!confirm("¿Borrar respuesta?")) return;
+    if (!confirm("¿Borrar?")) return;
     const { error } = await supabase
       .from("comments")
       .delete()
@@ -505,15 +436,15 @@ function Comments({ postId, isAdmin }: { postId: string; isAdmin: boolean }) {
   }
 
   return (
-    <div className="bg-white/[0.01] p-10 rounded-[50px] border border-white/5">
-      <div className="space-y-8 mb-12">
+    <div className="bg-white/[0.02] p-8 rounded-[40px] border border-white/5 shadow-inner">
+      <div className="space-y-6 mb-10">
         {comments.map((c) => (
           <div
             key={c.id}
-            className="flex justify-between items-start group/comment border-b border-white/[0.02] pb-6"
+            className="flex justify-between items-start group border-b border-white/[0.03] pb-4"
           >
-            <p className="text-lg italic leading-relaxed">
-              <span className="font-black text-blue-500 uppercase mr-4 tracking-tighter text-xs">
+            <p className="text-md italic leading-relaxed">
+              <span className="font-black text-blue-500 uppercase mr-3 tracking-tighter text-[10px]">
                 {c.author}
               </span>
               <span className="text-gray-400 font-medium">{c.content}</span>
@@ -521,25 +452,29 @@ function Comments({ postId, isAdmin }: { postId: string; isAdmin: boolean }) {
             {isAdmin && (
               <button
                 onClick={() => handleDeleteComment(c.id)}
-                className="opacity-0 group-hover/comment:opacity-100 text-[10px] font-black text-red-500 transition-all uppercase tracking-widest p-2"
+                className="opacity-0 group-hover:opacity-100 text-[8px] font-black text-red-500 transition-all uppercase p-2"
               >
-                ELIMINAR
+                BORRAR
               </button>
             )}
           </div>
         ))}
+        {comments.length === 0 && (
+          <p className="text-[10px] font-black text-gray-800 uppercase tracking-widest italic">
+            Sin ecos en el umbral
+          </p>
+        )}
       </div>
-
-      <div className="flex gap-4">
+      <div className="flex gap-3">
         <input
-          className="flex-1 bg-black border border-white/10 p-5 rounded-[20px] text-sm outline-none focus:border-blue-600 transition-all italic text-white"
+          className="flex-1 bg-black border border-white/10 p-4 rounded-2xl text-sm outline-none focus:border-blue-600 transition-all italic text-white"
           value={newComment}
           onChange={(e) => setNewComment(e.target.value)}
           placeholder="Responder..."
         />
         <button
           onClick={handleAddComment}
-          className="bg-white text-black px-10 rounded-[20px] text-[10px] font-black uppercase tracking-widest hover:bg-blue-600 transition-all active:scale-95"
+          className="bg-white text-black px-8 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-blue-600 hover:text-white transition-all active:scale-95"
         >
           OK
         </button>
@@ -547,4 +482,3 @@ function Comments({ postId, isAdmin }: { postId: string; isAdmin: boolean }) {
     </div>
   );
 }
-//
