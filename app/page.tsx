@@ -11,21 +11,24 @@ export default function HomePage() {
   const router = useRouter();
 
   useEffect(() => {
-    // 1. Chequeo inmediato: Si el usuario ya tiene sesión al abrir la página
     const checkUser = async () => {
       const {
         data: { session },
       } = await supabase.auth.getSession();
-      if (session) {
-        router.push("/explore");
-      }
+
+      // Solo redirigir automáticamente si el usuario acaba de hacer login
+      // o si entra a la landing y no queremos que la vea si ya está logueado.
+      // Si quieres poder "volver" a la landing, comenta la línea de abajo temporalmente.
+      /* if (session) {
+      router.push("/explore");
+    } */
     };
     checkUser();
 
-    // 2. Escucha en tiempo real (Para cuando hace clic en el Magic Link)
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event, session) => {
+      // Redirigir SOLO cuando el evento sea estrictamente un inicio de sesión exitoso
       if (event === "SIGNED_IN" && session) {
         router.push("/explore");
       }
