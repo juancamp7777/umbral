@@ -1,8 +1,10 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useLang } from "../context/LanguageContext";
+import { useSearchParams, useRouter } from "next/navigation";
+import { supabase } from "@/lib/supabaseClient";
 
 declare global {
   interface Window {
@@ -12,10 +14,16 @@ declare global {
 
 export default function MembershipPage() {
   const { t } = useLang();
+  const searchParams = useSearchParams();
+  const router = useRouter();
+
+  // Obtenemos datos de la URL (ej: /membership?price=19.99&commId=123)
+  const price = searchParams.get("price") || "29.00";
+  const communityId = searchParams.get("commId");
 
   useEffect(() => {
     const interval = setInterval(() => {
-      if (!window.paypal) return;
+      if (!window.paypal || !communityId) return;
 
       clearInterval(interval);
 
@@ -24,49 +32,96 @@ export default function MembershipPage() {
           style: {
             layout: "vertical",
             color: "blue",
-            shape: "pill",
-            label: "subscribe",
+            shape: "rect",
+            label: "pay",
           },
-          createSubscription(_: any, actions: any) {
-            return actions.subscription.create({
-              plan_id: "P-2BR930629W6318011NF5YDGA",
+          // 1. CREAR LA ORDEN DINÁMICA
+          async createOrder() {
+            const res = await fetch("/api/paypal/create-order", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                amount: price,
+                communityId: communityId,
+              }),
             });
+            const order = await res.json();
+            return order.id;
+          },
+          // 2. APROBAR Y DESBLOQUEAR
+          async onApprove(data: any, actions: any) {
+            const details = await actions.order.capture();
+
+            // Registramos la compra en Supabase para dar acceso inmediato
+            const { error } = await supabase.from("purchases").insert({
+              community_id: communityId,
+              user_id: (await supabase.auth.getUser()).data.user?.id,
+              status: "active",
+              price: parseFloat(price),
+              paypal_order_id: data.orderID,
+            });
+
+            if (!error) {
+              router.push("/payment-success");
+            }
           },
         })
         .render("#paypal-button-container");
-    }, 300);
+    }, 500);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [price, communityId, router]);
 
   return (
-    <main className="membership-page">
-      <section className="membership-hero">
-        <h1>{t.membershipTitle}</h1>
-        <p className="membership-intro">{t.membershipIntro}</p>
+    <main className="min-h-screen bg-[#050505] text-white pt-32 pb-20 px-6">
+      <section className="max-w-4xl mx-auto text-center mb-16">
+        <h1 className="text-5xl md:text-7xl font-black uppercase italic tracking-tighter mb-6">
+          {t.membershipTitle}
+        </h1>
+        <p className="text-gray-500 text-sm uppercase tracking-[0.4em] font-bold italic">
+          Sincronizando acceso al umbral seleccionado
+        </p>
       </section>
 
-      <section className="membership-box">
-        <div className="membership-plan">
-          <h2>{t.membershipPlan}</h2>
-          <p className="membership-price">$29 USD / month</p>
+      <section className="max-w-md mx-auto relative">
+        {/* Efecto de resplandor neón detrás de la caja */}
+        <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-blue-900 rounded-[40px] blur opacity-30"></div>
 
-          <ul className="membership-list">
-            <li>✦ {t.benefit1}</li>
-            <li>✦ {t.benefit2}</li>
-            <li>✦ {t.benefit3}</li>
-            <li>✦ {t.benefit4}</li>
-            <li>✦ {t.benefit5}</li>
+        <div className="relative bg-[#0a0a0a] border border-white/10 p-10 rounded-[40px] shadow-2xl backdrop-blur-3xl">
+          <div className="text-center mb-10">
+            <h2 className="text-[10px] font-black text-blue-500 uppercase tracking-[0.5em] mb-4">
+              Plan de Acceso
+            </h2>
+            <p className="text-6xl font-black italic tracking-tighter">
+              ${price}{" "}
+              <span className="text-sm not-italic opacity-30">USD</span>
+            </p>
+          </div>
+
+          <ul className="space-y-4 mb-12">
+            {[t.benefit1, t.benefit2, t.benefit3, t.benefit4].map(
+              (benefit, i) => (
+                <li
+                  key={i}
+                  className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-widest text-gray-400"
+                >
+                  <span className="text-blue-500 text-lg">✦</span> {benefit}
+                </li>
+              ),
+            )}
           </ul>
 
-          <Script
-            src={`https://www.paypal.com/sdk/js?client-id=${process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID}&vault=true&intent=subscription`}
-            strategy="afterInteractive"
-          />
+          <div className="bg-white/5 p-2 rounded-3xl border border-white/5">
+            <Script
+              src={`https://www.paypal.com/sdk/js?client-id=${process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID}&currency=USD`}
+              strategy="afterInteractive"
+            />
+            <div id="paypal-button-container" className="min-h-[150px]" />
+          </div>
 
-          <div id="paypal-button-container" />
-
-          <p className="membership-note">{t.cancelNote}</p>
+          <p className="text-center text-[8px] text-gray-700 uppercase font-black tracking-widest mt-8 leading-relaxed">
+            {t.cancelNote} <br /> Transacción protegida por protocolo Umbral.
+          </p>
         </div>
       </section>
     </main>

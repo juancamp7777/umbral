@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
   const { data: communities } = await supabase
     .from("communities")
     .select("id")
-    .eq("creator_id", creatorId);
+    .eq("owner_id", creatorId);
 
   const communityIds = communities?.map((c) => c.id) || [];
 

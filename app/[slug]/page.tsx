@@ -105,46 +105,32 @@ export default function CommunityPage() {
   useEffect(() => {
     async function loadInitialData() {
       if (!slug) return;
+
       const { data: comm } = await supabase
         .from("communities")
         .select("*")
         .eq("slug", slug)
         .single();
+
       if (comm) {
         setCommunity(comm);
         loadPosts(slug);
+
+        // Cargamos los productos para el paywall
         const { data: prods } = await supabase
           .from("community_products")
           .select("*")
           .eq("community_id", comm.id);
         setProducts(prods || []);
-        if (isAdmin) {
+
+        // --- LÓGICA DE ACCESO ÚNICA Y LIMPIA ---
+        const esGratis = comm.slug.toLowerCase().trim() === "filosofia-actual";
+
+        if (isAdmin || user?.id === comm.owner_id || esGratis) {
+          // Admin, Dueño o Comunidad de Filosofía -> PASAN
           setHasAccess(true);
-          // Dentro de loadInitialData, busca la parte de setHasAccess
-          if (comm) {
-            setCommunity(comm);
-            loadPosts(slug);
-
-            // --- LÓGICA DE ACCESO TOTAL ---
-            const esGratis = comm.slug === "filosofia-actual"; // Única comunidad abierta
-
-            if (isAdmin || user?.id === comm.owner_id || esGratis) {
-              setHasAccess(true); // Admin, Creador y visitantes de Filosofía tienen pase libre
-            } else if (user) {
-              // Para todas las demás, verificamos si pagó
-              const { data: purchase } = await supabase
-                .from("purchases")
-                .select("*")
-                .eq("community_id", comm.id)
-                .eq("user_id", user.id)
-                .eq("status", "active")
-                .maybeSingle();
-              setHasAccess(!!purchase);
-            } else {
-              setHasAccess(false); // Invitados sin cuenta en comunidades premium
-            }
-          }
         } else if (user) {
+          // Miembro en comunidad Premium -> REVISAMOS PAGO
           const { data: purchase } = await supabase
             .from("purchases")
             .select("*")
@@ -152,10 +138,14 @@ export default function CommunityPage() {
             .eq("user_id", user.id)
             .eq("status", "active")
             .maybeSingle();
+
           setHasAccess(!!purchase);
+        } else {
+          // Sin login y no es gratis -> BLOQUEO
+          setHasAccess(false);
         }
       }
-    }
+    } // <--- ESTA ES LA ÚNICA LLAVE QUE CIERRA LA FUNCIÓN
     loadInitialData();
   }, [slug, user, isAdmin, loadPosts]);
 
