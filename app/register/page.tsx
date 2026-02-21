@@ -1,135 +1,70 @@
 "use client";
 
-import { useState } from "react";
-import { supabase } from "../lib/supabaseClient";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
-import { useLang } from "../context/LanguageContext";
-
-type Role = "member" | "creator";
+import { useLang } from "@/context/LanguageContext";
 
 export default function RegisterPage() {
   const router = useRouter();
   const { t } = useLang();
 
-  const [step, setStep] = useState<1 | 2>(1);
-  const [role, setRole] = useState<Role | null>(null);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
-
-  async function handleRegister(e: React.FormEvent) {
-    e.preventDefault();
-    if (!role) return;
-
-    setLoading(true);
-    setError(null);
-
-    const { error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        data: { role },
-      },
-    });
-
-    if (error) {
-      setError(error.message);
-      setLoading(false);
-      return;
-    }
-
+  const handleSelectRole = (role: "member" | "creator") => {
+    // Guardamos la intención y mandamos al login
+    localStorage.setItem("selected_role", role);
     router.push("/login");
-  }
+  };
 
   return (
-    <main className="register">
-      {/* ───────── STEP 1 ───────── */}
-      {step === 1 && (
-        <section className="register-step">
-          <h1>{t.registerTitle}</h1>
-          <p className="subtitle">{t.registerSubtitle}</p>
-
-          <div className="role-grid">
-            <button
-              className="role-card"
-              onClick={() => {
-                setRole("member");
-                setStep(2);
-              }}
-            >
-              <h3>{t.memberTitle}</h3>
-              <p>{t.memberDesc}</p>
-            </button>
-
-            <button
-              className="role-card"
-              onClick={() => {
-                setRole("creator");
-                setStep(2);
-              }}
-            >
-              <h3>{t.creatorTitle}</h3>
-              <p>{t.creatorDesc}</p>
-            </button>
-          </div>
-
-          <p className="hint">
-            {t.loginSubtitle}{" "}
-            <Link href="/login">{t.login}</Link>
-          </p>
-        </section>
-      )}
-
-      {/* ───────── STEP 2 ───────── */}
-      {step === 2 && role && (
-        <section className="register-step">
-          <h1>
-            {t.registerButton}{" "}
-            <span className="accent">
-              {role === "member" ? t.memberTitle : t.creatorTitle}
-            </span>
+    <main className="min-h-screen bg-[#050505] text-white flex flex-col items-center justify-center px-6">
+      <div className="max-w-4xl w-full text-center space-y-12">
+        <div className="space-y-4">
+          <h1 className="text-4xl md:text-6xl font-black tracking-tighter italic">
+            ¿Cómo quieres entrar a Umbral?
           </h1>
+          <p className="text-gray-400 text-lg">
+            Elige el rol que mejor representa tu intención.
+          </p>
+        </div>
 
-          <form className="register-form" onSubmit={handleRegister}>
-            <div className="form-group">
-              <label>{t.email}</label>
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
+        <div className="grid md:grid-cols-2 gap-8">
+          {/* Tarjeta Miembro */}
+          <button
+            onClick={() => handleSelectRole("member")}
+            className="group bg-white/[0.02] border border-white/10 p-10 rounded-[40px] text-left hover:bg-blue-600 transition-all duration-500 hover:scale-105"
+          >
+            <div className="text-4xl mb-6 group-hover:scale-110 transition-transform">
+              👤
             </div>
+            <h2 className="text-3xl font-black mb-4">Miembro</h2>
+            <p className="text-gray-400 group-hover:text-white/80 leading-relaxed">
+              Explora comunidades, participa y aprende con personas reales.
+            </p>
+          </button>
 
-            <div className="form-group">
-              <label>{t.password}</label>
-              <input
-                type="password"
-                required
-                minLength={6}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
+          {/* Tarjeta Creador */}
+          <button
+            onClick={() => handleSelectRole("creator")}
+            className="group bg-white/[0.02] border border-white/10 p-10 rounded-[40px] text-left hover:bg-indigo-600 transition-all duration-500 hover:scale-105"
+          >
+            <div className="text-4xl mb-6 group-hover:scale-110 transition-transform">
+              🚀
             </div>
+            <h2 className="text-3xl font-black mb-4">Creador</h2>
+            <p className="text-gray-400 group-hover:text-white/80 leading-relaxed">
+              Crea comunidades y comparte conocimiento con propósito.
+            </p>
+          </button>
+        </div>
 
-            {error && <p className="error">{error}</p>}
-
-            <button className="button-primary" disabled={loading}>
-              {loading ? "…" : t.registerButton}
-            </button>
-
-            <button
-              type="button"
-              className="back"
-              onClick={() => setStep(1)}
-            >
-              ← {t.explore}
-            </button>
-          </form>
-        </section>
-      )}
+        <p className="text-gray-500">
+          ¿Ya tienes cuenta?{" "}
+          <button
+            onClick={() => router.push("/login")}
+            className="text-white font-bold underline"
+          >
+            Entrar
+          </button>
+        </p>
+      </div>
     </main>
   );
 }
