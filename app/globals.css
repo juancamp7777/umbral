@@ -1,6 +1,10 @@
+@config "../tailwind.config.cjs";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Mantenemos esto para asegurar el look oscuro en lo que carga Tailwind */
 body {
   background-color: #050505 !important;
   color: #ffffff !important;
