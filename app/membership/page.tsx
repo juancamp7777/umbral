@@ -1,7 +1,7 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import { useLang } from "../context/LanguageContext";
 import { useSearchParams, useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
@@ -12,12 +12,12 @@ declare global {
   }
 }
 
-export default function MembershipPage() {
+// 1. CREAMOS UN SUB-COMPONENTE CON LA LÓGICA
+function MembershipContent() {
   const { t } = useLang();
   const searchParams = useSearchParams();
   const router = useRouter();
 
-  // Obtenemos datos de la URL (ej: /membership?price=19.99&commId=123)
   const price = searchParams.get("price") || "29.00";
   const communityId = searchParams.get("commId");
 
@@ -35,7 +35,6 @@ export default function MembershipPage() {
             shape: "rect",
             label: "pay",
           },
-          // 1. CREAR LA ORDEN DINÁMICA
           async createOrder() {
             const res = await fetch("/api/paypal/create-order", {
               method: "POST",
@@ -48,11 +47,9 @@ export default function MembershipPage() {
             const order = await res.json();
             return order.id;
           },
-          // 2. APROBAR Y DESBLOQUEAR
           async onApprove(data: any, actions: any) {
-            const details = await actions.order.capture();
+            await actions.order.capture();
 
-            // Registramos la compra en Supabase para dar acceso inmediato
             const { error } = await supabase.from("purchases").insert({
               community_id: communityId,
               user_id: (await supabase.auth.getUser()).data.user?.id,
@@ -73,7 +70,7 @@ export default function MembershipPage() {
   }, [price, communityId, router]);
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white pt-32 pb-20 px-6">
+    <>
       <section className="max-w-4xl mx-auto text-center mb-16">
         <h1 className="text-5xl md:text-7xl font-black uppercase italic tracking-tighter mb-6">
           {t.membershipTitle}
@@ -84,9 +81,7 @@ export default function MembershipPage() {
       </section>
 
       <section className="max-w-md mx-auto relative">
-        {/* Efecto de resplandor neón detrás de la caja */}
         <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-blue-900 rounded-[40px] blur opacity-30"></div>
-
         <div className="relative bg-[#0a0a0a] border border-white/10 p-10 rounded-[40px] shadow-2xl backdrop-blur-3xl">
           <div className="text-center mb-10">
             <h2 className="text-[10px] font-black text-blue-500 uppercase tracking-[0.5em] mb-4">
@@ -118,12 +113,27 @@ export default function MembershipPage() {
             />
             <div id="paypal-button-container" className="min-h-[150px]" />
           </div>
-
-          <p className="text-center text-[8px] text-gray-700 uppercase font-black tracking-widest mt-8 leading-relaxed">
-            {t.cancelNote} <br /> Transacción protegida por protocolo Umbral.
-          </p>
         </div>
       </section>
+    </>
+  );
+}
+
+// 2. EL COMPONENTE PRINCIPAL ENVUELVE TODO EN SUSPENSE
+export default function MembershipPage() {
+  return (
+    <main className="min-h-screen bg-[#050505] text-white pt-32 pb-20 px-6">
+      <Suspense
+        fallback={
+          <div className="flex flex-col items-center justify-center py-40">
+            <span className="text-[10px] font-black tracking-[1em] uppercase animate-pulse text-blue-500">
+              Cargando Umbral...
+            </span>
+          </div>
+        }
+      >
+        <MembershipContent />
+      </Suspense>
     </main>
   );
 }
