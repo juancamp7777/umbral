@@ -360,7 +360,7 @@ export default function CommunityPage() {
                             onClick={() => handleLike(post.id)}
                             className="hover:scale-125 transition-transform text-xl"
                           >
-                            ❤️
+                            ⚡
                           </button>
                           <span className="text-sm font-bold text-gray-600">
                             {likes[post.id] || 0}
