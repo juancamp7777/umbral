@@ -155,19 +155,32 @@ export default function CommunityPage() {
 
   // --- ENVIAR ENERGÍA (LIKE RAYO ⚡) ---
   async function handleLike(postId: string) {
-    if (!user) return alert("Debes estar conectado para enviar energía.");
+    if (!user) return alert("Inicia sesión para enviar energía");
 
-    // Update Optimista: La UI responde antes que la DB
-    setLikes((prev) => ({ ...prev, [postId]: (prev[postId] || 0) + 1 }));
+    // Enfoque: Insertar y reaccionar al resultado
+    const { error } = await supabase
+      .from("post_likes")
+      .insert({ post_id: postId, user_id: user.id });
 
-    const { error } = await supabase.from("post_likes").insert({
-      post_id: postId,
-      user_id: user.id,
-    });
+    if (!error) {
+      // Éxito: Aumentamos el contador localmente para que no parpadee
+      setLikes((prev) => ({ ...prev, [postId]: (prev[postId] || 0) + 1 }));
+    } else {
+      // Si falla porque ya dio like, lo eliminamos (Efecto toggle)
+      if (error.code === "23505") {
+        const { error: delError } = await supabase
+          .from("post_likes")
+          .delete()
+          .eq("post_id", postId)
+          .eq("user_id", user.id);
 
-    if (error) {
-      // Si falla (ej: ya le dio like), refrescamos para mostrar el valor real
-      loadPosts(slug);
+        if (!delError) {
+          setLikes((prev) => ({
+            ...prev,
+            [postId]: Math.max(0, (prev[postId] || 0) - 1),
+          }));
+        }
+      }
     }
   }
 
