@@ -375,11 +375,7 @@ export default function CommunityPage() {
                     </div>
                   )
                 )}
-                slug === "filosofia-actual" && (
-                <div className="text-center py-6 border border-white/5 rounded-2xl opacity-30 uppercase text-[9px] font-black tracking-widest mb-12">
-                  Solo la autoridad de Umbral puede transmitir aquí
-                </div>
-                )
+
                 <div className="space-y-10">
                   {posts.map((post) => (
                     <article
