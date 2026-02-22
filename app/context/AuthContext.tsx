@@ -14,7 +14,7 @@ type AuthContextType = {
   isAdmin: boolean;
   isCreator: boolean;
   isMember: boolean;
-  hasActiveSubscription: boolean; // <-- NUEVO: Control de los $29
+  hasActiveSubscription: boolean;
   logout: () => Promise<void>;
 };
 
@@ -23,7 +23,7 @@ const AuthContext = createContext<AuthContextType | null>(null);
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<any>(null);
   const [role, setRole] = useState<UserRole | null>(null);
-  const [hasActiveSub, setHasActiveSub] = useState(false); // <-- NUEVO
+  const [hasActiveSub, setHasActiveSub] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const router = useRouter();
 
@@ -41,23 +41,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         return;
       }
 
-      // 1. Buscamos el ROL y la SUSCRIPCIÓN en el perfil
       const { data: profile } = await supabase
         .from("profiles")
-        .select("role, has_active_subscription") // <-- Traemos ambos
+        .select("role, has_active_subscription")
         .eq("id", currentUser.id)
         .single();
 
       setUser(currentUser);
 
-      // 2. LÓGICA DE ROLES Y PRIVILEGIOS
       if (currentUser.email === "juancampos77774444@gmail.com") {
         setRole("admin");
-        setHasActiveSub(true); // El admin no paga
+        setHasActiveSub(true);
       } else {
         const userRole = (profile?.role as UserRole) || "member";
         setRole(userRole);
-        // Si es creador, verificamos si pagó los $29
         setHasActiveSub(profile?.has_active_subscription || false);
       }
     } catch (error) {
@@ -100,15 +97,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         isLoading,
         isAdmin: role === "admin",
         isCreator: role === "creator",
-        isMember: role === "member",
-        hasActiveSubscription: hasActiveSub, // <-- Exportamos el estado de pago
+        isMember: ["member", "creator", "admin"].includes(role || ""),
+        hasActiveSubscription: hasActiveSub,
         logout,
       }}
     >
       {children}
     </AuthContext.Provider>
   );
-}
+} // <--- ESTA ES LA LLAVE QUE FALTABA
 
 export function useAuth() {
   const ctx = useContext(AuthContext);
