@@ -36,16 +36,26 @@ function MembershipContent() {
         },
         async createOrder() {
           try {
+            const {
+              data: { user },
+            } = await supabase.auth.getUser(); // Necesitamos el userId para la API
+
             const res = await fetch("/api/paypal/create-order", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
-                amount: price,
-                communityId: communityId,
+                price: price, // Cambiamos 'amount' por 'price'
+                productId: communityId, // Cambiamos 'communityId' por 'productId'
+                userId: user?.id, // Enviamos el userId que la API pide
               }),
             });
-            const order = await res.json();
-            return order.id;
+
+            const data = await res.json();
+
+            // IMPORTANTE: Tu API devuelve 'approvalUrl', pero los botones estándar
+            // de PayPal esperan que devuelvas el ID de la orden.
+            // Si tu API devuelve el objeto de orden de PayPal, usa data.id
+            return data.id || data.approvalUrl.split("token=")[1];
           } catch (err) {
             console.error("Error creando orden:", err);
           }
