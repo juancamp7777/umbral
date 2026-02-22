@@ -1,7 +1,7 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect, useState, Suspense } from "react";
+import { useEffect, useState, Suspense, useRef } from "react";
 import { useLang } from "../context/LanguageContext";
 import { useSearchParams, useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
@@ -12,30 +12,34 @@ declare global {
   }
 }
 
-// 1. CREAMOS UN SUB-COMPONENTE CON LA LÓGICA
 function MembershipContent() {
   const { t } = useLang();
   const searchParams = useSearchParams();
   const router = useRouter();
+  const buttonRendered = useRef(false); // Evita que el botón se duplique y se bloquee
 
-  const price = searchParams.get("price") || "29.00";
+  // Limpiamos el precio: si viene "$29.00", lo convertimos en "29.00"
+  const rawPrice = searchParams.get("price") || "29.00";
+  const price = rawPrice.replace(/[^0-9.]/g, "");
   const communityId = searchParams.get("commId");
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      if (!window.paypal || !communityId) return;
+  const initPaypal = () => {
+    // Si PayPal no está cargado, no hay ID de comunidad o ya se renderizó el botón, salimos.
+    if (!window.paypal || !communityId || buttonRendered.current) return;
 
-      clearInterval(interval);
+    // Marcamos como renderizado inmediatamente
+    buttonRendered.current = true;
 
-      window.paypal
-        .Buttons({
-          style: {
-            layout: "vertical",
-            color: "blue",
-            shape: "rect",
-            label: "pay",
-          },
-          async createOrder() {
+    window.paypal
+      .Buttons({
+        style: {
+          layout: "vertical",
+          color: "blue",
+          shape: "rect",
+          label: "pay",
+        },
+        async createOrder() {
+          try {
             const res = await fetch("/api/paypal/create-order", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
@@ -46,28 +50,41 @@ function MembershipContent() {
             });
             const order = await res.json();
             return order.id;
-          },
-          async onApprove(data: any, actions: any) {
-            await actions.order.capture();
+          } catch (err) {
+            console.error("Error creando orden:", err);
+          }
+        },
+        async onApprove(data: any, actions: any) {
+          await actions.order.capture();
 
-            const { error } = await supabase.from("purchases").insert({
-              community_id: communityId,
-              user_id: (await supabase.auth.getUser()).data.user?.id,
-              status: "active",
-              price: parseFloat(price),
-              paypal_order_id: data.orderID,
-            });
+          const { data: userData } = await supabase.auth.getUser();
 
-            if (!error) {
-              router.push("/payment-success");
-            }
-          },
-        })
-        .render("#paypal-button-container");
-    }, 500);
+          const { error } = await supabase.from("purchases").insert({
+            community_id: communityId,
+            user_id: userData.user?.id,
+            status: "active",
+            price: parseFloat(price),
+            paypal_order_id: data.orderID,
+          });
 
-    return () => clearInterval(interval);
-  }, [price, communityId, router]);
+          if (!error) {
+            router.push("/payment-success");
+          }
+        },
+        onError: (err: any) => {
+          console.error("PayPal Error:", err);
+          buttonRendered.current = false; // Permitir reintento si falla
+        },
+      })
+      .render("#paypal-button-container");
+  };
+
+  useEffect(() => {
+    // Intentar inicializar si el script ya cargó
+    if (window.paypal) {
+      initPaypal();
+    }
+  }, [communityId]);
 
   return (
     <>
@@ -109,7 +126,7 @@ function MembershipContent() {
           <div className="bg-white/5 p-2 rounded-3xl border border-white/5">
             <Script
               src={`https://www.paypal.com/sdk/js?client-id=${process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID}&currency=USD`}
-              strategy="afterInteractive"
+              onLoad={initPaypal} // Se ejecuta en cuanto el script termina de cargar
             />
             <div id="paypal-button-container" className="min-h-[150px]" />
           </div>
@@ -119,7 +136,6 @@ function MembershipContent() {
   );
 }
 
-// 2. EL COMPONENTE PRINCIPAL ENVUELVE TODO EN SUSPENSE
 export default function MembershipPage() {
   return (
     <main className="min-h-screen bg-[#050505] text-white pt-32 pb-20 px-6">
