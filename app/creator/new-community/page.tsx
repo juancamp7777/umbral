@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react"; // Corregido: Una sola línea para hooks
 import { supabase } from "@/lib/supabaseClient";
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
@@ -9,12 +9,34 @@ import Link from "next/link";
 export default function NewCommunityPage() {
   const { user, isCreator, isAdmin } = useAuth();
   const router = useRouter();
+
   const [name, setName] = useState("");
   const [slug, setSlug] = useState("");
-  const [description, setDescription] = useState(""); // <-- Agregamos descripción
+  const [description, setDescription] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // PROTECCIÓN: Si no es creador ni admin, lo sacamos de aquí
+  useEffect(() => {
+    const verifyRealAccess = async () => {
+      if (!user) return;
+
+      // Verificación doble: Base de Datos + Contexto
+      const { data } = await supabase
+        .from("purchases")
+        .select("status")
+        .eq("user_id", user.id)
+        .eq("status", "active")
+        .maybeSingle();
+
+      // Si no hay compra y no es Admin, al muro de pago
+      if (!data && !isAdmin) {
+        router.push("/membership");
+      }
+    };
+
+    verifyRealAccess();
+  }, [user, isAdmin, router]);
+
+  // PROTECCIÓN VISUAL: Evita parpadeos de formulario si no tiene permiso
   if (!isCreator && !isAdmin) {
     return (
       <div className="h-screen bg-black flex flex-col items-center justify-center text-white px-6">
@@ -35,7 +57,6 @@ export default function NewCommunityPage() {
     e.preventDefault();
     setLoading(true);
 
-    // Limpieza automática del slug para evitar errores de URL
     const cleanSlug = slug.toLowerCase().trim().replace(/\s+/g, "-");
 
     const { error } = await supabase.from("communities").insert([
@@ -43,7 +64,7 @@ export default function NewCommunityPage() {
         name,
         slug: cleanSlug,
         description,
-        owner_id: user.id, // VINCULACIÓN MAESTRA
+        owner_id: user?.id,
       },
     ]);
 
@@ -51,7 +72,7 @@ export default function NewCommunityPage() {
       alert("Error: Es posible que el nombre o la URL ya estén en uso.");
       setLoading(false);
     } else {
-      router.push(`/${cleanSlug}`); // Redirección al nuevo territorio
+      router.push(`/${cleanSlug}`);
     }
   };
 
@@ -89,7 +110,14 @@ export default function NewCommunityPage() {
               className="w-full bg-white/5 border border-white/10 p-5 rounded-3xl outline-none focus:border-blue-500 transition-all font-mono text-sm text-gray-400"
               placeholder="url-del-umbral"
               value={slug}
-              onChange={(e) => setSlug(e.target.value)}
+              onChange={(e) =>
+                setSlug(
+                  e.target.value
+                    .toLowerCase()
+                    .replace(/\s+/g, "-")
+                    .replace(/[^a-z0-9-]/g, ""),
+                )
+              }
               required
             />
           </div>
