@@ -250,13 +250,16 @@ export default function CommunityPage() {
           </p>
         </header>
 
-        {(isAdmin || user?.id === community.owner_id) && (
+        {/* PANEL DE AUTORIDAD: Se muestra si es el Admin Global O el dueño de este Umbral específico */}
+        {(isAdmin || user?.id === community?.owner_id) && (
           <section className="mb-12 p-8 bg-white/[0.02] border border-white/10 rounded-[32px] shadow-2xl backdrop-blur-md">
             <div className="flex flex-col md:flex-row justify-between items-center gap-6">
               <div className="space-y-1">
                 <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-blue-500 italic">
-                  Gestión de Autoridad
+                  {isAdmin ? "Autoridad Global" : "Autoridad del Umbral"}
                 </h3>
+
+                {/* Estadísticas: El creador ahora puede ver el pulso de su comunidad */}
                 <div className="flex gap-4 text-[9px] font-bold text-gray-500 uppercase tracking-widest">
                   <span>{stats.totalPosts} PUBLICACIONES</span>
                   <span className="text-blue-400 font-black">
@@ -264,24 +267,27 @@ export default function CommunityPage() {
                   </span>
                 </div>
               </div>
+
               <div className="flex gap-3 w-full md:w-auto">
+                {/* Acceso a la gestión de productos y precios de PayPal */}
                 <Link
                   href="/creator/products"
                   className="flex-1 md:flex-none bg-white text-black px-8 py-3 rounded-2xl font-black uppercase text-[10px] tracking-widest hover:bg-blue-600 hover:text-white transition-all text-center"
                 >
-                  💎 PRODUCTOS
+                  💎 GESTIONAR PRECIOS
                 </Link>
+
+                {/* Capacidad de autodestrucción del umbral */}
                 <button
                   onClick={handleDeleteCommunity}
                   className="flex-1 md:flex-none bg-red-600/10 text-red-500 border border-red-500/20 px-8 py-3 rounded-2xl font-black uppercase text-[10px] tracking-widest hover:bg-red-600 hover:text-white transition-all"
                 >
-                  BORRAR
+                  ELIMINAR UMBRAL
                 </button>
               </div>
             </div>
           </section>
         )}
-
         <nav className="flex items-center gap-2 mb-16 p-1.5 bg-white/[0.02] border border-white/5 rounded-2xl">
           {tabs.map((tab) => (
             <button
@@ -340,8 +346,10 @@ export default function CommunityPage() {
           <div className="space-y-12">
             {activeTab === "feed" && (
               <>
-                {/* CANDADO ANTI-SPAM */}
-                {isAdmin || (slug !== "filosofia-actual" && hasAccess) ? (
+                {/* EDITOR: Permiso para Admin Global, Dueño de la Comunidad o Miembros con acceso */}
+                {isAdmin ||
+                user?.id === community?.owner_id ||
+                (slug !== "filosofia-actual" && hasAccess) ? (
                   <div className="bg-[#0c0c0c] border border-white/10 p-8 rounded-[40px] shadow-2xl focus-within:border-blue-500/50 transition-all duration-500 mb-12">
                     <textarea
                       className="w-full bg-transparent text-white outline-none resize-none text-xl italic placeholder:text-gray-800"
@@ -367,7 +375,11 @@ export default function CommunityPage() {
                     </div>
                   )
                 )}
-
+                slug === "filosofia-actual" && (
+                <div className="text-center py-6 border border-white/5 rounded-2xl opacity-30 uppercase text-[9px] font-black tracking-widest mb-12">
+                  Solo la autoridad de Umbral puede transmitir aquí
+                </div>
+                )
                 <div className="space-y-10">
                   {posts.map((post) => (
                     <article
