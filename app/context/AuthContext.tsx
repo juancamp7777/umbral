@@ -41,21 +41,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         return;
       }
 
+      // 1. Buscamos tanto el role como nuestra nueva columna is_creator
       const { data: profile } = await supabase
         .from("profiles")
-        .select("role, has_active_subscription")
+        .select("role, is_creator") // <-- Cambiado: usamos is_creator
         .eq("id", currentUser.id)
-        .single();
+        .maybeSingle();
 
       setUser(currentUser);
 
+      // 2. Si eres tú, superpoderes automáticos
       if (currentUser.email === "juancampos77774444@gmail.com") {
         setRole("admin");
         setHasActiveSub(true);
       } else {
+        // 3. Para el resto, leemos la DB
         const userRole = (profile?.role as UserRole) || "member";
         setRole(userRole);
-        setHasActiveSub(profile?.has_active_subscription || false);
+        // Si tiene is_creator en true, tiene suscripción activa
+        setHasActiveSub(profile?.is_creator || false);
       }
     } catch (error) {
       console.error("Auth error:", error);
@@ -96,8 +100,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         isAuthenticated: !!user,
         isLoading,
         isAdmin: role === "admin",
-        isCreator: role === "creator",
-        isMember: ["member", "creator", "admin"].includes(role || ""),
+        // Ahora es Creador si tiene el ROL o si tiene la suscripción ACTIVA
+        isCreator: role === "creator" || hasActiveSub,
+        isMember: true,
         hasActiveSubscription: hasActiveSub,
         logout,
       }}
