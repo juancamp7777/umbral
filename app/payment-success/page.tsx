@@ -3,8 +3,16 @@ import PaymentSuccessContent from "./PaymentSuccessContent";
 
 export default function PaymentSuccessPage() {
   return (
-    <Suspense fallback={<div>Procesando pago...</div>}>
-      <PaymentSuccessContent />
-    </Suspense>
+    <main className="min-h-screen bg-black text-white flex items-center justify-center">
+      <Suspense
+        fallback={
+          <div className="text-[10px] font-black tracking-[1em] uppercase animate-pulse text-blue-500">
+            Validando Transmisión...
+          </div>
+        }
+      >
+        <PaymentSuccessContent />
+      </Suspense>
+    </main>
   );
 }

@@ -325,7 +325,7 @@ export default function CommunityPage() {
                     );
                   } else {
                     router.push(
-                      `/membership?price=${community.price || "29.00"}&commId=${community.id}`,
+                      `/membership?price=${community.price || "29.00"}&commId=${community.id}&slug=${slug}`,
                     );
                   }
                 }}

@@ -16,18 +16,14 @@ function MembershipContent() {
   const { t } = useLang();
   const searchParams = useSearchParams();
   const router = useRouter();
-  const buttonRendered = useRef(false); // Evita que el botón se duplique y se bloquee
+  const buttonRendered = useRef(false);
 
-  // Limpiamos el precio: si viene "$29.00", lo convertimos en "29.00"
   const rawPrice = searchParams.get("price") || "29.00";
   const price = rawPrice.replace(/[^0-9.]/g, "");
   const communityId = searchParams.get("commId");
 
   const initPaypal = () => {
-    // Si PayPal no está cargado, no hay ID de comunidad o ya se renderizó el botón, salimos.
     if (!window.paypal || !communityId || buttonRendered.current) return;
-
-    // Marcamos como renderizado inmediatamente
     buttonRendered.current = true;
 
     window.paypal
@@ -55,35 +51,38 @@ function MembershipContent() {
           }
         },
         async onApprove(data: any, actions: any) {
-          await actions.order.capture();
+          try {
+            await actions.order.capture();
+            const {
+              data: { user },
+            } = await supabase.auth.getUser();
 
-          const { data: userData } = await supabase.auth.getUser();
+            if (!user) throw new Error("No se encontró usuario");
 
-          const { error } = await supabase.from("purchases").insert({
-            community_id: communityId,
-            user_id: userData.user?.id,
-            status: "active",
-            price: parseFloat(price),
-            paypal_order_id: data.orderID,
-          });
+            const { error } = await supabase.from("purchases").insert({
+              community_id: communityId,
+              user_id: user.id,
+              status: "active",
+              price: parseFloat(price),
+              paypal_order_id: data.orderID,
+            });
 
-          if (!error) {
-            router.push("/payment-success");
+            if (error) console.error("Error BD:", error);
+
+            // Redirección con el slug para volver al umbral
+            const slug = searchParams.get("slug") || "";
+            router.push(`/payment-success?slug=${slug}`);
+          } catch (err) {
+            console.error("Error en aprobación:", err);
+            alert("Error al procesar el acceso.");
           }
-        },
-        onError: (err: any) => {
-          console.error("PayPal Error:", err);
-          buttonRendered.current = false; // Permitir reintento si falla
         },
       })
       .render("#paypal-button-container");
   };
 
   useEffect(() => {
-    // Intentar inicializar si el script ya cargó
-    if (window.paypal) {
-      initPaypal();
-    }
+    if (window.paypal) initPaypal();
   }, [communityId]);
 
   return (
@@ -126,7 +125,7 @@ function MembershipContent() {
           <div className="bg-white/5 p-2 rounded-3xl border border-white/5">
             <Script
               src={`https://www.paypal.com/sdk/js?client-id=${process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID}&currency=USD`}
-              onLoad={initPaypal} // Se ejecuta en cuanto el script termina de cargar
+              onLoad={initPaypal}
             />
             <div id="paypal-button-container" className="min-h-[150px]" />
           </div>
@@ -141,10 +140,8 @@ export default function MembershipPage() {
     <main className="min-h-screen bg-[#050505] text-white pt-32 pb-20 px-6">
       <Suspense
         fallback={
-          <div className="flex flex-col items-center justify-center py-40">
-            <span className="text-[10px] font-black tracking-[1em] uppercase animate-pulse text-blue-500">
-              Cargando Umbral...
-            </span>
+          <div className="py-40 text-center animate-pulse">
+            Cargando Umbral...
           </div>
         }
       >
