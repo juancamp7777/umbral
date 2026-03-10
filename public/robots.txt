@@ -1,0 +1,17 @@
+# [ UMBRAL OS - PROTOCOLO DE PRIVACIDAD ]
+# STATUS: ENFORCING SOVEREIGNTY
+
+User-agent: *
+
+# Áreas públicas para indexación
+Allow: /
+Allow: /home
+Allow: /explore
+
+# Zonas restringidas (Cebos para el Honeypot)
+Disallow: /api/v1/vault/admin-config
+Disallow: /admin-bunker
+Disallow: /system-logs
+
+# Sitemaps
+Sitemap: https://umbral.io/sitemap.xml
