@@ -70,12 +70,22 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
 
-    // 🛡️ VERIFICACIÓN DE FIRMA: solo procesamos webhooks que PayPal confirme como auténticos.
-    // Esto cierra el hueco por el que se podían falsificar pagos (membresías/créditos/saldo gratis).
+    // 🛡️ VERIFICACIÓN DE FIRMA. Arranca en MODO MONITOR (solo registra) para no romper pagos
+    // reales mientras confirmamos que los webhooks legítimos pasan. Cuando PAYPAL_WEBHOOK_ENFORCE
+    // = "true", se RECHAZAN los webhooks que no verifiquen (cierra la falsificación de pagos).
     const verificado = await verifyPayPalWebhook(req, body);
-    if (!verificado) {
-      console.error("Webhook de PayPal NO verificado. Rechazado.");
-      return NextResponse.json({ error: "Firma de webhook inválida" }, { status: 401 });
+    const enforce = process.env.PAYPAL_WEBHOOK_ENFORCE === "true";
+    if (verificado) {
+      console.log("✅ Webhook de PayPal verificado OK.");
+    } else {
+      console.error(
+        enforce
+          ? "⛔ Webhook de PayPal NO verificado. Rechazado."
+          : "⚠️ MONITOR: Webhook de PayPal NO verificado (se procesa igual por ahora; aún no se rechaza).",
+      );
+      if (enforce) {
+        return NextResponse.json({ error: "Firma de webhook inválida" }, { status: 401 });
+      }
     }
 
     const eventType = body.event_type;
