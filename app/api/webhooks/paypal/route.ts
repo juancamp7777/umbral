@@ -9,9 +9,85 @@ const supabase = createClient(
   process.env.SUPABASE_SERVICE_ROLE_KEY!,
 );
 
+// 🛡️ Verifica que el webhook venga REALMENTE de PayPal (firma), usando PAYPAL_WEBHOOK_ID.
+// Si no se puede verificar, devolvemos false y el webhook se rechaza.
+async function verifyPayPalWebhook(req: NextRequest, body: any): Promise<boolean> {
+  try {
+    const webhookId = process.env.PAYPAL_WEBHOOK_ID;
+    if (!webhookId) {
+      console.error("PAYPAL_WEBHOOK_ID no configurado; se rechaza el webhook por seguridad.");
+      return false;
+    }
+    const h = req.headers;
+    const transmissionId = h.get("paypal-transmission-id");
+    const transmissionTime = h.get("paypal-transmission-time");
+    const transmissionSig = h.get("paypal-transmission-sig");
+    const certUrl = h.get("paypal-cert-url");
+    const authAlgo = h.get("paypal-auth-algo");
+    if (!transmissionId || !transmissionTime || !transmissionSig || !certUrl || !authAlgo) {
+      return false;
+    }
+    const base = "https://api-m.paypal.com";
+    const auth = Buffer.from(
+      `${process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID}:${process.env.PAYPAL_SECRET}`,
+    ).toString("base64");
+    const tokenRes = await fetch(`${base}/v1/oauth2/token`, {
+      method: "POST",
+      headers: {
+        Authorization: `Basic ${auth}`,
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: "grant_type=client_credentials",
+    });
+    const tokenData = await tokenRes.json();
+    const accessToken = tokenData?.access_token;
+    if (!accessToken) return false;
+    const verifyRes = await fetch(`${base}/v1/notifications/verify-webhook-signature`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        auth_algo: authAlgo,
+        cert_url: certUrl,
+        transmission_id: transmissionId,
+        transmission_sig: transmissionSig,
+        transmission_time: transmissionTime,
+        webhook_id: webhookId,
+        webhook_event: body,
+      }),
+    });
+    const verifyData = await verifyRes.json();
+    return verifyData?.verification_status === "SUCCESS";
+  } catch (e: any) {
+    console.error("Error verificando el webhook de PayPal:", e?.message);
+    return false;
+  }
+}
+
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
+
+    // 🛡️ VERIFICACIÓN DE FIRMA. Arranca en MODO MONITOR (solo registra) para no romper pagos
+    // reales mientras confirmamos que los webhooks legítimos pasan. Cuando PAYPAL_WEBHOOK_ENFORCE
+    // = "true", se RECHAZAN los webhooks que no verifiquen (cierra la falsificación de pagos).
+    const verificado = await verifyPayPalWebhook(req, body);
+    const enforce = process.env.PAYPAL_WEBHOOK_ENFORCE === "true";
+    if (verificado) {
+      console.log("✅ Webhook de PayPal verificado OK.");
+    } else {
+      console.error(
+        enforce
+          ? "⛔ Webhook de PayPal NO verificado. Rechazado."
+          : "⚠️ MONITOR: Webhook de PayPal NO verificado (se procesa igual por ahora; aún no se rechaza).",
+      );
+      if (enforce) {
+        return NextResponse.json({ error: "Firma de webhook inválida" }, { status: 401 });
+      }
+    }
+
     const eventType = body.event_type;
     const resource = body.resource;
 
