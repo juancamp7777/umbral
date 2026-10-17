@@ -1,123 +1,225 @@
 "use client";
 
 import { supabase } from "@/lib/supabaseClient";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { translations } from "../lib/languages";
+import { sanitizeInput } from "@/lib/security-sanitizer";
+import dynamic from "next/dynamic";
+
+// 🚀 IMPORTACIÓN DINÁMICA (SSR False para evitar conflictos en Vercel)
+const Turnstile = dynamic(
+  () => import("@marsidev/react-turnstile").then((mod) => mod.Turnstile),
+  { ssr: false },
+);
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState(""); // Nueva columna para contraseña
+  const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const [welcomeMsg, setWelcomeMsg] = useState(""); // Estado para el mensaje de bienvenida
+  const [welcomeMsg, setWelcomeMsg] = useState("");
+  const [lang, setLang] = useState<"es" | "en">("es");
+  const [mfaRequired, setMfaRequired] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [isMounted, setIsMounted] = useState(false);
+
   const router = useRouter();
+  const t = translations[lang];
+
+  useEffect(() => {
+    const savedLang = localStorage.getItem("umbral_lang") as "es" | "en";
+    if (savedLang) setLang(savedLang);
+    setIsMounted(true);
+  }, []);
+
+  const processSuccessfulLogin = (data: any) => {
+    const role = data.user?.user_metadata?.role || "miembro";
+    const isSystemAdmin = email === "juancampos77774444@gmail.com";
+    const roleTxt = isSystemAdmin ? "ADMIN SUPREMO" : role.toUpperCase();
+
+    setWelcomeMsg(
+      `${lang === "es" ? "BIENVENIDO" : "WELCOME"}, ${roleTxt} ${isSystemAdmin ? "🛡️" : "⚡"}`,
+    );
+
+    setTimeout(() => {
+      router.push("/explore");
+      router.refresh();
+    }, 1500);
+  };
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
 
-    // CAMBIO CLAVE: De OTP a Password para mayor estabilidad
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
-
-    if (error) {
-      alert("Acceso denegado: " + error.message);
-      setLoading(false);
-    } else {
-      const role = data.user?.user_metadata?.role || "miembro";
-      setWelcomeMsg(
-        `Bienvenido, ${role.toUpperCase()} ${role === "creador" ? "💎" : "⚡"}`,
+    if (!captchaToken) {
+      alert(
+        lang === "es"
+          ? "Completa el desafío de seguridad."
+          : "Complete security challenge.",
       );
-      // Lógica de bienvenida según el email o metadata
-      const isSystemAdmin = email === "tu-email-admin@gmail.com"; // Ajusta esto a tu email
-      const msg = isSystemAdmin
-        ? "Bienvenido, ADMIN 👋"
-        : "Bienvenido, MIEMBRO 👋";
-      setWelcomeMsg(msg);
+      setLoading(false);
+      return;
+    }
 
-      // Esperamos un segundo para que veas el mensaje y redirigimos
-      setTimeout(() => {
-        router.push("/explore");
-        router.refresh();
-      }, 1500);
+    try {
+      // 1. 🛡️ VERIFICACIÓN DE CAPTCHA EN SERVIDOR
+      const { data: captchaData, error: captchaError } =
+        await supabase.functions.invoke("verify-captcha", {
+          body: { token: captchaToken },
+        });
+
+      if (captchaError || !captchaData?.isValid) {
+        setCaptchaToken(null);
+        throw new Error(
+          lang === "es"
+            ? "Fallo de validación de bot."
+            : "Bot validation failed.",
+        );
+      }
+
+      // 2. 🕵️ SANITIZACIÓN Y HONEYPOT
+      const emailCheck = sanitizeInput(email);
+      if (emailCheck.threat) {
+        await fetch("/api/v1/security/login-alert", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: email }),
+        });
+        throw new Error("Acceso restringido por seguridad.");
+      }
+
+      // 3. 🟢 AUTENTICACIÓN
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: emailCheck.clean,
+        password,
+      });
+
+      if (error)
+        throw new Error(
+          lang === "es" ? "Credenciales inválidas" : "Invalid credentials",
+        );
+
+      // 4. 🔍 GESTIÓN DE MFA (Multi-Factor Authentication)
+      const { data: factors } = await supabase.auth.mfa.listFactors();
+      const hasVerifiedMFA = factors?.totp.some((f) => f.status === "verified");
+
+      if (!hasVerifiedMFA) {
+        router.push("/verify-mfa");
+        setLoading(false);
+        return;
+      }
+
+      const { data: mfaInfo } =
+        await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (
+        mfaInfo &&
+        mfaInfo.currentLevel === "aal1" &&
+        mfaInfo.nextLevel === "aal2"
+      ) {
+        setMfaRequired(true);
+        setLoading(false);
+        return;
+      }
+
+      processSuccessfulLogin(data);
+    } catch (err: any) {
+      alert(err.message || "Error de autenticación");
+      setLoading(false);
+      setCaptchaToken(null);
     }
   };
 
   return (
-    <main className="relative min-h-screen flex items-center justify-center px-6 overflow-hidden bg-[#050505]">
-      {/* Resplandor de fondo mejorado */}
-      <div className="absolute top-1/2 left-1/2 -z-10 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-600/10 blur-[120px]" />
+    <main className="relative min-h-screen flex items-center justify-center px-6 overflow-hidden bg-[#050505] font-sans text-white">
+      {/* Background Glow */}
+      <div className="absolute top-1/2 left-1/2 -z-10 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-600/10 blur-[150px] animate-pulse" />
 
-      <div className="w-full max-w-md bg-white/[0.02] border border-white/10 p-10 rounded-[40px] backdrop-blur-3xl shadow-2xl relative">
-        {/* Mensaje de bienvenida flotante */}
+      <div className="w-full max-w-md bg-[#0a0a0a] border border-white/5 p-12 rounded-[50px] backdrop-blur-3xl shadow-2xl relative">
         {welcomeMsg && (
-          <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/90 rounded-[40px] animate-in fade-in duration-500">
+          <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/95 rounded-[50px] animate-in fade-in duration-700">
             <div className="text-center">
-              <span className="text-5xl block mb-4 animate-bounce">👋</span>
-              <h2 className="text-2xl font-black uppercase italic tracking-tighter text-blue-500">
+              <div className="text-4xl mb-4 animate-bounce">⚡</div>
+              <h2 className="text-3xl font-black uppercase italic tracking-tighter text-blue-500">
                 {welcomeMsg}
               </h2>
-              <p className="text-gray-500 text-[10px] uppercase tracking-widest mt-2">
-                Sincronizando Umbral...
-              </p>
             </div>
           </div>
         )}
 
-        <div className="text-center mb-10">
-          <div className="inline-flex h-14 w-14 rounded-2xl bg-blue-600 items-center justify-center mb-6 shadow-[0_0_30px_rgba(37,99,235,0.4)]">
-            <span className="text-white font-black text-2xl italic">U</span>
+        <div className="text-center mb-12">
+          <div className="inline-flex h-16 w-16 rounded-[22px] bg-blue-600 items-center justify-center mb-8 shadow-[0_0_40px_rgba(37,99,235,0.5)] transform hover:rotate-12 transition-transform duration-500">
+            <span className="text-white font-black text-3xl italic">U</span>
           </div>
-          <h1 className="text-4xl font-black tracking-tighter uppercase italic text-white">
-            UMBRAL
+          <h1 className="text-4xl font-black tracking-tighter uppercase italic leading-none">
+            {t.loginTitle}
           </h1>
-          <p className="text-gray-500 mt-2 text-xs font-bold uppercase tracking-[0.2em]">
-            Identificación Requerida
-          </p>
         </div>
 
-        <form onSubmit={handleLogin} className="space-y-5">
-          <div className="space-y-2">
+        <form onSubmit={handleLogin} className="space-y-6">
+          <div className="space-y-3">
             <label className="text-[10px] font-black uppercase tracking-[0.3em] text-blue-500 ml-2">
-              Email de Autoridad
+              {t.emailLabel}
             </label>
             <input
               type="email"
               required
-              className="w-full bg-black border border-white/5 p-4 rounded-2xl outline-none focus:border-blue-600 transition-all text-white placeholder:text-gray-800 italic"
-              placeholder="tu@email.com"
+              className="w-full bg-black border border-white/10 p-5 rounded-2xl outline-none focus:border-blue-600 transition-all text-white placeholder:text-gray-800 italic font-bold text-sm"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
           </div>
 
-          <div className="space-y-2">
+          <div className="space-y-3">
             <label className="text-[10px] font-black uppercase tracking-[0.3em] text-blue-500 ml-2">
-              Contraseña
+              {t.passwordLabel}
             </label>
             <input
               type="password"
               required
-              className="w-full bg-black border border-white/5 p-4 rounded-2xl outline-none focus:border-blue-600 transition-all text-white placeholder:text-gray-800"
-              placeholder="••••••••"
+              className="w-full bg-black border border-white/10 p-5 rounded-2xl outline-none focus:border-blue-600 transition-all text-white placeholder:text-gray-800 font-bold"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
           </div>
 
+          {/* 🛡️ CLOUDFLARE TURNSTILE WIDGET */}
+          <div className="flex justify-center my-6 min-h-[65px] w-full">
+            {isMounted && process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ? (
+              <div className="scale-90 opacity-80 hover:opacity-100 transition-opacity">
+                <Turnstile
+                  siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
+                  onSuccess={(token) => setCaptchaToken(token)}
+                  onExpire={() => setCaptchaToken(null)}
+                  options={{ theme: "dark" }}
+                />
+              </div>
+            ) : (
+              <div className="h-[65px]" />
+            )}
+          </div>
+
           <button
-            disabled={loading}
-            className="w-full bg-blue-600 text-white font-black py-5 rounded-2xl hover:bg-blue-400 transition-all shadow-[0_0_20px_rgba(37,99,235,0.3)] active:scale-95 disabled:opacity-50 uppercase text-[10px] tracking-[0.3em]"
+            disabled={loading || !captchaToken}
+            className="w-full bg-blue-600 text-white font-black py-6 rounded-2xl hover:bg-blue-500 transition-all shadow-[0_0_30px_rgba(37,99,235,0.3)] disabled:opacity-30 uppercase text-[11px] tracking-[0.4em]"
           >
-            {loading ? "Verificando..." : "Acceder al Umbral"}
+            {loading ? "..." : t.btnLogin}
           </button>
         </form>
 
-        <p className="text-center text-[9px] font-bold text-gray-700 mt-10 uppercase tracking-widest leading-relaxed">
-          El conocimiento real no se envía por correo,
-          <br /> se protege con una clave.
-        </p>
+        {mfaRequired && (
+          <div className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-black/95 rounded-[50px] p-8 border border-red-500/20 animate-in zoom-in duration-300">
+            <h3 className="text-white font-black uppercase tracking-widest text-lg mb-6 text-center">
+              Protocolo 2FA
+            </h3>
+            <button
+              type="button"
+              onClick={() => router.push("/verify-mfa")}
+              className="w-full bg-red-600/20 text-red-500 border border-red-500/50 py-4 rounded-xl font-black uppercase text-[10px]"
+            >
+              Ir a Verificación 2FA
+            </button>
+          </div>
+        )}
       </div>
     </main>
   );

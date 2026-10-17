@@ -40,4 +40,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-.vercel
+# supabase local temp (incluye cadenas de conexión)
+/supabase/.temp/
+
+# backups (pueden contener secretos)
+*.tar.gz
+*.zip.bak

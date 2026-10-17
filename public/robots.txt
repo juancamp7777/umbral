@@ -10,8 +10,19 @@ Allow: /explore
 
 # Zonas restringidas (Cebos para el Honeypot)
 Disallow: /api/v1/vault/admin-config
+Disallow: /api/v1/vault/download-backups
+Disallow: /api/v1/vault/legal-assets
+Disallow: /api/v1/vault/report-intruder
+Disallow: /api/v1/dev-suggestions
+Disallow: /api/v1/security/login-alert
 Disallow: /admin-bunker
 Disallow: /system-logs
 
-# Sitemaps
-Sitemap: https://umbral.io/sitemap.xml
+# Bloquear rutas técnicas que no aportan SEO
+Disallow: /api/
+Disallow: /_next/
+Disallow: /membership/
+Disallow: /login
+
+# Sitemap
+Sitemap: https://umbral.network/sitemap.xml
