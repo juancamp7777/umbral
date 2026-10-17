@@ -79,13 +79,18 @@ function Comments({
     if (!confirm(lang === "es" ? "¿Purgar este eco?" : "Purge this echo?")) return;
 
     try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session?.access_token) {
+        toast.error(lang === "es" ? "Sesión no válida" : "Invalid session");
+        return;
+      }
       const response = await fetch("/api/comments/delete", {
-        method: "DELETE", // 🛡️ Nuevo Protocolo
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ 
-          commentId, 
-          userId: user?.id // 🔑 Pasaporte de Autoridad
-        }),
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${session.access_token}`,
+        },
+        body: JSON.stringify({ commentId }),
       });
 
       const data = await response.json();
@@ -1576,13 +1581,18 @@ async function handleDeleteCommunity() {
     if (!confirm(lang === "es" ? "ACCIÓN IRREVERSIBLE: ¿Eliminar umbral?" : "IRREVERSIBLE ACTION: Delete threshold?")) return;
 
     try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session?.access_token) {
+        toast.error(lang === "es" ? "Sesión no válida" : "Invalid session");
+        return;
+      }
       const response = await fetch("/api/community/delete", {
-        method: "DELETE", // 🛡️ Nuevo Protocolo
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ 
-          communityId: community.id, 
-          userId: user?.id // 🔑 Pasaporte de Autoridad
-        }),
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${session.access_token}`,
+        },
+        body: JSON.stringify({ communityId: community.id }),
       });
 
       const data = await response.json();
