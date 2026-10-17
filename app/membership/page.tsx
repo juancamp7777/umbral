@@ -1,10 +1,11 @@
 "use client";
 
-import Script from "next/script";
-import { useEffect, useState, Suspense, useRef } from "react";
-import { useLang } from "../context/LanguageContext";
+import { useEffect, Suspense, useRef, useCallback, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
+import { useAuth } from "../context/AuthContext";
+import { toast, Toaster } from "sonner";
+import { useLang } from "@/context/LanguageContext";
 
 declare global {
   interface Window {
@@ -13,148 +14,352 @@ declare global {
 }
 
 function MembershipContent() {
-  const { t } = useLang();
+  const { user } = useAuth();
   const searchParams = useSearchParams();
   const router = useRouter();
-  const buttonRendered = useRef(false);
+  const { lang } = useLang();
 
-  const rawPrice = searchParams.get("price") || "29.00";
-  const price = rawPrice.replace(/[^0-9.]/g, "");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isMounted = useRef(true);
+  const paypalButtons = useRef<any>(null);
+
+  const [dbPlanId, setDbPlanId] = useState<string | null>(null);
+  const [isDataReady, setIsDataReady] = useState(false);
+  const [paddle, setPaddle] = useState<any>(null);
+// ⚡ AGREGAR ESTA LÍNEA AQUÍ: Sensor de memoria para el correo
+  const [creatorPaypalEmail, setCreatorPaypalEmail] = useState<string | null>(null);
+  const type = searchParams.get("type");
   const communityId = searchParams.get("commId");
+  const isProduct = type === "PRODUCT";
+  const isFounding = type === "founding";
+  const isExtraNode = type === "extra_node";
+  const isP2P = type === "P2P_ENERGY";
+  
+  const price = parseFloat(searchParams.get("price") || "0");
+  const orderId = searchParams.get("orderId") || searchParams.get("orderid");
 
-  const initPaypal = () => {
-    if (!window.paypal || !communityId || buttonRendered.current) return;
-    buttonRendered.current = true;
-
-    window.paypal
-      .Buttons({
-        style: {
-          layout: "vertical",
-          color: "blue",
-          shape: "rect",
-          label: "pay",
-        },
-        async createOrder() {
-          try {
-            const {
-              data: { user },
-            } = await supabase.auth.getUser(); // Necesitamos el userId para la API
-
-            const res = await fetch("/api/paypal/create-order", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                price: price, // Cambiamos 'amount' por 'price'
-                productId: communityId, // Cambiamos 'communityId' por 'productId'
-                userId: user?.id, // Enviamos el userId que la API pide
-              }),
-            });
-
-            const data = await res.json();
-
-            // IMPORTANTE: Tu API devuelve 'approvalUrl', pero los botones estándar
-            // de PayPal esperan que devuelvas el ID de la orden.
-            // Si tu API devuelve el objeto de orden de PayPal, usa data.id
-            return data.id || data.approvalUrl.split("token=")[1];
-          } catch (err) {
-            console.error("Error creando orden:", err);
-          }
-        },
-        async onApprove(data: any, actions: any) {
-          try {
-            await actions.order.capture();
-            const {
-              data: { user },
-            } = await supabase.auth.getUser();
-
-            if (!user) throw new Error("No se encontró usuario");
-
-            const { error } = await supabase.from("purchases").insert({
-              community_id: communityId,
-              user_id: user.id,
-              status: "active",
-              price: parseFloat(price),
-              paypal_order_id: data.orderID,
-            });
-
-            if (error) console.error("Error BD:", error);
-
-            // Redirección con el slug para volver al umbral
-            const slug = searchParams.get("slug") || "";
-            router.push(`/payment-success?slug=${slug}`);
-          } catch (err) {
-            console.error("Error en aprobación:", err);
-            alert("Error al procesar el acceso.");
-          }
-        },
-      })
-      .render("#paypal-button-container");
-  };
+  const isOneTimePayment = isProduct || isP2P || isFounding || isExtraNode;
+  const intent = isOneTimePayment ? "capture" : "subscription";
 
   useEffect(() => {
-    if (window.paypal) initPaypal();
-  }, [communityId]);
+    const { initializePaddle } = require("@paddle/paddle-js");
+    initializePaddle({
+      token: process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN!,
+      environment: "production",
+    }).then((p: any) => {
+      if (p) setPaddle(p);
+    });
+  }, []);
+
+ // --- 🛠️ BLOQUE 1: SINCRONIZACIÓN DE PLANES Y CORREOS ---
+  useEffect(() => {
+    isMounted.current = true;
+    const getPlan = async () => {
+      if (isOneTimePayment) {
+        // ⚡ MODIFICACIÓN CRÍTICA: Si es un pago único de un Producto, 
+        // necesitamos buscar el correo del creador ANTES de liberar el seguro (isDataReady)
+        if (isProduct && communityId) {
+            const { data } = await supabase.from("communities").select("paypal_email").eq("id", communityId).maybeSingle();
+            if (data?.paypal_email) setCreatorPaypalEmail(data.paypal_email);
+        }
+        setIsDataReady(true);
+        return;
+      }
+      
+      if (!communityId) return;
+
+      const { data } = await supabase
+        .from("communities")
+        .select("paypal_plan_id, price, title, paypal_email") // 👈 Añadimos paypal_email a la búsqueda
+        .eq("id", communityId)
+        .maybeSingle();
+
+      if (data && isMounted.current) {
+        if (data.paypal_email) setCreatorPaypalEmail(data.paypal_email); // Guardamos el correo en memoria
+
+        if (!data.paypal_plan_id) {
+          console.log("⚠️ Discordancia: Generando nuevo contrato en PayPal...");
+          const syncRes = await fetch("/api/paypal/sync-community", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              communityId: communityId,
+              price: price,
+              title: data.title,
+            }),
+          });
+          const syncData = await syncRes.json();
+          setDbPlanId(syncData.planId);
+        } else {
+          setDbPlanId(data.paypal_plan_id);
+        }
+        setIsDataReady(true);
+      }
+    };
+    getPlan();
+    return () => { isMounted.current = false; };
+  }, [communityId, isOneTimePayment, price, isProduct]);
+
+  // --- 🏗️ BLOQUE 2: CONSTRUCTOR DE PAYPAL ---
+  const initPaypal = useCallback(async () => {
+    if (!isMounted.current || !containerRef.current || !window.paypal) return;
+
+    const planId = isFounding ? "P-2BR930629W6318011NF5YDGA" : dbPlanId || searchParams.get("planId");
+
+    if (!isOneTimePayment && !planId) {
+      if (containerRef.current) containerRef.current.innerHTML = "";
+      return;
+    }
+
+    try {
+      if (paypalButtons.current) await paypalButtons.current.close();
+      if (containerRef.current) containerRef.current.innerHTML = "";
+
+      paypalButtons.current = window.paypal.Buttons({
+        style: { layout: "vertical", color: isFounding ? "gold" : "blue", shape: "rect" },
+
+        ...(isOneTimePayment && {
+          createOrder: async (data: any, actions: any) => {
+            const { data: { session } } = await supabase.auth.getSession();
+            if (!session?.access_token) {
+              toast.error("SESIÓN EXPIRADA. REINGRESA.");
+              return;
+            }
+
+            // 1. Determinar el email receptor real (INSTANTÁNEO)
+            let targetEmail = "juancampos77774444@gmail.com";
+            
+            // Si es un producto del Creador, usamos el estado ya cargado en memoria
+            if (!isFounding && !isExtraNode && !isP2P && creatorPaypalEmail) {
+              targetEmail = creatorPaypalEmail;
+            }
+
+            // 2. ADN del Pago
+            const finalProductId = isProduct ? searchParams.get("id") : communityId;
+            const customId = isExtraNode 
+              ? `EXTRA_NODE|${searchParams.get("pending_id")}` 
+              : isP2P ? `${orderId}|${user?.id}` : `${finalProductId}|${user?.id}`;
+
+            try {
+              const res = await fetch("/api/paypal/create-order", {
+                method: "POST",
+                headers: { "Content-Type": "application/json", "Authorization": `Bearer ${session.access_token}` },
+                body: JSON.stringify({
+                  amount: price.toString(),
+                  productId: finalProductId,
+                  userId: user?.id,
+                  creatorEmail: targetEmail, // <--- Enviamos el email directo desde memoria
+                  custom_id: customId
+                })
+              });
+              const orderData = await res.json();
+              if (!res.ok) throw new Error(orderData.error || "PAYPAL_REJECT");
+              return orderData.id;
+            } catch (err: any) {
+              console.error("🔥 ERROR_DISPARO:", err.message);
+              toast.error("Transacción abortada: Sincronía fallida.");
+              throw err;
+            }
+          }
+        }),
+
+        
+
+        ...(!isOneTimePayment && {
+          createSubscription: (data: any, actions: any) => {
+            return actions.subscription.create({
+              plan_id: planId,
+              custom_id: `${communityId}|${user?.id}`,
+            });
+          }
+        }),
+
+        onApprove: async (data: any, actions: any) => {
+          const toastId = toast.loading("Procesando fondos...");
+
+          if (isOneTimePayment) {
+            try {
+              await actions.order.capture();
+            } catch (err) {
+              console.error("❌ ERROR CAPTURA:", err);
+              toast.error("Rechazado por PayPal.", { id: toastId });
+              return;
+            }
+          }
+
+          if (isP2P) {
+            toast.success(lang === "es" ? "Transacción P2P enviada a la red" : "P2P Transaction sent", { id: toastId });
+            router.push(`/payment-success?type=P2P`);
+            return; 
+          }
+
+          try {
+            toast.loading("Sincronizando Capital...", { id: toastId });
+            const finalPrice = Number(price.toFixed(2));
+            const commission = (isFounding || isExtraNode) ? 0 : Number((price * 0.05).toFixed(2));
+            const table = isProduct ? "purchases_products" : "purchases";
+
+            const { error } = await supabase.from(table).insert({
+              [isProduct ? "product_id" : "community_id"]: isProduct ? searchParams.get("id") : communityId,
+              user_id: user?.id,
+              price: finalPrice,
+              commission_amount: commission,
+              status: "active",
+              ...(isProduct ? { community_id: communityId } : { type: isFounding ? "founding" : "membership" }),
+            });
+
+            if (error) throw error;
+            toast.success("Autoridad Confirmada", { id: toastId });
+            router.push(`/payment-success?slug=${searchParams.get("slug")}`);
+          } catch (err) {
+            toast.error("Fallo de registro en Bóveda", { id: toastId });
+            console.error("❌ ERROR CRÍTICO DE INSERCIÓN:", err);
+          }
+        },
+        onError: (err: any) => console.error("PayPal Error:", err),
+      });
+
+      if (paypalButtons.current && containerRef.current && isMounted.current) {
+        window.requestAnimationFrame(async () => {
+          await paypalButtons.current.render(containerRef.current);
+          console.log("✅ [BÓVEDA]: Botones manifestados");
+        });
+      }
+    } catch (e) { console.warn("Fallo preventivo:", e); }
+  }, [dbPlanId, isProduct, isFounding, isExtraNode, isP2P, isOneTimePayment, price, router, searchParams, user, communityId, isDataReady]);
+
+  // --- 🦊 METAMASK Y WEB3 ---
+  const handleMetaMaskPayment = async () => {
+    let helioUrl = "";
+    if (isFounding) {
+      helioUrl = "https://moonpay.hel.io/pay/69aa00e9e59cffc58e29dd27";
+    } else if (isExtraNode) {
+      helioUrl = "https://moonpay.hel.io/pay/69aa5923afbfd0faa0f09255";
+    } else {
+      const { data } = await supabase.from("communities").select("helio_link").eq("id", communityId).single();
+      if (!data?.helio_link) return toast.error("Pasarela Web3 no configurada.");
+      helioUrl = data.helio_link;
+    }
+
+    const pId = isP2P ? orderId : isExtraNode ? `EXTRA_NODE|${searchParams.get("pending_id")}` : communityId || "founding";
+    window.open(`${helioUrl}?customer_id=${user?.id}&product_id=${pId}`, "_blank");
+  };
+
+  // --- 🛰️ BLOQUE 3: CARGADOR DEL SDK (ESTABILIZADO) ---
+  useEffect(() => {
+    if (!isDataReady) return;
+
+    const vaultValue = isOneTimePayment ? "false" : "true";
+    const clientId = "AVl_ESzzmiCqI3QQAFvGwgik4GGqW-UQmlwUAnpvVHPWPS5dsAj0DZlV8sqwPY5FE0enKod0CpOSkGWj";
+    const scriptSrc = `https://www.paypal.com/sdk/js?client-id=${clientId}&currency=USD&intent=${intent}&vault=${vaultValue}&locale=en_US`;
+
+    // 🛡️ RADAR DE DUPLICADOS: Si el script exacto ya existe, solo renderizamos.
+    const existingScript = document.querySelector(`script[src="${scriptSrc}"]`);
+
+    if (existingScript && window.paypal) {
+      setTimeout(initPaypal, 100);
+    } else {
+      // Si la configuración cambió (ej. de suscripción a pago único), limpiamos y cargamos de nuevo.
+      document.querySelectorAll('script[src*="paypal.com/sdk/js"]').forEach((s) => s.remove());
+      if (containerRef.current) containerRef.current.innerHTML = "";
+
+      const script = document.createElement("script");
+      script.src = scriptSrc;
+      script.async = true;
+      script.onload = () => {
+        if (isMounted.current) setTimeout(initPaypal, 100);
+      };
+      document.body.appendChild(script);
+    }
+  }, [isOneTimePayment, intent, isDataReady, initPaypal]);
 
   return (
-    <>
-      <section className="max-w-4xl mx-auto text-center mb-16">
-        <h1 className="text-5xl md:text-7xl font-black uppercase italic tracking-tighter mb-6">
-          {t.membershipTitle}
-        </h1>
-        <p className="text-gray-500 text-sm uppercase tracking-[0.4em] font-bold italic">
-          Sincronizando acceso al umbral seleccionado
-        </p>
-      </section>
+    <div className="relative bg-[#0a0a0a] border border-white/10 p-10 rounded-[40px] max-w-md mx-auto text-center shadow-2xl">
+      <Toaster theme="dark" richColors />
+      <h2 className="text-2xl font-black text-white italic uppercase mb-2">
+        {isP2P ? "ENERGY_ARBITRAGE" : isProduct ? "UNLOCK_PROTOCOL" : "JOIN_NETWORK"}
+      </h2>
+      <p className="text-5xl font-black text-blue-500 italic mb-10">${price.toFixed(2)}</p>
 
-      <section className="max-w-md mx-auto relative">
-        <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-blue-900 rounded-[40px] blur opacity-30"></div>
-        <div className="relative bg-[#0a0a0a] border border-white/10 p-10 rounded-[40px] shadow-2xl backdrop-blur-3xl">
-          <div className="text-center mb-10">
-            <h2 className="text-[10px] font-black text-blue-500 uppercase tracking-[0.5em] mb-4">
-              Plan de Acceso
-            </h2>
-            <p className="text-6xl font-black italic tracking-tighter">
-              ${price}{" "}
-              <span className="text-sm not-italic opacity-30">USD</span>
+      {/* PADDLE BOTÓN */}
+      <button
+        onClick={async () => {
+          const pInstance = paddle || (window as any).Paddle;
+          if (pInstance) {
+            pInstance.Checkout.open({
+              settings: { displayMode: "overlay", theme: "dark", locale: lang },
+              items: [{
+                price: {
+                  name: isFounding ? "FOUNDING_MEMBERSHIP" : isProduct ? "PRODUCT_ACCESS" : "COMMUNITY_ACCESS",
+                  unitPrice: { currencyCode: "USD", amount: (price * 100).toString() },
+                },
+                quantity: 1,
+              }],
+              customData: {
+                custom_id: isExtraNode ? `EXTRA_NODE|${searchParams.get("pending_id")}` : isFounding ? `founding|${user?.id}` : isProduct ? `${searchParams.get("id")}|${user?.id}` : `${communityId}|${user?.id}`,
+              },
+            });
+          } else {
+            toast.error("Sincronizando pasarela...");
+            window.location.reload();
+          }
+        }}
+        className="w-full bg-white text-black py-4 rounded-[18px] font-[1000] uppercase text-[10px] tracking-[0.3em] transition-all hover:bg-emerald-500 hover:text-white flex items-center justify-center gap-2 mb-4 shadow-[0_10px_30px_rgba(255,255,255,0.05)] active:scale-95"
+      >
+        <span className="text-lg">💳</span> {lang === "es" ? "Pagar con Tarjeta / Apple Pay" : "Pay with Card / Apple Pay"}
+      </button>
+{/* PAYPAL CONTAINER BLINDADO */}
+      <div 
+        id="paypal-stable-container"
+        ref={containerRef} 
+        className={`min-h-[150px] w-full flex flex-col items-center justify-center transition-all duration-1000 ease-out relative z-10 ${
+          isDataReady ? "opacity-100 scale-100" : "opacity-0 scale-95 blur-md"
+        }`}
+      >
+        {!isDataReady && (
+          <div className="flex flex-col items-center gap-2">
+            <div className="w-8 h-8 border-4 border-blue-500/20 border-t-blue-500 rounded-full animate-spin" />
+            <p className="text-[10px] font-black text-gray-500 uppercase tracking-widest italic">
+              {lang === "es" ? "Sincronizando Pasarela..." : "Synchronizing Gateway..."}
             </p>
           </div>
+        )}
+      </div>
 
-          <ul className="space-y-4 mb-12">
-            {[t.benefit1, t.benefit2, t.benefit3, t.benefit4].map(
-              (benefit, i) => (
-                <li
-                  key={i}
-                  className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-widest text-gray-400"
-                >
-                  <span className="text-blue-500 text-lg">✦</span> {benefit}
-                </li>
-              ),
-            )}
-          </ul>
-
-          <div className="bg-white/5 p-2 rounded-3xl border border-white/5">
-            <Script
-              src={`https://www.paypal.com/sdk/js?client-id=${process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID}&currency=USD`}
-              onLoad={initPaypal}
-            />
-            <div id="paypal-button-container" className="min-h-[150px]" />
+      {/* METAMASK BOTÓN */}
+      {(searchParams.get("type") === "founding" || searchParams.get("type") === "extra_node") && (
+        <button onClick={handleMetaMaskPayment} className="w-full mt-6 group relative p-[1px] rounded-2xl bg-gradient-to-br from-orange-600 via-orange-500 to-amber-600 transition-all duration-500 hover:scale-[1.02] shadow-[0_0_40px_rgba(234,179,8,0.2)] hover:shadow-[0_0_60px_rgba(234,179,8,0.4)] overflow-hidden">
+          <div className="flex items-center justify-center gap-4 w-full h-full bg-[#050505] hover:bg-transparent transition-all duration-700 py-5 rounded-2xl px-6 relative overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+            <svg className="w-12 h-12 group-hover:rotate-[12deg] transition-transform duration-500 drop-shadow-2xl" viewBox="0 0 142 136.878" xmlns="http://www.w3.org/2000/svg">
+              <path fill="#FF5C16" d="M132.682,132.192l-30.583-9.106l-23.063,13.787l-16.092-0.007l-23.077-13.78l-30.569,9.106L0,100.801l9.299-34.839L0,36.507L9.299,0l47.766,28.538h27.85L132.682,0l9.299,36.507l-9.299,29.455l9.299,34.839L132.682,132.192z"/>
+              <path fill="#FF5C16" d="M9.305,0l47.767,28.558l-1.899,19.599L9.305,0z M39.875,100.814l21.017,16.01l-21.017,6.261C39.875,123.085,39.875,100.814,39.875,100.814z M59.212,74.345l-4.039-26.174L29.317,65.97l-0.014-0.007v0.013l0.08,18.321l10.485-9.951L59.212,74.345z M132.682,0L84.915,28.558l1.893,19.599L132.682,0z M102.113,100.814l-21.018,16.01l21.018,6.261V100.814z M112.678,65.975h0.007H112.678v-0.013l-0.006,0.007L86.815,48.171l-4.039,26.174h19.336l10.492,9.95C112.604,84.295,112.678,65.975,112.678,65.975z"/>
+              <path fill="#E34807" d="M39.868,123.085l-30.569,9.106L0,100.814h39.868C39.868,100.814,39.868,123.085,39.868,123.085z M59.205,74.338l5.839,37.84l-8.093-21.04L29.37,84.295l10.491-9.956h19.344L59.205,74.338z M102.112,123.085l30.57,9.106l9.299-31.378h-39.869C102.112,100.814,102.112,123.085,102.112,123.085z M82.776,74.338l-5.839,37.84l8.092-21.04l27.583-6.843l-10.498-9.956H82.776V74.338z"/>
+              <path fill="#FF8D5D" d="M0,100.801l9.299-34.839h19.997l0.073,18.327l27.584,6.843l8.092,21.039l-4.16,4.633l-21.017-16.01H0V100.801z M141.981,100.801l-9.299-34.839h-19.998l-0.073,18.327l-27.582,6.843l-8.093,21.039l4.159,4.633l21.018-16.01h39.868V100.801z M84.915,28.538h-27.85l-1.891,19.599l9.872,64.013h11.891l9.878-64.013L84.915,28.538z"/>
+              <path fill="#661800" d="M9.299,0L0,36.507l9.299,29.455h19.997l25.87-17.804L9.299,0z M53.426,81.938h-9.059l-4.932,4.835l17.524,4.344l-3.533-9.186V81.938z M132.682,0l9.299,36.507l-9.299,29.455h-19.998L86.815,48.158L132.682,0z M88.568,81.938h9.072l4.932,4.841l-17.544,4.353l3.54-9.201V81.938z M79.029,124.385l2.067-7.567l-4.16-4.633h-11.9l-4.159,4.633l2.066,7.567"/>
+              <path fill="#C0C4CD" d="M79.029,124.384v12.495H62.945v-12.495L79.029,124.384z"/>
+              <path fill="#E7EBF6" d="M39.875,123.072l23.083,13.8v-12.495l-2.067-7.566C60.891,116.811,39.875,123.072,39.875,123.072z M102.113,123.072l-23.084,13.8v-12.495l2.067-7.566C81.096,116.811,102.113,123.072,102.113,123.072z"/>
+            </svg>
+            <div className="flex flex-col items-start text-left font-bold text-white">
+              <span className="text-[10px] text-orange-400 uppercase tracking-[0.4em] leading-none mb-1 group-hover:text-white transition-colors duration-300">
+                {lang === "es" ? "SOBERANÍA WEB3" : "WEB3 SOVEREIGNTY"}
+              </span>
+              <span className="text-sm tracking-widest uppercase italic">
+                {lang === "es" ? "PAGAR CON METAMASK" : "PAY WITH METAMASK"}
+              </span>
+            </div>
+            <div className="ml-auto bg-orange-500/10 border border-orange-500/20 px-3 py-1.5 rounded-lg text-[10px] font-black text-orange-400 group-hover:bg-white group-hover:text-orange-600 transition-all duration-500">USDC</div>
           </div>
-        </div>
-      </section>
-    </>
+        </button>
+      )}
+    </div>
   );
 }
 
 export default function MembershipPage() {
   return (
-    <main className="min-h-screen bg-[#050505] text-white pt-32 pb-20 px-6">
-      <Suspense
-        fallback={
-          <div className="py-40 text-center animate-pulse">
-            Cargando Umbral...
-          </div>
-        }
-      >
+    <main className="min-h-screen bg-[#050505] flex items-center justify-center p-6 pt-32 text-white">
+      <Suspense fallback={<div>Iniciando...</div>}>
         <MembershipContent />
       </Suspense>
     </main>

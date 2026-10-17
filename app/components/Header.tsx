@@ -1,79 +1,349 @@
 "use client";
+import { useState, useEffect } from "react"; // <--- AGREGAMOS useEffect AQUÍ
+import { supabase } from "../lib/supabaseClient"; // <--- AGREGAMOS ESTE IMPORT (Verifica que la ruta a tu lib sea correcta)
 import Link from "next/link";
-import { useLang } from "../context/LanguageContext";
 import { useAuth } from "../context/AuthContext";
-import { supabase } from "@/lib/supabaseClient";
-import { useRouter } from "next/navigation";
-
+import { useLang } from "../context/LanguageContext";
+import { createPortal } from "react-dom";
 export default function Header() {
-  const { t } = useLang();
-  const { user, isAdmin, isCreator } = useAuth();
-  const router = useRouter();
+  const { user, isAdmin, isCreator, logout, role } = useAuth();
+  const [showRules, setShowRules] = useState(false);
+  const { lang, setLang, t } = useLang();
+  // --- INYECCIÓN DE SINCRONÍA ---
+  const [pulseStatus, setPulseStatus] = useState<
+    "alpha" | "drift" | "critical"
+  >("alpha");
 
-  const handleSignOut = async () => {
-    await supabase.auth.signOut();
-    router.push("/");
-    router.refresh(); // Refresca para limpiar el estado
+  useEffect(() => {
+    if (!user?.id) return;
+
+    const channel = supabase
+      .channel(`brand_pulse_${user.id}`)
+      .on(
+        "postgres_changes",
+        {
+          event: "INSERT",
+          schema: "public",
+          table: "system_logs",
+          // 🛑 Eliminamos el filtro complejo de Supabase que está fallando
+        },
+        (payload: any) => {
+          // 🕵️ Filtramos manualmente en el cliente para asegurar precisión
+          const targetId = payload.new.payload?.user_id;
+
+          if (targetId === user.id) {
+            console.log(
+              "🔥 EVENTO CAPTURADO PARA ESTE NODO:",
+              payload.new.event_type,
+            );
+            const type = payload.new.event_type;
+
+            if (type === "EXECUTION_DRIFT") {
+              setPulseStatus("drift");
+              setTimeout(() => setPulseStatus("alpha"), 100000);
+            } else if (type === "NODE_LOCKDOWN") {
+              setPulseStatus("critical");
+            }
+          }
+        },
+      )
+      .subscribe((status: string) => {
+        console.log(`🛰️ Usuario [${user.id.slice(0, 5)}] Estado:`, status);
+      });
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [user?.id]);
+  const pulseStyles = {
+    alpha:
+      "bg-blue-600 border-transparent shadow-[0_0_15px_rgba(37,99,235,0.4)]",
+    drift:
+      "bg-yellow-500 border-yellow-300 border-2 animate-pulse shadow-[0_0_30px_rgba(234,179,8,1)] scale-110",
+    critical:
+      "bg-red-600 border-red-400 border-4 animate-bounce shadow-[0_0_40px_rgba(220,38,38,1)] scale-125",
+  };
+
+  const changeLang = (newLang: "es" | "en") => {
+    setLang(newLang);
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#050505]/80 backdrop-blur-md">
-      <div className="container mx-auto flex h-16 items-center justify-between px-4">
-        {/* Logo */}
-        <Link
-          href="/"
-          className="flex items-center gap-2 font-bold text-2xl tracking-tighter"
-        >
-          <div className="h-8 w-8 rounded-lg bg-blue-600 flex items-center justify-center font-black">
-            U
-          </div>
-          <span className="bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent uppercase italic">
-            Umbral V2
-          </span>
-        </Link>
+    <>
+      
 
-        {/* Actions */}
-        <div className="flex items-center gap-4">
-          {/* BOTÓN DE PODER: Para Admin y Creadores que pagaron */}
-          {(isAdmin || isCreator) && (
-            <Link
-              href="/creator/new-community"
-              className="group flex items-center gap-2 bg-blue-600/10 border border-blue-500/30 px-4 py-2 rounded-xl transition-all hover:bg-blue-600 hover:border-blue-500 shadow-[0_0_15px_rgba(37,99,235,0.1)]"
-            >
-              <span className="text-blue-500 group-hover:text-white animate-pulse">
-                ✦
-              </span>
-              <span className="text-[9px] font-black uppercase tracking-widest text-blue-400 group-hover:text-white">
-                {isAdmin ? "ADMIN" : "FUNDAR"}
-              </span>
-            </Link>
-          )}
-
-          {!user ? (
-            <Link
-              href="/login"
-              className="text-[10px] font-black uppercase tracking-widest text-gray-400 hover:text-white transition-colors"
-            >
-              {t.login || "Entrar"}
-            </Link>
-          ) : (
-            <div className="flex items-center gap-3">
-              {/* Inicial de Usuario */}
-              <div className="h-8 w-8 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-[10px] font-bold text-blue-500 uppercase">
-                {user.email?.charAt(0)}
+      {/* 2. EL HEADER (CON EL AJUSTE DE POSICIÓN TOP-7 PARA EL TICKER) */}
+      <header className="sticky top-0 z-[1000] w-full border-b border-white/5 bg-[#050505]/90 backdrop-blur-xl">
+        
+        {/* 🚀 NÚCLEO TÁCTIL: Propiedades nativas de scroll horizontal sin barras feas */}
+        <div className="w-full flex h-16 items-center px-6 md:px-10 overflow-x-auto overflow-y-hidden touch-pan-x overscroll-x-contain [&::-webkit-scrollbar]:hidden [-ms-overflow-style:'none'] [scrollbar-width:'none']">
+          
+          {/* LADO IZQUIERDO Y CENTRO (shrink-0 es vital para que nada se aplaste) */}
+          <div className="flex items-center gap-8 shrink-0">
+            <Link href="/" className="flex items-center gap-2 group shrink-0">
+              <div
+                className={`h-8 w-8 rounded-lg flex items-center justify-center transition-all duration-500 group-hover:rotate-12 border-2 ${pulseStyles[pulseStatus]}`}
+              >
+                <span className="text-white font-black text-sm">U</span>
               </div>
 
-              {/* BOTÓN SALIR */}
-              <button
-                onClick={handleSignOut}
-                className="text-[9px] font-black uppercase tracking-widest text-red-500/60 hover:text-red-500 border border-red-500/10 hover:border-red-500/40 px-3 py-1.5 rounded-lg transition-all"
+              <span className="text-xl font-bold tracking-tighter bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">
+                Umbral
+              </span>
+            </Link>
+
+            {/* 🛡️ CIRUGÍA AQUÍ: Quitamos 'hidden' y usamos flex. Todo el nav ahora fluye */}
+            <nav className="flex items-center gap-6 shrink-0">
+              <Link
+                href="/explore"
+                className="text-sm font-medium text-gray-400 hover:text-white transition-colors shrink-0"
               >
-                Salir
+                {t.navExplore}
+              </Link>
+              
+              {/* 🚀 INYECCIÓN: ACCESO AL MARKETPLACE P2P */}
+              <Link
+                href="/market"
+                className="flex items-center gap-2 group px-3 py-1 rounded-full border border-blue-500/20 bg-blue-500/5 hover:border-blue-500/50 transition-all shrink-0"
+              >
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-blue-500"></span>
+                </span>
+                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-blue-400 group-hover:text-blue-300 transition-colors">
+                  {lang === "es" ? "TERMINAL_VOID" : "VOID_TERMINAL"}
+                </span>
+              </Link>
+              
+              {/* BOTÓN INTELIGENTE: CENTRO DE MANDO */}
+              <Link
+                href="/dashboard"
+                className="flex items-center gap-2 px-3 py-1 bg-blue-600/10 border border-blue-500/30 rounded-full hover:bg-blue-600/20 transition-all group shrink-0"
+              >
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-blue-500"></span>
+                </span>
+                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-blue-400 group-hover:text-white transition-colors">
+                  {!user
+                    ? lang === "es"
+                      ? "FUNDAR"
+                      : "FOUND"
+                    : isAdmin || role === "creator"
+                      ? lang === "es"
+                        ? "CENTRO DE MANDO"
+                        : "COMMAND CENTER"
+                      : "MI NIVEL"}
+                </span>
+              </Link>
+
+              <Link
+                href="/support"
+                className="text-[10px] font-black text-gray-500 hover:text-blue-400 uppercase tracking-widest transition-colors shrink-0"
+              >
+                {lang === "es" ? "Soporte" : "Support"}
+              </Link>
+
+              <Link
+                href="/dev-hub"
+                className="flex items-center gap-2 group px-3 py-1 rounded-full border border-emerald-500/10 hover:border-emerald-500/30 transition-all shrink-0"
+              >
+                <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full shadow-[0_0_10px_rgba(16,185,129,0.8)]" />
+                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-500/80 group-hover:text-emerald-400 transition-colors">
+                  Dev Hub
+                </span>
+              </Link>
+
+              <Link
+                href="/superiority"
+                className="flex items-center gap-2 px-3 py-1 rounded-lg border border-red-500/20 bg-red-500/5 hover:bg-red-500/10 hover:border-red-500/40 transition-all group shrink-0"
+              >
+                <span className="text-red-500 animate-pulse group-hover:scale-110 transition-transform">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                  </svg>
+                </span>
+                <span className="text-[10px] font-black uppercase tracking-[0.25em] text-red-500/90">
+                  {lang === "es" ? "MANIFIESTO" : "MANIFESTO"}
+                </span>
+              </Link>
+
+              <Link
+                href="/admin/benefits"
+                className="px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 text-[9px] font-[1000] uppercase tracking-[0.3em] hover:bg-emerald-50 hover:text-white transition-all shadow-[0_0_15px_rgba(16,185,129,0.2)] shrink-0"
+              >
+                BENEFITS
+              </Link>
+
+              <button
+                onClick={() => setShowRules(true)}
+                className="flex items-center gap-2 group px-3 py-1 rounded-full border border-blue-500/10 hover:border-blue-500/30 transition-all shrink-0"
+              >
+                <div className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-pulse shadow-[0_0_10px_rgba(59,130,246,0.8)]" />
+                <span className="text-[10px] font-black uppercase tracking-[0.4em] text-blue-500/80 group-hover:text-blue-400 transition-colors">
+                  {t.navAuthority}
+                </span>
+              </button>
+
+              {user && (
+                <Link
+                  href="/my-projects"
+                  className="text-sm font-medium text-gray-400 hover:text-white transition-colors mr-2 shrink-0"
+                >
+                  {t.navProjects}
+                </Link>
+              )}
+            </nav>
+          </div>
+
+          {/* LADO DERECHO: Perfil e Idioma. */}
+          <div className="flex items-center gap-2 ml-8 md:ml-auto shrink-0 flex-nowrap min-w-max pr-6">
+            <div className="flex gap-1 bg-white/5 p-1 rounded-xl border border-white/10 mr-4">
+              <button
+                onClick={() => changeLang("es")}
+                className={`px-3 py-1.5 rounded-lg text-[9px] font-black tracking-widest transition-all ${lang === "es" ? "bg-blue-600 text-white shadow-lg shadow-blue-900/40" : "text-gray-500 hover:text-white"}`}
+              >
+                ESP
+              </button>
+              <button
+                onClick={() => changeLang("en")}
+                className={`px-3 py-1.5 rounded-lg text-[9px] font-black tracking-widest transition-all ${lang === "en" ? "bg-blue-600 text-white shadow-lg shadow-blue-900/40" : "text-gray-500 hover:text-white"}`}
+              >
+                ENG
               </button>
             </div>
-          )}
+            
+            {user ? (
+              <>
+                {isCreator && (
+                  <Link
+                    href={isAdmin ? "/creator/new-community" : "/membership?price=29.00&type=founding"}
+                    className="bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-black px-4 py-2 rounded-full transition-all shadow-lg uppercase tracking-widest whitespace-nowrap shrink-0"
+                  >
+                    {isAdmin ? "MASTER" : (lang === "es" ? "FUNDAR" : "FOUND")}
+                  </Link>
+                )}
+
+                {isAdmin && (
+                  <Link
+                    href="/admin/communities"
+                    className="bg-blue-600/10 hover:bg-blue-600/20 text-blue-400 text-[10px] uppercase tracking-widest font-bold px-4 py-2 rounded-full border border-blue-600/30 transition-all shrink-0"
+                  >
+                    {t.navAdmin || "CONTROL"}
+                  </Link>
+                )}
+
+                <div className="h-8 w-px bg-white/10 mx-2" />
+                <button
+                  onClick={() => logout()}
+                  className="text-[10px] font-black text-gray-500 hover:text-blue-400 uppercase tracking-widest transition-colors shrink-0"
+                >
+                  {lang === "es" ? "SALIR" : "EXIT"}
+                </button>
+              </>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  className="text-sm font-black text-gray-400 hover:text-white uppercase tracking-widest transition-colors shrink-0"
+                >
+                  {t.navLogin}
+                </Link>
+                <Link
+                  href="/register"
+                  className="bg-white text-black text-[10px] font-black px-5 py-2 rounded-full hover:bg-blue-50 transition-all active:scale-95 uppercase tracking-widest shrink-0"
+                >
+                  {t.navRegister}
+                </Link>
+              </>
+            )}
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+      {/* 📜 MODAL DE REGLAS: ELEVACIÓN A NIVEL DE SOBERANÍA */}
+      {/* 📜 MODAL DE REGLAS: TELETRANSPORTADO FUERA DEL SENSOR */}
+      {showRules &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div className="fixed inset-0 z-[10000] flex items-center justify-center p-6 backdrop-blur-2xl bg-black/90 animate-in fade-in duration-500">
+            <div className="relative max-w-2xl w-full bg-[#0a0a0a] border border-white/10 rounded-[40px] p-10 md:p-16 shadow-[0_0_100px_rgba(0,0,0,1)] overflow-hidden animate-in zoom-in duration-300">
+              <div className="absolute top-0 right-0 w-64 h-64 bg-blue-600/5 blur-[100px] -z-10 pointer-events-none" />
+
+              <button
+                onClick={() => setShowRules(false)}
+                className="absolute top-8 right-8 text-gray-500 hover:text-white transition-all font-black text-[10px] uppercase tracking-[0.3em] z-50"
+              >
+                [ {lang === "es" ? "Cerrar" : "Close"} ]
+              </button>
+
+              <h2 className="text-4xl font-black uppercase italic tracking-tighter mb-8 bg-gradient-to-r from-blue-500 to-white bg-clip-text text-transparent">
+                {lang === "es" ? "Protocolo Umbral" : "Threshold Protocol"}
+              </h2>
+
+              <div className="space-y-8 text-left">
+                <section className="space-y-2">
+                  <h3 className="text-[10px] font-black text-blue-500 uppercase tracking-[0.3em]">
+                    01. {lang === "es" ? "La Ley del Cinco" : "The Law of Five"}
+                  </h3>
+                  <p className="text-xs text-gray-400 leading-relaxed font-medium uppercase tracking-wider">
+                    {lang === "es"
+                      ? "Tienes derecho a manifestar hasta 5 Nodos de Realidad. La expansión al 6º portal requiere un Canon de $10 USD."
+                      : "You have the right to manifest up to 5 Reality Nodes. Expansion to the 6th portal requires a $10 USD Canon."}
+                  </p>
+                </section>
+
+                <section className="space-y-2">
+                  <h3 className="text-[10px] font-black text-blue-500 uppercase tracking-[0.3em]">
+                    02.{" "}
+                    {lang === "es"
+                      ? "El Tributo de Sincronía"
+                      : "The Synchrony Tribute"}
+                  </h3>
+                  <p className="text-xs text-gray-400 leading-relaxed font-medium uppercase tracking-wider">
+                    {lang === "es"
+                      ? "El creador recibe el 95% de cada carga de energía. La red retiene el 5% como tributo."
+                      : "The creator receives 95% of each energy charge. The network retains 5% as tribute."}
+                  </p>
+                </section>
+
+                <section className="space-y-2">
+                  <h3 className="text-[10px] font-black text-blue-500 uppercase tracking-[0.3em]">
+                    03. {lang === "es" ? "Vínculo de Red" : "Network Bond"}
+                  </h3>
+                  <p className="text-xs text-gray-400 leading-relaxed font-medium uppercase tracking-wider">
+                    {lang === "es"
+                      ? "Los Iniciados tributan al Creador; los Creadores tributan a la Matriz."
+                      : "Initiates tribute to the Creator; Creators tribute to the Matrix."}
+                  </p>
+                </section>
+
+                <section className="space-y-2">
+                  <h3 className="text-[10px] font-black text-blue-500 uppercase tracking-[0.3em]">
+                    04.{" "}
+                    {lang === "es" ? "Protocolo de Gracia" : "Grace Protocol"}
+                  </h3>
+                  <p className="text-xs text-gray-400 leading-relaxed font-medium uppercase tracking-wider">
+                    {lang === "es"
+                      ? "Ante un fallo de energía, la Red otorga 7 rotaciones (días) de Gracia."
+                      : "In case of energy failure, the Network grants 7 rotations (days) of Grace."}
+                  </p>
+                </section>
+              </div>
+
+              <button
+                onClick={() => setShowRules(false)}
+                className="mt-12 w-full py-5 bg-blue-600 text-white rounded-2xl font-black text-[10px] uppercase tracking-[0.4em] hover:bg-white hover:text-black transition-all"
+              >
+                {lang === "es"
+                  ? "He Entendido el Código"
+                  : "I have understood the Code"}
+              </button>
+            </div>
+          </div>,
+          document.body,
+        )}
+    </>
   );
 }

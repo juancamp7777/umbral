@@ -1,0 +1,33 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/process-rewards",
+      "schedule": "0 0 * * *"
+    },
+    {
+      "path": "/api/v1/radar/harvest",
+      "schedule": "0 12 * * *"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/_next/static/chunks/(.*)\\.map",
+      "destination": "/404"
+    }
+  ]
+}
