@@ -1,17 +1,18 @@
 // Recupera el código fuente de Umbral guardado en Vercel.
 //
-// Uso (en tu computador, con Node 18 o superior):
-//   1. Crea un token en https://vercel.com/account/tokens (dale acceso a tu equipo).
-//   2. En la terminal, en una carpeta vacía:
-//        Windows (PowerShell):  $env:VERCEL_TOKEN="tu_token"; node recuperar-umbral.mjs
-//        Mac/Linux:             VERCEL_TOKEN=tu_token node recuperar-umbral.mjs
-//   3. El código queda en la carpeta ./umbral-src
+// Uso fácil en Windows: doble clic en RECUPERAR-UMBRAL.bat (en la misma carpeta).
+// Uso manual (Node 18 o superior):
+//   npx vercel login        (inicia sesión con clics en el navegador)
+//   node recuperar-umbral.mjs
+// El código queda en la carpeta ./umbral-src
 //
-// El token solo se usa en tu computador; no lo compartas con nadie.
+// La sesión de Vercel solo se usa en tu computador; no la compartas con nadie.
 
 import { mkdir, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import path from "node:path";
+import os from "node:os";
+import { existsSync, readFileSync } from "node:fs";
 
 const DEPLOYMENT_ID = "dpl_4XzDtVoigSvM4SG9UkGMBTHXznZ8"; // último despliegue en producción de umbral.network
 const TEAM_ID = "team_smpenKGyOZvw2xL8GN9PviQY";
@@ -19,9 +20,30 @@ const OUT_DIR = "umbral-src";
 const SKIP_DIRS = new Set(["node_modules", ".next", ".git"]);
 const ONLY_SOURCE = !process.argv.includes("--incluir-build"); // por defecto ignora la carpeta "out" (build compilado)
 
-const token = process.env.VERCEL_TOKEN;
+// Usa VERCEL_TOKEN si existe; si no, toma la sesión guardada por "vercel login".
+function tokenDeVercelLogin() {
+  const home = os.homedir();
+  const candidatos = [
+    process.env.APPDATA && path.join(process.env.APPDATA, "com.vercel.cli", "Data", "auth.json"),
+    process.env.APPDATA && path.join(process.env.APPDATA, "com.vercel.cli", "auth.json"),
+    path.join(home, "Library", "Application Support", "com.vercel.cli", "auth.json"),
+    path.join(home, ".local", "share", "com.vercel.cli", "auth.json"),
+    path.join(home, ".vercel", "auth.json"),
+  ].filter(Boolean);
+  for (const c of candidatos) {
+    if (existsSync(c)) {
+      try {
+        const t = JSON.parse(readFileSync(c, "utf8")).token;
+        if (t) return t;
+      } catch {}
+    }
+  }
+  return null;
+}
+
+const token = process.env.VERCEL_TOKEN || tokenDeVercelLogin();
 if (!token) {
-  console.error("Falta la variable VERCEL_TOKEN. Lee las instrucciones al inicio del archivo.");
+  console.error("No encontré tu sesión de Vercel. Ejecuta primero: npx vercel login");
   process.exit(1);
 }
 
