@@ -188,6 +188,12 @@ export async function POST(req: NextRequest) {
     if (productId === "IA_ENERGY" && eventType === "PAYMENT.CAPTURE.COMPLETED") {
       console.log(`⚡ [SISTEMA]: DETECTADA RECARGA DE ENERGÍA PARA USUARIO ${userId}`);
 
+      // 🛡️ Idempotencia propia: el detalle lleva sufijo, así que el chequeo global exacto no lo atrapa.
+      // Evita doble abono de créditos si PayPal reintenta el webhook.
+      const { data: dupEnergy } = await supabase
+        .from("platform_earnings").select("id").eq("source", "ia_energy_sale").ilike("details", `%${txRef}%`).maybeSingle();
+      if (dupEnergy) return NextResponse.json({ received: true });
+
       let creditsToAdd = 0;
       if (amount >= 9 && amount < 15) creditsToAdd = 50;
       else if (amount >= 28 && amount < 40) creditsToAdd = 250;

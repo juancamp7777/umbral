@@ -35,6 +35,14 @@ export async function POST(req: NextRequest) {
     if (typeof custom_id === "string" && custom_id.startsWith("PREDATOR|")) {
       finalAmountNum = 29;
     }
+    // 🎯 Precio fijo server-side para recargas de energía IA (tiers válidos: 9/29/99).
+    // Evita manipulación del cliente y garantiza que el monto caiga en el rango que el webhook abona.
+    if (typeof custom_id === "string" && custom_id.startsWith("IA_ENERGY|")) {
+      const a = parseFloat(amount);
+      if (a >= 98) finalAmountNum = 99;
+      else if (a >= 28 && a < 40) finalAmountNum = 29;
+      else finalAmountNum = 9;
+    }
     const finalAmount = finalAmountNum.toFixed(2);
     const isAdminDest = creatorEmail === "juancampos77774444@gmail.com";
 

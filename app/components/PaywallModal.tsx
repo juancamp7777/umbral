@@ -16,19 +16,19 @@ export const PaywallModal = ({ isOpen, onClose }: PaywallModalProps) => {
       name: "Starter Cell",
       pts: 50,
       price: 9,
-      link: "https://paypal.me/tuusuario/9",
+      link: "/membership?type=credits&price=9",
     },
     {
       name: "Pro Reactor",
       pts: 250,
       price: 29,
-      link: "https://paypal.me/tuusuario/29",
+      link: "/membership?type=credits&price=29",
     },
     {
       name: "Infinite Core",
       pts: 1000,
       price: 99,
-      link: "https://paypal.me/tuusuario/99",
+      link: "/membership?type=credits&price=99",
     },
   ];
 
@@ -51,8 +51,6 @@ export const PaywallModal = ({ isOpen, onClose }: PaywallModalProps) => {
             <a
               key={pkg.name}
               href={pkg.link}
-              target="_blank"
-              rel="noopener noreferrer"
               className="flex justify-between items-center p-5 border border-emerald-500/20 hover:border-emerald-500 hover:bg-emerald-500/10 transition-all duration-300 rounded-2xl group"
             >
               <div>
