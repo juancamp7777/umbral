@@ -9,3 +9,11 @@
 // y los productos/recursos que venden los creadores NO se ven afectados por esto;
 // se siguen cobrando igual.
 export const FREEMIUM_COMMUNITIES = true;
+
+// 🏷️ WHITE-LABEL (multi-tenant)
+// WHITE_LABEL = false → TODO resuelve al tenant maestro (umbral.network) sin leer
+//   host ni base de datos: comportamiento idéntico al de hoy, cero latencia.
+// WHITE_LABEL = true  → se activa la resolución por dominio (subdominios + dominios
+//   propios), el theming por tenant y el scoping por tenant.
+// Se deja en false hasta que todas las fases estén probadas. (Reversible al instante.)
+export const WHITE_LABEL = false;

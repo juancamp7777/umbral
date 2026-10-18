@@ -8,6 +8,8 @@ import "@livekit/components-styles/prefabs"; // ✅ ESTE ES VITAL para que el bo
 // 🏛️ CROMO GLOBAL (ticker, header fantasma, overlays) — se auto-oculta en la portada "/"
 import SiteChrome from "./components/SiteChrome";
 import MainContainer from "./components/MainContainer";
+import { TenantProvider } from "./context/TenantContext";
+import { getTenant } from "./lib/tenant";
 import Script from "next/script"; // 🛰️ SISTEMA DE SOPORTE DE SCRIPTS
 
 export const metadata: Metadata = {
@@ -78,11 +80,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  // 🏷️ WHITE-LABEL: con WHITE_LABEL=false esto devuelve el tenant maestro al instante.
+  const tenant = await getTenant();
   return (
     <html lang="es">
       <head>
@@ -93,6 +97,7 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased bg-[#050505] text-white">
+        <TenantProvider tenant={tenant}>
         <LanguageProvider>
           <AuthProvider>
             {/* 🏛️ CROMO GLOBAL — ticker + header + overlays. Se auto-oculta en la portada "/". */}
@@ -107,6 +112,7 @@ export default function RootLayout({
             */}
           </AuthProvider>
         </LanguageProvider>
+        </TenantProvider>
       </body>
     </html>
   );
