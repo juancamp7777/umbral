@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
 import { useAuth } from "@/context/AuthContext";
 import Script from "next/script";
-import { translations } from "../../lib/languages"; // IMPORTACIÓN CLAVE
+import { useLang } from "@/context/LanguageContext"; // Idioma global (6 idiomas)
 
 export default function NewCommunityPage() {
   const { user, isAdmin } = useAuth();
@@ -13,13 +13,7 @@ export default function NewCommunityPage() {
   const paypalRef = useRef(false);
   const [isPremium, setIsPremium] = useState(false);
   // LÓGICA DE IDIOMA
-  const [lang, setLang] = useState<"es" | "en">("es");
-  const t = translations[lang];
-
-  useEffect(() => {
-    const savedLang = localStorage.getItem("umbral_lang") as "es" | "en";
-    if (savedLang) setLang(savedLang);
-  }, []);
+  const { lang, t } = useLang();
 
   const [name, setName] = useState("");
   const [slug, setSlug] = useState("");

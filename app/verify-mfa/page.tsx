@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 import { createRecoveryCodes, hashCode } from "@/lib/mfa-utils";
+import { useLang } from "@/context/LanguageContext";
 
 export default function MfaVerificationPage() {
   const [loading, setLoading] = useState(false);
@@ -23,14 +24,8 @@ export default function MfaVerificationPage() {
   const [timeLeft, setTimeLeft] = useState<string>("");
   const [userId, setUserId] = useState<string | null>(null);
 
-  // 2. Variable para el idioma (puedes usar el mismo sistema que en el Login)
-  const [lang, setLang] = useState<"es" | "en">("es");
-
-  // 3. (Opcional) Efecto para cargar el idioma guardado
-  useEffect(() => {
-    const savedLang = localStorage.getItem("umbral_lang") as "es" | "en";
-    if (savedLang) setLang(savedLang);
-  }, []);
+  // Idioma global (6 idiomas), sincronizado con el Header
+  const { lang } = useLang();
 
   const router = useRouter();
 

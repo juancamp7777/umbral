@@ -1,23 +1,11 @@
 "use client";
 import { useState, useEffect } from "react";
+import { useLang } from "@/context/LanguageContext";
 
 export default function EvolucionNodo() {
   const [isOpen, setIsOpen] = useState(false);
-  const [lang, setLang] = useState<"es" | "en">("es");
-
-  // Sincronización con el selector de idioma de tu Header
-  useEffect(() => {
-    const savedLang = localStorage.getItem("umbral_lang") as "es" | "en";
-    if (savedLang) setLang(savedLang);
-
-    // Escuchar cambios de idioma en tiempo real
-    const handleStorage = () => {
-      const currentLang = localStorage.getItem("umbral_lang") as "es" | "en";
-      if (currentLang) setLang(currentLang);
-    };
-    window.addEventListener("storage", handleStorage);
-    return () => window.removeEventListener("storage", handleStorage);
-  }, []);
+  // Idioma global (6 idiomas), sincronizado con el Header
+  const { lang } = useLang();
 
   return (
     <div className="w-full flex flex-col items-center py-12 border-y border-white/5 bg-[#050505]/30">

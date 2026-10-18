@@ -4,7 +4,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
-import { translations } from "../../lib/languages";
+import { useLang } from "@/context/LanguageContext";
 
 export default function AdminCommunitiesPage() {
   const { isAdmin, isLoading } = useAuth();
@@ -22,15 +22,11 @@ export default function AdminCommunitiesPage() {
   const [activeMembers, setActiveMembers] = useState(0); // Ejemplo: el usuario tiene 75 miembros
   const profile = { rank_level: 1, active_members_count: activeMembers };
   // LÓGICA DE IDIOMA
-  const [lang, setLang] = useState<"es" | "en">("es");
+  const { lang, t } = useLang();
   // 🛡️ SENSOR DE INVENTARIO DE NODOS
   const [communityCount, setCommunityCount] = useState(0);
-  const t = translations[lang];
 
   useEffect(() => {
-    const savedLang = localStorage.getItem("umbral_lang") as "es" | "en";
-    if (savedLang) setLang(savedLang);
-
     if (!isLoading && !isAdmin) {
       router.push("/");
     }

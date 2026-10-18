@@ -2,16 +2,10 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { translations } from "../lib/languages";
+import { useLang } from "@/context/LanguageContext";
 
 export default function TermsPage() {
-  const [lang, setLang] = useState<"es" | "en">("es");
-  const t = translations[lang];
-
-  useEffect(() => {
-    const savedLang = localStorage.getItem("umbral_lang") as "es" | "en";
-    if (savedLang) setLang(savedLang);
-  }, []);
+  const { lang, t } = useLang();
 
   return (
     <div className="bg-transparent text-gray-300 min-h-screen py-20 px-6 font-sans">

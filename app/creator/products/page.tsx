@@ -5,7 +5,7 @@ import { supabase } from "@/lib/supabaseClient";
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { translations } from "../../lib/languages";
+import { useLang } from "@/context/LanguageContext";
 
 export default function CreatorProductsPage() {
   const { user, isAdmin } = useAuth();
@@ -17,13 +17,9 @@ export default function CreatorProductsPage() {
   const [price, setPrice] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const [lang, setLang] = useState<"es" | "en">("es");
-  const t = translations[lang];
+  const { lang, t } = useLang();
 
   useEffect(() => {
-    const savedLang = localStorage.getItem("umbral_lang") as "es" | "en";
-    if (savedLang) setLang(savedLang);
-
     async function loadInitialData() {
       if (!user && !isAdmin) {
         router.push("/login");

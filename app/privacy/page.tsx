@@ -2,16 +2,10 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { translations } from "../lib/languages";
+import { useLang } from "@/context/LanguageContext";
 
 export default function PrivacyPage() {
-  const [lang, setLang] = useState<"es" | "en">("es");
-  const t = translations[lang];
-
-  useEffect(() => {
-    const savedLang = localStorage.getItem("umbral_lang") as "es" | "en";
-    if (savedLang) setLang(savedLang);
-  }, []);
+  const { lang, t } = useLang();
 
   return (
     <main className="min-h-screen bg-transparent text-white p-6 md:p-20 relative overflow-hidden font-sans selection:bg-blue-600/30">

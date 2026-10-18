@@ -1,6 +1,6 @@
 "use client";
 
-import { translations } from "../lib/languages";
+import { useLang } from "@/context/LanguageContext";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
 import { initializePaddle, Paddle } from "@paddle/paddle-js";
@@ -25,8 +25,7 @@ export default function PaymentGateway({
   onPayWithEnergy,
   onClose,
 }: PaymentGatewayProps) {
-  const [lang, setLang] = useState<"es" | "en">("es");
-  const t = translations[lang];
+  const { lang, t } = useLang();
 
   // 🚀 BLOQUE PADDLE CORREGIDO:
   const [paddle, setPaddle] = useState<any>();
@@ -78,11 +77,6 @@ export default function PaymentGateway({
     };
     getUserId();
   }, []); // <--- Déjalo vacío así []
-
-  useEffect(() => {
-    const savedLang = localStorage.getItem("umbral_lang") as "es" | "en";
-    if (savedLang) setLang(savedLang);
-  }, []);
 
   const canAffordWithEnergy = userEnergy >= energyCost && energyCost > 0;
 

@@ -3,7 +3,7 @@
 import { supabase } from "@/lib/supabaseClient";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { translations } from "../lib/languages";
+import { useLang } from "@/context/LanguageContext";
 import { sanitizeInput } from "@/lib/security-sanitizer";
 import dynamic from "next/dynamic";
 
@@ -18,17 +18,14 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [welcomeMsg, setWelcomeMsg] = useState("");
-  const [lang, setLang] = useState<"es" | "en">("es");
   const [mfaRequired, setMfaRequired] = useState(false);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const [isMounted, setIsMounted] = useState(false);
 
   const router = useRouter();
-  const t = translations[lang];
+  const { lang, t } = useLang();
 
   useEffect(() => {
-    const savedLang = localStorage.getItem("umbral_lang") as "es" | "en";
-    if (savedLang) setLang(savedLang);
     setIsMounted(true);
   }, []);
 
