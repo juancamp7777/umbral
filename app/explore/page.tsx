@@ -91,7 +91,7 @@ export default function ExplorePage() {
 
             <button
               onClick={() => setShowGuide(!showGuide)}
-              className="group flex items-center gap-4 bg-blue-600/10 border border-blue-500/20 px-6 py-4 rounded-2xl hover:bg-blue-600 transition-all duration-500"
+              className="group flex items-center gap-4 bg-[#140b24] border border-blue-500/40 px-6 py-4 rounded-2xl hover:bg-blue-600 transition-all duration-500 shadow-lg"
             >
               <span className="text-xl group-hover:rotate-12 transition-transform">
                 ⚡
@@ -168,9 +168,9 @@ export default function ExplorePage() {
         <div className="mb-16 flex flex-col items-center">
           <button
             onClick={() => setRevealLaw(!revealLaw)}
-            className="group flex flex-col items-center gap-2 opacity-30 hover:opacity-100 transition-all duration-[1000ms]"
+            className="group flex flex-col items-center gap-2 opacity-70 hover:opacity-100 transition-all duration-[1000ms]"
           >
-            <p className="text-[7px] font-[1000] uppercase tracking-[0.8em] italic text-blue-500 group-hover:drop-shadow-[0_0_10px_rgba(168,85,247,0.8)] transition-all">
+            <p className="text-[8px] font-[1000] uppercase tracking-[0.8em] italic text-blue-400 [text-shadow:0_1px_8px_rgba(0,0,0,0.95)] group-hover:drop-shadow-[0_0_10px_rgba(168,85,247,0.8)] transition-all">
               {revealLaw
                 ? lang === "es"
                   ? "Cerrar Arquitectura"

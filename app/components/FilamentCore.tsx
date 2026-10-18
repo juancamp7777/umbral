@@ -8,7 +8,7 @@ import { useEffect, useRef } from "react";
  * tipo Tron siguiendo el cursor. Canvas 2D puro, con limpieza de listeners/RAF.
  * Rellena a su contenedor (que debe ser position:relative).
  */
-export default function FilamentCore({ className }: { className?: string }) {
+export default function FilamentCore({ className, coreGlow = 1 }: { className?: string; coreGlow?: number }) {
   const ref = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -126,9 +126,9 @@ export default function FilamentCore({ className }: { className?: string }) {
 
       const pulse = 0.48 + Math.min(0.3, speed * 0.004) + clickPulse * 0.4;
       const core = ctx.createRadialGradient(cenX, cenY, 0, cenX, cenY, R * 0.55);
-      core.addColorStop(0, `rgba(255,240,210,${Math.min(1, pulse)})`);
-      core.addColorStop(0.28, "rgba(255,150,70,0.34)");
-      core.addColorStop(0.6, "rgba(171,123,255,0.15)");
+      core.addColorStop(0, `rgba(255,240,210,${Math.min(1, pulse) * coreGlow})`);
+      core.addColorStop(0.28, `rgba(255,150,70,${0.34 * coreGlow})`);
+      core.addColorStop(0.6, `rgba(171,123,255,${0.15 * coreGlow})`);
       core.addColorStop(1, "rgba(171,123,255,0)");
       ctx.fillStyle = core; ctx.fillRect(cenX - R * 0.55, cenY - R * 0.55, R * 1.1, R * 1.1);
 

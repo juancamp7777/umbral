@@ -23,7 +23,7 @@ export default function SiteChrome() {
           Fijo, detrás de todo (-z-10), sin bloquear clics. Reacciona al mouse en
           cualquier página (listeners en window) y las ondas salen al hacer clic. */}
       <div aria-hidden className="fixed inset-0 -z-10 pointer-events-none" style={{ opacity: 0.4 }}>
-        <FilamentCore />
+        <FilamentCore coreGlow={0.2} />
       </div>
 
       {/* 🛰️ EL CODEX */}
