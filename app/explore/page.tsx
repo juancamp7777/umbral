@@ -7,6 +7,9 @@ import { translations } from "../lib/languages";
 import LiquidProtocol from "@/components/LiquidProtocol"; // Asegúrate de que el archivo exista
 
 import GlobalTelemetryMap from "@/components/GlobalTelemetryMap";
+import { useTenant } from "@/context/TenantContext";
+import { WHITE_LABEL } from "@/lib/config";
+import { MASTER_TENANT_ID } from "@/lib/tenant-constants";
 
 export default function ExplorePage() {
   const [communities, setCommunities] = useState<any[]>([]);
@@ -18,6 +21,7 @@ export default function ExplorePage() {
   // --- LÓGICA DE IDIOMA ---
   const [lang, setLang] = useState<"es" | "en">("es");
   const t = translations[lang];
+  const tenant = useTenant(); // 🏷️ WHITE-LABEL
 
   useEffect(() => {
     const savedLang = localStorage.getItem("umbral_lang") as "es" | "en";
@@ -29,9 +33,13 @@ export default function ExplorePage() {
     async function loadCommunities() {
       try {
         setLoading(true);
-        const { data, error } = await supabase
-          .from("community_stats")
-          .select("*");
+        // 🏷️ WHITE-LABEL: en el dominio de un tenant, listar SOLO sus comunidades.
+        // El maestro (umbral.network) ve TODO → encender el flag no afecta al sitio.
+        let q = supabase.from("community_stats").select("*");
+        if (WHITE_LABEL && tenant && tenant.id !== MASTER_TENANT_ID) {
+          q = q.eq("tenant_id", tenant.id);
+        }
+        const { data, error } = await q;
         if (error) {
           setErrorMsg(error.message);
         } else {

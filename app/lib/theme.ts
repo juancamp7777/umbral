@@ -8,8 +8,8 @@
 // EXACTOS de hoy (violeta + emerald), así que el tenant maestro se ve idéntico
 // y NO se le inyecta nada. Esto solo se usa para tenants con marca propia.
 
-import type { Tenant } from "./tenant";
-import { MASTER_TENANT_ID } from "./tenant";
+import type { Tenant } from "./tenant-constants";
+import { MASTER_TENANT_ID } from "./tenant-constants";
 
 const STOPS: Record<string, number> = {
   "50": 0.975, "100": 0.95, "200": 0.88, "300": 0.78, "400": 0.66,

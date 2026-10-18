@@ -5,7 +5,7 @@
 // Los componentes cliente (Header, Footer, landing…) leen marca/nombre/logo con useTenant().
 
 import { createContext, useContext } from "react";
-import type { Tenant } from "@/lib/tenant";
+import type { Tenant } from "@/lib/tenant-constants";
 
 const TenantContext = createContext<Tenant | null>(null);
 

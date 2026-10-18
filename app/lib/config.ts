@@ -16,4 +16,4 @@ export const FREEMIUM_COMMUNITIES = true;
 // WHITE_LABEL = true  → se activa la resolución por dominio (subdominios + dominios
 //   propios), el theming por tenant y el scoping por tenant.
 // Se deja en false hasta que todas las fases estén probadas. (Reversible al instante.)
-export const WHITE_LABEL = false;
+export const WHITE_LABEL = true;

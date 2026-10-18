@@ -9,7 +9,9 @@ import { useEffect, useState, useCallback, useRef } from "react";
 import { supabase } from "@/lib/supabaseClient";
 import { useLang } from "@/context/LanguageContext";
 import { checkAccessStatus } from "@/lib/accessControl";
-import { FREEMIUM_COMMUNITIES } from "@/lib/config";
+import { FREEMIUM_COMMUNITIES, WHITE_LABEL } from "@/lib/config";
+import { useTenant } from "@/context/TenantContext";
+import { MASTER_TENANT_ID } from "@/lib/tenant-constants";
 import { translations } from "../lib/languages";
 import { toast, Toaster } from "sonner";
 import PaymentGateway from "../components/PaymentGateway";
@@ -1083,6 +1085,8 @@ export default function CommunityPage() {
     }
   }, [user, isAdmin, community]);
 
+  const tenant = useTenant();
+
   useEffect(() => {
     async function loadInitialData() {
       if (!slug) return;
@@ -1093,6 +1097,18 @@ export default function CommunityPage() {
         .single();
 
       if (comm) {
+        // 🏷️ WHITE-LABEL: en el dominio de un tenant, ocultar comunidades de otro tenant.
+        // El maestro (umbral.network) ve TODO (no se filtra) → encender el flag no afecta al sitio.
+        if (
+          WHITE_LABEL &&
+          tenant &&
+          tenant.id !== MASTER_TENANT_ID &&
+          comm.tenant_id &&
+          comm.tenant_id !== tenant.id
+        ) {
+          setCommunity(null);
+          return;
+        }
         setCommunity(comm);
         loadPosts(comm.id); // ⚡ Sincronizando por ID
 

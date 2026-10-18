@@ -43,6 +43,10 @@ export async function POST(req: NextRequest) {
       else if (a >= 28 && a < 40) finalAmountNum = 29;
       else finalAmountNum = 9;
     }
+    // 🏷️ Precio fijo server-side para el white-label.
+    if (typeof custom_id === "string" && custom_id.startsWith("WHITELABEL|")) {
+      finalAmountNum = 49;
+    }
     const finalAmount = finalAmountNum.toFixed(2);
     const isAdminDest = creatorEmail === "juancampos77774444@gmail.com";
 

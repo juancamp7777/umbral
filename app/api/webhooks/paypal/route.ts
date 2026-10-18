@@ -217,6 +217,24 @@ export async function POST(req: NextRequest) {
       }
     }
 
+    // 🏷️ [ WHITE-LABEL ]: activa el plan white-label del tenant (30 días)
+    if (productId === "WHITELABEL" && eventType === "PAYMENT.CAPTURE.COMPLETED") {
+      const tenantId = userId; // en WHITELABEL el 2º campo del custom_id es el TENANT id
+      const { data: dupWl } = await supabase
+        .from("platform_earnings").select("id").eq("source", "whitelabel_sale").ilike("details", `%${txRef}%`).maybeSingle();
+      if (dupWl) return NextResponse.json({ received: true });
+      if (amount >= 45 && tenantId) {
+        const { data: tn } = await supabase.from("tenants").select("plan_expires_at").eq("id", tenantId).maybeSingle();
+        const now = new Date();
+        const anchor = tn?.plan_expires_at && new Date(tn.plan_expires_at) > now ? new Date(tn.plan_expires_at) : now;
+        anchor.setDate(anchor.getDate() + 30);
+        await supabase.from("tenants").update({ plan: "whitelabel", status: "active", plan_expires_at: anchor.toISOString() }).eq("id", tenantId);
+        await supabase.from("platform_earnings").insert({ amount, source: "whitelabel_sale", details: `PAYPAL_TX: ${txRef} | White-label 30d tenant ${tenantId}` });
+        await sendTelegram(`🏷️ *WHITE-LABEL ACTIVADO*\nTenant: ${tenantId}\nMonto: $${amount}\nVence: ${anchor.toLocaleDateString()}`);
+      }
+      return NextResponse.json({ received: true });
+    }
+
     // 🎯 [ PREDATOR ]: Desbloqueo de la herramienta de lujo MarketPredator (30 días)
     if (productId === "PREDATOR" && eventType === "PAYMENT.CAPTURE.COMPLETED") {
       // Idempotencia propia (el detalle lleva sufijo, el chequeo global exacto no lo atrapa)

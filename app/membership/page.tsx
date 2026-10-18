@@ -36,11 +36,12 @@ function MembershipContent() {
   const isP2P = type === "P2P_ENERGY";
   const isPredator = type === "predator";
   const isCredits = type === "credits"; // ⚡ Recarga de energía IA (producto IA_ENERGY)
+  const isWhiteLabel = type === "whitelabel"; // 🏷️ White-label del creador (producto WHITELABEL)
 
   const price = parseFloat(searchParams.get("price") || "0");
   const orderId = searchParams.get("orderId") || searchParams.get("orderid");
 
-  const isOneTimePayment = isProduct || isP2P || isFounding || isExtraNode || isPredator || isCredits;
+  const isOneTimePayment = isProduct || isP2P || isFounding || isExtraNode || isPredator || isCredits || isWhiteLabel;
   const intent = isOneTimePayment ? "capture" : "subscription";
 
   useEffect(() => {
@@ -132,17 +133,18 @@ function MembershipContent() {
             let targetEmail = "juancampos77774444@gmail.com";
             
             // Si es un producto del Creador, usamos el estado ya cargado en memoria
-            if (!isFounding && !isExtraNode && !isP2P && !isCredits && creatorPaypalEmail) {
+            if (!isFounding && !isExtraNode && !isP2P && !isCredits && !isWhiteLabel && creatorPaypalEmail) {
               targetEmail = creatorPaypalEmail;
             }
 
             // 2. ADN del Pago
-            const finalProductId = isPredator ? "PREDATOR" : isCredits ? "IA_ENERGY" : isProduct ? searchParams.get("id") : communityId;
+            const finalProductId = isPredator ? "PREDATOR" : isCredits ? "IA_ENERGY" : isWhiteLabel ? "WHITELABEL" : isProduct ? searchParams.get("id") : communityId;
             const customId = isExtraNode
               ? `EXTRA_NODE|${searchParams.get("pending_id")}`
               : isP2P ? `${orderId}|${user?.id}`
               : isPredator ? `PREDATOR|${user?.id}`
               : isCredits ? `IA_ENERGY|${user?.id}`
+              : isWhiteLabel ? `WHITELABEL|${searchParams.get("tenant") || user?.id}`
               : `${finalProductId}|${user?.id}`;
 
             try {
@@ -209,6 +211,13 @@ function MembershipContent() {
             // El abono de créditos lo hace el WEBHOOK (IA_ENERGY, server-side). Aquí solo confirmamos.
             toast.success(lang === "es" ? "¡Pago recibido! Cargando tu energía…" : "Payment received! Loading your energy…", { id: toastId });
             setTimeout(() => router.push("/dashboard"), 2500);
+            return;
+          }
+
+          if (isWhiteLabel) {
+            // La activación del plan la hace el WEBHOOK (server-side). Aquí solo confirmamos.
+            toast.success(lang === "es" ? "¡Pago recibido! Activando tu white-label…" : "Payment received! Activating your white-label…", { id: toastId });
+            setTimeout(() => router.push("/white-label"), 2800);
             return;
           }
 
@@ -296,12 +305,12 @@ function MembershipContent() {
     <div className="relative bg-[#0a0a0a] border border-white/10 p-10 rounded-[40px] max-w-md mx-auto text-center shadow-2xl">
       <Toaster theme="dark" richColors />
       <h2 className="text-2xl font-black text-white italic uppercase mb-2">
-        {isP2P ? "ENERGY_ARBITRAGE" : isPredator ? "MARKETPREDATOR" : isCredits ? (lang === "es" ? "RECARGA DE ENERGÍA" : "ENERGY RECHARGE") : isProduct ? "UNLOCK_PROTOCOL" : "JOIN_NETWORK"}
+        {isP2P ? "ENERGY_ARBITRAGE" : isPredator ? "MARKETPREDATOR" : isCredits ? (lang === "es" ? "RECARGA DE ENERGÍA" : "ENERGY RECHARGE") : isWhiteLabel ? "WHITE-LABEL" : isProduct ? "UNLOCK_PROTOCOL" : "JOIN_NETWORK"}
       </h2>
       <p className="text-5xl font-black text-blue-500 italic mb-10">${price.toFixed(2)}</p>
 
-      {/* PADDLE BOTÓN (oculto para MarketPredator y recarga de energía en v1: solo PayPal) */}
-      {!isPredator && !isCredits && (
+      {/* PADDLE BOTÓN (oculto para MarketPredator, recarga de energía y white-label en v1: solo PayPal) */}
+      {!isPredator && !isCredits && !isWhiteLabel && (
       <button
         onClick={async () => {
           const pInstance = paddle || (window as any).Paddle;
