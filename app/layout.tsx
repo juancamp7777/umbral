@@ -4,13 +4,10 @@ import { AuthProvider } from "./context/AuthContext";
 import { LanguageProvider } from "./context/LanguageContext";
 import "@livekit/components-styles"; // Estilos base de LiveKit
 import "@livekit/components-styles/prefabs"; // ✅ ESTE ES VITAL para que el botón de "Chat" y "Mic" se vean pro
-import UmbralCodex from "./components/UmbralCodex";
 
-// 🚀 IMPORTACIONES DE LOS MÓDULOS DE EJECUCIÓN
-import Header from "./components/Header";
-import ExecutionPulse from "./components/ExecutionPulse";
-import LockdownOverlay from "./components/LockdownOverlay";
-import AscensionTicker from "./components/AscensionTicker";
+// 🏛️ CROMO GLOBAL (ticker, header fantasma, overlays) — se auto-oculta en la portada "/"
+import SiteChrome from "./components/SiteChrome";
+import MainContainer from "./components/MainContainer";
 import Script from "next/script"; // 🛰️ SISTEMA DE SOPORTE DE SCRIPTS
 
 export const metadata: Metadata = {
@@ -98,43 +95,14 @@ export default function RootLayout({
       <body className="antialiased bg-[#050505] text-white">
         <LanguageProvider>
           <AuthProvider>
-            {/* 🛰️ EL CODEX: Inyectado en la corriente de datos del búnker */}
-            <UmbralCodex />
-            <ExecutionPulse />
-            <LockdownOverlay />
+            {/* 🏛️ CROMO GLOBAL — ticker + header + overlays. Se auto-oculta en la portada "/". */}
+            <SiteChrome />
 
-            {/* 🏛️ ESTRUCTURA DE AUTORIDAD UNIFICADA (EXTRACCIÓN TOTAL) */}
-            <div className="fixed top-0 left-0 w-full z-[7000] group/global-header">
-              {/* CAPA 1: EL ALGORITMO (BASE SÓLIDA) */}
-              <div className="relative z-[7001] bg-[#050505] border-b border-white/5 h-7">
-                <AscensionTicker lang="es" />
-              </div>
+            {/* 5. CONTENIDO PRINCIPAL (sin pt-8 en la portada para que el núcleo ocupe todo) */}
+            <MainContainer>{children}</MainContainer>
 
-              {/* CAPA 2: EL HEADER FANTASMA
-                  - opacity-0: Lo hace invisible para el motor de renderizado.
-                  - scale-95: Lo encoge ligeramente para que no proyecte sombras.
-                  - El shadow y el blur SOLO existen en el hover.
-              */}
-              <div
-                className="transition-all duration-500 ease-out transform -translate-y-full opacity-0 group-hover/global-header:translate-y-0 group-hover/global-header:opacity-100 group-hover/global-header:scale-100
-                bg-transparent group-hover/global-header:bg-[#050505]/95 
-                group-hover/global-header:backdrop-blur-3xl 
-                group-hover/global-header:shadow-[0_40px_100px_rgba(0,0,0,1)]"
-              >
-                <Header />
-
-                {/* FILAMENTO LÁSER (Solo activo en despliegue) */}
-                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-32 h-[1px] bg-blue-500/20 opacity-0 group-hover/global-header:opacity-100 transition-opacity" />
-              </div>
-
-              {/* 🛰️ SENSOR DE ACTIVACIÓN INVISIBLE (Sin fondo, sin sombra) */}
-              <div className="absolute top-0 left-0 w-full h-14 -z-10 bg-transparent" />
-            </div>
-            {/* 5. CONTENIDO PRINCIPAL */}
-            <main className="pt-8">{children}</main>
-
-            {/* 📜 NOTA: El Modal debe ser invocado aquí si quieres que no se mueva. 
-                Si lo mantienes en el Header.tsx, asegúrate de que el Header.tsx 
+            {/* 📜 NOTA: El Modal debe ser invocado aquí si quieres que no se mueva.
+                Si lo mantienes en el Header.tsx, asegúrate de que el Header.tsx
                 NO tenga transformaciones propias.
             */}
           </AuthProvider>
