@@ -4014,5 +4014,497 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "Zu meinem Dashboard",
     "ru": "Перейти в мою панель",
     "fr": "Aller à mon tableau de bord"
+  },
+  "No se completó. Si todavía no activaste la huella o Face ID en este dispositivo, entra con tu correo y contraseña y actívala desde tu sesión.": {
+    "pt": "Não foi concluído. Se você ainda não ativou a impressão digital ou o Face ID neste dispositivo, entre com seu e-mail e senha e ative-a na sua sessão.",
+    "de": "Das hat nicht geklappt. Falls du Fingerabdruck oder Face ID auf diesem Gerät noch nicht aktiviert hast, melde dich mit E-Mail und Passwort an und aktiviere es in deiner Sitzung.",
+    "ru": "Не получилось. Если вы ещё не включили вход по отпечатку пальца или Face ID на этом устройстве, войдите с почтой и паролем и включите его в своей сессии.",
+    "fr": "L'opération n'a pas abouti. Si vous n'avez pas encore activé l'empreinte digitale ou Face ID sur cet appareil, connectez-vous avec votre e-mail et votre mot de passe, puis activez-la depuis votre session."
+  },
+  "No se completó la activación. Puedes intentarlo otra vez cuando quieras.": {
+    "pt": "A ativação não foi concluída. Você pode tentar de novo quando quiser.",
+    "de": "Die Aktivierung wurde nicht abgeschlossen. Du kannst es jederzeit erneut versuchen.",
+    "ru": "Включение не завершено. Вы можете попробовать снова в любое время.",
+    "fr": "L'activation n'a pas été finalisée. Vous pouvez réessayer quand vous voulez."
+  },
+  "El acceso con huella o Face ID no está disponible en este momento.": {
+    "pt": "O acesso com impressão digital ou Face ID não está disponível no momento.",
+    "de": "Die Anmeldung mit Fingerabdruck oder Face ID ist gerade nicht verfügbar.",
+    "ru": "Вход по отпечатку пальца или Face ID сейчас недоступен.",
+    "fr": "La connexion par empreinte digitale ou Face ID n'est pas disponible pour le moment."
+  },
+  "Este dispositivo ya tiene la huella o Face ID activada.": {
+    "pt": "Este dispositivo já tem a impressão digital ou o Face ID ativado.",
+    "de": "Auf diesem Gerät ist Fingerabdruck oder Face ID bereits aktiviert.",
+    "ru": "На этом устройстве вход по отпечатку пальца или Face ID уже включён.",
+    "fr": "L'empreinte digitale ou Face ID est déjà activée sur cet appareil."
+  },
+  "Llegaste al máximo de dispositivos. Quita uno para agregar otro.": {
+    "pt": "Você atingiu o limite de dispositivos. Remova um para adicionar outro.",
+    "de": "Du hast die maximale Anzahl an Geräten erreicht. Entferne eines, um ein neues hinzuzufügen.",
+    "ru": "Достигнут лимит устройств. Удалите одно, чтобы добавить другое.",
+    "fr": "Vous avez atteint le nombre maximal d'appareils. Supprimez-en un pour en ajouter un autre."
+  },
+  "Esa llave ya no está vinculada a ninguna cuenta. Entra con tu correo y contraseña y actívala de nuevo.": {
+    "pt": "Essa chave não está mais vinculada a nenhuma conta. Entre com seu e-mail e senha e ative-a novamente.",
+    "de": "Dieser Passkey ist mit keinem Konto mehr verknüpft. Melde dich mit E-Mail und Passwort an und aktiviere ihn erneut.",
+    "ru": "Этот ключ больше не привязан ни к одному аккаунту. Войдите с почтой и паролем и включите его заново.",
+    "fr": "Cette clé n'est plus associée à aucun compte. Connectez-vous avec votre e-mail et votre mot de passe, puis réactivez-la."
+  },
+  "La solicitud expiró. Inténtalo otra vez.": {
+    "pt": "A solicitação expirou. Tente novamente.",
+    "de": "Die Anfrage ist abgelaufen. Versuch es noch einmal.",
+    "ru": "Срок запроса истёк. Попробуйте ещё раз.",
+    "fr": "La demande a expiré. Veuillez réessayer."
+  },
+  "No pudimos verificar tu huella o Face ID. Inténtalo otra vez o entra con tu correo y contraseña.": {
+    "pt": "Não conseguimos verificar sua impressão digital ou Face ID. Tente novamente ou entre com seu e-mail e senha.",
+    "de": "Wir konnten deinen Fingerabdruck oder Face ID nicht prüfen. Versuch es noch einmal oder melde dich mit E-Mail und Passwort an.",
+    "ru": "Не удалось проверить отпечаток пальца или Face ID. Попробуйте ещё раз или войдите с почтой и паролем.",
+    "fr": "Nous n'avons pas pu vérifier votre empreinte digitale ou Face ID. Réessayez ou connectez-vous avec votre e-mail et votre mot de passe."
+  },
+  "No pudimos activar la huella o Face ID. Inténtalo otra vez.": {
+    "pt": "Não conseguimos ativar a impressão digital ou o Face ID. Tente novamente.",
+    "de": "Wir konnten Fingerabdruck oder Face ID nicht aktivieren. Versuch es noch einmal.",
+    "ru": "Не удалось включить вход по отпечатку пальца или Face ID. Попробуйте ещё раз.",
+    "fr": "Nous n'avons pas pu activer l'empreinte digitale ou Face ID. Veuillez réessayer."
+  },
+  "Listo. La próxima vez toca «Entrar con huella o Face ID».": {
+    "pt": "Pronto. Na próxima vez, toque em “Entrar com impressão digital ou Face ID”.",
+    "de": "Fertig. Tippe beim nächsten Mal auf „Mit Fingerabdruck oder Face ID anmelden“.",
+    "ru": "Готово. В следующий раз нажмите «Войти по отпечатку пальца или Face ID».",
+    "fr": "C'est fait. La prochaine fois, touchez « Se connecter avec l'empreinte digitale ou Face ID »."
+  },
+  "Dispositivo quitado.": {
+    "pt": "Dispositivo removido.",
+    "de": "Gerät entfernt.",
+    "ru": "Устройство удалено.",
+    "fr": "Appareil supprimé."
+  },
+  "Huella o Face ID": {
+    "pt": "Impressão digital ou Face ID",
+    "de": "Fingerabdruck oder Face ID",
+    "ru": "Отпечаток пальца или Face ID",
+    "fr": "Empreinte digitale ou Face ID"
+  },
+  "Entra con un toque, sin escribir tu correo ni tu contraseña.": {
+    "pt": "Entre com um toque, sem digitar seu e-mail nem sua senha.",
+    "de": "Melde dich mit einem Tippen an, ohne E-Mail oder Passwort einzugeben.",
+    "ru": "Входите одним касанием — без ввода почты и пароля.",
+    "fr": "Connectez-vous d'un simple geste, sans saisir votre e-mail ni votre mot de passe."
+  },
+  "Llave de acceso": {
+    "pt": "Chave de acesso",
+    "de": "Passkey",
+    "ru": "Ключ доступа",
+    "fr": "Clé d'accès"
+  },
+  "Activada el": {
+    "pt": "Ativada em",
+    "de": "Aktiviert am",
+    "ru": "Добавлен",
+    "fr": "Activée le"
+  },
+  "Sí, quitar": {
+    "pt": "Sim, remover",
+    "de": "Ja, entfernen",
+    "ru": "Да, удалить",
+    "fr": "Oui, supprimer"
+  },
+  "Cancelar": {
+    "pt": "Cancelar",
+    "de": "Abbrechen",
+    "ru": "Отмена",
+    "fr": "Annuler"
+  },
+  "Quitar este dispositivo": {
+    "pt": "Remover este dispositivo",
+    "de": "Dieses Gerät entfernen",
+    "ru": "Удалить это устройство",
+    "fr": "Supprimer cet appareil"
+  },
+  "Agregar este dispositivo": {
+    "pt": "Adicionar este dispositivo",
+    "de": "Dieses Gerät hinzufügen",
+    "ru": "Добавить это устройство",
+    "fr": "Ajouter cet appareil"
+  },
+  "Activar en este dispositivo": {
+    "pt": "Ativar neste dispositivo",
+    "de": "Auf diesem Gerät aktivieren",
+    "ru": "Включить на этом устройстве",
+    "fr": "Activer sur cet appareil"
+  },
+  "Entra más rápido": {
+    "pt": "Entre mais rápido",
+    "de": "Schneller anmelden",
+    "ru": "Входите быстрее",
+    "fr": "Connectez-vous plus vite"
+  },
+  "Activa tu huella o Face ID y la próxima vez entrarás con un toque, sin escribir tu correo ni tu contraseña.": {
+    "pt": "Ative sua impressão digital ou Face ID e, na próxima vez, você entrará com um toque, sem digitar seu e-mail nem sua senha.",
+    "de": "Aktiviere Fingerabdruck oder Face ID und melde dich beim nächsten Mal mit einem Tippen an, ohne E-Mail oder Passwort einzugeben.",
+    "ru": "Включите вход по отпечатку пальца или Face ID, и в следующий раз вы войдёте одним касанием — без ввода почты и пароля.",
+    "fr": "Activez l'empreinte digitale ou Face ID : la prochaine fois, vous vous connecterez d'un simple geste, sans saisir votre e-mail ni votre mot de passe."
+  },
+  "Activar huella o Face ID": {
+    "pt": "Ativar impressão digital ou Face ID",
+    "de": "Fingerabdruck oder Face ID aktivieren",
+    "ru": "Включить отпечаток пальца или Face ID",
+    "fr": "Activer l'empreinte digitale ou Face ID"
+  },
+  "Ahora no": {
+    "pt": "Agora não",
+    "de": "Jetzt nicht",
+    "ru": "Не сейчас",
+    "fr": "Pas maintenant"
+  },
+  "Revisando tu sesión…": {
+    "pt": "Verificando sua sessão…",
+    "de": "Deine Sitzung wird geprüft…",
+    "ru": "Проверяем вашу сессию…",
+    "fr": "Vérification de votre session…"
+  },
+  "Te falta un paso": {
+    "pt": "Falta um passo",
+    "de": "Noch ein Schritt",
+    "ru": "Остался один шаг",
+    "fr": "Plus qu'une étape"
+  },
+  "Ya iniciaste sesión, pero falta confirmar que eres tú con el código de 6 dígitos de tu app de autenticación.": {
+    "pt": "Você já entrou, mas falta confirmar que é você com o código de 6 dígitos do seu app autenticador.",
+    "de": "Du bist angemeldet, musst aber noch mit dem 6-stelligen Code aus deiner Authenticator-App bestätigen, dass du es bist.",
+    "ru": "Вы уже вошли, но нужно подтвердить, что это вы, с помощью 6-значного кода из приложения-аутентификатора.",
+    "fr": "Vous êtes connecté, mais il reste à confirmer que c'est bien vous avec le code à 6 chiffres de votre application d'authentification."
+  },
+  "Completar verificación": {
+    "pt": "Concluir verificação",
+    "de": "Verifizierung abschließen",
+    "ru": "Завершить проверку",
+    "fr": "Terminer la vérification"
+  },
+  "Ya iniciaste sesión": {
+    "pt": "Você já entrou",
+    "de": "Du bist bereits angemeldet",
+    "ru": "Вы уже вошли",
+    "fr": "Vous êtes déjà connecté"
+  },
+  "Entraste como": {
+    "pt": "Conectado como",
+    "de": "Angemeldet als",
+    "ru": "Вы вошли как",
+    "fr": "Connecté en tant que"
+  },
+  "Falta activar la verificación en dos pasos. Protege tu cuenta aunque alguien conozca tu contraseña.": {
+    "pt": "Falta ativar a verificação em duas etapas. Ela protege sua conta mesmo que alguém saiba sua senha.",
+    "de": "Die Zwei-Schritt-Verifizierung ist noch nicht aktiv. Sie schützt dein Konto, selbst wenn jemand dein Passwort kennt.",
+    "ru": "Двухэтапная проверка ещё не включена. Она защищает аккаунт, даже если кто-то знает ваш пароль.",
+    "fr": "La vérification en deux étapes n'est pas encore activée. Elle protège votre compte même si quelqu'un connaît votre mot de passe."
+  },
+  "Activar verificación en dos pasos": {
+    "pt": "Ativar verificação em duas etapas",
+    "de": "Zwei-Schritt-Verifizierung aktivieren",
+    "ru": "Включить двухэтапную проверку",
+    "fr": "Activer la vérification en deux étapes"
+  },
+  "Ahora no, ir a mi panel": {
+    "pt": "Agora não, ir para meu painel",
+    "de": "Jetzt nicht, zu meinem Dashboard",
+    "ru": "Не сейчас, перейти в мою панель",
+    "fr": "Pas maintenant, aller à mon tableau de bord"
+  },
+  "Cerrar sesión": {
+    "pt": "Sair",
+    "de": "Abmelden",
+    "ru": "Выйти",
+    "fr": "Se déconnecter"
+  },
+  "Cómo activarla, paso a paso": {
+    "pt": "Como ativar, passo a passo",
+    "de": "So aktivierst du sie – Schritt für Schritt",
+    "ru": "Как включить: пошагово",
+    "fr": "Comment l'activer, étape par étape"
+  },
+  "¿Dónde encuentro el código?": {
+    "pt": "Onde encontro o código?",
+    "de": "Wo finde ich den Code?",
+    "ru": "Где найти код?",
+    "fr": "Où trouver le code ?"
+  },
+  "¿Qué es una llave de emergencia?": {
+    "pt": "O que é uma chave de emergência?",
+    "de": "Was ist ein Notfallschlüssel?",
+    "ru": "Что такое аварийный ключ?",
+    "fr": "Qu'est-ce qu'une clé de secours ?"
+  },
+  "Instala en tu celular una app de autenticación gratuita: Google Authenticator, Microsoft Authenticator o Authy. Están en App Store y Google Play.": {
+    "pt": "Instale no seu celular um app autenticador gratuito: Google Authenticator, Microsoft Authenticator ou Authy. Eles estão na App Store e no Google Play.",
+    "de": "Installiere eine kostenlose Authenticator-App auf deinem Handy: Google Authenticator, Microsoft Authenticator oder Authy. Du findest sie im App Store und bei Google Play.",
+    "ru": "Установите на телефон бесплатное приложение-аутентификатор: Google Authenticator, Microsoft Authenticator или Authy. Они есть в App Store и Google Play.",
+    "fr": "Installez sur votre téléphone une application d'authentification gratuite : Google Authenticator, Microsoft Authenticator ou Authy. Elles sont sur l'App Store et Google Play."
+  },
+  "Abre la app, toca el botón + y elige «Escanear código QR».": {
+    "pt": "Abra o app, toque no botão + e escolha “Ler código QR”.",
+    "de": "Öffne die App, tippe auf + und wähle „QR-Code scannen“.",
+    "ru": "Откройте приложение, нажмите + и выберите «Сканировать QR-код».",
+    "fr": "Ouvrez l'application, touchez le bouton + et choisissez « Scanner un code QR »."
+  },
+  "Apunta la cámara al código de esta pantalla. En la app aparecerá «Umbral Security» con un número de 6 dígitos.": {
+    "pt": "Aponte a câmera para o código desta tela. No app vai aparecer “Umbral Security” com um número de 6 dígitos.",
+    "de": "Richte die Kamera auf den Code auf diesem Bildschirm. In der App erscheint „Umbral Security“ mit einer 6-stelligen Zahl.",
+    "ru": "Наведите камеру на код на этом экране. В приложении появится «Umbral Security» с 6-значным числом.",
+    "fr": "Pointez l'appareil photo vers le code affiché sur cet écran. « Umbral Security » apparaîtra dans l'application avec un nombre à 6 chiffres."
+  },
+  "Escribe ese número aquí abajo y toca «Validar código». Cambia cada 30 segundos: si está por cambiar, espera el siguiente.": {
+    "pt": "Digite esse número aqui embaixo e toque em “Validar código”. Ele muda a cada 30 segundos: se estiver para mudar, espere o próximo.",
+    "de": "Gib diese Zahl unten ein und tippe auf „Code bestätigen“. Sie ändert sich alle 30 Sekunden: Wenn sie gleich wechselt, warte auf die nächste.",
+    "ru": "Введите это число ниже и нажмите «Подтвердить код». Оно меняется каждые 30 секунд: если вот-вот сменится, дождитесь следующего.",
+    "fr": "Saisissez ce nombre ci-dessous et touchez « Valider le code ». Il change toutes les 30 secondes : s'il est sur le point de changer, attendez le suivant."
+  },
+  "Abre en tu celular la app de autenticación que usaste al activar la verificación (Google Authenticator, Microsoft Authenticator o Authy).": {
+    "pt": "Abra no seu celular o app autenticador que você usou ao ativar a verificação (Google Authenticator, Microsoft Authenticator ou Authy).",
+    "de": "Öffne auf deinem Handy die Authenticator-App, die du beim Aktivieren verwendet hast (Google Authenticator, Microsoft Authenticator oder Authy).",
+    "ru": "Откройте на телефоне приложение-аутентификатор, которое вы использовали при включении проверки (Google Authenticator, Microsoft Authenticator или Authy).",
+    "fr": "Ouvrez sur votre téléphone l'application d'authentification utilisée lors de l'activation (Google Authenticator, Microsoft Authenticator ou Authy)."
+  },
+  "Busca «Umbral Security». Verás un número de 6 dígitos.": {
+    "pt": "Procure “Umbral Security”. Você verá um número de 6 dígitos.",
+    "de": "Suche nach „Umbral Security“. Dort siehst du eine 6-stellige Zahl.",
+    "ru": "Найдите «Umbral Security». Вы увидите 6-значное число.",
+    "fr": "Cherchez « Umbral Security ». Vous verrez un nombre à 6 chiffres."
+  },
+  "Escríbelo aquí y toca «Validar código». Cambia cada 30 segundos: si está por cambiar, espera el siguiente.": {
+    "pt": "Digite-o aqui e toque em “Validar código”. Ele muda a cada 30 segundos: se estiver para mudar, espere o próximo.",
+    "de": "Gib sie hier ein und tippe auf „Code bestätigen“. Sie ändert sich alle 30 Sekunden: Wenn sie gleich wechselt, warte auf die nächste.",
+    "ru": "Введите его здесь и нажмите «Подтвердить код». Код меняется каждые 30 секунд: если вот-вот сменится, дождитесь следующего.",
+    "fr": "Saisissez-le ici et touchez « Valider le code ». Il change toutes les 30 secondes : s'il est sur le point de changer, attendez le suivant."
+  },
+  "Al terminar te daremos llaves de emergencia. Guárdalas en un lugar seguro: sirven para entrar si pierdes el celular.": {
+    "pt": "Ao terminar, vamos te dar chaves de emergência. Guarde-as em um lugar seguro: elas servem para entrar se você perder o celular.",
+    "de": "Zum Schluss bekommst du Notfallschlüssel. Bewahre sie sicher auf: Damit kommst du rein, falls du dein Handy verlierst.",
+    "ru": "В конце мы выдадим аварийные ключи. Сохраните их в надёжном месте: они помогут войти, если вы потеряете телефон.",
+    "fr": "À la fin, nous vous donnerons des clés de secours. Conservez-les en lieu sûr : elles permettent de vous connecter si vous perdez votre téléphone."
+  },
+  "¿Ya no tienes ese celular? Toca «¿Perdiste tu celular?» y usa una de tus llaves de emergencia.": {
+    "pt": "Não tem mais esse celular? Toque em “Perdeu seu celular?” e use uma das suas chaves de emergência.",
+    "de": "Du hast das Handy nicht mehr? Tippe auf „Handy verloren?“ und nutze einen deiner Notfallschlüssel.",
+    "ru": "Этого телефона больше нет? Нажмите «Потеряли телефон?» и используйте один из аварийных ключей.",
+    "fr": "Vous n'avez plus ce téléphone ? Touchez « Vous avez perdu votre téléphone ? » et utilisez l'une de vos clés de secours."
+  },
+  "Son los códigos que te dimos al activar la verificación en dos pasos. Tienen la forma UMB-XXXX-XXXX y cada uno sirve una sola vez. Escribe uno aquí para entrar.": {
+    "pt": "São os códigos que demos a você ao ativar a verificação em duas etapas. Têm o formato UMB-XXXX-XXXX e cada um funciona uma única vez. Digite um aqui para entrar.",
+    "de": "Das sind die Codes, die du beim Aktivieren der Zwei-Schritt-Verifizierung bekommen hast. Sie sehen so aus: UMB-XXXX-XXXX, und jeder funktioniert nur einmal. Gib hier einen ein, um dich anzumelden.",
+    "ru": "Это коды, которые вы получили при включении двухэтапной проверки. Они выглядят как UMB-XXXX-XXXX, и каждый работает только один раз. Введите один из них здесь, чтобы войти.",
+    "fr": "Ce sont les codes que nous vous avons donnés lors de l'activation de la vérification en deux étapes. Ils ont la forme UMB-XXXX-XXXX et chacun ne fonctionne qu'une seule fois. Saisissez-en un ici pour vous connecter."
+  },
+  "¿Estás en el celular? Abre la app directamente": {
+    "pt": "Está no celular? Abra o app diretamente",
+    "de": "Bist du am Handy? Öffne die App direkt",
+    "ru": "Вы с телефона? Откройте приложение напрямую",
+    "fr": "Vous êtes sur votre téléphone ? Ouvrez l'application directement"
+  },
+  "¿No puedes escanear? Escribe esta clave en la app:": {
+    "pt": "Não consegue ler? Digite esta chave no app:",
+    "de": "Scannen klappt nicht? Gib diesen Schlüssel in der App ein:",
+    "ru": "Не получается отсканировать? Введите этот ключ в приложении:",
+    "fr": "Impossible de scanner ? Saisissez cette clé dans l'application :"
+  },
+  "Copiar clave": {
+    "pt": "Copiar chave",
+    "de": "Schlüssel kopieren",
+    "ru": "Скопировать ключ",
+    "fr": "Copier la clé"
+  },
+  "Clave copiada": {
+    "pt": "Chave copiada",
+    "de": "Schlüssel kopiert",
+    "ru": "Ключ скопирован",
+    "fr": "Clé copiée"
+  },
+  "Acceso restringido por seguridad.": {
+    "pt": "Acesso restrito por segurança.",
+    "de": "Zugriff aus Sicherheitsgründen eingeschränkt.",
+    "ru": "Доступ ограничен по соображениям безопасности.",
+    "fr": "Accès restreint pour des raisons de sécurité."
+  },
+  "Error de autenticación": {
+    "pt": "Erro de autenticação",
+    "de": "Anmeldefehler",
+    "ru": "Ошибка аутентификации",
+    "fr": "Erreur d'authentification"
+  },
+  "o": {
+    "pt": "ou",
+    "de": "oder",
+    "ru": "или",
+    "fr": "ou"
+  },
+  "Entrar con huella o Face ID": {
+    "pt": "Entrar com impressão digital ou Face ID",
+    "de": "Mit Fingerabdruck oder Face ID anmelden",
+    "ru": "Войти по отпечатку пальца или Face ID",
+    "fr": "Se connecter avec l'empreinte digitale ou Face ID"
+  },
+  "Verificación en dos pasos": {
+    "pt": "Verificação em duas etapas",
+    "de": "Zwei-Schritt-Verifizierung",
+    "ru": "Двухэтапная проверка",
+    "fr": "Vérification en deux étapes"
+  },
+  "Ya casi. Confirma que eres tú con el código de 6 dígitos de tu app de autenticación.": {
+    "pt": "Quase lá. Confirme que é você com o código de 6 dígitos do seu app autenticador.",
+    "de": "Fast geschafft. Bestätige mit dem 6-stelligen Code aus deiner Authenticator-App, dass du es bist.",
+    "ru": "Почти готово. Подтвердите, что это вы, с помощью 6-значного кода из приложения-аутентификатора.",
+    "fr": "Vous y êtes presque. Confirmez que c'est bien vous avec le code à 6 chiffres de votre application d'authentification."
+  },
+  "Ingresar el código": {
+    "pt": "Inserir o código",
+    "de": "Code eingeben",
+    "ru": "Ввести код",
+    "fr": "Saisir le code"
+  },
+  "No pudimos preparar la verificación en dos pasos. Recarga la página e inténtalo otra vez.": {
+    "pt": "Não conseguimos preparar a verificação em duas etapas. Recarregue a página e tente novamente.",
+    "de": "Wir konnten die Zwei-Schritt-Verifizierung nicht vorbereiten. Lade die Seite neu und versuch es noch einmal.",
+    "ru": "Не удалось подготовить двухэтапную проверку. Обновите страницу и попробуйте ещё раз.",
+    "fr": "Nous n'avons pas pu préparer la vérification en deux étapes. Rechargez la page et réessayez."
+  },
+  "Error en la bóveda de rescate. Por favor, captura pantalla de tus códigos.": {
+    "pt": "Erro no cofre de resgate. Por favor, faça uma captura de tela dos seus códigos.",
+    "de": "Fehler im Rettungstresor. Bitte mach einen Screenshot deiner Codes.",
+    "ru": "Ошибка хранилища восстановления. Пожалуйста, сделайте снимок экрана с вашими кодами.",
+    "fr": "Erreur du coffre de secours. Veuillez faire une capture d'écran de vos codes."
+  },
+  "Error crítico: No se pudo asegurar la bóveda de rescate en la nube. Reintenta.": {
+    "pt": "Erro crítico: não foi possível proteger o cofre de resgate na nuvem. Tente novamente.",
+    "de": "Kritischer Fehler: Der Rettungstresor konnte nicht in der Cloud gesichert werden. Versuch es noch einmal.",
+    "ru": "Критическая ошибка: не удалось сохранить хранилище восстановления в облаке. Повторите попытку.",
+    "fr": "Erreur critique : impossible de sécuriser le coffre de secours dans le cloud. Réessayez."
+  },
+  "Error de carga:": {
+    "pt": "Erro no envio:",
+    "de": "Upload-Fehler:",
+    "ru": "Ошибка загрузки:",
+    "fr": "Erreur de téléversement :"
+  },
+  "INICIALIZAR BÓVEDA": {
+    "pt": "INICIALIZAR COFRE",
+    "de": "TRESOR INITIALISIEREN",
+    "ru": "ИНИЦИАЛИЗАЦИЯ ХРАНИЛИЩА",
+    "fr": "INITIALISER LE COFFRE"
+  },
+  "AUTORIZACIÓN REQUERIDA": {
+    "pt": "AUTORIZAÇÃO NECESSÁRIA",
+    "de": "AUTORISIERUNG ERFORDERLICH",
+    "ru": "ТРЕБУЕТСЯ АВТОРИЗАЦИЯ",
+    "fr": "AUTORISATION REQUISE"
+  },
+  "Tu recuperación de acceso está en curso.": {
+    "pt": "A recuperação do seu acesso está em andamento.",
+    "de": "Die Wiederherstellung deines Zugangs läuft.",
+    "ru": "Восстановление доступа уже идёт.",
+    "fr": "La récupération de votre accès est en cours."
+  },
+  "Activa la verificación en dos pasos: además de tu contraseña, te pediremos un código de tu celular. Así nadie entra aunque sepa tu contraseña.": {
+    "pt": "Ative a verificação em duas etapas: além da sua senha, vamos pedir um código do seu celular. Assim ninguém entra, mesmo sabendo sua senha.",
+    "de": "Aktiviere die Zwei-Schritt-Verifizierung: Zusätzlich zu deinem Passwort fragen wir nach einem Code von deinem Handy. So kommt niemand rein, selbst wenn er dein Passwort kennt.",
+    "ru": "Включите двухэтапную проверку: кроме пароля мы будем запрашивать код с вашего телефона. Так никто не войдёт, даже зная ваш пароль.",
+    "fr": "Activez la vérification en deux étapes : en plus de votre mot de passe, nous vous demanderons un code depuis votre téléphone. Ainsi, personne ne peut entrer, même en connaissant votre mot de passe."
+  },
+  "Escribe una de tus llaves de emergencia para entrar.": {
+    "pt": "Digite uma das suas chaves de emergência para entrar.",
+    "de": "Gib einen deiner Notfallschlüssel ein, um dich anzumelden.",
+    "ru": "Введите один из аварийных ключей, чтобы войти.",
+    "fr": "Saisissez l'une de vos clés de secours pour vous connecter."
+  },
+  "Escribe el código de 6 dígitos que muestra tu app de autenticación.": {
+    "pt": "Digite o código de 6 dígitos que aparece no seu app autenticador.",
+    "de": "Gib den 6-stelligen Code aus deiner Authenticator-App ein.",
+    "ru": "Введите 6-значный код из приложения-аутентификатора.",
+    "fr": "Saisissez le code à 6 chiffres affiché dans votre application d'authentification."
+  },
+  "Escanea este código con tu app de autenticación": {
+    "pt": "Leia este código com seu app autenticador",
+    "de": "Scanne diesen Code mit deiner Authenticator-App",
+    "ru": "Отсканируйте этот код приложением-аутентификатором",
+    "fr": "Scannez ce code avec votre application d'authentification"
+  },
+  "Código QR para tu app de autenticación": {
+    "pt": "Código QR para seu app autenticador",
+    "de": "QR-Code für deine Authenticator-App",
+    "ru": "QR-код для приложения-аутентификатора",
+    "fr": "Code QR pour votre application d'authentification"
+  },
+  "BÓVEDA EN CUARENTENA": {
+    "pt": "COFRE EM QUARENTENA",
+    "de": "TRESOR IN QUARANTÄNE",
+    "ru": "ХРАНИЛИЩЕ НА КАРАНТИНЕ",
+    "fr": "COFFRE EN QUARANTAINE"
+  },
+  "Filtro de Seguridad Nivel 2: Sube tu ID o Pasaporte": {
+    "pt": "Filtro de Segurança Nível 2: envie seu documento ou passaporte",
+    "de": "Sicherheitsfilter Stufe 2: Lade deinen Ausweis oder Reisepass hoch",
+    "ru": "Фильтр безопасности уровня 2: загрузите удостоверение личности или паспорт",
+    "fr": "Filtre de sécurité niveau 2 : téléversez votre pièce d'identité ou votre passeport"
+  },
+  "Capturar Documento (Frontal)": {
+    "pt": "Fotografar documento (frente)",
+    "de": "Dokument aufnehmen (Vorderseite)",
+    "ru": "Сфотографировать документ (лицевая сторона)",
+    "fr": "Photographier le document (recto)"
+  },
+  "Capturar Selfie en Vivo": {
+    "pt": "Tirar selfie ao vivo",
+    "de": "Live-Selfie aufnehmen",
+    "ru": "Сделать селфи",
+    "fr": "Prendre un selfie en direct"
+  },
+  "ABORTAR Y CANCELAR PROTOCOLO": {
+    "pt": "ABORTAR E CANCELAR PROTOCOLO",
+    "de": "PROTOKOLL ABBRECHEN",
+    "ru": "ПРЕРВАТЬ И ОТМЕНИТЬ ПРОТОКОЛ",
+    "fr": "INTERROMPRE ET ANNULER LE PROTOCOLE"
+  },
+  "Llave de emergencia": {
+    "pt": "Chave de emergência",
+    "de": "Notfallschlüssel",
+    "ru": "Аварийный ключ",
+    "fr": "Clé de secours"
+  },
+  "Código de 6 dígitos": {
+    "pt": "Código de 6 dígitos",
+    "de": "6-stelliger Code",
+    "ru": "6-значный код",
+    "fr": "Code à 6 chiffres"
+  },
+  "USAR LLAVE": {
+    "pt": "USAR CHAVE",
+    "de": "SCHLÜSSEL VERWENDEN",
+    "ru": "ИСПОЛЬЗОВАТЬ КЛЮЧ",
+    "fr": "UTILISER LA CLÉ"
+  },
+  "VALIDAR CÓDIGO": {
+    "pt": "VALIDAR CÓDIGO",
+    "de": "CODE BESTÄTIGEN",
+    "ru": "ПОДТВЕРДИТЬ КОД",
+    "fr": "VALIDER LE CODE"
+  },
+  "← Volver": {
+    "pt": "← Voltar",
+    "de": "← Zurück",
+    "ru": "← Назад",
+    "fr": "← Retour"
+  },
+  "¿Perdiste tu celular?": {
+    "pt": "Perdeu seu celular?",
+    "de": "Handy verloren?",
+    "ru": "Потеряли телефон?",
+    "fr": "Vous avez perdu votre téléphone ?"
+  },
+  "¿No tienes llaves? Iniciar recuperación de 48h": {
+    "pt": "Não tem chaves? Iniciar recuperação de 48h",
+    "de": "Keine Schlüssel? 48-Stunden-Wiederherstellung starten",
+    "ru": "Нет ключей? Начать восстановление (48 ч)",
+    "fr": "Pas de clés ? Lancer la récupération de 48 h"
   }
 };

@@ -87,7 +87,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setHasActiveSub(false);
         setHasPredator(false);
         setIsLoading(false);
-        router.push("/");
+        // En /login y /register el usuario se queda donde está (ve el formulario para
+        // entrar con otra cuenta); en el resto de páginas, de vuelta a la portada.
+        const path = typeof window !== "undefined" ? window.location.pathname : "";
+        if (path !== "/login" && path !== "/register") router.push("/");
       }
     });
 

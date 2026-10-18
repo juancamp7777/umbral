@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useLang } from "../context/LanguageContext"; // Cambiado para usar el contexto real
 import { supabase } from "@/lib/supabaseClient";
+import { ExistingSessionScreen, useExistingSession } from "@/components/ExistingSession";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -15,6 +16,8 @@ export default function RegisterPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  // Si ya hay sesión abierta, no mostramos el registro otra vez.
+  const existingSession = useExistingSession();
 
   const handleSelectRole = (role: "member" | "creator") => {
     setSelectedRole(role);
@@ -51,6 +54,10 @@ export default function RegisterPage() {
       setLoading(false);
     }
   };
+
+  if (existingSession.status !== "anon") {
+    return <ExistingSessionScreen session={existingSession} />;
+  }
 
   return (
     <main className="relative min-h-screen bg-transparent text-white flex flex-col items-center justify-center px-6 overflow-hidden font-sans">

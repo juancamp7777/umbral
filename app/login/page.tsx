@@ -7,6 +7,9 @@ import { useRouter } from "next/navigation";
 import { useLang } from "@/context/LanguageContext";
 import { sanitizeInput } from "@/lib/security-sanitizer";
 import dynamic from "next/dynamic";
+import { Fingerprint } from "lucide-react";
+import { passkeyErrorMessage, passkeysAvailable } from "@/lib/passkeys";
+import { ExistingSessionScreen, useExistingSession } from "@/components/ExistingSession";
 
 // 🚀 IMPORTACIÓN DINÁMICA (SSR False para evitar conflictos en Vercel)
 const Turnstile = dynamic(
@@ -22,17 +25,31 @@ export default function LoginPage() {
   const [mfaRequired, setMfaRequired] = useState(false);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const [isMounted, setIsMounted] = useState(false);
+  // Huella / Face ID (passkeys): el botón solo aparece si está disponible (lib/passkeys.ts)
+  const [passkeyReady, setPasskeyReady] = useState(false);
+  const [passkeyBusy, setPasskeyBusy] = useState(false);
+  const [passkeyError, setPasskeyError] = useState("");
 
   const router = useRouter();
   const { lang, t } = useLang();
+  // Si ya hay sesión abierta, no mostramos el formulario otra vez.
+  const existingSession = useExistingSession();
 
   useEffect(() => {
     setIsMounted(true);
+    let alive = true;
+    passkeysAvailable().then((ok) => {
+      if (alive) setPasskeyReady(ok);
+    });
+    return () => {
+      alive = false;
+    };
   }, []);
 
   const processSuccessfulLogin = (data: any) => {
     const role = data.user?.user_metadata?.role || "miembro";
-    const isSystemAdmin = email === "juancampos77774444@gmail.com";
+    const isSystemAdmin =
+      (data.user?.email || email) === "juancampos77774444@gmail.com";
     const roleTxt = isSystemAdmin ? "ADMIN SUPREMO" : role.toUpperCase();
 
     setWelcomeMsg(
@@ -86,7 +103,9 @@ export default function LoginPage() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ email: email }),
         });
-        throw new Error("Acceso restringido por seguridad.");
+        throw new Error(
+          tL(lang, "Acceso restringido por seguridad.", "Access restricted for security reasons."),
+        );
       }
 
       // 3. 🟢 AUTENTICACIÓN
@@ -124,18 +143,61 @@ export default function LoginPage() {
 
       processSuccessfulLogin(data);
     } catch (err: any) {
-      alert(err.message || "Error de autenticación");
+      alert(err.message || tL(lang, "Error de autenticación", "Authentication error"));
       setLoading(false);
       setCaptchaToken(null);
     }
   };
 
+  // 👆 ENTRAR CON HUELLA / FACE ID (passkey). Reemplaza correo + contraseña;
+  // la verificación en dos pasos se sigue pidiendo igual que con contraseña.
+  const handlePasskeyLogin = async () => {
+    setPasskeyError("");
+    setPasskeyBusy(true);
+    try {
+      const { data, error } = await supabase.auth.signInWithPasskey();
+      if (error || !data?.session) {
+        setPasskeyError(passkeyErrorMessage(error, lang, "signin"));
+        return;
+      }
+
+      const { data: factors } = await supabase.auth.mfa.listFactors();
+      const hasVerifiedMFA = factors?.totp.some((f) => f.status === "verified");
+      if (!hasVerifiedMFA) {
+        router.push("/verify-mfa");
+        return;
+      }
+
+      const { data: mfaInfo } =
+        await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (
+        mfaInfo &&
+        mfaInfo.currentLevel === "aal1" &&
+        mfaInfo.nextLevel === "aal2"
+      ) {
+        setMfaRequired(true);
+        return;
+      }
+
+      processSuccessfulLogin(data);
+    } catch (err: any) {
+      setPasskeyError(passkeyErrorMessage(err, lang, "signin"));
+    } finally {
+      setPasskeyBusy(false);
+    }
+  };
+
+  // Ya hay una sesión abierta (o la estamos revisando): nada de formulario.
+  if (existingSession.status !== "anon") {
+    return <ExistingSessionScreen session={existingSession} />;
+  }
+
   return (
-    <main className="relative min-h-screen flex items-center justify-center px-6 overflow-hidden bg-transparent font-sans text-white">
+    <main className="relative min-h-screen flex items-center justify-center px-6 pt-16 pb-32 overflow-hidden bg-transparent font-sans text-white">
       {/* Background Glow */}
       <div className="absolute top-1/2 left-1/2 -z-10 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-600/10 blur-[150px] animate-pulse" />
 
-      <div className="w-full max-w-md bg-[#0a0a0a] border border-white/5 p-12 rounded-[50px] backdrop-blur-3xl shadow-2xl relative">
+      <div className="w-full max-w-md bg-[#0a0a0a] border border-white/5 p-8 sm:p-12 rounded-[50px] backdrop-blur-3xl shadow-2xl relative">
         {welcomeMsg && (
           <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/95 rounded-[50px] animate-in fade-in duration-700">
             <div className="text-center">
@@ -207,17 +269,52 @@ export default function LoginPage() {
           </button>
         </form>
 
+        {passkeyReady && (
+          <div className="mt-8">
+            <div className="flex items-center gap-4 mb-6" aria-hidden>
+              <div className="h-px flex-1 bg-white/10" />
+              <span className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-600">
+                {tL(lang, "o", "or")}
+              </span>
+              <div className="h-px flex-1 bg-white/10" />
+            </div>
+            <button
+              type="button"
+              onClick={handlePasskeyLogin}
+              disabled={passkeyBusy || loading}
+              className="w-full flex items-center justify-center gap-3 border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] hover:border-blue-500/40 text-white font-black py-5 rounded-2xl uppercase text-[11px] tracking-[0.2em] transition-all disabled:opacity-40"
+            >
+              <Fingerprint className="h-5 w-5 text-blue-400 shrink-0" aria-hidden />
+              {passkeyBusy
+                ? "..."
+                : tL(lang, "Entrar con huella o Face ID", "Sign in with fingerprint or Face ID")}
+            </button>
+            {passkeyError && (
+              <p role="alert" className="mt-4 text-[13px] text-amber-300 leading-relaxed text-center">
+                {passkeyError}
+              </p>
+            )}
+          </div>
+        )}
+
         {mfaRequired && (
           <div className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-black/95 rounded-[50px] p-8 border border-red-500/20 animate-in zoom-in duration-300">
-            <h3 className="text-white font-black uppercase tracking-widest text-lg mb-6 text-center">
-              Protocolo 2FA
+            <h3 className="text-white font-black uppercase tracking-widest text-lg mb-4 text-center">
+              {tL(lang, "Verificación en dos pasos", "Two-step verification")}
             </h3>
+            <p className="text-gray-400 text-[13px] leading-relaxed text-center mb-8 max-w-xs">
+              {tL(
+                lang,
+                "Ya casi. Confirma que eres tú con el código de 6 dígitos de tu app de autenticación.",
+                "Almost there. Confirm it's you with the 6-digit code from your authenticator app.",
+              )}
+            </p>
             <button
               type="button"
               onClick={() => router.push("/verify-mfa")}
-              className="w-full bg-red-600/20 text-red-500 border border-red-500/50 py-4 rounded-xl font-black uppercase text-[10px]"
+              className="w-full bg-red-600/20 text-red-500 border border-red-500/50 py-4 rounded-xl font-black uppercase text-[10px] tracking-[0.2em]"
             >
-              Ir a Verificación 2FA
+              {tL(lang, "Ingresar el código", "Enter the code")}
             </button>
           </div>
         )}

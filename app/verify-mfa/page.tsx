@@ -7,6 +7,9 @@ import { useRouter } from "next/navigation";
 
 import { createRecoveryCodes, hashCode } from "@/lib/mfa-utils";
 import { useLang } from "@/context/LanguageContext";
+import TwoFactorGuide, { TotpManualEntry } from "@/components/TwoFactorGuide";
+import { PasskeyOffer } from "@/components/PasskeyManager";
+import { shouldOfferPasskey } from "@/lib/passkeys";
 
 export default function MfaVerificationPage() {
   const [loading, setLoading] = useState(false);
@@ -14,6 +17,10 @@ export default function MfaVerificationPage() {
   const [verifyCode, setVerifyCode] = useState("");
   const [factorId, setFactorId] = useState("");
   const [isSetup, setIsSetup] = useState(false); // Determina si es primera vez o login
+  const [statusKnown, setStatusKnown] = useState(false); // ya sabemos si es configuración o ingreso
+  const [totpSecret, setTotpSecret] = useState<string | null>(null); // clave para escribir a mano
+  const [totpUri, setTotpUri] = useState<string | null>(null); // abre la app desde el celular
+  const [offerPasskey, setOfferPasskey] = useState(false); // "Entra más rápido" (huella / Face ID)
 
   // 1. Estados para la Bóveda de Rescate
   const [recoveryCodes, setRecoveryCodes] = useState<string[]>([]);
@@ -66,6 +73,7 @@ export default function MfaVerificationPage() {
 
     if (error) {
       console.error("Error al obtener factores:", error);
+      setStatusKnown(true);
       return;
     }
 
@@ -80,6 +88,19 @@ export default function MfaVerificationPage() {
       setIsSetup(false);
       setFactorId(totpFactor.id);
     }
+    setStatusKnown(true);
+  };
+
+  // Tras validar: si se puede, ofrecemos huella / Face ID una vez; si no, al panel como siempre.
+  const goToPanel = async () => {
+    if (await shouldOfferPasskey()) {
+      setShowCodes(false);
+      setOfferPasskey(true);
+      setLoading(false);
+      return;
+    }
+    router.push("/explore");
+    router.refresh();
   };
 
   const setupNewMfa = async () => {
@@ -90,12 +111,20 @@ export default function MfaVerificationPage() {
     });
 
     if (error) {
-      alert("Error al inicializar la bóveda MFA.");
+      alert(
+        tL(
+          lang,
+          "No pudimos preparar la verificación en dos pasos. Recarga la página e inténtalo otra vez.",
+          "We couldn't set up two-step verification. Reload the page and try again.",
+        ),
+      );
       return;
     }
 
     setFactorId(data.id);
     setQrCode(data.totp.qr_code);
+    setTotpSecret(data.totp.secret || null);
+    setTotpUri(data.totp.uri || null);
   };
 
   const saveRecoveryCodes = async (codes: string[]) => {
@@ -117,7 +146,11 @@ export default function MfaVerificationPage() {
     if (error) {
       console.error("Error crítico guardando llaves de rescate:", error);
       alert(
-        "Error en la bóveda de rescate. Por favor, captura pantalla de tus códigos.",
+        tL(
+          lang,
+          "Error en la bóveda de rescate. Por favor, captura pantalla de tus códigos.",
+          "Recovery vault error. Please take a screenshot of your codes.",
+        ),
       );
     }
   };
@@ -153,15 +186,18 @@ export default function MfaVerificationPage() {
         } catch (dbError) {
           // Si Supabase falla, NO mostramos los códigos (evitamos un falso positivo)
           alert(
-            "Error crítico: No se pudo asegurar la bóveda de rescate en la nube. Reintenta.",
+            tL(
+              lang,
+              "Error crítico: No se pudo asegurar la bóveda de rescate en la nube. Reintenta.",
+              "Critical error: the recovery vault couldn't be secured in the cloud. Try again.",
+            ),
           );
           setLoading(false);
           return;
         }
       } else {
         // Acceso normal para usuarios ya enrolados
-        router.push("/explore");
-        router.refresh();
+        await goToPanel();
       }
       // --- 🛡️ FIN PROTOCOLO ---
     } catch (error: any) {
@@ -221,7 +257,7 @@ export default function MfaVerificationPage() {
       const {
         data: { user },
       } = await supabase.auth.getUser();
-      if (!user) throw new Error("Sesión no encontrada");
+      if (!user) throw new Error(tL(lang, "Sesión no encontrada", "Session not found"));
 
       const { error } = await supabase
         .from("mfa_recovery_requests")
@@ -307,36 +343,79 @@ export default function MfaVerificationPage() {
         tL(lang, "Archivo cargado. Procesando biometría...", "File uploaded. Processing biometrics..."),
       );
     } catch (error: any) {
-      alert("Error de carga: " + error.message);
+      alert(tL(lang, "Error de carga:", "Upload error:") + " " + error.message);
     } finally {
       setLoading(false);
     }
   };
   return (
-    <main className="min-h-screen flex items-center justify-center bg-transparent px-6 font-sans overflow-hidden relative">
+    <main className="min-h-screen flex items-center justify-center bg-transparent px-6 pt-16 pb-32 font-sans overflow-hidden relative">
       <div className="absolute top-1/2 left-1/2 -z-10 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-red-600/10 blur-[120px] animate-pulse" />
 
-      <div className="w-full max-w-md bg-[#0a0a0a] border border-white/5 p-12 rounded-[50px] shadow-2xl">
+      <div className="w-full max-w-md bg-[#0a0a0a] border border-white/5 p-8 sm:p-12 rounded-[50px] shadow-2xl">
         <div className="text-center mb-10">
           <div className="inline-flex h-16 w-16 rounded-[22px] bg-red-600/20 border border-red-500/50 items-center justify-center mb-6 shadow-[0_0_30px_rgba(220,38,38,0.3)]">
             <span className="text-red-500 font-black text-2xl">🛡️</span>
           </div>
           <h1 className="text-2xl font-black uppercase tracking-widest text-white">
-            {isSetup ? "INICIALIZAR BÓVEDA" : "AUTORIZACIÓN REQUERIDA"}
+            {isSetup
+              ? tL(lang, "INICIALIZAR BÓVEDA", "INITIALIZE VAULT")
+              : tL(lang, "AUTORIZACIÓN REQUERIDA", "AUTHORIZATION REQUIRED")}
           </h1>
-          <p className="text-gray-500 mt-3 text-[10px] uppercase tracking-[0.3em]">
-            Nivel de Seguridad AAL2
-          </p>
+          {statusKnown && (
+            <p className="text-gray-400 mt-4 text-[13px] leading-relaxed">
+              {requestPending
+                ? tL(
+                    lang,
+                    "Tu recuperación de acceso está en curso.",
+                    "Your access recovery is in progress.",
+                  )
+                : isSetup
+                  ? tL(
+                      lang,
+                      "Activa la verificación en dos pasos: además de tu contraseña, te pediremos un código de tu celular. Así nadie entra aunque sepa tu contraseña.",
+                      "Turn on two-step verification: besides your password, we'll ask for a code from your phone. That way no one gets in even if they know your password.",
+                    )
+                  : isRecoveryMode
+                    ? tL(
+                        lang,
+                        "Escribe una de tus llaves de emergencia para entrar.",
+                        "Enter one of your emergency keys to sign in.",
+                      )
+                    : tL(
+                        lang,
+                        "Escribe el código de 6 dígitos que muestra tu app de autenticación.",
+                        "Enter the 6-digit code shown in your authenticator app.",
+                      )}
+            </p>
+          )}
         </div>
+
+        {statusKnown && !requestPending && isSetup && (
+          <TwoFactorGuide lang={lang} mode="setup" defaultOpen className="mb-8" />
+        )}
 
         {isSetup && qrCode && (
           <div className="mb-8 flex flex-col items-center animate-in fade-in duration-700">
             <p className="text-[10px] text-blue-400 font-bold uppercase tracking-widest text-center mb-4">
-              Escanea con Google Authenticator
+              {tL(
+                lang,
+                "Escanea este código con tu app de autenticación",
+                "Scan this code with your authenticator app",
+              )}
             </p>
             <div className="p-2 bg-white rounded-xl shadow-[0_0_40px_rgba(255,255,255,0.1)]">
-              <img src={qrCode} alt="QR Code MFA" className="w-48 h-48" />
+              <img
+                src={qrCode}
+                alt={tL(
+                  lang,
+                  "Código QR para tu app de autenticación",
+                  "QR code for your authenticator app",
+                )}
+                className="w-48 h-48"
+              />
             </div>
+            {totpSecret && <TotpManualEntry lang={lang} secret={totpSecret} uri={totpUri} />}
           </div>
         )}
 
@@ -347,7 +426,7 @@ export default function MfaVerificationPage() {
               <span className="animate-pulse">⏳</span>
             </div>
             <p className="text-[10px] text-red-500 font-black uppercase tracking-[0.3em] mb-3">
-              ⚠️ BÓVEDA EN CUARENTENA
+              ⚠️ {tL(lang, "BÓVEDA EN CUARENTENA", "VAULT IN QUARANTINE")}
             </p>
             <p className="text-gray-400 text-[10px] uppercase leading-relaxed font-medium mb-6 text-center">
               {tL(lang, "Solicitud en proceso. Tiempo restante:", "Request in progress. Time left:")}
@@ -359,13 +438,17 @@ export default function MfaVerificationPage() {
             {/* --- 📂 CARGADOR DE IDENTIDAD BIOMÉTRICA --- */}
             <div className="mt-6 mb-8 p-4 border border-dashed border-white/10 rounded-2xl bg-black/40">
               <p className="text-[9px] text-gray-500 uppercase tracking-widest mb-4">
-                Filtro de Seguridad Nivel 2: Sube tu ID o Pasaporte
+                {tL(
+                  lang,
+                  "Filtro de Seguridad Nivel 2: Sube tu ID o Pasaporte",
+                  "Security Filter Level 2: Upload your ID or Passport",
+                )}
               </p>
 
               <div className="flex flex-col gap-3">
                 <label className="cursor-pointer bg-white/5 hover:bg-white/10 border border-white/5 p-4 rounded-xl text-center transition-all">
                   <span className="text-[10px] text-white font-bold uppercase tracking-tighter">
-                    📷 Capturar Documento (Frontal)
+                    📷 {tL(lang, "Capturar Documento (Frontal)", "Capture Document (Front)")}
                   </span>
                   <input
                     type="file"
@@ -377,7 +460,7 @@ export default function MfaVerificationPage() {
 
                 <label className="cursor-pointer bg-white/5 hover:bg-white/10 border border-white/5 p-4 rounded-xl text-center transition-all">
                   <span className="text-[10px] text-white font-bold uppercase tracking-tighter">
-                    👤 Capturar Selfie en Vivo
+                    👤 {tL(lang, "Capturar Selfie en Vivo", "Capture Live Selfie")}
                   </span>
                   <input
                     type="file"
@@ -394,7 +477,7 @@ export default function MfaVerificationPage() {
               onClick={cancelEmergencyReset}
               className="text-[9px] text-gray-600 hover:text-red-400 uppercase font-black tracking-[0.2em] transition-colors"
             >
-              [ ABORTAR Y CANCELAR PROTOCOLO ]
+              [ {tL(lang, "ABORTAR Y CANCELAR PROTOCOLO", "ABORT AND CANCEL PROTOCOL")} ]
             </button>
           </div>
         ) : (
@@ -407,6 +490,13 @@ export default function MfaVerificationPage() {
                 type="text"
                 required
                 maxLength={isRecoveryMode ? 13 : 6}
+                inputMode={isRecoveryMode ? "text" : "numeric"}
+                autoComplete={isRecoveryMode ? "off" : "one-time-code"}
+                aria-label={
+                  isRecoveryMode
+                    ? tL(lang, "Llave de emergencia", "Emergency key")
+                    : tL(lang, "Código de 6 dígitos", "6-digit code")
+                }
                 className="w-full bg-black border border-white/10 p-5 rounded-2xl outline-none focus:border-red-500/50 transition-all text-white text-center text-3xl tracking-[0.2em] font-mono placeholder:text-gray-800"
                 placeholder={isRecoveryMode ? "UMB-XXXX-XXXX" : "000000"}
                 value={verifyCode}
@@ -423,7 +513,11 @@ export default function MfaVerificationPage() {
               }
               className="w-full bg-red-600/80 text-white font-black py-5 rounded-2xl hover:bg-red-500 transition-all disabled:opacity-50 uppercase text-[11px] tracking-[0.4em] shadow-[0_0_20px_rgba(220,38,38,0.2)]"
             >
-              {loading ? "..." : isRecoveryMode ? "USAR LLAVE" : "VALIDAR TOTP"}
+              {loading
+                ? "..."
+                : isRecoveryMode
+                  ? tL(lang, "USAR LLAVE", "USE KEY")
+                  : tL(lang, "VALIDAR CÓDIGO", "VERIFY CODE")}
             </button>
 
             <button
@@ -434,8 +528,19 @@ export default function MfaVerificationPage() {
               }}
               className="w-full text-[9px] text-gray-500 uppercase font-black tracking-[0.3em] hover:text-red-500 transition-colors pt-2"
             >
-              {isRecoveryMode ? "← Volver" : "¿Perdiste tu celular?"}
+              {isRecoveryMode
+                ? tL(lang, "← Volver", "← Back")
+                : tL(lang, "¿Perdiste tu celular?", "Lost your phone?")}
             </button>
+
+            {statusKnown && !isSetup && (
+              <TwoFactorGuide
+                key={isRecoveryMode ? "recovery" : "verify"}
+                lang={lang}
+                mode={isRecoveryMode ? "recovery" : "verify"}
+                className="mt-2"
+              />
+            )}
           </form>
         )}
 
@@ -446,7 +551,11 @@ export default function MfaVerificationPage() {
             type="button"
             className="w-full mt-8 text-[8px] text-gray-700 hover:text-red-500 transition-colors uppercase tracking-[0.4em] font-bold"
           >
-            ¿No tienes llaves? Iniciar recuperación de 48h
+            {tL(
+              lang,
+              "¿No tienes llaves? Iniciar recuperación de 48h",
+              "No keys? Start 48h recovery",
+            )}
           </button>
         )}
       </div>
@@ -479,8 +588,7 @@ export default function MfaVerificationPage() {
 
             <button
               onClick={() => {
-                router.push("/explore");
-                router.refresh();
+                goToPanel();
               }}
               className="w-full bg-white text-black font-black py-5 rounded-2xl hover:bg-red-600 hover:text-white transition-all uppercase text-[10px] tracking-[0.4em] shadow-xl"
             >
@@ -488,6 +596,17 @@ export default function MfaVerificationPage() {
             </button>
           </div>
         </div>
+      )}
+
+      {/* --- 👆 OFERTA: ENTRAR CON HUELLA / FACE ID (solo si está disponible) --- */}
+      {offerPasskey && (
+        <PasskeyOffer
+          lang={lang}
+          onDone={() => {
+            router.push("/explore");
+            router.refresh();
+          }}
+        />
       )}
     </main>
   );
