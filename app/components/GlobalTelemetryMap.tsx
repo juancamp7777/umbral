@@ -22,15 +22,15 @@ export default function GlobalTelemetryMap({ lang }: { lang: string }) {
   useEffect(() => {
     // 1. CARGAR LEADS
     async function fetchLeads() {
+      // 🔒 Mapa PÚBLICO y ANONIMIZADO: lee la vista agregada
+      // (país + plataforma + lat/lng redondeada + conteo; sin handles, mensajes ni ciudad)
       const { data } = await supabase
-        .from("tactical_leads")
-        .select("latitude, longitude, authority_score, location_city")
-        .not("latitude", "is", null);
+        .from("radar_map_public")
+        .select("lat, lng, hits, source_platform, location_country");
 
       if (data) {
         setLeads(data);
-        // 🛰️ INYECCIÓN DE TELEMETRÍA:
-        console.log("📡 Coordenadas de Nodos cargadas:", data.length);
+        console.log("📡 Puntos de telemetría (anonimizados):", data.length);
       }
       setLoading(false);
     }
@@ -47,13 +47,6 @@ export default function GlobalTelemetryMap({ lang }: { lang: string }) {
         const activeUsers = Object.values(state).flat();
         setOperators(activeUsers);
       })
-      .on(
-        "postgres_changes" as any,
-        { event: "INSERT", table: "tactical_leads" },
-        (payload: any) => {
-          setLeads((prev) => [...prev, payload.new]);
-        },
-      )
       .subscribe(async (status) => {
         if (status === "SUBSCRIBED") {
           // 📡 BYPASS DE SEGURIDAD: Geolocalización por IP (Silenciosa y Global)
@@ -107,7 +100,7 @@ export default function GlobalTelemetryMap({ lang }: { lang: string }) {
               {lang === "es" ? "Nodos de Caza" : "Hunting Nodes"}
             </span>
             <span className="text-3xl font-black text-blue-500 italic">
-              {leads.length.toString().padStart(2, "0")}
+              {leads.reduce((s, l) => s + (l.hits || 0), 0).toString().padStart(2, "0")}
             </span>
           </div>
           <div className="text-right">
@@ -153,11 +146,12 @@ export default function GlobalTelemetryMap({ lang }: { lang: string }) {
             {leads.map((marker, i) => (
               <Marker
                 key={`lead-${i}`}
-                coordinates={[marker.longitude, marker.latitude]}
+                coordinates={[marker.lng, marker.lat]}
               >
                 <circle
-                  r={marker.authority_score > 0.8 ? 3 : 2}
-                  fill={marker.authority_score > 0.8 ? "#ef4444" : "#9333ea"}
+                  r={marker.hits > 3 ? 3.2 : 2}
+                  fill={marker.hits > 3 ? "#ef4444" : "#9333ea"}
+                  opacity={0.85}
                 />
               </Marker>
             ))}
@@ -194,19 +188,18 @@ export default function GlobalTelemetryMap({ lang }: { lang: string }) {
                     [{new Date().toLocaleTimeString()}]
                   </p>
                   <p className="text-[9px] text-gray-300 font-bold uppercase italic tracking-tighter">
-                    {lead.authority_score > 0.8
+                    {lead.hits > 3
                       ? lang === "es"
-                        ? "⚠️ OBJETIVO_ALPHA"
-                        : "⚠️ ALPHA_TARGET"
+                        ? "⚠️ CLÚSTER_ALPHA"
+                        : "⚠️ ALPHA_CLUSTER"
                       : lang === "es"
                         ? "📡 SEÑAL_RADAR"
                         : "📡 RADAR_SIGNAL"}
                   </p>
                   <p className="text-[8px] text-gray-600 font-mono leading-tight">
-                    LOC: {lead.location_city || "GLOBAL_NODE"}
+                    LOC: {lead.location_country || "GLOBAL_NODE"}
                     <br />
-                    ID: NODE_
-                    {Math.random().toString(36).substring(7).toUpperCase()}
+                    SRC: {(lead.source_platform || "RED").toUpperCase()}
                   </p>
                 </div>
               ))}

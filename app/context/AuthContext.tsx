@@ -15,6 +15,7 @@ type AuthContextType = {
   isAdmin: boolean;
   isCreator: boolean;
   hasActiveSubscription: boolean;
+  hasPredator: boolean; // 🎯 Entitlement herramienta de lujo MarketPredator
   membersCount: number; // <--- AGREGA ESTA LÍNEA
   logout: () => Promise<void>;
 };
@@ -25,6 +26,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<any>(null);
   const [role, setRole] = useState<UserRole | null>(null);
   const [hasActiveSub, setHasActiveSub] = useState(false);
+  const [hasPredator, setHasPredator] = useState(false);
   const [membersCount, setMembersCount] = useState(0); // <--- AGREGA ESTA LÍNEA
   const [isLoading, setIsLoading] = useState(true);
   const router = useRouter();
@@ -39,13 +41,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setUser(null);
         setRole(null);
         setHasActiveSub(false);
+        setHasPredator(false);
         setIsLoading(false);
         return;
       }
 
       const { data: profile } = await supabase
         .from("profiles")
-        .select("role, is_creator")
+        .select("role, is_creator, has_predator")
         .eq("id", currentUser.id)
         .maybeSingle();
 
@@ -53,6 +56,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const userRole = (profile?.role as UserRole) || "member";
       setRole(userRole);
       setHasActiveSub(profile?.is_creator || false);
+      setHasPredator(profile?.has_predator || false);
       const { count } = await supabase
         .from("subscriptions")
         .select("*", { count: "exact", head: true })
@@ -78,6 +82,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setUser(null);
         setRole(null);
         setHasActiveSub(false);
+        setHasPredator(false);
         setIsLoading(false);
         router.push("/");
       }
@@ -100,6 +105,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         isAdmin: role === "admin",
         isCreator: role === "creator" || role === "admin",
         hasActiveSubscription: hasActiveSub,
+        hasPredator,
         membersCount, // <--- AGREGA ESTA LÍNEA
         logout,
       }}

@@ -154,6 +154,20 @@ export default function Header() {
                 </span>
               </Link>
 
+              {/* 🎯 MARKETPREDATOR (herramienta de lujo) */}
+              <Link
+                href="/predator"
+                className="flex items-center gap-2 group px-3 py-1 rounded-full border border-blue-500/30 bg-blue-600/10 hover:bg-blue-600 transition-all shrink-0"
+              >
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-blue-500"></span>
+                </span>
+                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-blue-400 group-hover:text-white transition-colors">
+                  MarketPredator
+                </span>
+              </Link>
+
               <Link
                 href="/superiority"
                 className="flex items-center gap-2 px-3 py-1 rounded-lg border border-red-500/20 bg-red-500/5 hover:bg-red-500/10 hover:border-red-500/40 transition-all group shrink-0"
