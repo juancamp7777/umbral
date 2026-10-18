@@ -3,7 +3,7 @@ import { useState, useEffect } from "react"; // <--- AGREGAMOS useEffect AQUÍ
 import { supabase } from "../lib/supabaseClient"; // <--- AGREGAMOS ESTE IMPORT (Verifica que la ruta a tu lib sea correcta)
 import Link from "next/link";
 import { useAuth } from "../context/AuthContext";
-import { useLang } from "../context/LanguageContext";
+import { useLang, LANGS } from "../context/LanguageContext";
 import { useTenant } from "../context/TenantContext";
 import { createPortal } from "react-dom";
 export default function Header() {
@@ -235,20 +235,18 @@ export default function Header() {
 
           {/* LADO DERECHO: Perfil e Idioma. */}
           <div className="flex items-center gap-2 ml-8 md:ml-auto shrink-0 flex-nowrap min-w-max pr-6">
-            <div className="flex gap-1 bg-white/5 p-1 rounded-xl border border-white/10 mr-4">
-              <button
-                onClick={() => changeLang("es")}
-                className={`px-3 py-1.5 rounded-lg text-[9px] font-black tracking-widest transition-all ${lang === "es" ? "bg-blue-600 text-white shadow-lg shadow-blue-900/40" : "text-gray-500 hover:text-white"}`}
-              >
-                ESP
-              </button>
-              <button
-                onClick={() => changeLang("en")}
-                className={`px-3 py-1.5 rounded-lg text-[9px] font-black tracking-widest transition-all ${lang === "en" ? "bg-blue-600 text-white shadow-lg shadow-blue-900/40" : "text-gray-500 hover:text-white"}`}
-              >
-                ENG
-              </button>
-            </div>
+            <select
+              value={lang}
+              onChange={(e) => setLang(e.target.value as any)}
+              aria-label="Language / Idioma"
+              className="bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-[10px] font-black text-gray-300 outline-none cursor-pointer mr-4 hover:text-white focus:border-blue-500/50 transition-colors"
+            >
+              {LANGS.map((l) => (
+                <option key={l.code} value={l.code} className="bg-[#0a0a0a] text-white">
+                  {l.flag} {l.label}
+                </option>
+              ))}
+            </select>
             
             {user ? (
               <>

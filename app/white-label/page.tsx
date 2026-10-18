@@ -119,11 +119,25 @@ export default function WhiteLabelPage() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
+  // --- edición de marca (tenant existente) ---
+  const [editing, setEditing] = useState(false);
+  const [eName, setEName] = useState("");
+  const [ePrimary, setEPrimary] = useState("#9333ea");
+  const [eAccent, setEAccent] = useState("#10b981");
+  const [eLogo, setELogo] = useState("");
+  const [eNucleo, setENucleo] = useState(true);
+  const [saving2, setSaving2] = useState(false);
+
   useEffect(() => {
     if (!user?.id) { setChecking(false); return; }
     (async () => {
       const { data } = await supabase.from("tenants").select("*").eq("owner_id", user.id).maybeSingle();
       setTenant(data || null);
+      if (data) {
+        setEName(data.name || ""); setEPrimary(data.brand_primary || "#9333ea");
+        setEAccent(data.brand_accent || "#10b981"); setELogo(data.logo_url || "");
+        setENucleo(data.nucleo_enabled !== false);
+      }
       setChecking(false);
     })();
   }, [user?.id]);
@@ -158,6 +172,20 @@ export default function WhiteLabelPage() {
       }
       goActivate(data.id);
     } catch (e: any) { setErr(e.message); setBusy(false); }
+  };
+
+  const saveEdits = async () => {
+    setSaving2(true);
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      const res = await fetch("/api/tenant/update", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${session?.access_token}` },
+        body: JSON.stringify({ name: eName, brand_primary: ePrimary, brand_accent: eAccent, logo_url: eLogo, nucleo_enabled: eNucleo }),
+      });
+      const data = await res.json();
+      if (res.ok && data.tenant) { setTenant(data.tenant); setEditing(false); }
+    } finally { setSaving2(false); }
   };
 
   const skin = SKINS[active];
@@ -275,10 +303,50 @@ export default function WhiteLabelPage() {
               {activeTenant && <span className="ml-auto flex items-center gap-1 text-[10px] font-black uppercase tracking-widest text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded-full"><Check size={12} /> {es ? "Activo" : "Active"}</span>}
             </div>
             <div className="text-sm text-gray-400 font-mono">{es ? "Tu subdominio" : "Your subdomain"}: <span className="text-blue-400">{tenant.slug}.umbral.network</span></div>
-            <div className="flex gap-3">
+            <div className="flex items-center gap-3">
               <span className="w-8 h-8 rounded-lg border border-white/10" style={{ background: tenant.brand_primary }} />
               <span className="w-8 h-8 rounded-lg border border-white/10" style={{ background: tenant.brand_accent }} />
+              <button onClick={() => setEditing((v) => !v)} className="ml-auto text-[10px] font-black uppercase tracking-widest text-blue-400 hover:text-white transition-colors">
+                {editing ? (es ? "Cerrar" : "Close") : (es ? "✎ Editar marca" : "✎ Edit brand")}
+              </button>
             </div>
+
+            {editing && (
+              <div className="space-y-4 border-t border-white/5 pt-5">
+                <div>
+                  <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">{es ? "Nombre de marca" : "Brand name"}</label>
+                  <input value={eName} onChange={(e) => setEName(e.target.value)} className="mt-2 w-full bg-black border border-white/10 rounded-2xl p-3 text-sm text-gray-200 focus:border-blue-500/50 outline-none" />
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">{es ? "Color de marca" : "Brand color"}</label>
+                    <div className="mt-2 flex items-center gap-3 bg-black border border-white/10 rounded-2xl p-2">
+                      <input type="color" value={ePrimary} onChange={(e) => setEPrimary(e.target.value)} className="w-9 h-9 rounded-lg bg-transparent border-0 cursor-pointer" />
+                      <span className="text-xs text-gray-400 font-mono uppercase">{ePrimary}</span>
+                    </div>
+                  </div>
+                  <div>
+                    <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">{es ? "Color de acción" : "Action color"}</label>
+                    <div className="mt-2 flex items-center gap-3 bg-black border border-white/10 rounded-2xl p-2">
+                      <input type="color" value={eAccent} onChange={(e) => setEAccent(e.target.value)} className="w-9 h-9 rounded-lg bg-transparent border-0 cursor-pointer" />
+                      <span className="text-xs text-gray-400 font-mono uppercase">{eAccent}</span>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">{es ? "URL de tu logo" : "Your logo URL"}</label>
+                  <input value={eLogo} onChange={(e) => setELogo(e.target.value)} placeholder="https://…/logo.png" className="mt-2 w-full bg-black border border-white/10 rounded-2xl p-3 text-sm text-gray-200 focus:border-blue-500/50 outline-none" />
+                </div>
+                <label className="flex items-center gap-3 cursor-pointer select-none">
+                  <input type="checkbox" checked={eNucleo} onChange={(e) => setENucleo(e.target.checked)} className="w-4 h-4 accent-emerald-500" />
+                  <span className="text-xs font-bold text-gray-300">{es ? "Fondo de núcleo animado" : "Animated core background"}</span>
+                </label>
+                <button onClick={saveEdits} disabled={saving2} className="w-full bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 text-black font-black uppercase tracking-widest text-xs px-8 py-3.5 rounded-2xl transition-all active:scale-95">
+                  {saving2 ? (es ? "Guardando…" : "Saving…") : (es ? "Guardar cambios" : "Save changes")}
+                </button>
+              </div>
+            )}
+
             {activeTenant ? (
               <p className="text-[11px] text-gray-500 uppercase tracking-widest">{es ? "Plan white-label activo." : "White-label plan active."}{tenant.plan_expires_at && <> {es ? "Vence" : "Renews"}: {new Date(tenant.plan_expires_at).toLocaleDateString()}</>}</p>
             ) : (

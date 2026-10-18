@@ -176,7 +176,7 @@ export default function SupportPage() {
           © 2026 Umbral Command Center.
         </p>
         <p className="text-[10px] text-white font-black uppercase tracking-[0.5em] italic order-1 md:order-2">
-          Operated by JUAN SEBASTIAN CAMPOS MALAVER
+          Operated by NEXUS FLOW
         </p>
       </footer>
     </main>

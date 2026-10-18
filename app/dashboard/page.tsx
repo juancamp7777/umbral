@@ -404,7 +404,7 @@ export default function DashboardPage() {
             Umbral Global Command Center | Soberanía de Datos Activa
           </p>
           <p className="text-[8px] text-gray-700 font-mono uppercase tracking-widest">
-            Operated by JUAN SEBASTIAN CAMPOS MALAVER | Node: {user?.id}
+            Operated by NEXUS FLOW | Node: {user?.id}
           </p>
         </footer>
       </div>

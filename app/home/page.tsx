@@ -160,7 +160,7 @@ export default function HomePage() {
             </div>
             {/* 1. INYECCIÓN DE NOMBRE LEGAL (REQUISITO PADDLE) */}
             <p className="text-[9px] text-gray-600 font-black uppercase tracking-[0.3em] italic">
-              Operated by JUAN SEBASTIAN CAMPOS MALAVER
+              Operado por NEXUS FLOW · Fundador: Juan Sebastián Campos Malaver
             </p>
           </div>
 

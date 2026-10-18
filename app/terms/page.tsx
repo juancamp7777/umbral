@@ -52,7 +52,7 @@ export default function TermsPage() {
                   ? "Esta infraestructura SaaS y sus protocolos de gestión son operados legalmente por"
                   : "This SaaS infrastructure and its management protocols are legally operated by"}
                 <span className="text-white font-black mx-1 tracking-tighter uppercase underline decoration-blue-500/50 decoration-2 underline-offset-4">
-                  JUAN SEBASTIAN CAMPOS MALAVER
+                  NEXUS FLOW
                 </span>
                 .
               </p>

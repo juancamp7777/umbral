@@ -108,8 +108,8 @@ export default function PricingPage() {
         <footer className="mt-20 text-center text-[8px] text-gray-600 font-bold uppercase tracking-[0.3em] italic">
           <p>
             {lang === "es"
-              ? "Operado bajo licencia de Juan Sebastian Campos Malaver"
-              : "Operated under license by Juan Sebastian Campos Malaver"}
+              ? "Operado por Nexus Flow · Fundador: Juan Sebastián Campos Malaver"
+              : "Operated by Nexus Flow · Founder: Juan Sebastián Campos Malaver"}
           </p>
         </footer>
       </div>

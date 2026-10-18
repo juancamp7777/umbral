@@ -175,7 +175,7 @@ export default function AdminTreasury() {
 
         <footer className="pt-10 opacity-20 text-center">
           <p className="text-[8px] font-mono tracking-[1em] uppercase">
-            Umbral Financial Protocol // Operated by Juan Sebastian Campos Malaver // {new Date().getFullYear()}
+            Umbral Financial Protocol // Operated by Nexus Flow // {new Date().getFullYear()}
           </p>
         </footer>
       </div>

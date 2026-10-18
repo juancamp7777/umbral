@@ -3,7 +3,16 @@
 import { createContext, useContext, useState, useEffect } from "react";
 import { translations } from "@/lib/languages";
 
-type Lang = "es" | "en";
+type Lang = "es" | "en" | "pt" | "de" | "ru" | "fr";
+export const LANGS: { code: Lang; label: string; flag: string }[] = [
+  { code: "es", label: "Español", flag: "🇪🇸" },
+  { code: "en", label: "English", flag: "🇬🇧" },
+  { code: "pt", label: "Português", flag: "🇧🇷" },
+  { code: "de", label: "Deutsch", flag: "🇩🇪" },
+  { code: "ru", label: "Русский", flag: "🇷🇺" },
+  { code: "fr", label: "Français", flag: "🇫🇷" },
+];
+const LANG_CODES: Lang[] = ["es", "en", "pt", "de", "ru", "fr"];
 
 const LanguageContext = createContext<{
   lang: Lang;
@@ -22,7 +31,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     // Usamos "umbral_lang" para ser consistentes con todo el proyecto
     const savedLang = localStorage.getItem("umbral_lang") as Lang;
-    if (savedLang && (savedLang === "es" || savedLang === "en")) {
+    if (savedLang && LANG_CODES.includes(savedLang)) {
       setLang(savedLang);
     }
     setMounted(true);
@@ -34,7 +43,14 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   };
 
   // Si no ha montado, devolvemos el idioma por defecto para evitar errores de hidratación
-  const currentT = translations[lang] || translations.es;
+  // Fallback POR-CLAVE: si un idioma no tiene una frase, cae a inglés y luego a español
+  // (así nunca queda en blanco mientras se completa el diccionario).
+  const base = translations[lang] || {};
+  const currentT = new Proxy(base, {
+    get(target: any, prop: string) {
+      return target[prop] ?? translations.en?.[prop] ?? translations.es?.[prop];
+    },
+  });
 
   return (
     <LanguageContext.Provider

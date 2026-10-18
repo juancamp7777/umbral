@@ -71,7 +71,7 @@ export default function PrivacyPage() {
                 Operator
               </p>
               <p className="text-[10px] font-black text-white uppercase italic">
-                JUAN SEBASTIAN CAMPOS MALAVER
+                NEXUS FLOW
               </p>
             </div>
           </aside>
