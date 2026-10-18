@@ -183,7 +183,7 @@ export default function UmbralCodex() {
         const pathKey =
           Object.keys(intelligenceMap).find((key) => pathname.includes(key)) ||
           "/";
-        msg = intelligenceMap[pathKey][tL(lang, "es", "en")];
+        msg = tL(lang, intelligenceMap[pathKey].es, intelligenceMap[pathKey].en);
       }
       setBriefing(msg);
     };
@@ -205,7 +205,7 @@ export default function UmbralCodex() {
         );
 
         if (matchedKey) {
-          const liveMsg = intentsMap[matchedKey][tL(lang, "es", "en")];
+          const liveMsg = tL(lang, intentsMap[matchedKey].es, intentsMap[matchedKey].en);
           setIsMinimized(false);
           setIsProcessing(true);
           setBriefing(

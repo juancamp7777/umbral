@@ -3804,5 +3804,209 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "© 2026 Umbral — Souveräne Infrastruktur für digitale Architekten · umbral.network",
     "ru": "© 2026 Umbral — Суверенная инфраструктура для цифровых архитекторов · umbral.network",
     "fr": "© 2026 Umbral — Infrastructure souveraine pour architectes numériques · umbral.network"
+  },
+  "NÚCLEO CENTRAL: Monitoreo de la Colmena.": {
+    "pt": "NÚCLEO CENTRAL: Monitoramento da Colmeia.",
+    "de": "ZENTRALKERN: Überwachung des Schwarms.",
+    "ru": "ЦЕНТРАЛЬНОЕ ЯДРО: Мониторинг улья.",
+    "fr": "NOYAU CENTRAL : Surveillance de la ruche."
+  },
+  "ACADEMIA: Sincronizando conocimientos. Nodo FIAT activo.": {
+    "pt": "ACADEMIA: Sincronizando conhecimentos. Nó FIAT ativo.",
+    "de": "AKADEMIE: Wissen wird synchronisiert. FIAT-Knoten aktiv.",
+    "ru": "АКАДЕМИЯ: Синхронизация знаний. FIAT-узел активен.",
+    "fr": "ACADÉMIE : Synchronisation des connaissances. Nœud FIAT actif."
+  },
+  "EXPLORACIÓN: Analizando Soberanía de Valor Real.": {
+    "pt": "EXPLORAÇÃO: Analisando Soberania de Valor Real.",
+    "de": "ERKUNDUNG: Analysiere Souveränität echten Werts.",
+    "ru": "ИССЛЕДОВАНИЕ: Анализ суверенитета реальной ценности.",
+    "fr": "EXPLORATION : Analyse de la souveraineté de valeur réelle."
+  },
+  "BÓVEDA: Resguardando activos y soberanía Web3.": {
+    "pt": "COFRE: Protegendo ativos e soberania Web3.",
+    "de": "TRESOR: Schütze Vermögenswerte und Web3-Souveränität.",
+    "ru": "ХРАНИЛИЩЕ: Защита активов и суверенитета Web3.",
+    "fr": "COFFRE : Protection des actifs et de la souveraineté Web3."
+  },
+  "ARSENAL: Herramientas de grado-A. Oráculo en línea.": {
+    "pt": "ARSENAL: Ferramentas de grau-A. Oráculo online.",
+    "de": "ARSENAL: Werkzeuge der Spitzenklasse. Orakel online.",
+    "ru": "АРСЕНАЛ: Инструменты класса А. Оракул онлайн.",
+    "fr": "ARSENAL : Outils de grade A. Oracle en ligne."
+  },
+  "MATRIZ: Buscando ineficiencias de mercado.": {
+    "pt": "MATRIZ: Buscando ineficiências de mercado.",
+    "de": "MATRIX: Suche nach Marktineffizienzen.",
+    "ru": "МАТРИЦА: Поиск рыночных неэффективностей.",
+    "fr": "MATRICE : Recherche d'inefficacités du marché."
+  },
+  "TRANSMISIONES: Monitoreando el flujo de datos.": {
+    "pt": "TRANSMISSÕES: Monitorando o fluxo de dados.",
+    "de": "ÜBERTRAGUNGEN: Überwache den Datenfluss.",
+    "ru": "ПЕРЕДАЧИ: Мониторинг потока данных.",
+    "fr": "TRANSMISSIONS : Surveillance du flux de données."
+  },
+  "MISIONES: Ejecutando protocolos operativos.": {
+    "pt": "MISSÕES: Executando protocolos operacionais.",
+    "de": "MISSIONEN: Führe operative Protokolle aus.",
+    "ru": "МИССИИ: Выполнение оперативных протоколов.",
+    "fr": "MISSIONS : Exécution des protocoles opérationnels."
+  },
+  "NODOS: Analizando jerarquía y estatus de red.": {
+    "pt": "NÓS: Analisando hierarquia e status da rede.",
+    "de": "KNOTEN: Analysiere Netzwerkhierarchie und Status.",
+    "ru": "УЗЛЫ: Анализ иерархии и статуса сети.",
+    "fr": "NŒUDS : Analyse de la hiérarchie et du statut du réseau."
+  },
+  "CONSEJO: Accediendo a protocolos de gobernanza.": {
+    "pt": "CONSELHO: Acessando protocolos de governança.",
+    "de": "RAT: Zugriff auf Governance-Protokolle.",
+    "ru": "СОВЕТ: Доступ к протоколам управления.",
+    "fr": "CONSEIL : Accès aux protocoles de gouvernance."
+  },
+  "AUDITORÍA ACTIVA: Escaneando vulnerabilidades en el nodo local. Buscando inyecciones SQL.": {
+    "pt": "AUDITORIA ATIVA: Escaneando vulnerabilidades no nó local. Buscando injeções SQL.",
+    "de": "AKTIVES AUDIT: Scanne den lokalen Knoten auf Schwachstellen. Suche nach SQL-Injections.",
+    "ru": "АКТИВНЫЙ АУДИТ: Сканирование уязвимостей локального узла. Поиск SQL-инъекций.",
+    "fr": "AUDIT ACTIF : Analyse des vulnérabilités du nœud local. Recherche d'injections SQL."
+  },
+  "PROTOCOLO DE PERSISTENCIA: Reforzando muros de fuego. Cifrado RSA-4096 activado.": {
+    "pt": "PROTOCOLO DE PERSISTÊNCIA: Reforçando firewalls. Criptografia RSA-4096 ativada.",
+    "de": "PERSISTENZ-PROTOKOLL: Verstärke Firewalls. RSA-4096-Verschlüsselung aktiviert.",
+    "ru": "ПРОТОКОЛ УСТОЙЧИВОСТИ: Усиление файрволов. Шифрование RSA-4096 активировано.",
+    "fr": "PROTOCOLE DE PERSISTANCE : Renforcement des pare-feu. Chiffrement RSA-4096 activé."
+  },
+  "MONITOR DE SEGURIDAD: Analizando integridad de paquetes y tráfico sospechoso.": {
+    "pt": "MONITOR DE SEGURANÇA: Analisando integridade de pacotes e tráfego suspeito.",
+    "de": "SICHERHEITSMONITOR: Analysiere Paketintegrität und verdächtigen Verkehr.",
+    "ru": "МОНИТОР БЕЗОПАСНОСТИ: Анализ целостности пакетов и подозрительного трафика.",
+    "fr": "MONITEUR DE SÉCURITÉ : Analyse de l'intégrité des paquets et du trafic suspect."
+  },
+  "VINCULANDO NODO FIAT: Estableciendo protocolo seguro.": {
+    "pt": "VINCULANDO NÓ FIAT: Estabelecendo protocolo seguro.",
+    "de": "VERKNÜPFE FIAT-KNOTEN: Stelle sicheres Protokoll her.",
+    "ru": "ПРИВЯЗКА FIAT-УЗЛА: Установка защищённого протокола.",
+    "fr": "LIAISON DU NŒUD FIAT : Établissement d'un protocole sécurisé."
+  },
+  "SISTEMA DE ARSENAL: Cargando herramientas de Grado-A.": {
+    "pt": "SISTEMA DE ARSENAL: Carregando ferramentas de Grau-A.",
+    "de": "ARSENAL-SYSTEM: Lade Werkzeuge der Spitzenklasse.",
+    "ru": "СИСТЕМА АРСЕНАЛА: Загрузка инструментов класса А.",
+    "fr": "SYSTÈME D'ARSENAL : Chargement des outils de grade A."
+  },
+  "SINTONIZANDO FRECUENCIA: Conectando con el pulso de red.": {
+    "pt": "SINTONIZANDO FREQUÊNCIA: Conectando ao pulso da rede.",
+    "de": "FREQUENZ WIRD EINGESTELLT: Verbinde mit dem Netzwerkpuls.",
+    "ru": "НАСТРОЙКА ЧАСТОТЫ: Подключение к пульсу сети.",
+    "fr": "RÉGLAGE DE FRÉQUENCE : Connexion au pouls du réseau."
+  },
+  "ENLACE ESTABLECIDO: Abriendo canales del búnker.": {
+    "pt": "ENLACE ESTABELECIDO: Abrindo canais do búnquer.",
+    "de": "VERBINDUNG HERGESTELLT: Öffne Bunker-Kanäle.",
+    "ru": "СВЯЗЬ УСТАНОВЛЕНА: Открытие каналов бункера.",
+    "fr": "LIAISON ÉTABLIE : Ouverture des canaux du bunker."
+  },
+  "OBJETIVOS DE RED: Cargando protocolos de despliegue.": {
+    "pt": "OBJETIVOS DE REDE: Carregando protocolos de implantação.",
+    "de": "NETZWERKZIELE: Lade Einsatzprotokolle.",
+    "ru": "ЦЕЛИ СЕТИ: Загрузка протоколов развёртывания.",
+    "fr": "OBJECTIFS DU RÉSEAU : Chargement des protocoles de déploiement."
+  },
+  "MAPA DE AUTORIDAD: Visualizando topología de nodos.": {
+    "pt": "MAPA DE AUTORIDADE: Visualizando topologia de nós.",
+    "de": "AUTORITÄTSKARTE: Zeige Knotentopologie.",
+    "ru": "КАРТА АВТОРИТЕТА: Просмотр топологии узлов.",
+    "fr": "CARTE D'AUTORITÉ : Visualisation de la topologie des nœuds."
+  },
+  "CÁMARA DEL CONSEJO: Accediendo al núcleo maestro.": {
+    "pt": "CÂMARA DO CONSELHO: Acessando o núcleo mestre.",
+    "de": "RATSKAMMER: Zugriff auf den Masterkern.",
+    "ru": "ПАЛАТА СОВЕТА: Доступ к главному ядру.",
+    "fr": "CHAMBRE DU CONSEIL : Accès au noyau maître."
+  },
+  "BÓVEDA DE PROTOCOLOS: Asegurando soberanía digital.": {
+    "pt": "COFRE DE PROTOCOLOS: Garantindo soberania digital.",
+    "de": "PROTOKOLL-TRESOR: Sichere digitale Souveränität.",
+    "ru": "ХРАНИЛИЩЕ ПРОТОКОЛОВ: Обеспечение цифрового суверенитета.",
+    "fr": "COFFRE DE PROTOCOLES : Sécurisation de la souveraineté numérique."
+  },
+  "ANALIZANDO CONVERGENCIAS: Detectando brechas de valor.": {
+    "pt": "ANALISANDO CONVERGÊNCIAS: Detectando lacunas de valor.",
+    "de": "ANALYSIERE KONVERGENZEN: Erkenne Wertlücken.",
+    "ru": "АНАЛИЗ СХОЖДЕНИЙ: Обнаружение разрывов ценности.",
+    "fr": "ANALYSE DES CONVERGENCES : Détection d'écarts de valeur."
+  },
+  "EXTRACCIÓN DE DATOS: Descargando manifiesto técnico PDF.": {
+    "pt": "EXTRAÇÃO DE DADOS: Baixando manifesto técnico PDF.",
+    "de": "DATENEXTRAKTION: Lade technisches PDF-Manifest herunter.",
+    "ru": "ИЗВЛЕЧЕНИЕ ДАННЫХ: Загрузка технического PDF-манифеста.",
+    "fr": "EXTRACTION DE DONNÉES : Téléchargement du manifeste technique PDF."
+  },
+  "EXTRACCIÓN DE DATOS: Descargando manifiesto técnico.": {
+    "pt": "EXTRAÇÃO DE DADOS: Baixando manifesto técnico.",
+    "de": "DATENEXTRAKTION: Lade technisches Manifest herunter.",
+    "ru": "ИЗВЛЕЧЕНИЕ ДАННЫХ: Загрузка технического манифеста.",
+    "fr": "EXTRACTION DE DONNÉES : Téléchargement du manifeste technique."
+  },
+  "DATOS ALMACENADOS: El rastro digital ha sido copiado.": {
+    "pt": "DADOS ARMAZENADOS: O rastro digital foi copiado.",
+    "de": "DATEN GESPEICHERT: Die digitale Spur wurde kopiert.",
+    "ru": "ДАННЫЕ СОХРАНЕНЫ: Цифровой след скопирован.",
+    "fr": "DONNÉES STOCKÉES : La trace numérique a été copiée."
+  },
+  "PASARELA DE PAGO: Iniciando protocolo de suscripción.": {
+    "pt": "GATEWAY DE PAGAMENTO: Iniciando protocolo de assinatura.",
+    "de": "ZAHLUNGS-GATEWAY: Starte Abonnement-Protokoll.",
+    "ru": "ПЛАТЁЖНЫЙ ШЛЮЗ: Запуск протокола подписки.",
+    "fr": "PASSERELLE DE PAIEMENT : Démarrage du protocole d'abonnement."
+  },
+  "PASARELA DE PAGO: Iniciando expansión de cuenta.": {
+    "pt": "GATEWAY DE PAGAMENTO: Iniciando expansão de conta.",
+    "de": "ZAHLUNGS-GATEWAY: Starte Kontoerweiterung.",
+    "ru": "ПЛАТЁЖНЫЙ ШЛЮЗ: Запуск расширения аккаунта.",
+    "fr": "PASSERELLE DE PAIEMENT : Démarrage de l'extension du compte."
+  },
+  "RESILIENCIA P2P: Nodo principal comprometido. Activando red de respaldo distribuida.": {
+    "pt": "RESILIÊNCIA P2P: Nó principal comprometido. Ativando rede de backup distribuída.",
+    "de": "P2P-RESILIENZ: Hauptknoten kompromittiert. Aktiviere verteiltes Backup-Netzwerk.",
+    "ru": "P2P-УСТОЙЧИВОСТЬ: Главный узел скомпрометирован. Активация распределённой резервной сети.",
+    "fr": "RÉSILIENCE P2P : Nœud principal compromis. Activation du réseau de secours distribué."
+  },
+  "PROTOCOLO DE CONGELACIÓN: Intento de intrusión detectado. Cifrando activos en búnker frío.": {
+    "pt": "PROTOCOLO DE CONGELAMENTO: Tentativa de intrusão detectada. Criptografando ativos em búnquer frio.",
+    "de": "SPERR-PROTOKOLL: Einbruchsversuch erkannt. Verschlüssele Vermögenswerte im Cold Storage.",
+    "ru": "ПРОТОКОЛ ЗАМОРОЗКИ: Обнаружена попытка вторжения. Шифрование активов в холодном бункере.",
+    "fr": "PROTOCOLE DE GEL : Tentative d'intrusion détectée. Chiffrement des actifs en bunker froid."
+  },
+  "SENTINEL AUDIT: Escaneando perímetros. Buscando inyecciones SQL y Backdoors de tipo Arachnid.": {
+    "pt": "SENTINEL AUDIT: Escaneando perímetros. Buscando injeções SQL e backdoors do tipo Arachnid.",
+    "de": "SENTINEL AUDIT: Scanne Perimeter. Suche nach SQL-Injections und Arachnid-Backdoors.",
+    "ru": "SENTINEL AUDIT: Сканирование периметров. Поиск SQL-инъекций и бэкдоров типа Arachnid.",
+    "fr": "SENTINEL AUDIT : Analyse des périmètres. Recherche d'injections SQL et de portes dérobées Arachnid."
+  },
+  "REPORTE DE ASALTO: Transmitiendo datos del atacante al Arquitecto vía Telegram.": {
+    "pt": "RELATÓRIO DE ATAQUE: Transmitindo dados do atacante ao Arquiteto via Telegram.",
+    "de": "ANGRIFFSBERICHT: Übermittle Angreiferdaten via Telegram an den Architekten.",
+    "ru": "ОТЧЁТ О НАПАДЕНИИ: Передача данных атакующего Архитектору через Telegram.",
+    "fr": "RAPPORT D'ATTAQUE : Transmission des données de l'attaquant à l'Architecte via Telegram."
+  },
+  "PROTOCOLO DE SINCRONÍA: NIVEL DE RED 1.8.4": {
+    "pt": "PROTOCOLO DE SINCRONIA: NÍVEL DE REDE 1.8.4",
+    "de": "SYNCHRONITÄTS-PROTOKOLL: NETZWERKSTUFE 1.8.4",
+    "ru": "ПРОТОКОЛ СИНХРОНА: УРОВЕНЬ СЕТИ 1.8.4",
+    "fr": "PROTOCOLE DE SYNCHRONIE : NIVEAU RÉSEAU 1.8.4"
+  },
+  "ALERTA: CAPITAL NO RECLAMADO EXCEDE $1,500": {
+    "pt": "ALERTA: CAPITAL NÃO RECLAMADO EXCEDE $1,500",
+    "de": "ALARM: NICHT BEANSPRUCHTES KAPITAL ÜBERSTEIGT $1,500",
+    "ru": "ТРЕВОГА: НЕВОСТРЕБОВАННЫЙ КАПИТАЛ ПРЕВЫШАЕТ $1,500",
+    "fr": "ALERTE : CAPITAL NON RÉCLAMÉ SUPÉRIEUR À 1 500 $"
+  },
+  "SISTEMA: 7 ROTACIONES DE GRACIA ACTIVADAS": {
+    "pt": "SISTEMA: 7 ROTAÇÕES DE GRAÇA ATIVADAS",
+    "de": "SYSTEM: 7 GNADEN-ROTATIONEN AKTIVIERT",
+    "ru": "СИСТЕМА: 7 ОБОРОТОВ МИЛОСТИ АКТИВИРОВАНЫ",
+    "fr": "SYSTÈME : 7 ROTATIONS DE GRÂCE ACTIVÉES"
   }
 };

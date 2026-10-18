@@ -1674,6 +1674,10 @@ async function handleDeleteCommunity() {
       access_desc: "Content Under Threshold",
       vault_title: "Resource Vault",
     },
+    pt: { welcome: "Sincronizando...", identity: "IDENTIDADE:", purgar: "Purgar Eco", access: "ADQUIRIR ACESSO", access_desc: "Conteúdo Abaixo do Umbral", vault_title: "Cofre de Recursos" },
+    de: { welcome: "Synchronisiere...", identity: "IDENTITÄT:", purgar: "Echo löschen", access: "ZUGANG ERHALTEN", access_desc: "Inhalt unterhalb der Schwelle", vault_title: "Ressourcen-Tresor" },
+    ru: { welcome: "Синхронизация...", identity: "ЛИЧНОСТЬ:", purgar: "Удалить эхо", access: "ПОЛУЧИТЬ ДОСТУП", access_desc: "Контент ниже порога", vault_title: "Хранилище ресурсов" },
+    fr: { welcome: "Synchronisation...", identity: "IDENTITÉ :", purgar: "Purger l'écho", access: "OBTENIR L'ACCÈS", access_desc: "Contenu sous le seuil", vault_title: "Coffre de ressources" },
   };
 
   // --- COMPROBACIÓN DE CARGA ---
@@ -1681,7 +1685,7 @@ async function handleDeleteCommunity() {
     return (
       <div className="flex h-screen items-center justify-center bg-black">
         <div className="text-blue-500 font-black tracking-[1em] animate-pulse uppercase text-xs">
-          {labels[lang].welcome}
+          {(labels[lang] || labels.en).welcome}
         </div>
       </div>
     );

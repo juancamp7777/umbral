@@ -7,6 +7,7 @@ import ExecutionPulse from "./ExecutionPulse";
 import LockdownOverlay from "./LockdownOverlay";
 import Header from "./Header";
 import AscensionTicker from "./AscensionTicker";
+import { useLang } from "../context/LanguageContext";
 
 /**
  * Cromo global del sitio: ticker, header fantasma y overlays.
@@ -15,6 +16,7 @@ import AscensionTicker from "./AscensionTicker";
  */
 export default function SiteChrome() {
   const pathname = usePathname();
+  const { lang } = useLang(); // idioma global (antes el ticker estaba quemado en "es")
   if (pathname === "/") return null;
 
   return (
@@ -35,7 +37,7 @@ export default function SiteChrome() {
       <div className="fixed top-0 left-0 w-full z-[7000] group/global-header">
         {/* CAPA 1: EL ALGORITMO */}
         <div className="relative z-[7001] bg-[#050505] border-b border-white/5 h-7">
-          <AscensionTicker lang="es" />
+          <AscensionTicker lang={lang} />
         </div>
 
         {/* CAPA 2: EL HEADER FANTASMA */}

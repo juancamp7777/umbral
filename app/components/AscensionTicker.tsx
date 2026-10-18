@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 import { useEffect, useState } from "react";
 import { createClient } from "@supabase/supabase-js";
 
@@ -101,7 +102,7 @@ export default function AscensionTicker({ lang }: AscensionTickerProps) {
             {defaultEvents.map((event, i) => (
               <div key={`${groupIndex}-${i}`} className="flex items-center">
                 <span className="text-black font-[1000] text-[9px] uppercase tracking-[0.3em] px-10">
-                  {lang === "es" ? event.es : event.en}
+                  {tL(lang, event.es, event.en)}
                 </span>
                 <span className="text-white/30 font-black italic">//</span>
               </div>

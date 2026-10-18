@@ -24,7 +24,7 @@ function hexA(hex: string, a: number) {
 }
 
 // ▶ Preview: un mini-Umbral que se re-pinta con la marca activa (color+logo+nombre)
-function SkinFrame({ skin, es }: { skin: typeof SKINS[number]; es: boolean }) {
+function SkinFrame({ skin, lang }: { skin: typeof SKINS[number]; lang: string }) {
   const T = "all .8s cubic-bezier(.4,0,.2,1)";
   return (
     <div
@@ -67,7 +67,7 @@ function SkinFrame({ skin, es }: { skin: typeof SKINS[number]; es: boolean }) {
           {tL(lang, "Tu plataforma", "Your platform")}
         </p>
         <h3 className="text-2xl md:text-3xl font-[1000] italic uppercase tracking-tighter text-white leading-[0.95]">
-          {skin.tag[tL(lang, "es", "en")]}
+          {skin.tag[lang === "es" ? "es" : "en"]}
         </h3>
         <div className="mt-4 flex items-center gap-3">
           <span className="px-5 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest text-black" style={{ background: skin.accent, transition: T }}>
@@ -219,7 +219,7 @@ export default function WhiteLabelPage() {
 
         {/* showcase en vivo */}
         <div onMouseEnter={() => (paused.current = true)} onMouseLeave={() => (paused.current = false)}>
-          <SkinFrame skin={skin} es={es} />
+          <SkinFrame skin={skin} lang={lang} />
           {/* selector de marca (clic = cambia el skin) */}
           <div className="mt-5 flex flex-wrap gap-2 justify-center">
             {SKINS.map((s, i) => (
