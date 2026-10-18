@@ -59,9 +59,16 @@ export default function LoginPage() {
 
     try {
       // 1. 🛡️ VERIFICACIÓN DE CAPTCHA EN SERVIDOR
+      // Siempre con la llave ANÓNIMA: es una verificación PRE-login. Si el navegador ya
+      // tiene una sesión abierta, supabase-js adjuntaría el token del usuario (ES256) y la
+      // función (verify_jwt legado, solo HS256) respondería 401
+      // UNAUTHORIZED_UNSUPPORTED_TOKEN_ALGORITHM -> "Fallo de validación de bot".
       const { data: captchaData, error: captchaError } =
         await supabase.functions.invoke("verify-captcha", {
           body: { token: captchaToken },
+          headers: {
+            Authorization: `Bearer ${process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY}`,
+          },
         });
 
       if (captchaError || !captchaData?.isValid) {

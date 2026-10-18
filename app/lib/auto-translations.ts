@@ -4008,5 +4008,11 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "SYSTEM: 7 GNADEN-ROTATIONEN AKTIVIERT",
     "ru": "СИСТЕМА: 7 ОБОРОТОВ МИЛОСТИ АКТИВИРОВАНЫ",
     "fr": "SYSTÈME : 7 ROTATIONS DE GRÂCE ACTIVÉES"
+  },
+  "Ir a mi panel": {
+    "pt": "Ir para meu painel",
+    "de": "Zu meinem Dashboard",
+    "ru": "Перейти в мою панель",
+    "fr": "Aller à mon tableau de bord"
   }
 };

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useLang, LANGS } from "./context/LanguageContext";
+import { useAuth } from "./context/AuthContext";
 import { tL } from "./lib/languages";
 import FilamentCore from "./components/FilamentCore";
 
@@ -15,6 +16,10 @@ export default function Landing() {
   // Portada pública y siempre visible (sin redirección automática).
   // Idioma sincronizado con todo el sitio; detecta por IP en la primera visita.
   const { lang, setLang } = useLang();
+  // Si ya hay sesión, "Entrar" lleva directo al panel (no pide login otra vez).
+  const { isAuthenticated } = useAuth();
+  const enterHref = isAuthenticated ? "/explore" : "/login";
+  const enterLabel = isAuthenticated ? tL(lang, "Ir a mi panel", "Go to my dashboard") : tL(lang, "Entrar", "Log in");
 
   return (
     <>
@@ -141,7 +146,7 @@ export default function Landing() {
                   </option>
                 ))}
               </select>
-              <Link href="/login" className="ul-btn ul-btn-ghost">{tL(lang, "Entrar", "Log in")}</Link>
+              <Link href={enterHref} className="ul-btn ul-btn-ghost">{enterLabel}</Link>
             </div>
           </div>
         </nav>
@@ -155,7 +160,7 @@ export default function Landing() {
             <p className="ul-sub">{tL(lang, "Umbral es la infraestructura donde los creadores monetizan sin ruido, sin algoritmos que los entierran y sin ceder su audiencia. No es otra comunidad: es la bolsa de valores del conocimiento.", "Umbral is the infrastructure where creators monetize without noise, without algorithms burying them and without giving up their audience. It's not another community: it's the stock exchange of knowledge.")}</p>
             <div className="ul-cta">
               <Link href="/register" className="ul-btn ul-btn-solid">{tL(lang, "Crear mi cuenta →", "Create my account →")}</Link>
-              <Link href="/login" className="ul-btn ul-btn-ghost">{tL(lang, "Entrar", "Log in")}</Link>
+              <Link href={enterHref} className="ul-btn ul-btn-ghost">{enterLabel}</Link>
             </div>
             <div className="mono ul-trust">
               <span>{tL(lang, "Cifrado AES-256", "AES-256 Encryption")}</span><span>{tL(lang, "Pagos reales", "Real payments")}</span><span>{tL(lang, "Tu audiencia es tuya", "Your audience is yours")}</span>
