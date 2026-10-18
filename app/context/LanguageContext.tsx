@@ -29,12 +29,32 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // Usamos "umbral_lang" para ser consistentes con todo el proyecto
+    // 1) Si el usuario ya eligió idioma manualmente, respetarlo siempre.
     const savedLang = localStorage.getItem("umbral_lang") as Lang;
     if (savedLang && LANG_CODES.includes(savedLang)) {
       setLang(savedLang);
+      setMounted(true);
+      return;
     }
-    setMounted(true);
+    // 2) Primera visita sin preferencia: auto-detectar idioma por IP (país).
+    //    No se persiste: una elección manual posterior tiene prioridad.
+    let done = false;
+    const finish = () => {
+      if (!done) {
+        done = true;
+        setMounted(true);
+      }
+    };
+    fetch("/api/geo")
+      .then((r) => r.json())
+      .then((d) => {
+        if (d && LANG_CODES.includes(d.lang)) setLang(d.lang as Lang);
+      })
+      .catch(() => {})
+      .finally(finish);
+    // Red de seguridad: si el geo tarda, revelar igual a los 700ms.
+    const t = setTimeout(finish, 700);
+    return () => clearTimeout(t);
   }, []);
 
   const handleSetLang = (newLang: Lang) => {

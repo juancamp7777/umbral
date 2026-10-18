@@ -3486,5 +3486,323 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "Wie viel Energie willst du verbrennen, um die Fiat-Last zu senken?",
     "ru": "Сколько энергии вы готовы сжечь, чтобы снизить фиат-нагрузку?",
     "fr": "Combien d'énergie es-tu prêt à brûler pour réduire la charge fiat ?"
+  },
+  "Manifiesto": {
+    "pt": "Manifesto",
+    "de": "Manifest",
+    "ru": "Манифест",
+    "fr": "Manifeste"
+  },
+  "👑 Tu propio Umbral": {
+    "pt": "👑 Seu próprio Umbral",
+    "de": "👑 Dein eigenes Umbral",
+    "ru": "👑 Твой Umbral",
+    "fr": "👑 Ton propre Umbral"
+  },
+  "Entrar": {
+    "pt": "Entrar",
+    "de": "Anmelden",
+    "ru": "Войти",
+    "fr": "Se connecter"
+  },
+  "Directiva de soberanía": {
+    "pt": "Diretiva de soberania",
+    "de": "Souveränitäts-Direktive",
+    "ru": "Директива суверенитета",
+    "fr": "Directive de souveraineté"
+  },
+  "Tu conocimiento no es contenido. Es": {
+    "pt": "Seu conhecimento não é conteúdo. É",
+    "de": "Dein Wissen ist kein Content. Es ist",
+    "ru": "Ваше знание — не контент. Это",
+    "fr": "Ton savoir n'est pas du contenu. C'est"
+  },
+  "patrimonio.": {
+    "pt": "patrimônio.",
+    "de": "Erbe.",
+    "ru": "наследие.",
+    "fr": "un patrimoine."
+  },
+  "Umbral es la infraestructura donde los creadores monetizan sin ruido, sin algoritmos que los entierran y sin ceder su audiencia. No es otra comunidad: es la bolsa de valores del conocimiento.": {
+    "pt": "Umbral é a infraestrutura onde os criadores monetizam sem ruído, sem algoritmos que os enterram e sem ceder sua audiência. Não é outra comunidade: é a bolsa de valores do conhecimento.",
+    "de": "Umbral ist die Infrastruktur, in der Creator ohne Lärm monetarisieren, ohne dass Algorithmen sie begraben und ohne ihr Publikum abzugeben. Keine weitere Community: die Börse des Wissens.",
+    "ru": "Umbral — это инфраструктура, где авторы монетизируют без шума, без алгоритмов, которые их хоронят, и не отдавая свою аудиторию. Это не очередное сообщество: это биржа знаний.",
+    "fr": "Umbral est l'infrastructure où les créateurs monétisent sans bruit, sans algorithmes qui les enterrent et sans céder leur audience. Pas une communauté de plus : la bourse du savoir."
+  },
+  "Crear mi cuenta →": {
+    "pt": "Criar minha conta →",
+    "de": "Mein Konto erstellen →",
+    "ru": "Создать аккаунт →",
+    "fr": "Créer mon compte →"
+  },
+  "Cifrado AES-256": {
+    "pt": "Criptografia AES-256",
+    "de": "AES-256-Verschlüsselung",
+    "ru": "Шифрование AES-256",
+    "fr": "Chiffrement AES-256"
+  },
+  "Pagos reales": {
+    "pt": "Pagamentos reais",
+    "de": "Echte Zahlungen",
+    "ru": "Реальные выплаты",
+    "fr": "Paiements réels"
+  },
+  "Tu audiencia es tuya": {
+    "pt": "Sua audiência é sua",
+    "de": "Dein Publikum gehört dir",
+    "ru": "Ваша аудитория — ваша",
+    "fr": "Ton audience t'appartient"
+  },
+  "// EL DIAGNÓSTICO": {
+    "pt": "// O DIAGNÓSTICO",
+    "de": "// DIE DIAGNOSE",
+    "ru": "// ДИАГНОЗ",
+    "fr": "// LE DIAGNOSTIC"
+  },
+  "Las plataformas actuales son cementerios de atención.": {
+    "pt": "As plataformas atuais são cemitérios de atenção.",
+    "de": "Die heutigen Plattformen sind Friedhöfe der Aufmerksamkeit.",
+    "ru": "Современные платформы — кладбища внимания.",
+    "fr": "Les plateformes actuelles sont des cimetières d'attention."
+  },
+  "Te hacen creer que construyes algo tuyo mientras alquilas tu audiencia, alimentas un algoritmo y cobras en likes. Umbral invierte las reglas.": {
+    "pt": "Fazem você acreditar que constrói algo seu enquanto aluga sua audiência, alimenta um algoritmo e é pago em curtidas. A Umbral inverte as regras.",
+    "de": "Sie lassen dich glauben, du baust etwas Eigenes auf, während du dein Publikum mietest, einen Algorithmus fütterst und in Likes bezahlt wirst. Umbral dreht die Regeln um.",
+    "ru": "Вам внушают, что вы строите своё, пока вы арендуете аудиторию, кормите алгоритм и получаете оплату лайками. Umbral переворачивает правила.",
+    "fr": "Ils te font croire que tu construis quelque chose à toi alors que tu loues ton audience, nourris un algorithme et es payé en likes. Umbral inverse les règles."
+  },
+  "Las plataformas actuales": {
+    "pt": "As plataformas atuais",
+    "de": "Die heutigen Plattformen",
+    "ru": "Современные платформы",
+    "fr": "Les plateformes actuelles"
+  },
+  "Alquilas tu audiencia": {
+    "pt": "Você aluga sua audiência",
+    "de": "Du mietest dein Publikum",
+    "ru": "Вы арендуете аудиторию",
+    "fr": "Tu loues ton audience"
+  },
+  "El algoritmo decide quién te ve": {
+    "pt": "O algoritmo decide quem te vê",
+    "de": "Der Algorithmus entscheidet, wer dich sieht",
+    "ru": "Алгоритм решает, кто вас видит",
+    "fr": "L'algorithme décide qui te voit"
+  },
+  "Likes que no pagan la renta": {
+    "pt": "Curtidas que não pagam o aluguel",
+    "de": "Likes, die die Miete nicht zahlen",
+    "ru": "Лайки, которые не платят за аренду",
+    "fr": "Des likes qui ne paient pas le loyer"
+  },
+  "Tus datos son el producto": {
+    "pt": "Seus dados são o produto",
+    "de": "Deine Daten sind das Produkt",
+    "ru": "Ваши данные — это продукт",
+    "fr": "Tes données sont le produit"
+  },
+  "Ruido infinito, cero soberanía": {
+    "pt": "Ruído infinito, zero soberania",
+    "de": "Unendlicher Lärm, null Souveränität",
+    "ru": "Бесконечный шум, ноль суверенитета",
+    "fr": "Bruit infini, zéro souveraineté"
+  },
+  "Tu audiencia es tuya, sin intermediarios": {
+    "pt": "Sua audiência é sua, sem intermediários",
+    "de": "Dein Publikum gehört dir, ohne Zwischenhändler",
+    "ru": "Ваша аудитория — ваша, без посредников",
+    "fr": "Ton audience t'appartient, sans intermédiaires"
+  },
+  "Tú decides, sin algoritmo de por medio": {
+    "pt": "Você decide, sem algoritmo no meio",
+    "de": "Du entscheidest, ohne Algorithmus dazwischen",
+    "ru": "Вы решаете, без алгоритма посередине",
+    "fr": "Tu décides, sans algorithme au milieu"
+  },
+  "Economía real con energía líquida": {
+    "pt": "Economia real com energia líquida",
+    "de": "Echte Wirtschaft mit liquider Energie",
+    "ru": "Реальная экономика с ликвидной энергией",
+    "fr": "Économie réelle avec énergie liquide"
+  },
+  "Bóveda cifrada: tus datos, blindados": {
+    "pt": "Cofre criptografado: seus dados, blindados",
+    "de": "Verschlüsselter Tresor: deine Daten, geschützt",
+    "ru": "Шифрованное хранилище: ваши данные под защитой",
+    "fr": "Coffre chiffré : tes données, blindées"
+  },
+  "Infraestructura que trabaja para ti": {
+    "pt": "Infraestrutura que trabalha para você",
+    "de": "Infrastruktur, die für dich arbeitet",
+    "ru": "Инфраструктура, которая работает на вас",
+    "fr": "Une infrastructure qui travaille pour toi"
+  },
+  "// EL PROTOCOLO": {
+    "pt": "// O PROTOCOLO",
+    "de": "// DAS PROTOKOLL",
+    "ru": "// ПРОТОКОЛ",
+    "fr": "// LE PROTOCOLE"
+  },
+  "Infraestructura de grado-A, no otra red social.": {
+    "pt": "Infraestrutura de grau-A, não outra rede social.",
+    "de": "Infrastruktur der Spitzenklasse, kein weiteres soziales Netzwerk.",
+    "ru": "Инфраструктура класса А, а не очередная соцсеть.",
+    "fr": "Une infrastructure de grade A, pas un énième réseau social."
+  },
+  "Cuatro sistemas para que el valor que entregas se convierta en patrimonio real.": {
+    "pt": "Quatro sistemas para que o valor que você entrega se torne patrimônio real.",
+    "de": "Vier Systeme, damit der Wert, den du lieferst, zu echtem Erbe wird.",
+    "ru": "Четыре системы, чтобы ценность, которую вы отдаёте, стала настоящим наследием.",
+    "fr": "Quatre systèmes pour transformer la valeur que tu livres en véritable patrimoine."
+  },
+  "BÓVEDA": {
+    "pt": "COFRE",
+    "de": "TRESOR",
+    "ru": "ХРАНИЛИЩЕ",
+    "fr": "COFFRE"
+  },
+  "Bóveda cifrada": {
+    "pt": "Cofre criptografado",
+    "de": "Verschlüsselter Tresor",
+    "ru": "Шифрованное хранилище",
+    "fr": "Coffre chiffré"
+  },
+  "Tu contenido blindado con cifrado AES-256. Nadie entra sin tu llave.": {
+    "pt": "Seu conteúdo blindado com criptografia AES-256. Ninguém entra sem a sua chave.",
+    "de": "Dein Content mit AES-256 geschützt. Niemand kommt ohne deinen Schlüssel rein.",
+    "ru": "Ваш контент под защитой AES-256. Никто не войдёт без вашего ключа.",
+    "fr": "Ton contenu blindé avec le chiffrement AES-256. Personne n'entre sans ta clé."
+  },
+  "ECONOMÍA": {
+    "pt": "ECONOMIA",
+    "de": "WIRTSCHAFT",
+    "ru": "ЭКОНОМИКА",
+    "fr": "ÉCONOMIE"
+  },
+  "Monetización sin ruido": {
+    "pt": "Monetização sem ruído",
+    "de": "Monetarisierung ohne Lärm",
+    "ru": "Монетизация без шума",
+    "fr": "Monétisation sans bruit"
+  },
+  "Energía líquida y economía interna real. Cobras por valor, no por aplausos.": {
+    "pt": "Energia líquida e economia interna real. Você cobra por valor, não por aplausos.",
+    "de": "Liquide Energie und echte interne Wirtschaft. Du wirst für Wert bezahlt, nicht für Applaus.",
+    "ru": "Ликвидная энергия и реальная внутренняя экономика. Вам платят за ценность, а не за аплодисменты.",
+    "fr": "Énergie liquide et véritable économie interne. Tu es payé pour la valeur, pas pour les applaudissements."
+  },
+  "INTELIGENCIA": {
+    "pt": "INTELIGÊNCIA",
+    "de": "INTELLIGENZ",
+    "ru": "ИНТЕЛЛЕКТ",
+    "fr": "INTELLIGENCE"
+  },
+  "MarketPredator IA": {
+    "pt": "MarketPredator IA",
+    "de": "MarketPredator KI",
+    "ru": "MarketPredator ИИ",
+    "fr": "MarketPredator IA"
+  },
+  "IA que prospecta, ordena y aconseja. Consciente de cada operador, trabaja por ti.": {
+    "pt": "IA que prospecta, organiza e aconselha. Consciente de cada operador, trabalha por você.",
+    "de": "KI, die akquiriert, ordnet und berät. Sie kennt jeden Operator und arbeitet für dich.",
+    "ru": "ИИ, который ищет клиентов, упорядочивает и советует. Зная каждого оператора, он работает на вас.",
+    "fr": "Une IA qui prospecte, organise et conseille. Consciente de chaque opérateur, elle travaille pour toi."
+  },
+  "SOBERANÍA": {
+    "pt": "SOBERANIA",
+    "de": "SOUVERÄNITÄT",
+    "ru": "СУВЕРЕНИТЕТ",
+    "fr": "SOUVERAINETÉ"
+  },
+  "Control total": {
+    "pt": "Controle total",
+    "de": "Totale Kontrolle",
+    "ru": "Полный контроль",
+    "fr": "Contrôle total"
+  },
+  "Tu audiencia, tus datos, tus reglas. Sin dueños que se queden con tu obra.": {
+    "pt": "Sua audiência, seus dados, suas regras. Sem donos que fiquem com a sua obra.",
+    "de": "Dein Publikum, deine Daten, deine Regeln. Keine Besitzer, die dein Werk behalten.",
+    "ru": "Ваша аудитория, ваши данные, ваши правила. Никаких владельцев, забирающих вашу работу.",
+    "fr": "Ton audience, tes données, tes règles. Pas de propriétaires qui gardent ton œuvre."
+  },
+  "// CÓMO FUNCIONA": {
+    "pt": "// COMO FUNCIONA",
+    "de": "// SO FUNKTIONIERT'S",
+    "ru": "// КАК ЭТО РАБОТАЕТ",
+    "fr": "// COMMENT ÇA MARCHE"
+  },
+  "De cero a soberano en tres pasos.": {
+    "pt": "De zero a soberano em três passos.",
+    "de": "Von null zum Souverän in drei Schritten.",
+    "ru": "От нуля до суверена за три шага.",
+    "fr": "De zéro à souverain en trois étapes."
+  },
+  "Reclama tu umbral": {
+    "pt": "Reivindique seu umbral",
+    "de": "Beanspruche deine Schwelle",
+    "ru": "Заявите свой порог",
+    "fr": "Revendique ton seuil"
+  },
+  "Crea tu espacio soberano en minutos. Sin permisos, sin esperar a nadie.": {
+    "pt": "Crie seu espaço soberano em minutos. Sem permissões, sem esperar ninguém.",
+    "de": "Erstelle deinen souveränen Raum in Minuten. Keine Genehmigungen, kein Warten.",
+    "ru": "Создайте своё суверенное пространство за минуты. Без разрешений, без ожидания.",
+    "fr": "Crée ton espace souverain en quelques minutes. Sans permissions, sans attendre personne."
+  },
+  "Blinda y publica": {
+    "pt": "Blinde e publique",
+    "de": "Schütze und veröffentliche",
+    "ru": "Защитите и опубликуйте",
+    "fr": "Blinde et publie"
+  },
+  "Sube tu conocimiento a la bóveda. Cifrado de extremo a extremo por defecto.": {
+    "pt": "Suba seu conhecimento ao cofre. Criptografia de ponta a ponta por padrão.",
+    "de": "Lade dein Wissen in den Tresor. Ende-zu-Ende-Verschlüsselung standardmäßig.",
+    "ru": "Загрузите знания в хранилище. Сквозное шифрование по умолчанию.",
+    "fr": "Téléverse ton savoir dans le coffre. Chiffrement de bout en bout par défaut."
+  },
+  "Monetiza de verdad": {
+    "pt": "Monetize de verdade",
+    "de": "Monetarisiere richtig",
+    "ru": "Монетизируйте по-настоящему",
+    "fr": "Monétise pour de vrai"
+  },
+  "Activa la economía líquida y cobra por el valor real que entregas.": {
+    "pt": "Ative a economia líquida e cobre pelo valor real que você entrega.",
+    "de": "Aktiviere die liquide Wirtschaft und werde für den echten Wert bezahlt, den du lieferst.",
+    "ru": "Активируйте ликвидную экономику и получайте плату за реальную ценность, которую вы отдаёте.",
+    "fr": "Active l'économie liquide et sois payé pour la valeur réelle que tu livres."
+  },
+  "SYSTEM: ACCESO": {
+    "pt": "SYSTEM: ACESSO",
+    "de": "SYSTEM: ZUGANG",
+    "ru": "SYSTEM: ДОСТУП",
+    "fr": "SYSTEM : ACCÈS"
+  },
+  "¿Aceptas la directiva de soberanía?": {
+    "pt": "Você aceita a diretiva de soberania?",
+    "de": "Akzeptierst du die Souveränitäts-Direktive?",
+    "ru": "Принимаете директиву суверенитета?",
+    "fr": "Acceptes-tu la directive de souveraineté ?"
+  },
+  "Sin ruido. Sin algoritmos. Sin dueños.": {
+    "pt": "Sem ruído. Sem algoritmos. Sem donos.",
+    "de": "Kein Lärm. Keine Algorithmen. Keine Besitzer.",
+    "ru": "Без шума. Без алгоритмов. Без владельцев.",
+    "fr": "Sans bruit. Sans algorithmes. Sans propriétaires."
+  },
+  "Convierte tu conocimiento en el patrimonio que heredas al futuro.": {
+    "pt": "Transforme seu conhecimento no patrimônio que você deixa para o futuro.",
+    "de": "Verwandle dein Wissen in das Erbe, das du der Zukunft hinterlässt.",
+    "ru": "Превратите свои знания в наследие, которое вы передадите будущему.",
+    "fr": "Transforme ton savoir en patrimoine que tu légueras au futur."
+  },
+  "© 2026 Umbral — Infraestructura soberana para arquitectos digitales · umbral.network": {
+    "pt": "© 2026 Umbral — Infraestrutura soberana para arquitetos digitais · umbral.network",
+    "de": "© 2026 Umbral — Souveräne Infrastruktur für digitale Architekten · umbral.network",
+    "ru": "© 2026 Umbral — Суверенная инфраструктура для цифровых архитекторов · umbral.network",
+    "fr": "© 2026 Umbral — Infrastructure souveraine pour architectes numériques · umbral.network"
   }
 };

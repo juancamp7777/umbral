@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { useAuth } from "./context/AuthContext";
+import { useLang, LANGS } from "./context/LanguageContext";
+import { tL } from "./lib/languages";
 import FilamentCore from "./components/FilamentCore";
 
 /**
@@ -13,12 +12,9 @@ import FilamentCore from "./components/FilamentCore";
  * a /register y /login.
  */
 export default function Landing() {
-  const router = useRouter();
-  const { isAuthenticated, isLoading } = useAuth();
-
-  useEffect(() => {
-    if (!isLoading && isAuthenticated) router.replace("/home");
-  }, [isLoading, isAuthenticated, router]);
+  // Portada pública y siempre visible (sin redirección automática).
+  // Idioma sincronizado con todo el sitio; detecta por IP en la primera visita.
+  const { lang, setLang } = useLang();
 
   return (
     <>
@@ -123,16 +119,29 @@ export default function Landing() {
           <div className="wrap in">
             <div className="ul-brand"><span className="ul-tile">U</span><span>Umbral</span></div>
             <div className="ul-nlinks">
-              <a href="#manifiesto">Manifiesto</a>
-              <a href="#protocolo">Protocolo</a>
+              <a href="#manifiesto">{tL(lang, "Manifiesto", "Manifesto")}</a>
+              <a href="#protocolo">{tL(lang, "Protocolo", "Protocol")}</a>
               <Link
                 href="/white-label"
                 className="ul-btn"
                 style={{ background: "linear-gradient(90deg,var(--violet),var(--green))", color: "#06130d", border: "none", boxShadow: "0 0 22px rgba(171,123,255,.5)", fontWeight: 800 }}
               >
-                👑 Tu propio Umbral
+                {tL(lang, "👑 Tu propio Umbral", "👑 Your own Umbral")}
               </Link>
-              <Link href="/login" className="ul-btn ul-btn-ghost">Entrar</Link>
+              <select
+                aria-label="Idioma / Language"
+                value={lang}
+                onChange={(e) => setLang(e.target.value as any)}
+                className="ul-btn ul-btn-ghost"
+                style={{ cursor: "pointer", background: "transparent", paddingRight: 10 }}
+              >
+                {LANGS.map((l) => (
+                  <option key={l.code} value={l.code} style={{ background: "#0d0a1a", color: "#fff" }}>
+                    {l.flag} {l.label}
+                  </option>
+                ))}
+              </select>
+              <Link href="/login" className="ul-btn ul-btn-ghost">{tL(lang, "Entrar", "Log in")}</Link>
             </div>
           </div>
         </nav>
@@ -141,15 +150,15 @@ export default function Landing() {
           <div className="ul-core"><FilamentCore /></div>
           <div className="ul-fade" aria-hidden="true" />
           <div className="wrap">
-            <div className="mono ul-ey">Directiva de soberanía</div>
-            <h1>Tu conocimiento no es contenido. Es&nbsp;<em>patrimonio.</em></h1>
-            <p className="ul-sub">Umbral es la infraestructura donde los creadores monetizan sin ruido, sin algoritmos que los entierran y sin ceder su audiencia. No es otra comunidad: es la bolsa de valores del conocimiento.</p>
+            <div className="mono ul-ey">{tL(lang, "Directiva de soberanía", "Sovereignty directive")}</div>
+            <h1>{tL(lang, "Tu conocimiento no es contenido. Es", "Your knowledge isn't content. It's")}&nbsp;<em>{tL(lang, "patrimonio.", "heritage.")}</em></h1>
+            <p className="ul-sub">{tL(lang, "Umbral es la infraestructura donde los creadores monetizan sin ruido, sin algoritmos que los entierran y sin ceder su audiencia. No es otra comunidad: es la bolsa de valores del conocimiento.", "Umbral is the infrastructure where creators monetize without noise, without algorithms burying them and without giving up their audience. It's not another community: it's the stock exchange of knowledge.")}</p>
             <div className="ul-cta">
-              <Link href="/register" className="ul-btn ul-btn-solid">Crear mi cuenta →</Link>
-              <Link href="/login" className="ul-btn ul-btn-ghost">Entrar</Link>
+              <Link href="/register" className="ul-btn ul-btn-solid">{tL(lang, "Crear mi cuenta →", "Create my account →")}</Link>
+              <Link href="/login" className="ul-btn ul-btn-ghost">{tL(lang, "Entrar", "Log in")}</Link>
             </div>
             <div className="mono ul-trust">
-              <span>Cifrado AES-256</span><span>Pagos reales</span><span>Tu audiencia es tuya</span>
+              <span>{tL(lang, "Cifrado AES-256", "AES-256 Encryption")}</span><span>{tL(lang, "Pagos reales", "Real payments")}</span><span>{tL(lang, "Tu audiencia es tuya", "Your audience is yours")}</span>
             </div>
           </div>
         </header>
@@ -157,29 +166,29 @@ export default function Landing() {
         <section className="ul-band" id="manifiesto">
           <div className="wrap">
             <div className="ul-lead">
-              <b className="k">// EL DIAGNÓSTICO</b>
-              <h2>Las plataformas actuales son cementerios de atención.</h2>
-              <p>Te hacen creer que construyes algo tuyo mientras alquilas tu audiencia, alimentas un algoritmo y cobras en likes. Umbral invierte las reglas.</p>
+              <b className="k">{tL(lang, "// EL DIAGNÓSTICO", "// THE DIAGNOSIS")}</b>
+              <h2>{tL(lang, "Las plataformas actuales son cementerios de atención.", "Today's platforms are graveyards of attention.")}</h2>
+              <p>{tL(lang, "Te hacen creer que construyes algo tuyo mientras alquilas tu audiencia, alimentas un algoritmo y cobras en likes. Umbral invierte las reglas.", "They make you believe you're building something of your own while you rent your audience, feed an algorithm and get paid in likes. Umbral flips the rules.")}</p>
             </div>
             <div className="ul-vs">
               <div className="noise">
-                <div className="h">Las plataformas actuales</div>
+                <div className="h">{tL(lang, "Las plataformas actuales", "Today's platforms")}</div>
                 <ul>
-                  <li>Alquilas tu audiencia</li>
-                  <li>El algoritmo decide quién te ve</li>
-                  <li>Likes que no pagan la renta</li>
-                  <li>Tus datos son el producto</li>
-                  <li>Ruido infinito, cero soberanía</li>
+                  <li>{tL(lang, "Alquilas tu audiencia", "You rent your audience")}</li>
+                  <li>{tL(lang, "El algoritmo decide quién te ve", "The algorithm decides who sees you")}</li>
+                  <li>{tL(lang, "Likes que no pagan la renta", "Likes that don't pay the rent")}</li>
+                  <li>{tL(lang, "Tus datos son el producto", "Your data is the product")}</li>
+                  <li>{tL(lang, "Ruido infinito, cero soberanía", "Infinite noise, zero sovereignty")}</li>
                 </ul>
               </div>
               <div className="umb">
                 <div className="h">Umbral</div>
                 <ul>
-                  <li>Tu audiencia es tuya, sin intermediarios</li>
-                  <li>Tú decides, sin algoritmo de por medio</li>
-                  <li>Economía real con energía líquida</li>
-                  <li>Bóveda cifrada: tus datos, blindados</li>
-                  <li>Infraestructura que trabaja para ti</li>
+                  <li>{tL(lang, "Tu audiencia es tuya, sin intermediarios", "Your audience is yours, no middlemen")}</li>
+                  <li>{tL(lang, "Tú decides, sin algoritmo de por medio", "You decide, no algorithm in between")}</li>
+                  <li>{tL(lang, "Economía real con energía líquida", "Real economy with liquid energy")}</li>
+                  <li>{tL(lang, "Bóveda cifrada: tus datos, blindados", "Encrypted vault: your data, shielded")}</li>
+                  <li>{tL(lang, "Infraestructura que trabaja para ti", "Infrastructure that works for you")}</li>
                 </ul>
               </div>
             </div>
@@ -189,43 +198,43 @@ export default function Landing() {
         <section className="ul-band" id="protocolo">
           <div className="wrap">
             <div className="ul-lead">
-              <b className="k">// EL PROTOCOLO</b>
-              <h2>Infraestructura de grado-A, no otra red social.</h2>
-              <p>Cuatro sistemas para que el valor que entregas se convierta en patrimonio real.</p>
+              <b className="k">{tL(lang, "// EL PROTOCOLO", "// THE PROTOCOL")}</b>
+              <h2>{tL(lang, "Infraestructura de grado-A, no otra red social.", "Grade-A infrastructure, not another social network.")}</h2>
+              <p>{tL(lang, "Cuatro sistemas para que el valor que entregas se convierta en patrimonio real.", "Four systems to turn the value you deliver into real heritage.")}</p>
             </div>
             <div className="ul-grid">
-              <div className="ul-cell"><span className="tag">BÓVEDA</span><h3>Bóveda cifrada</h3><p>Tu contenido blindado con cifrado AES-256. Nadie entra sin tu llave.</p></div>
-              <div className="ul-cell"><span className="tag">ECONOMÍA</span><h3>Monetización sin ruido</h3><p>Energía líquida y economía interna real. Cobras por valor, no por aplausos.</p></div>
-              <div className="ul-cell"><span className="tag">INTELIGENCIA</span><h3>MarketPredator IA</h3><p>IA que prospecta, ordena y aconseja. Consciente de cada operador, trabaja por ti.</p></div>
-              <div className="ul-cell"><span className="tag">SOBERANÍA</span><h3>Control total</h3><p>Tu audiencia, tus datos, tus reglas. Sin dueños que se queden con tu obra.</p></div>
+              <div className="ul-cell"><span className="tag">{tL(lang, "BÓVEDA", "VAULT")}</span><h3>{tL(lang, "Bóveda cifrada", "Encrypted vault")}</h3><p>{tL(lang, "Tu contenido blindado con cifrado AES-256. Nadie entra sin tu llave.", "Your content shielded with AES-256 encryption. No one enters without your key.")}</p></div>
+              <div className="ul-cell"><span className="tag">{tL(lang, "ECONOMÍA", "ECONOMY")}</span><h3>{tL(lang, "Monetización sin ruido", "Noise-free monetization")}</h3><p>{tL(lang, "Energía líquida y economía interna real. Cobras por valor, no por aplausos.", "Liquid energy and a real internal economy. You get paid for value, not applause.")}</p></div>
+              <div className="ul-cell"><span className="tag">{tL(lang, "INTELIGENCIA", "INTELLIGENCE")}</span><h3>{tL(lang, "MarketPredator IA", "MarketPredator AI")}</h3><p>{tL(lang, "IA que prospecta, ordena y aconseja. Consciente de cada operador, trabaja por ti.", "AI that prospects, organizes and advises. Aware of every operator, it works for you.")}</p></div>
+              <div className="ul-cell"><span className="tag">{tL(lang, "SOBERANÍA", "SOVEREIGNTY")}</span><h3>{tL(lang, "Control total", "Total control")}</h3><p>{tL(lang, "Tu audiencia, tus datos, tus reglas. Sin dueños que se queden con tu obra.", "Your audience, your data, your rules. No owners keeping your work.")}</p></div>
             </div>
           </div>
         </section>
 
         <section className="ul-band">
           <div className="wrap">
-            <div className="ul-lead"><b className="k">// CÓMO FUNCIONA</b><h2>De cero a soberano en tres pasos.</h2></div>
+            <div className="ul-lead"><b className="k">{tL(lang, "// CÓMO FUNCIONA", "// HOW IT WORKS")}</b><h2>{tL(lang, "De cero a soberano en tres pasos.", "From zero to sovereign in three steps.")}</h2></div>
             <div className="ul-steps">
-              <div className="ul-step"><div className="n">01</div><h3>Reclama tu umbral</h3><p>Crea tu espacio soberano en minutos. Sin permisos, sin esperar a nadie.</p></div>
-              <div className="ul-step"><div className="n">02</div><h3>Blinda y publica</h3><p>Sube tu conocimiento a la bóveda. Cifrado de extremo a extremo por defecto.</p></div>
-              <div className="ul-step"><div className="n">03</div><h3>Monetiza de verdad</h3><p>Activa la economía líquida y cobra por el valor real que entregas.</p></div>
+              <div className="ul-step"><div className="n">01</div><h3>{tL(lang, "Reclama tu umbral", "Claim your threshold")}</h3><p>{tL(lang, "Crea tu espacio soberano en minutos. Sin permisos, sin esperar a nadie.", "Create your sovereign space in minutes. No permissions, no waiting for anyone.")}</p></div>
+              <div className="ul-step"><div className="n">02</div><h3>{tL(lang, "Blinda y publica", "Shield and publish")}</h3><p>{tL(lang, "Sube tu conocimiento a la bóveda. Cifrado de extremo a extremo por defecto.", "Upload your knowledge to the vault. End-to-end encryption by default.")}</p></div>
+              <div className="ul-step"><div className="n">03</div><h3>{tL(lang, "Monetiza de verdad", "Monetize for real")}</h3><p>{tL(lang, "Activa la economía líquida y cobra por el valor real que entregas.", "Activate the liquid economy and get paid for the real value you deliver.")}</p></div>
             </div>
           </div>
         </section>
 
         <section className="ul-close">
           <div className="wrap">
-            <div className="mono ey">SYSTEM: ACCESO</div>
-            <h2>¿Aceptas la directiva de soberanía?</h2>
-            <p>Sin ruido. Sin algoritmos. Sin dueños.<br />Convierte tu conocimiento en el patrimonio que heredas al futuro.</p>
-            <Link href="/register" className="ul-btn ul-btn-solid">Crear mi cuenta →</Link>
+            <div className="mono ey">{tL(lang, "SYSTEM: ACCESO", "SYSTEM: ACCESS")}</div>
+            <h2>{tL(lang, "¿Aceptas la directiva de soberanía?", "Do you accept the sovereignty directive?")}</h2>
+            <p>{tL(lang, "Sin ruido. Sin algoritmos. Sin dueños.", "No noise. No algorithms. No owners.")}<br />{tL(lang, "Convierte tu conocimiento en el patrimonio que heredas al futuro.", "Turn your knowledge into the heritage you pass on to the future.")}</p>
+            <Link href="/register" className="ul-btn ul-btn-solid">{tL(lang, "Crear mi cuenta →", "Create my account →")}</Link>
           </div>
         </section>
 
         <footer className="ul-foot">
           <div className="wrap in">
             <div className="ul-brand" style={{ fontSize: "1rem" }}><span className="ul-tile" style={{ width: 26, height: 26, fontSize: ".95rem", borderRadius: 8 }}>U</span><span>Umbral</span></div>
-            <small>© 2026 Umbral — Infraestructura soberana para arquitectos digitales · umbral.network</small>
+            <small>{tL(lang, "© 2026 Umbral — Infraestructura soberana para arquitectos digitales · umbral.network", "© 2026 Umbral — Sovereign infrastructure for digital architects · umbral.network")}</small>
           </div>
         </footer>
       </div>
