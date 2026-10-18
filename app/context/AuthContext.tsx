@@ -48,7 +48,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       const { data: profile } = await supabase
         .from("profiles")
-        .select("role, is_creator, has_predator")
+        .select("role, is_creator, has_predator, predator_expires_at")
         .eq("id", currentUser.id)
         .maybeSingle();
 
@@ -56,7 +56,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const userRole = (profile?.role as UserRole) || "member";
       setRole(userRole);
       setHasActiveSub(profile?.is_creator || false);
-      setHasPredator(profile?.has_predator || false);
+      const predActive =
+        profile?.has_predator === true &&
+        (!profile?.predator_expires_at || new Date(profile.predator_expires_at) > new Date());
+      setHasPredator(userRole === "admin" || predActive);
       const { count } = await supabase
         .from("subscriptions")
         .select("*", { count: "exact", head: true })

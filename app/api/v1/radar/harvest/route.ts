@@ -52,8 +52,11 @@ export async function POST(req: Request) {
       }
       // ✅ Gate premium: solo usuarios con la herramienta de lujo desbloqueada
       const { data: prof } = await supabaseAdmin
-        .from("profiles").select("has_predator, role").eq("id", user.id).maybeSingle();
-      const allowed = prof?.has_predator === true || prof?.role === "admin";
+        .from("profiles").select("has_predator, role, predator_expires_at").eq("id", user.id).maybeSingle();
+      const predActive =
+        prof?.has_predator === true &&
+        (!prof?.predator_expires_at || new Date(prof.predator_expires_at) > new Date());
+      const allowed = prof?.role === "admin" || predActive;
       if (!allowed) {
         return NextResponse.json({ error: "PREDATOR_LOCKED", needsUpgrade: true }, { status: 403 });
       }

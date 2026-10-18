@@ -34,11 +34,12 @@ function MembershipContent() {
   const isFounding = type === "founding";
   const isExtraNode = type === "extra_node";
   const isP2P = type === "P2P_ENERGY";
+  const isPredator = type === "predator";
   
   const price = parseFloat(searchParams.get("price") || "0");
   const orderId = searchParams.get("orderId") || searchParams.get("orderid");
 
-  const isOneTimePayment = isProduct || isP2P || isFounding || isExtraNode;
+  const isOneTimePayment = isProduct || isP2P || isFounding || isExtraNode || isPredator;
   const intent = isOneTimePayment ? "capture" : "subscription";
 
   useEffect(() => {
@@ -135,10 +136,12 @@ function MembershipContent() {
             }
 
             // 2. ADN del Pago
-            const finalProductId = isProduct ? searchParams.get("id") : communityId;
-            const customId = isExtraNode 
-              ? `EXTRA_NODE|${searchParams.get("pending_id")}` 
-              : isP2P ? `${orderId}|${user?.id}` : `${finalProductId}|${user?.id}`;
+            const finalProductId = isPredator ? "PREDATOR" : isProduct ? searchParams.get("id") : communityId;
+            const customId = isExtraNode
+              ? `EXTRA_NODE|${searchParams.get("pending_id")}`
+              : isP2P ? `${orderId}|${user?.id}`
+              : isPredator ? `PREDATOR|${user?.id}`
+              : `${finalProductId}|${user?.id}`;
 
             try {
               const res = await fetch("/api/paypal/create-order", {
@@ -190,7 +193,14 @@ function MembershipContent() {
           if (isP2P) {
             toast.success(lang === "es" ? "Transacción P2P enviada a la red" : "P2P Transaction sent", { id: toastId });
             router.push(`/payment-success?type=P2P`);
-            return; 
+            return;
+          }
+
+          if (isPredator) {
+            // El grant de has_predator lo hace el WEBHOOK (server-side, seguro). Aquí solo redirigimos.
+            toast.success(lang === "es" ? "¡Pago recibido! Activando MarketPredator…" : "Payment received! Activating MarketPredator…", { id: toastId });
+            setTimeout(() => router.push("/predator"), 2500);
+            return;
           }
 
           try {
@@ -277,11 +287,12 @@ function MembershipContent() {
     <div className="relative bg-[#0a0a0a] border border-white/10 p-10 rounded-[40px] max-w-md mx-auto text-center shadow-2xl">
       <Toaster theme="dark" richColors />
       <h2 className="text-2xl font-black text-white italic uppercase mb-2">
-        {isP2P ? "ENERGY_ARBITRAGE" : isProduct ? "UNLOCK_PROTOCOL" : "JOIN_NETWORK"}
+        {isP2P ? "ENERGY_ARBITRAGE" : isPredator ? "MARKETPREDATOR" : isProduct ? "UNLOCK_PROTOCOL" : "JOIN_NETWORK"}
       </h2>
       <p className="text-5xl font-black text-blue-500 italic mb-10">${price.toFixed(2)}</p>
 
-      {/* PADDLE BOTÓN */}
+      {/* PADDLE BOTÓN (oculto para MarketPredator en v1: solo PayPal) */}
+      {!isPredator && (
       <button
         onClick={async () => {
           const pInstance = paddle || (window as any).Paddle;
@@ -308,6 +319,7 @@ function MembershipContent() {
       >
         <span className="text-lg">💳</span> {lang === "es" ? "Pagar con Tarjeta / Apple Pay" : "Pay with Card / Apple Pay"}
       </button>
+      )}
 {/* PAYPAL CONTAINER BLINDADO */}
       <div 
         id="paypal-stable-container"

@@ -211,6 +211,37 @@ export async function POST(req: NextRequest) {
       }
     }
 
+    // 🎯 [ PREDATOR ]: Desbloqueo de la herramienta de lujo MarketPredator (30 días)
+    if (productId === "PREDATOR" && eventType === "PAYMENT.CAPTURE.COMPLETED") {
+      // Idempotencia propia (el detalle lleva sufijo, el chequeo global exacto no lo atrapa)
+      const { data: dupPred } = await supabase
+        .from("platform_earnings").select("id").eq("source", "predator_sale").ilike("details", `%${txRef}%`).maybeSingle();
+      if (dupPred) return NextResponse.json({ received: true });
+
+      if (amount >= 25) {
+        const { data: prof } = await supabase
+          .from("profiles").select("predator_expires_at").eq("id", userId).maybeSingle();
+        const now = new Date();
+        const anchor =
+          prof?.predator_expires_at && new Date(prof.predator_expires_at) > now
+            ? new Date(prof.predator_expires_at)
+            : now;
+        anchor.setDate(anchor.getDate() + 30);
+        await supabase
+          .from("profiles")
+          .update({ has_predator: true, predator_expires_at: anchor.toISOString() })
+          .eq("id", userId);
+        await supabase.from("platform_earnings").insert({
+          amount: amount, source: "predator_sale",
+          details: `PAYPAL_TX: ${txRef} | MarketPredator 30d para ${userId}`,
+        });
+        await sendTelegram(`🎯 *MARKETPREDATOR DESBLOQUEADO*\nUsuario: ${userId}\nMonto: $${amount}\nVence: ${anchor.toLocaleDateString()}`);
+      } else {
+        console.warn(`⚠️ Pago PREDATOR insuficiente ($${amount}) de ${userId}. No se otorga.`);
+      }
+      return NextResponse.json({ received: true });
+    }
+
     // --- CASO 1: PRODUCTOS, RECURSOS O EVENTOS (PAGO ÚNICO) ---
     if (eventType === "PAYMENT.CAPTURE.COMPLETED") {
       let finalOwnerId = null;

@@ -30,7 +30,12 @@ export async function POST(req: NextRequest) {
     });
     const { access_token: accessToken } = await tokenRes.json();
 
-    const finalAmount = parseFloat(amount).toFixed(2);
+    // 🎯 Precio fijo server-side para la herramienta de lujo (evita manipulación del cliente)
+    let finalAmountNum = parseFloat(amount);
+    if (typeof custom_id === "string" && custom_id.startsWith("PREDATOR|")) {
+      finalAmountNum = 29;
+    }
+    const finalAmount = finalAmountNum.toFixed(2);
     const isAdminDest = creatorEmail === "juancampos77774444@gmail.com";
 
     // 3. ORDEN LIMPIA (SHADOW TOLL MODEL): El 100% va al creador.

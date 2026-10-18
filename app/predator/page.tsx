@@ -12,7 +12,7 @@ export default function PredatorPage() {
   const router = useRouter();
 
   const goUnlock = () =>
-    router.push(isAuthenticated ? "/membership?type=predator" : "/register?redirect=/predator");
+    router.push(isAuthenticated ? "/membership?type=predator&price=29" : "/register?redirect=/predator");
 
   if (isLoading) {
     return (
