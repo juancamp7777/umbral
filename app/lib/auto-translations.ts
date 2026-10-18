@@ -1440,5 +1440,1481 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "SCHLÜSSEL GESICHERT",
     "ru": "КЛЮЧИ СОХРАНЕНЫ",
     "fr": "CLÉS SÉCURISÉES"
+  },
+  "Aportar a la transmisión...": {
+    "pt": "Contribuir para a transmissão...",
+    "de": "Zur Übertragung beitragen...",
+    "ru": "Внести вклад в передачу...",
+    "fr": "Contribuer à la transmission..."
+  },
+  "[ CERRAR_EDITOR ]": {
+    "pt": "[ FECHAR_EDITOR ]",
+    "de": "[ EDITOR_SCHLIESSEN ]",
+    "ru": "[ ЗАКРЫТЬ_РЕДАКТОР ]",
+    "fr": "[ FERMER_ÉDITEUR ]"
+  },
+  "[ RECALIBRAR_NODO ]": {
+    "pt": "[ RECALIBRAR_NÓ ]",
+    "de": "[ KNOTEN_NEUKALIBRIEREN ]",
+    "ru": "[ РЕКАЛИБРОВКА_УЗЛА ]",
+    "fr": "[ RECALIBRER_NŒUD ]"
+  },
+  "Bóveda vacía. Sube suministros primero.": {
+    "pt": "Cofre vazio. Suba suprimentos primeiro.",
+    "de": "Tresor leer. Lade zuerst Vorräte hoch.",
+    "ru": "Хранилище пусто. Сначала загрузите припасы.",
+    "fr": "Coffre vide. Téléversez d'abord des ressources."
+  },
+  "Aumentar frecuencia de cobro a 150⚡.": {
+    "pt": "Aumentar a frequência de cobrança para 150⚡.",
+    "de": "Erhöhe die Ladefrequenz auf 150⚡.",
+    "ru": "Увеличить частоту сбора до 150⚡.",
+    "fr": "Augmenter la fréquence de charge à 150⚡."
+  },
+  "ESCANEANDO HUECOS...": {
+    "pt": "ESCANEANDO LACUNAS...",
+    "de": "LÜCKEN WERDEN GESCANNT...",
+    "ru": "СКАНИРОВАНИЕ ПРОБЕЛОВ...",
+    "fr": "ANALYSE DES LACUNES..."
+  },
+  "EJECUTAR AUDITORÍA DE VALOR": {
+    "pt": "EXECUTAR AUDITORIA DE VALOR",
+    "de": "WERT-AUDIT AUSFÜHREN",
+    "ru": "ВЫПОЛНИТЬ АУДИТ ЦЕННОСТИ",
+    "fr": "EXÉCUTER L'AUDIT DE VALEUR"
+  },
+  "[ RECALIBRAR_SENSOR ]": {
+    "pt": "[ RECALIBRAR_SENSOR ]",
+    "de": "[ SENSOR_NEUKALIBRIEREN ]",
+    "ru": "[ РЕКАЛИБРОВКА_ДАТЧИКА ]",
+    "fr": "[ RECALIBRER_CAPTEUR ]"
+  },
+  "⚡ TRANSMISIÓN ACTUALIZADA ETERNAMENTE": {
+    "pt": "⚡ TRANSMISSÃO ATUALIZADA ETERNAMENTE",
+    "de": "⚡ ÜBERTRAGUNG DAUERHAFT AKTUALISIERT",
+    "ru": "⚡ ПЕРЕДАЧА ОБНОВЛЕНА НАВСЕГДА",
+    "fr": "⚡ TRANSMISSION MISE À JOUR DÉFINITIVEMENT"
+  },
+  "🚨 ¿EJECUTAR PURGA ATÓMICA? (Esta acción es irreversible)": {
+    "pt": "🚨 EXECUTAR PURGA ATÔMICA? (Esta ação é irreversível)",
+    "de": "🚨 ATOMARE LÖSCHUNG AUSFÜHREN? (Diese Aktion ist unumkehrbar)",
+    "ru": "🚨 ВЫПОЛНИТЬ АТОМНУЮ ОЧИСТКУ? (Это необратимо)",
+    "fr": "🚨 EXÉCUTER LA PURGE ATOMIQUE ? (Action irréversible)"
+  },
+  "¿NOTIFICAR FALLO EN ESTA SEÑAL?": {
+    "pt": "NOTIFICAR FALHA NESTE SINAL?",
+    "de": "SIGNALFEHLER MELDEN?",
+    "ru": "СООБЩИТЬ О СБОЕ СИГНАЛА?",
+    "fr": "SIGNALER UNE DÉFAILLANCE DU SIGNAL ?"
+  },
+  "⚠️ BRECHA NOTIFICADA AL NÚCLEO": {
+    "pt": "⚠️ BRECHA NOTIFICADA AO NÚCLEO",
+    "de": "⚠️ VERLETZUNG AN KERN GEMELDET",
+    "ru": "⚠️ БРЕШЬ СООБЩЕНА ЯДРУ",
+    "fr": "⚠️ BRÈCHE SIGNALÉE AU NOYAU"
+  },
+  "NUEVA TRANSMISIÓN DE MANIFIESTO:": {
+    "pt": "NOVA TRANSMISSÃO DE MANIFESTO:",
+    "de": "NEUE MANIFEST-ÜBERTRAGUNG:",
+    "ru": "НОВАЯ ПЕРЕДАЧА МАНИФЕСТА:",
+    "fr": "NOUVELLE TRANSMISSION DE MANIFESTE :"
+  },
+  "⚡ NÚCLEO RECALIBRADO CON ÉXITO": {
+    "pt": "⚡ NÚCLEO RECALIBRADO COM SUCESSO",
+    "de": "⚡ KERN ERFOLGREICH NEUKALIBRIERT",
+    "ru": "⚡ ЯДРО УСПЕШНО ОТКАЛИБРОВАНО",
+    "fr": "⚡ NOYAU RECALIBRÉ AVEC SUCCÈS"
+  },
+  "Sin manifiesto definido.": {
+    "pt": "Nenhum manifesto definido.",
+    "de": "Kein Manifest definiert.",
+    "ru": "Манифест не задан.",
+    "fr": "Aucun manifeste défini."
+  },
+  "ARQUITECTO SUPREMO // VOLUNTAD DEL UMBRAL": {
+    "pt": "ARQUITETO SUPREMO // VONTADE DO UMBRAL",
+    "de": "OBERSTER ARCHITEKT // WILLE DER SCHWELLE",
+    "ru": "ВЕРХОВНЫЙ АРХИТЕКТОР // ВОЛЯ ПОРОГА",
+    "fr": "ARCHITECTE SUPRÊME // VOLONTÉ DU SEUIL"
+  },
+  "Iniciado: Has entrado al Umbral": {
+    "pt": "Iniciado: Você entrou no Umbral",
+    "de": "Eingeweihter: Du hast die Schwelle betreten",
+    "ru": "Посвящённый: Вы вошли в Порог",
+    "fr": "Initié : Tu es entré dans le Seuil"
+  },
+  "Voz: Primer mensaje enviado": {
+    "pt": "Voz: Primeira mensagem enviada",
+    "de": "Stimme: Erste Nachricht gesendet",
+    "ru": "Голос: Первое сообщение отправлено",
+    "fr": "Voix : Premier message envoyé"
+  },
+  "Sincronía: Has dado 10 likes": {
+    "pt": "Sincronia: Você deu 10 curtidas",
+    "de": "Synchronität: Du hast 10 Likes vergeben",
+    "ru": "Синхрон: Вы поставили 10 лайков",
+    "fr": "Synchronie : Tu as donné 10 j'aime"
+  },
+  "Panel de Creador": {
+    "pt": "Painel de Criador",
+    "de": "Creator-Dashboard",
+    "ru": "Панель создателя",
+    "fr": "Tableau de bord du créateur"
+  },
+  "Centro de Mando Personal": {
+    "pt": "Centro de Comando Pessoal",
+    "de": "Persönliche Kommandozentrale",
+    "ru": "Личный командный центр",
+    "fr": "Centre de commande personnel"
+  },
+  "Evolución de Autoridad": {
+    "pt": "Evolução de Autoridade",
+    "de": "Autoritäts-Evolution",
+    "ru": "Эволюция авторитета",
+    "fr": "Évolution de l'autorité"
+  },
+  "RECODIFICACIÓN DE ESENCIA INICIADA_": {
+    "pt": "RECODIFICAÇÃO DE ESSÊNCIA INICIADA_",
+    "de": "ESSENZ-NEUCODIERUNG GESTARTET_",
+    "ru": "ПЕРЕКОДИРОВКА СУЩНОСТИ НАЧАТА_",
+    "fr": "RECODAGE DE L'ESSENCE INITIÉ_"
+  },
+  "Sincronizar Efigie Visual": {
+    "pt": "Sincronizar Efígie Visual",
+    "de": "Visuelles Abbild synchronisieren",
+    "ru": "Синхронизировать визуальный образ",
+    "fr": "Synchroniser l'effigie visuelle"
+  },
+  "Identificador de Red": {
+    "pt": "Identificador de Rede",
+    "de": "Netzwerk-Kennung",
+    "ru": "Идентификатор сети",
+    "fr": "Identifiant de réseau"
+  },
+  "Tu nuevo Alias...": {
+    "pt": "Seu novo Alias...",
+    "de": "Dein neuer Alias...",
+    "ru": "Ваш новый псевдоним...",
+    "fr": "Ton nouvel alias..."
+  },
+  "Filiación / Colectivo": {
+    "pt": "Filiação / Coletivo",
+    "de": "Zugehörigkeit / Kollektiv",
+    "ru": "Принадлежность / Коллектив",
+    "fr": "Affiliation / Collectif"
+  },
+  "Nombre de tu empresa o grupo...": {
+    "pt": "Nome da sua empresa ou grupo...",
+    "de": "Name deines Unternehmens oder deiner Gruppe...",
+    "ru": "Название вашей компании или группы...",
+    "fr": "Nom de ton entreprise ou groupe..."
+  },
+  "Manifiesto Personal": {
+    "pt": "Manifesto Pessoal",
+    "de": "Persönliches Manifest",
+    "ru": "Личный манифест",
+    "fr": "Manifeste personnel"
+  },
+  "Escribe tu propósito en el Umbral...": {
+    "pt": "Escreva seu propósito no Umbral...",
+    "de": "Schreibe deinen Zweck in die Schwelle...",
+    "ru": "Напишите свою цель в Пороге...",
+    "fr": "Écris ton but dans le Seuil..."
+  },
+  "Maestro del Umbral": {
+    "pt": "Mestre do Umbral",
+    "de": "Schwellen-Meister",
+    "ru": "Мастер Порога",
+    "fr": "Maître du Seuil"
+  },
+  "Este nodo ha demostrado soberanía intelectual y ha generado un flujo de valor superior a 5,000⚡ dentro de la red.": {
+    "pt": "Este nó demonstrou soberania intelectual e gerou um fluxo de valor superior a 5.000⚡ na rede.",
+    "de": "Dieser Knoten hat intellektuelle Souveränität bewiesen und einen Wertfluss von über 5.000⚡ im Netzwerk erzeugt.",
+    "ru": "Этот узел продемонстрировал интеллектуальный суверенитет и создал поток ценности свыше 5 000⚡ в сети.",
+    "fr": "Ce nœud a démontré sa souveraineté intellectuelle et généré un flux de valeur supérieur à 5 000⚡ dans le réseau."
+  },
+  "Exportar Credencial": {
+    "pt": "Exportar Credencial",
+    "de": "Berechtigung exportieren",
+    "ru": "Экспортировать удостоверение",
+    "fr": "Exporter les identifiants"
+  },
+  "VOLVER AL PERFIL": {
+    "pt": "VOLTAR AO PERFIL",
+    "de": "ZURÜCK ZUM PROFIL",
+    "ru": "НАЗАД К ПРОФИЛЮ",
+    "fr": "RETOUR AU PROFIL"
+  },
+  "RECOODIFICAR ESENCIA_": {
+    "pt": "RECODIFICAR ESSÊNCIA_",
+    "de": "ESSENZ_NEUCODIEREN_",
+    "ru": "ПЕРЕКОДИРОВАТЬ СУЩНОСТЬ_",
+    "fr": "RECODER L'ESSENCE_"
+  },
+  "Estatus: Autoridad Global": {
+    "pt": "Estatus: Autoridade Global",
+    "de": "Status: Globale Autorität",
+    "ru": "Статус: Глобальный авторитет",
+    "fr": "Statut : Autorité mondiale"
+  },
+  "Estatus: Creador del Umbral": {
+    "pt": "Estatus: Criador do Umbral",
+    "de": "Status: Schwellen-Creator",
+    "ru": "Статус: Создатель Порога",
+    "fr": "Statut : Créateur du Seuil"
+  },
+  "Nodo de Recolección Fiat": {
+    "pt": "Nó de Coleta Fiat",
+    "de": "Fiat-Einzugsknoten",
+    "ru": "Узел сбора фиата",
+    "fr": "Nœud de collecte fiat"
+  },
+  "correo@paypal-business.com": {
+    "pt": "email@paypal-business.com",
+    "de": "email@paypal-business.com",
+    "ru": "email@paypal-business.com",
+    "fr": "email@paypal-business.com"
+  },
+  "✅ NODO FIAT SINCRONIZADO": {
+    "pt": "✅ NÓ FIAT SINCRONIZADO",
+    "de": "✅ FIAT-KNOTEN SYNCHRONISIERT",
+    "ru": "✅ ФИАТ-УЗЕЛ СИНХРОНИЗИРОВАН",
+    "fr": "✅ NŒUD FIAT SYNCHRONISÉ"
+  },
+  "Soberanía Web3": {
+    "pt": "Soberania Web3",
+    "de": "Web3-Souveränität",
+    "ru": "Суверенитет Web3",
+    "fr": "Souveraineté Web3"
+  },
+  "Enlace Helio (MetaMask)": {
+    "pt": "Enlace Helio (MetaMask)",
+    "de": "Helio-Link (MetaMask)",
+    "ru": "Helio-связь (MetaMask)",
+    "fr": "Lien Helio (MetaMask)"
+  },
+  "OBLIGATORIO: Split del 5% a wallet:": {
+    "pt": "OBRIGATÓRIO: Split de 5% para carteira:",
+    "de": "ERFORDERLICH: 5% Split an Wallet:",
+    "ru": "ОБЯЗАТЕЛЬНО: 5% на кошелёк:",
+    "fr": "OBLIGATOIRE : 5% reversés au portefeuille :"
+  },
+  "Configuración de Peaje del Umbral": {
+    "pt": "Configuração de Pedágio do Umbral",
+    "de": "Schwellen-Maut-Konfiguration",
+    "ru": "Настройка платы Порога",
+    "fr": "Configuration du péage du Seuil"
+  },
+  "Protocolo Alpha: Membresías ≥ $30.00 califican para el bono de $100/100 miembros.": {
+    "pt": "Protocolo Alpha: Assinaturas ≥ $30.00 qualificam para o bônus de $100/100 membros.",
+    "de": "Alpha-Protokoll: Mitgliedschaften ≥ $30.00 qualifizieren für den $100/100-Mitglieder-Bonus.",
+    "ru": "Альфа-протокол: подписки ≥ $30.00 дают право на бонус $100/100 участников.",
+    "fr": "Protocole Alpha : les abonnements ≥ 30,00 $ donnent droit au bonus de 100 $/100 membres."
+  },
+  "Actualmente este nodo no acumula para el fondo de recompensa líquido.": {
+    "pt": "Atualmente este nó não acumula para o fundo de recompensa líquido.",
+    "de": "Derzeit sammelt dieser Knoten nicht für den liquiden Belohnungsfonds.",
+    "ru": "Сейчас этот узел не накапливает средства для ликвидного фонда вознаграждений.",
+    "fr": "Actuellement, ce nœud n'accumule pas pour le fonds de récompense liquide."
+  },
+  "⚡ VALOR Y PASARELA ACTUALIZADOS": {
+    "pt": "⚡ VALOR E PASSARELA ATUALIZADOS",
+    "de": "⚡ WERT UND GATEWAY AKTUALISIERT",
+    "ru": "⚡ ЦЕННОСТЬ И ШЛЮЗ ОБНОВЛЕНЫ",
+    "fr": "⚡ VALEUR ET PASSERELLE MISES À JOUR"
+  },
+  "Actualizar Valor de Acceso": {
+    "pt": "Atualizar Valor de Acesso",
+    "de": "Zugangswert aktualisieren",
+    "ru": "Обновить стоимость доступа",
+    "fr": "Mettre à jour la valeur d'accès"
+  },
+  "Simulador de Capital Intelectual": {
+    "pt": "Simulador de Capital Intelectual",
+    "de": "Simulator für intellektuelles Kapital",
+    "ru": "Симулятор интеллектуального капитала",
+    "fr": "Simulateur de capital intellectuel"
+  },
+  "Activos Desbloqueados": {
+    "pt": "Ativos Desbloqueados",
+    "de": "Freigeschaltete Assets",
+    "ru": "Разблокированные активы",
+    "fr": "Actifs débloqués"
+  },
+  "Valor Estimado de Identidad": {
+    "pt": "Valor Estimado de Identidade",
+    "de": "Geschätzter Identitätswert",
+    "ru": "Оценочная стоимость личности",
+    "fr": "Valeur d'identité estimée"
+  },
+  "Optimizar Frecuencia de Nodo": {
+    "pt": "Otimizar Frequência de Nó",
+    "de": "Knotenfrequenz optimieren",
+    "ru": "Оптимизировать частоту узла",
+    "fr": "Optimiser la fréquence du nœud"
+  },
+  "Generador de Enlace Ref": {
+    "pt": "Gerador de Enlace Ref",
+    "de": "Ref-Link-Generator",
+    "ru": "Генератор реф-ссылок",
+    "fr": "Générateur de lien de parrainage"
+  },
+  "¡ENLACE COPIADO!": {
+    "pt": "ENLACE COPIADO!",
+    "de": "LINK KOPIERT!",
+    "ru": "ССЫЛКА СКОПИРОВАНА!",
+    "fr": "LIEN COPIÉ !"
+  },
+  "Copiar Enlace Único": {
+    "pt": "Copiar Enlace Único",
+    "de": "Einzigartigen Link kopieren",
+    "ru": "Копировать уникальную ссылку",
+    "fr": "Copier le lien unique"
+  },
+  "Jerarquía Bloqueada": {
+    "pt": "Hierarquia Bloqueada",
+    "de": "Hierarchie gesperrt",
+    "ru": "Иерархия заблокирована",
+    "fr": "Hiérarchie verrouillée"
+  },
+  "Requisito: Pago + 5,000⚡": {
+    "pt": "Requisito: Pago + 5.000⚡",
+    "de": "Voraussetzung: Bezahlt + 5.000⚡",
+    "ru": "Требование: Оплата + 5 000⚡",
+    "fr": "Requis : Payé + 5 000⚡"
+  },
+  "Contenido Bajo Umbral": {
+    "pt": "Conteúdo Abaixo do Umbral",
+    "de": "Inhalt unterhalb der Schwelle",
+    "ru": "Контент ниже порога",
+    "fr": "Contenu sous le seuil"
+  },
+  "[ ABORTAR_CONEXIÓN × ]": {
+    "pt": "[ ABORTAR_CONEXÃO × ]",
+    "de": "[ VERBINDUNG_ABBRECHEN × ]",
+    "ru": "[ ПРЕРВАТЬ_СОЕДИНЕНИЕ × ]",
+    "fr": "[ ABANDONNER_CONNEXION × ]"
+  },
+  "Guía de Escalada de Autoridad": {
+    "pt": "Guia de Escalada de Autoridade",
+    "de": "Leitfaden zur Autoritätseskalation",
+    "ru": "Руководство по эскалации авторитета",
+    "fr": "Guide d'escalade de l'autorité"
+  },
+  "Transmisión de Valor (+10⚡)": {
+    "pt": "Transmissão de Valor (+10⚡)",
+    "de": "Wertübertragung (+10⚡)",
+    "ru": "Передача ценности (+10⚡)",
+    "fr": "Transmission de valeur (+10⚡)"
+  },
+  "Cada reacción en tus posts aumenta tu Capital Intelectual.": {
+    "pt": "Cada reação em seus posts aumenta seu Capital Intelectual.",
+    "de": "Jede Reaktion auf deine Beiträge erhöht dein intellektuelles Kapital.",
+    "ru": "Каждая реакция на ваши посты увеличивает ваш интеллектуальный капитал.",
+    "fr": "Chaque réaction à tes publications augmente ton capital intellectuel."
+  },
+  "Efecto Maestro (x10⚡)": {
+    "pt": "Efeito Mestre (x10⚡)",
+    "de": "Meister-Effekt (x10⚡)",
+    "ru": "Эффект мастера (x10⚡)",
+    "fr": "Effet maître (x10⚡)"
+  },
+  "Si un Admin reacciona a tu post, tu energía explota instantáneamente.": {
+    "pt": "Se um Admin reagir ao seu post, sua energia explode instantaneamente.",
+    "de": "Wenn ein Admin auf deinen Beitrag reagiert, explodiert deine Energie sofort.",
+    "ru": "Если админ отреагирует на ваш пост, ваша энергия мгновенно взрывается.",
+    "fr": "Si un admin réagit à ta publication, ton énergie explose instantanément."
+  },
+  "¡Bienvenido al Umbral!": {
+    "pt": "Bem-vindo ao Umbral!",
+    "de": "Willkommen an der Schwelle!",
+    "ru": "Добро пожаловать в Порог!",
+    "fr": "Bienvenue au Seuil !"
+  },
+  "Has sido invitado a sincronizarte con este nodo de conocimiento.": {
+    "pt": "Você foi convidado a sincronizar com este nó de conhecimento.",
+    "de": "Du wurdest eingeladen, dich mit diesem Wissensknoten zu synchronisieren.",
+    "ru": "Вас пригласили синхронизироваться с этим узлом знаний.",
+    "fr": "Tu as été invité à te synchroniser avec ce nœud de connaissance."
+  },
+  "AUTENTICANDO AUTORIDAD...": {
+    "pt": "AUTENTICANDO AUTORIDADE...",
+    "de": "AUTORITÄT WIRD AUTHENTIFIZIERT...",
+    "ru": "АУТЕНТИФИКАЦИЯ АВТОРИТЕТА...",
+    "fr": "AUTHENTIFICATION DE L'AUTORITÉ..."
+  },
+  "Protocolos asegurados con AES-256 en la red interna": {
+    "pt": "Protocolos protegidos com AES-256 na rede interna",
+    "de": "Protokolle mit AES-256 im internen Netzwerk gesichert",
+    "ru": "Протоколы защищены AES-256 во внутренней сети",
+    "fr": "Protocoles sécurisés en AES-256 sur le réseau interne"
+  },
+  "Sincroniza protocolos en el arsenal para visualizarlos aquí": {
+    "pt": "Sincronize protocolos no arsenal para visualizá-los aqui",
+    "de": "Synchronisiere Protokolle im Arsenal, um sie hier zu sehen",
+    "ru": "Синхронизируйте протоколы в арсенале, чтобы увидеть их здесь",
+    "fr": "Synchronise des protocoles dans l'arsenal pour les voir ici"
+  },
+  "MANIFIESTO_ENVIADO: El enjambre decidirá tu destino.": {
+    "pt": "MANIFESTO_ENVIADO: O enxame decidirá seu destino.",
+    "de": "MANIFEST_GESENDET: Der Schwarm entscheidet dein Schicksal.",
+    "ru": "МАНИФЕСТ_ОТПРАВЛЕН: Рой решит твою судьбу.",
+    "fr": "MANIFESTE_ENVOYÉ : L'essaim décidera de ton sort."
+  },
+  "Bailout Fund // Protocolo de Emergencia v1.1": {
+    "pt": "Fundo de Resgate // Protocolo de Emergência v1.1",
+    "de": "Rettungsfonds // Notfallprotokoll v1.1",
+    "ru": "Фонд спасения // Аварийный протокол v1.1",
+    "fr": "Fonds de sauvetage // Protocole d'urgence v1.1"
+  },
+  "EJ: REINYECCIÓN_DE_NODO_CRÍTICO": {
+    "pt": "EX: REINJEÇÃO_DE_NÓ_CRÍTICO",
+    "de": "Z.B.: KRITISCHE_KNOTEN_REINJEKTION",
+    "ru": "НАПР: ПЕРЕИНЪЕКЦИЯ_КРИТ_УЗЛА",
+    "fr": "EX : RÉINJECTION_NŒUD_CRITIQUE"
+  },
+  "Justificación de Rescate": {
+    "pt": "Justificativa de Resgate",
+    "de": "Rettungsbegründung",
+    "ru": "Обоснование спасения",
+    "fr": "Justification du sauvetage"
+  },
+  "INICIAR_PROPUESTA": {
+    "pt": "INICIAR_PROPOSTA",
+    "de": "VORSCHLAG_STARTEN",
+    "ru": "НАЧАТЬ_ПРЕДЛОЖЕНИЕ",
+    "fr": "DÉMARRER_PROPOSITION"
+  },
+  "Libro de Órdenes P2P // Liquidez Alpha": {
+    "pt": "Livro de Ordens P2P // Liquidez Alpha",
+    "de": "P2P-Orderbuch // Alpha-Liquidität",
+    "ru": "Книга ордеров P2P // Альфа-ликвидность",
+    "fr": "Carnet d'ordres P2P // Liquidité Alpha"
+  },
+  "Herramientas de Ejecución para Nodos de Élite": {
+    "pt": "Ferramentas de Execução para Nós de Elite",
+    "de": "Ausführungswerkzeuge für Elite-Knoten",
+    "ru": "Инструменты исполнения для элитных узлов",
+    "fr": "Outils d'exécution pour nœuds d'élite"
+  },
+  "Terminal de Arbitraje P2P": {
+    "pt": "Terminal de Arbitragem P2P",
+    "de": "P2P-Arbitrage-Terminal",
+    "ru": "Терминал P2P-арбитража",
+    "fr": "Terminal d'arbitrage P2P"
+  },
+  "Compra y vende energía (⚡) directamente con otros nodos. Liquidez inmediata bajo protocolo de búnker.": {
+    "pt": "Compre e venda energia (⚡) diretamente com outros nós. Liquidez imediata sob protocolo de búnquer.",
+    "de": "Kaufe und verkaufe Energie (⚡) direkt mit anderen Knoten. Sofortige Liquidität unter Bunker-Protokoll.",
+    "ru": "Покупайте и продавайте энергию (⚡) напрямую с другими узлами. Мгновенная ликвидность по протоколу бункера.",
+    "fr": "Achète et vends de l'énergie (⚡) directement avec d'autres nœuds. Liquidité immédiate sous protocole bunker."
+  },
+  "Frecuencia de Trabajo Puro": {
+    "pt": "Frequência de Trabalho Puro",
+    "de": "Reine Arbeitsfrequenz",
+    "ru": "Частота чистой работы",
+    "fr": "Fréquence de travail pur"
+  },
+  "Tiempo de Vida Invertido": {
+    "pt": "Tempo de Vida Investido",
+    "de": "Investierte Lebenszeit",
+    "ru": "Вложенное время жизни",
+    "fr": "Temps de vie investi"
+  },
+  "DETENER PROTOCOLO": {
+    "pt": "DETER PROTOCOLO",
+    "de": "PROTOKOLL STOPPEN",
+    "ru": "ОСТАНОВИТЬ ПРОТОКОЛ",
+    "fr": "ARRÊTER LE PROTOCOLE"
+  },
+  "INICIAR ENFOQUE": {
+    "pt": "INICIAR FOCO",
+    "de": "FOKUS STARTEN",
+    "ru": "НАЧАТЬ ФОКУС",
+    "fr": "DÉMARRER LE FOCUS"
+  },
+  "Proyección de Soberanía": {
+    "pt": "Projeção de Soberania",
+    "de": "Souveränitäts-Projektion",
+    "ru": "Проекция суверенитета",
+    "fr": "Projection de souveraineté"
+  },
+  "Ingeniería Inversa de Ataque": {
+    "pt": "Engenharia Reversa de Ataque",
+    "de": "Angriffs-Reverse-Engineering",
+    "ru": "Обратная инженерия атаки",
+    "fr": "Rétro-ingénierie d'attaque"
+  },
+  "Entrada de Datos Operativos": {
+    "pt": "Entrada de Dados Operacionais",
+    "de": "Operative Dateneingabe",
+    "ru": "Ввод оперативных данных",
+    "fr": "Saisie de données opérationnelles"
+  },
+  "Solicito estructura de suministros para: ": {
+    "pt": "Solicitando estrutura de suprimentos para: ",
+    "de": "Fordere Versorgungsstruktur an für: ",
+    "ru": "Запрос структуры снабжения для: ",
+    "fr": "Demande de structure d'approvisionnement pour : "
+  },
+  "Solicito recalibración mental por: ": {
+    "pt": "Solicitando recalibração mental por: ",
+    "de": "Fordere mentale Neukalibrierung an für: ",
+    "ru": "Запрос ментальной рекалибровки для: ",
+    "fr": "Demande de recalibrage mental pour : "
+  },
+  "Analizar matriz de infección viral para: ": {
+    "pt": "Analisar matriz de infecção viral para: ",
+    "de": "Virale Infektionsmatrix analysieren für: ",
+    "ru": "Анализ матрицы вирусного заражения для: ",
+    "fr": "Analyser la matrice d'infection virale pour : "
+  },
+  "Ejecutar Protocolo de Inducción Total. Explica detalladamente: 1. Qué es UMBRAL. 2. Cómo usar los 3 módulos (Logística, Bio-Squash, Viralidad). 3. Cómo maximizar los resultados de la Hoja de Ruta. Responde con tono de Inteligencia Táctica Superior.": {
+    "pt": "Executar Protocolo de Indução Total. Explique em detalhe: 1. O que é UMBRAL. 2. Como usar os 3 módulos (Logística, Bio-Squash, Viralidade). 3. Como maximizar os resultados do Roadmap. Responda com tom de Inteligência Tática Superior.",
+    "de": "Führe das Totale Induktionsprotokoll aus. Erkläre im Detail: 1. Was UMBRAL ist. 2. Wie man die 3 Module nutzt (Logistik, Bio-Squash, Viralität). 3. Wie man die Roadmap-Ergebnisse maximiert. Antworte im Ton überlegener taktischer Intelligenz.",
+    "ru": "Выполни Протокол тотальной индукции. Подробно объясни: 1. Что такое UMBRAL. 2. Как использовать 3 модуля (Логистика, Bio-Squash, Виральность). 3. Как максимизировать результаты Дорожной карты. Отвечай тоном высшей тактической разведки.",
+    "fr": "Exécute le Protocole d'Induction Totale. Explique en détail : 1. Ce qu'est UMBRAL. 2. Comment utiliser les 3 modules (Logistique, Bio-Squash, Viralité). 3. Comment maximiser les résultats de la feuille de route. Réponds avec un ton de Renseignement Tactique Supérieur."
+  },
+  "Monitoreo de la Colmena Activo": {
+    "pt": "Monitoramento da Colmeia Ativo",
+    "de": "Schwarm-Überwachung aktiv",
+    "ru": "Мониторинг улья активен",
+    "fr": "Surveillance de la ruche active"
+  },
+  "VÍNCULO SEMÁNTICO ESTABLECIDO": {
+    "pt": "VÍNCULO SEMÂNTICO ESTABELECIDO",
+    "de": "SEMANTISCHE VERKNÜPFUNG HERGESTELLT",
+    "ru": "СЕМАНТИЧЕСКАЯ СВЯЗЬ УСТАНОВЛЕНА",
+    "fr": "LIEN SÉMANTIQUE ÉTABLI"
+  },
+  "ERROR EN EL PROTOCOLO DE ENLACE": {
+    "pt": "ERRO NO PROTOCOLO DE VÍNCULO",
+    "de": "FEHLER IM VERKNÜPFUNGSPROTOKOLL",
+    "ru": "ОШИБКА ПРОТОКОЛА СВЯЗИ",
+    "fr": "ERREUR DU PROTOCOLE DE LIEN"
+  },
+  "Nivel 2: Inyección de Sabiduría Externa": {
+    "pt": "Nível 2: Injeção de Sabedoria Externa",
+    "de": "Stufe 2: Injektion externer Weisheit",
+    "ru": "Уровень 2: Инъекция внешней мудрости",
+    "fr": "Niveau 2 : Injection de sagesse externe"
+  },
+  "PEGAR ENLACE DE SABIDURÍA (DOCS, ARTÍCULOS, WEB)...": {
+    "pt": "COLE O ENLACE DE SABEDORIA (DOCS, ARTIGOS, WEB)...",
+    "de": "WEISHEITS-LINK EINFÜGEN (DOCS, ARTIKEL, WEB)...",
+    "ru": "ВСТАВЬТЕ ССЫЛКУ МУДРОСТИ (DOCS, СТАТЬИ, ВЕБ)...",
+    "fr": "COLLE LE LIEN DE SAGESSE (DOCS, ARTICLES, WEB)..."
+  },
+  "VINCULAR": {
+    "pt": "VINCULAR",
+    "de": "VERKNÜPFEN",
+    "ru": "СВЯЗАТЬ",
+    "fr": "LIER"
+  },
+  "--- ÍNDICE DE SABIDURÍA ACTIVA ---": {
+    "pt": "--- ÍNDICE DE SABEDORIA ATIVA ---",
+    "de": "--- AKTIVER WEISHEITS-INDEX ---",
+    "ru": "--- ИНДЕКС АКТИВНОЙ МУДРОСТИ ---",
+    "fr": "--- INDEX DE SAGESSE ACTIVE ---"
+  },
+  "es-ES": {
+    "pt": "pt-BR",
+    "de": "de-DE",
+    "ru": "ru-RU",
+    "fr": "fr-FR"
+  },
+  "es": {
+    "pt": "pt",
+    "de": "de",
+    "ru": "ru",
+    "fr": "fr"
+  },
+  "Notificaciones push directas a todos tus miembros": {
+    "pt": "Notificações push diretas a todos os seus membros",
+    "de": "Direkte Push-Benachrichtigungen an alle deine Mitglieder",
+    "ru": "Прямые push-уведомления всем вашим участникам",
+    "fr": "Notifications push directes à tous tes membres"
+  },
+  "Entrena a la IA con tus propios archivos secretos": {
+    "pt": "Treine a IA com seus próprios arquivos secretos",
+    "de": "Trainiere die KI mit deinen eigenen geheimen Dateien",
+    "ru": "Обучайте ИИ своими секретными файлами",
+    "fr": "Entraîne l'IA avec tes propres fichiers secrets"
+  },
+  "Reduce tu comisión del 5% al 3%": {
+    "pt": "Reduza sua comissão de 5% para 3%",
+    "de": "Senke deine Provision von 5% auf 3%",
+    "ru": "Снизьте комиссию с 5% до 3%",
+    "fr": "Réduis ta commission de 5% à 3%"
+  },
+  "CÁMARA DEL CONSEJO DE SOMBRAS": {
+    "pt": "CÂMARA DO CONSELHO DE SOMBRAS",
+    "de": "KAMMER DES SCHATTENRATS",
+    "ru": "ПАЛАТА ТЕНЕВОГО СОВЕТА",
+    "fr": "CHAMBRE DU CONSEIL DES OMBRES"
+  },
+  "Solo nodos de autoridad certificada": {
+    "pt": "Apenas nós de autoridade certificada",
+    "de": "Nur zertifizierte Autoritätsknoten",
+    "ru": "Только сертифицированные узлы авторитета",
+    "fr": "Nœuds d'autorité certifiée uniquement"
+  },
+  "Fondo de rescate comunitario. Vota para otorgar préstamos de energía a nuevos nodos.": {
+    "pt": "Fundo de resgate comunitário. Vote para conceder empréstimos de energia a novos nós.",
+    "de": "Gemeinschafts-Rettungsfonds. Stimme ab, um neuen Knoten Energiekredite zu gewähren.",
+    "ru": "Общинный фонд спасения. Голосуйте за выдачу энергокредитов новым узлам.",
+    "fr": "Fonds de sauvetage communautaire. Vote pour accorder des prêts d'énergie aux nouveaux nœuds."
+  },
+  "Votación del destino del Tributo de Red (5%).": {
+    "pt": "Votação do destino do Tributo de Rede (5%).",
+    "de": "Abstimmung über das Ziel des Netzwerk-Tributs (5%).",
+    "ru": "Голосование о назначении Сетевой дани (5%).",
+    "fr": "Vote sur la destination du Tribut de Réseau (5%)."
+  },
+  "CONVERGENCIAS PROGRAMADAS": {
+    "pt": "CONVERGÊNCIAS PROGRAMADAS",
+    "de": "GEPLANTE KONVERGENZEN",
+    "ru": "ЗАПЛАНИРОВАННЫЕ СХОЖДЕНИЯ",
+    "fr": "CONVERGENCES PROGRAMMÉES"
+  },
+  "ABRIR PORTAL DE CONVERGENCIA": {
+    "pt": "ABRIR PORTAL DE CONVERGÊNCIA",
+    "de": "KONVERGENZ-PORTAL ÖFFNEN",
+    "ru": "ОТКРЫТЬ ПОРТАЛ СХОЖДЕНИЯ",
+    "fr": "OUVRIR LE PORTAIL DE CONVERGENCE"
+  },
+  "ACCEDER A TRANSMISIÓN EXTERNA ↓": {
+    "pt": "ACESSAR TRANSMISSÃO EXTERNA ↓",
+    "de": "EXTERNEN FEED AUFRUFEN ↓",
+    "ru": "ОТКРЫТЬ ВНЕШНЮЮ ТРАНСЛЯЦИЮ ↓",
+    "fr": "ACCÉDER AU FLUX EXTERNE ↓"
+  },
+  "PURGAR SUMINISTRO 💀": {
+    "pt": "PURGAR SUPRIMENTO 💀",
+    "de": "VORRAT LÖSCHEN 💀",
+    "ru": "УДАЛИТЬ ПРИПАС 💀",
+    "fr": "PURGER LA RESSOURCE 💀"
+  },
+  "[ SELLAR BÓVEDA ]": {
+    "pt": "[ SELAR COFRE ]",
+    "de": "[ TRESOR VERSIEGELN ]",
+    "ru": "[ ЗАПЕЧАТАТЬ ХРАНИЛИЩЕ ]",
+    "fr": "[ SCELLER LE COFFRE ]"
+  },
+  "[ EJECUTAR AUDITORÍA DE NODO ]": {
+    "pt": "[ EXECUTAR AUDITORIA DE NÓ ]",
+    "de": "[ KNOTEN-AUDIT AUSFÜHREN ]",
+    "ru": "[ ВЫПОЛНИТЬ АУДИТ УЗЛА ]",
+    "fr": "[ EXÉCUTER L'AUDIT DU NŒUD ]"
+  },
+  "Sistemas Pasivos / Redes de Ruido": {
+    "pt": "Sistemas Passivos / Redes de Ruído",
+    "de": "Passive Systeme / Rausch-Netzwerke",
+    "ru": "Пассивные системы / Шумовые сети",
+    "fr": "Systèmes passifs / Réseaux de bruit"
+  },
+  "SCROLL INFINITO SIN PROPÓSITO": {
+    "pt": "SCROLL INFINITO SEM PROPÓSITO",
+    "de": "SINNLOSES ENDLOSES SCROLLEN",
+    "ru": "БЕСЦЕЛЬНАЯ БЕСКОНЕЧНАЯ ЛЕНТА",
+    "fr": "DÉFILEMENT INFINI SANS BUT"
+  },
+  "RANKING DE BARRAS ESTÁTICAS": {
+    "pt": "RANKING DE BARRAS ESTÁTICAS",
+    "de": "STATISCHES BALKEN-RANKING",
+    "ru": "СТАТИЧНЫЙ РЕЙТИНГ В СТОЛБЦАХ",
+    "fr": "CLASSEMENT À BARRES STATIQUES"
+  },
+  "INFORMACIÓN DISPERSA EN CAOS": {
+    "pt": "INFORMAÇÃO DISPERSA NO CAOS",
+    "de": "INFORMATION IM CHAOS VERSTREUT",
+    "ru": "ИНФОРМАЦИЯ, РАЗБРОСАННАЯ В ХАОСЕ",
+    "fr": "INFORMATION DISPERSÉE DANS LE CHAOS"
+  },
+  "CONSUMO FRÍO DE CONTENIDO": {
+    "pt": "CONSUMO FRIO DE CONTEÚDO",
+    "de": "KALTER CONTENT-KONSUM",
+    "ru": "ХОЛОДНОЕ ПОТРЕБЛЕНИЕ КОНТЕНТА",
+    "fr": "CONSOMMATION FROIDE DE CONTENU"
+  },
+  "Infraestructura de Soberanía": {
+    "pt": "Infraestrutura de Soberania",
+    "de": "Souveränitäts-Infrastruktur",
+    "ru": "Инфраструктура суверенитета",
+    "fr": "Infrastructure de souveraineté"
+  },
+  "ARSENAL OPERATIVO (DEEP WORK)": {
+    "pt": "ARSENAL OPERACIONAL (DEEP WORK)",
+    "de": "OPERATIONS-ARSENAL (DEEP WORK)",
+    "ru": "ОПЕРАТИВНЫЙ АРСЕНАЛ (DEEP WORK)",
+    "fr": "ARSENAL OPÉRATIONNEL (DEEP WORK)"
+  },
+  "IA TÁCTICA (ROADMAPS REALES)": {
+    "pt": "IA TÁTICA (ROADMAPS REAIS)",
+    "de": "TAKTISCHE KI (ECHTE ROADMAPS)",
+    "ru": "ТАКТИЧЕСКИЙ ИИ (РЕАЛЬНЫЕ ДОРОЖНЫЕ КАРТЫ)",
+    "fr": "IA TACTIQUE (VRAIES FEUILLES DE ROUTE)"
+  },
+  "BÓVEDA DE RECURSOS ALPHA": {
+    "pt": "COFRE DE RECURSOS ALPHA",
+    "de": "ALPHA-RESSOURCEN-TRESOR",
+    "ru": "ХРАНИЛИЩЕ РЕСУРСОВ ALPHA",
+    "fr": "COFFRE DE RESSOURCES ALPHA"
+  },
+  "SINCRONÍA DE ENERGÍA ⚡": {
+    "pt": "SINCRONIA DE ENERGIA ⚡",
+    "de": "ENERGIE-SYNCHRONITÄT ⚡",
+    "ru": "СИНХРОН ЭНЕРГИИ ⚡",
+    "fr": "SYNCHRONIE D'ÉNERGIE ⚡"
+  },
+  "LA SOBERANÍA TÉCNICA NO ES NEGOCIABLE": {
+    "pt": "A SOBERANIA TÉCNICA NÃO É NEGOCIÁVEL",
+    "de": "TECHNISCHE SOUVERÄNITÄT IST NICHT VERHANDELBAR",
+    "ru": "ТЕХНИЧЕСКИЙ СУВЕРЕНИТЕТ НЕ ОБСУЖДАЕТСЯ",
+    "fr": "LA SOUVERAINETÉ TECHNIQUE N'EST PAS NÉGOCIABLE"
+  },
+  "✦ Consola de Maestro ✦": {
+    "pt": "✦ Console de Mestre ✦",
+    "de": "✦ Meister-Konsole ✦",
+    "ru": "✦ Консоль мастера ✦",
+    "fr": "✦ Console du maître ✦"
+  },
+  "Transmisión de Nodo": {
+    "pt": "Transmissão de Nó",
+    "de": "Knoten-Übertragung",
+    "ru": "Передача узла",
+    "fr": "Transmission de nœud"
+  },
+  "Dicta tu sabiduría al umbral...": {
+    "pt": "Dite sua sabedoria ao umbral...",
+    "de": "Diktiere deine Weisheit an die Schwelle...",
+    "ru": "Продиктуйте свою мудрость порогу...",
+    "fr": "Dicte ta sagesse au seuil..."
+  },
+  "Iniciando transmisión...": {
+    "pt": "Iniciando transmissão...",
+    "de": "Übertragung wird gestartet...",
+    "ru": "Запуск передачи...",
+    "fr": "Démarrage de la transmission..."
+  },
+  "Transmisión de Alta Frecuencia": {
+    "pt": "Transmissão de Alta Frequência",
+    "de": "Hochfrequenz-Übertragung",
+    "ru": "Высокочастотная трансляция",
+    "fr": "Diffusion haute fréquence"
+  },
+  "Requiere Protocolo Alpha I (Evolución de Búnker)": {
+    "pt": "Requer Protocolo Alpha I (Evolução de Búnquer)",
+    "de": "Erfordert Alpha-I-Protokoll (Bunker-Evolution)",
+    "ru": "Требует протокол Alpha I (Эволюция бункера)",
+    "fr": "Nécessite le protocole Alpha I (Évolution du bunker)"
+  },
+  "Inyecta sabiduría o estrategias técnicas para expandir la base de datos.": {
+    "pt": "Injete sabedoria ou estratégias técnicas para expandir o banco de dados.",
+    "de": "Injiziere Weisheit oder technische Strategien, um die Datenbank zu erweitern.",
+    "ru": "Внедряйте мудрость или технические стратегии для расширения базы данных.",
+    "fr": "Injecte de la sagesse ou des stratégies techniques pour étendre la base de données."
+  },
+  "Solicita soporte o conexión con otros nodos para resolver fallos.": {
+    "pt": "Solicite suporte ou conexão com outros nós para resolver falhas.",
+    "de": "Fordere Unterstützung oder Verbindung mit anderen Knoten an, um Fehler zu beheben.",
+    "ru": "Запросите поддержку или связь с другими узлами для устранения сбоев.",
+    "fr": "Demande du soutien ou une connexion avec d'autres nœuds pour résoudre les pannes."
+  },
+  "Evidencia de dominio real: resultados, facturación o conquistas.": {
+    "pt": "Evidência de domínio real: resultados, faturamento ou conquistas.",
+    "de": "Nachweis echter Dominanz: Ergebnisse, Umsatz oder Eroberungen.",
+    "ru": "Доказательство реального доминирования: результаты, выручка или завоевания.",
+    "fr": "Preuve de domination réelle : résultats, chiffre d'affaires ou conquêtes."
+  },
+  "POTENCIA": {
+    "pt": "POTÊNCIA",
+    "de": "LEISTUNG",
+    "ru": "МОЩНОСТЬ",
+    "fr": "PUISSANCE"
+  },
+  "PUBLICAR TRANSMISIÓN": {
+    "pt": "PUBLICAR TRANSMISSÃO",
+    "de": "ÜBERTRAGUNG VERÖFFENTLICHEN",
+    "ru": "ОПУБЛИКОВАТЬ ПЕРЕДАЧУ",
+    "fr": "PUBLIER LA TRANSMISSION"
+  },
+  "REPORTAR FALLO DE SEÑAL": {
+    "pt": "REPORTAR FALHA DE SINAL",
+    "de": "SIGNALFEHLER MELDEN",
+    "ru": "СООБЩИТЬ О СБОЕ СИГНАЛА",
+    "fr": "SIGNALER UNE DÉFAILLANCE DU SIGNAL"
+  },
+  "TRANSMISIÓN LEGENDARIA": {
+    "pt": "TRANSMISSÃO LENDÁRIA",
+    "de": "LEGENDÄRE ÜBERTRAGUNG",
+    "ru": "ЛЕГЕНДАРНАЯ ПЕРЕДАЧА",
+    "fr": "TRANSMISSION LÉGENDAIRE"
+  },
+  "TERMINAL_VOID": {
+    "pt": "VOID_TERMINAL",
+    "de": "VOID_TERMINAL",
+    "ru": "VOID_TERMINAL",
+    "fr": "VOID_TERMINAL"
+  },
+  "Tienes derecho a manifestar hasta 5 Nodos de Realidad. La expansión al 6º portal requiere un Canon de $10 USD.": {
+    "pt": "Você tem o direito de manifestar até 5 Nós de Realidade. A expansão ao 6º portal requer um Cânone de $10 USD.",
+    "de": "Du hast das Recht, bis zu 5 Realitätsknoten zu manifestieren. Die Erweiterung auf das 6. Portal erfordert einen Kanon von 10 USD.",
+    "ru": "Вы вправе создать до 5 Узлов Реальности. Расширение до 6-го портала требует Канона в 10 USD.",
+    "fr": "Tu as le droit de manifester jusqu'à 5 Nœuds de Réalité. L'expansion au 6e portail requiert un Canon de 10 USD."
+  },
+  "El Tributo de Sincronía": {
+    "pt": "O Tributo de Sincronia",
+    "de": "Der Synchronitäts-Tribut",
+    "ru": "Дань синхрона",
+    "fr": "Le Tribut de Synchronie"
+  },
+  "El creador recibe el 95% de cada carga de energía. La red retiene el 5% como tributo.": {
+    "pt": "O criador recebe 95% de cada carga de energia. A rede retém 5% como tributo.",
+    "de": "Der Creator erhält 95% jeder Energieladung. Das Netzwerk behält 5% als Tribut.",
+    "ru": "Создатель получает 95% каждой зарядки энергии. Сеть удерживает 5% как дань.",
+    "fr": "Le créateur reçoit 95% de chaque charge d'énergie. Le réseau retient 5% comme tribut."
+  },
+  "Los Iniciados tributan al Creador; los Creadores tributan a la Matriz.": {
+    "pt": "Os Iniciados tributam ao Criador; os Criadores tributam à Matriz.",
+    "de": "Eingeweihte zollen dem Creator Tribut; Creator zollen der Matrix Tribut.",
+    "ru": "Посвящённые платят дань Создателю; Создатели — Матрице.",
+    "fr": "Les Initiés rendent tribut au Créateur ; les Créateurs à la Matrice."
+  },
+  "Ante un fallo de energía, la Red otorga 7 rotaciones (días) de Gracia.": {
+    "pt": "Em caso de falha de energia, a Rede concede 7 rotações (dias) de Graça.",
+    "de": "Bei Energieausfall gewährt das Netzwerk 7 Rotationen (Tage) Gnade.",
+    "ru": "При сбое энергии Сеть даёт 7 оборотов (дней) Милости.",
+    "fr": "En cas de panne d'énergie, le Réseau accorde 7 rotations (jours) de Grâce."
+  },
+  "He Entendido el Código": {
+    "pt": "Entendi o Código",
+    "de": "Ich habe den Code verstanden",
+    "ru": "Я понял Кодекс",
+    "fr": "J'ai compris le Code"
+  },
+  ">>> ERROR DE SINCRONIZACIÓN: FRECUENCIA INESTABLE.": {
+    "pt": ">>> ERRO DE SINCRONIZAÇÃO: FREQUÊNCIA INSTÁVEL.",
+    "de": ">>> SYNCHRONISATIONSFEHLER: INSTABILE FREQUENZ.",
+    "ru": ">>> ОШИБКА СИНХРОНИЗАЦИИ: НЕСТАБИЛЬНАЯ ЧАСТОТА.",
+    "fr": ">>> ERREUR DE SYNCHRONISATION : FRÉQUENCE INSTABLE."
+  },
+  "Conciencia Colectiva + Percepción de Operador": {
+    "pt": "Consciência Coletiva + Percepção de Operador",
+    "de": "Kollektives Bewusstsein + Operator-Wahrnehmung",
+    "ru": "Коллективное сознание + Восприятие оператора",
+    "fr": "Conscience collective + Perception de l'opérateur"
+  },
+  "[ SINCRONIZANDO ]": {
+    "pt": "[ SINCRONIZANDO ]",
+    "de": "[ SYNCHRONISIERT ]",
+    "ru": "[ СИНХРОНИЗАЦИЯ ]",
+    "fr": "[ SYNCHRONISATION ]"
+  },
+  "[ ESCANEAR_RED ]": {
+    "pt": "[ ESCANEAR_REDE ]",
+    "de": "[ NETZWERK_SCANNEN ]",
+    "ru": "[ СКАН_СЕТИ ]",
+    "fr": "[ SCANNER_RÉSEAU ]"
+  },
+  "Esperando escaneo de frecuencia...": {
+    "pt": "Aguardando escaneamento de frequência...",
+    "de": "Warte auf Frequenzscan...",
+    "ru": "Ожидание сканирования частоты...",
+    "fr": "En attente du scan de fréquence..."
+  },
+  "Sincronización de la Red": {
+    "pt": "Sincronização da Rede",
+    "de": "Netzwerk-Synchronisation",
+    "ru": "Синхронизация сети",
+    "fr": "Synchronisation du réseau"
+  },
+  "◈ AUTORIDAD SUPREMA ◈": {
+    "pt": "◈ AUTORIDADE SUPREMA ◈",
+    "de": "◈ OBERSTE AUTORITÄT ◈",
+    "ru": "◈ ВЕРХОВНЫЙ АВТОРИТЕТ ◈",
+    "fr": "◈ AUTORITÉ SUPRÊME ◈"
+  },
+  "Sincronía del Enlace": {
+    "pt": "Sincronia do Enlace",
+    "de": "Link-Synchronität",
+    "ru": "Синхрон связи",
+    "fr": "Synchronie du lien"
+  },
+  "Sesión expirada. Vuelve a iniciar sesión.": {
+    "pt": "Sessão expirada. Faça login novamente.",
+    "de": "Sitzung abgelaufen. Bitte melde dich erneut an.",
+    "ru": "Сессия истекла. Войдите снова.",
+    "fr": "Session expirée. Reconnecte-toi."
+  },
+  "Fallo en la sincronía del búnker": {
+    "pt": "Falha na sincronia do búnquer",
+    "de": "Bunker-Synchronisationsfehler",
+    "ru": "Сбой синхронизации бункера",
+    "fr": "Échec de synchronisation du bunker"
+  },
+  "No detecto reservas de energía. El precio estándar es la única ruta de acceso.": {
+    "pt": "Nenhuma reserva de energia detectada. O preço padrão é a única rota de acesso.",
+    "de": "Keine Energiereserven erkannt. Der Standardpreis ist der einzige Zugangsweg.",
+    "ru": "Резервы энергии не обнаружены. Стандартная цена — единственный путь доступа.",
+    "fr": "Aucune réserve d'énergie détectée. Le prix standard est la seule voie d'accès."
+  },
+  "Desliza para ajustar la oferta al búnker": {
+    "pt": "Deslize para ajustar a oferta ao búnquer",
+    "de": "Schiebe, um dein Angebot an den Bunker anzupassen",
+    "ru": "Двигайте, чтобы настроить предложение бункеру",
+    "fr": "Fais glisser pour ajuster ton offre au bunker"
+  },
+  "+ SUBIR NUEVO PROTOCOLO AL UMBRAL": {
+    "pt": "+ SUBIR NOVO PROTOCOLO AO UMBRAL",
+    "de": "+ NEUES PROTOKOLL ZUR SCHWELLE HOCHLADEN",
+    "ru": "+ ЗАГРУЗИТЬ НОВЫЙ ПРОТОКОЛ В ПОРОГ",
+    "fr": "+ TÉLÉVERSER UN NOUVEAU PROTOCOLE AU SEUIL"
+  },
+  "Ej: Manual de Inversión Soberana": {
+    "pt": "Ex: Manual de Investimento Soberano",
+    "de": "Z.B.: Handbuch für souveränes Investieren",
+    "ru": "Напр.: Руководство по суверенным инвестициям",
+    "fr": "Ex : Manuel d'investissement souverain"
+  },
+  "Enlace de Transmisión (URL)": {
+    "pt": "Enlace de Transmissão (URL)",
+    "de": "Übertragungs-Link (URL)",
+    "ru": "Ссылка трансляции (URL)",
+    "fr": "Lien de diffusion (URL)"
+  },
+  "Frecuencia Requerida (⚡)": {
+    "pt": "Frequência Requerida (⚡)",
+    "de": "Erforderliche Frequenz (⚡)",
+    "ru": "Требуемая частота (⚡)",
+    "fr": "Fréquence requise (⚡)"
+  },
+  "Energía mínima (Ej: 100)": {
+    "pt": "Energia mínima (Ex: 100)",
+    "de": "Mindestenergie (Z.B.: 100)",
+    "ru": "Минимум энергии (напр.: 100)",
+    "fr": "Énergie minimale (Ex : 100)"
+  },
+  "Naturaleza del Archivo": {
+    "pt": "Natureza do Arquivo",
+    "de": "Art des Archivs",
+    "ru": "Природа архива",
+    "fr": "Nature de l'archive"
+  },
+  "TRANSMISIÓN VIDEO": {
+    "pt": "TRANSMISSÃO VÍDEO",
+    "de": "VIDEO-ÜBERTRAGUNG",
+    "ru": "ВИДЕОТРАНСЛЯЦИЯ",
+    "fr": "DIFFUSION VIDÉO"
+  },
+  "Frecuencia Bloqueada": {
+    "pt": "Frequência Bloqueada",
+    "de": "Frequenz gesperrt",
+    "ru": "Частота заблокирована",
+    "fr": "Fréquence bloquée"
+  },
+  "FRECUENCIA SINCRONIZADA": {
+    "pt": "FREQUÊNCIA SINCRONIZADA",
+    "de": "FREQUENZ_SYNCHRONISIERT",
+    "ru": "ЧАСТОТА_СИНХРОНИЗИРОВАНА",
+    "fr": "FRÉQUENCE_SYNCHRONISÉE"
+  },
+  "ACCEDER AL PROTOCOLO ↓": {
+    "pt": "ACESSAR O PROTOCOLO ↓",
+    "de": "PROTOKOLL AUFRUFEN ↓",
+    "ru": "ОТКРЫТЬ ПРОТОКОЛ ↓",
+    "fr": "ACCÉDER AU PROTOCOLE ↓"
+  },
+  "Sincronización inicial completada. El búnker reconoce tu firma digital.": {
+    "pt": "Sincronização inicial concluída. O búnquer reconhece sua assinatura digital.",
+    "de": "Erstsynchronisation abgeschlossen. Der Bunker erkennt deine digitale Signatur.",
+    "ru": "Начальная синхронизация завершена. Бункер распознаёт вашу цифровую подпись.",
+    "fr": "Synchronisation initiale terminée. Le bunker reconnaît ta signature numérique."
+  },
+  "Tu frecuencia de datos ahora es capaz de alterar transmisiones externas.": {
+    "pt": "Sua frequência de dados agora é capaz de alterar transmissões externas.",
+    "de": "Deine Datenfrequenz kann jetzt externe Übertragungen verändern.",
+    "ru": "Ваша частота данных теперь способна изменять внешние передачи.",
+    "fr": "Ta fréquence de données peut désormais altérer les transmissions externes."
+  },
+  "Protocolos de seguridad de nivel Maestro desbloqueados. Eres la ley.": {
+    "pt": "Protocolos de segurança de nível Mestre desbloqueados. Você é a lei.",
+    "de": "Sicherheitsprotokolle auf Meister-Ebene freigeschaltet. Du bist das Gesetz.",
+    "ru": "Протоколы безопасности уровня Мастер разблокированы. Вы — закон.",
+    "fr": "Protocoles de sécurité de niveau Maître débloqués. Tu es la loi."
+  },
+  "Identidad inmutable. El sistema no puede borrar tu rastro.": {
+    "pt": "Identidade imutável. O sistema não pode apagar seu rastro.",
+    "de": "Unveränderliche Identität. Das System kann deine Spur nicht löschen.",
+    "ru": "Неизменная личность. Система не может стереть ваш след.",
+    "fr": "Identité immuable. Le système ne peut effacer ta trace."
+  },
+  "Permiso para reescribir flujos de datos en tiempo real.": {
+    "pt": "Permissão para reescrever fluxos de dados em tempo real.",
+    "de": "Berechtigung, Datenflüsse in Echtzeit neu zu schreiben.",
+    "ru": "Разрешение переписывать потоки данных в реальном времени.",
+    "fr": "Permission de réécrire les flux de données en temps réel."
+  },
+  "Tu consumo de energía es masivo. Eres un depredador en la red.": {
+    "pt": "Seu consumo de energia é massivo. Você é um predador na rede.",
+    "de": "Dein Energieverbrauch ist massiv. Du bist ein Raubtier im Netzwerk.",
+    "ru": "Ваше потребление энергии огромно. Вы — хищник в сети.",
+    "fr": "Ta consommation d'énergie est massive. Tu es un prédateur du réseau."
+  },
+  "Acceso a la visión total. Ves lo que el sistema intenta ocultar.": {
+    "pt": "Acesso à visão total. Você vê o que o sistema tenta esconder.",
+    "de": "Zugang zur totalen Sicht. Du siehst, was das System zu verbergen versucht.",
+    "ru": "Доступ к полному обзору. Вы видите то, что система пытается скрыть.",
+    "fr": "Accès à la vision totale. Tu vois ce que le système tente de cacher."
+  },
+  "La realidad digital colapsa a tu alrededor. Eres el centro de la red.": {
+    "pt": "A realidade digital colapsa ao seu redor. Você é o centro da rede.",
+    "de": "Die digitale Realität bricht um dich zusammen. Du bist das Zentrum des Netzwerks.",
+    "ru": "Цифровая реальность рушится вокруг вас. Вы — центр сети.",
+    "fr": "La réalité numérique s'effondre autour de toi. Tu es le centre du réseau."
+  },
+  "CONTROL TOTAL. EL BÚNKER ES TU VOLUNTAD. NADA ESCAPA A TU PODER.": {
+    "pt": "CONTROLE TOTAL. O BÚNQUER É SUA VONTADE. NADA ESCAPA AO SEU PODER.",
+    "de": "TOTALE KONTROLLE. DER BUNKER IST DEIN WILLE. NICHTS ENTKOMMT DEINER MACHT.",
+    "ru": "ПОЛНЫЙ КОНТРОЛЬ. БУНКЕР — ВАША ВОЛЯ. НИЧТО НЕ УСКОЛЬЗНЁТ ОТ ВАШЕЙ МОЩИ.",
+    "fr": "CONTRÔLE TOTAL. LE BUNKER EST TA VOLONTÉ. RIEN N'ÉCHAPPE À TON POUVOIR."
+  },
+  ">>> BIENVENIDA: 5 unidades de energía activas.": {
+    "pt": ">>> BEM-VINDO: 5 unidades de energia ativas.",
+    "de": ">>> WILLKOMMEN: 5 Energieeinheiten aktiv.",
+    "ru": ">>> ДОБРО ПОЖАЛОВАТЬ: 5 единиц энергии активны.",
+    "fr": ">>> BIENVENUE : 5 unités d'énergie actives."
+  },
+  "Sincronizando Capital...": {
+    "pt": "Sincronizando Capital...",
+    "de": "Kapital wird synchronisiert...",
+    "ru": "Синхронизация капитала...",
+    "fr": "Synchronisation du capital..."
+  },
+  "Flujo de capital entrante": {
+    "pt": "Fluxo de capital entrante",
+    "de": "Eingehender Kapitalfluss",
+    "ru": "Входящий поток капитала",
+    "fr": "Flux de capital entrant"
+  },
+  "--- Historial de Transmisión ---": {
+    "pt": "--- Histórico de Transmissão ---",
+    "de": "--- Übertragungsverlauf ---",
+    "ru": "--- История передач ---",
+    "fr": "--- Historique de transmission ---"
+  },
+  "No se detectan flujos de capital": {
+    "pt": "Nenhum fluxo de capital detectado",
+    "de": "Keine Kapitalflüsse erkannt",
+    "ru": "Потоки капитала не обнаружены",
+    "fr": "Aucun flux de capital détecté"
+  },
+  "Falta elegir el recurso o el precio.": {
+    "pt": "Falta escolher o recurso ou o preço.",
+    "de": "Ressource oder Preis fehlt.",
+    "ru": "Не выбран ресурс или цена.",
+    "fr": "Ressource ou prix manquant."
+  },
+  "VALORIZA TUS ARCHIVOS Y CARPETAS": {
+    "pt": "VALORIZE SEUS ARQUIVOS E PASTAS",
+    "de": "BEWERTE DEINE DATEIEN UND ORDNER",
+    "ru": "ОЦЕНИТЕ СВОИ ФАЙЛЫ И ПАПКИ",
+    "fr": "VALORISE TES FICHIERS ET DOSSIERS"
+  },
+  "2. ELEGIR ARCHIVO / CARPETA": {
+    "pt": "2. ESCOLHER ARQUIVO / PASTA",
+    "de": "2. DATEI / ORDNER WÄHLEN",
+    "ru": "2. ВЫБРАТЬ ФАЙЛ / ПАПКУ",
+    "fr": "2. CHOISIR FICHIER / DOSSIER"
+  },
+  "--- VER RECURSOS ---": {
+    "pt": "--- VER RECURSOS ---",
+    "de": "--- RESSOURCEN ANZEIGEN ---",
+    "ru": "--- ПРОСМОТР РЕСУРСОВ ---",
+    "fr": "--- VOIR LES RESSOURCES ---"
+  },
+  "ESTABLECER PRECIO": {
+    "pt": "ESTABELECER PREÇO",
+    "de": "PREIS FESTLEGEN",
+    "ru": "УСТАНОВИТЬ ЦЕНУ",
+    "fr": "DÉFINIR LE PRIX"
+  },
+  "Mi autoridad en la red depende de mi expansión constante.": {
+    "pt": "Minha autoridade na rede depende da minha expansão constante.",
+    "de": "Meine Autorität hängt von ständiger Expansion ab.",
+    "ru": "Мой авторитет зависит от постоянного расширения.",
+    "fr": "Mon autorité dépend d'une expansion constante."
+  },
+  "Acepto el tributo del 5% como mantenimiento de la matriz.": {
+    "pt": "Aceito o tributo de 5% como manutenção da matriz.",
+    "de": "Ich akzeptiere den 5%-Tribut als Matrix-Wartung.",
+    "ru": "Я принимаю дань 5% как обслуживание матрицы.",
+    "fr": "J'accepte le tribut de 5% comme maintenance de la matrice."
+  },
+  "El capital no reclamado se disolverá si el umbral no es alcanzado.": {
+    "pt": "O capital não reclamado se dissolverá se o umbral não for alcançado.",
+    "de": "Nicht beanspruchtes Kapital löst sich auf, wenn die Schwelle nicht erreicht wird.",
+    "ru": "Невостребованный капитал растворяется, если порог не достигнут.",
+    "fr": "Le capital non réclamé se dissout si le seuil n'est pas atteint."
+  },
+  "Flujo de energía desviado por falta de expansión. Completa el Nivel 01 para detener la fuga.": {
+    "pt": "Fluxo de energia desviado por falta de expansão. Complete o Nível 01 para deter a fuga.",
+    "de": "Energiefluss wegen fehlender Expansion umgeleitet. Schließe Stufe 01 ab, um das Leck zu stoppen.",
+    "ru": "Поток энергии перенаправлен из-за отсутствия расширения. Завершите Уровень 01, чтобы остановить утечку.",
+    "fr": "Flux d'énergie détourné par manque d'expansion. Termine le Niveau 01 pour arrêter la fuite."
+  },
+  "Sincronía perdiendo fuerza por inactividad": {
+    "pt": "Sincronia perdendo força por inatividade",
+    "de": "Synchronität verliert durch Inaktivität an Kraft",
+    "ru": "Синхрон теряет силу из-за бездействия",
+    "fr": "La synchronie perd de la force par inactivité"
+  },
+  "GESTIONAR BENEFICIOS Y RETIROS": {
+    "pt": "GERENCIAR BENEFÍCIOS E SAQUES",
+    "de": "VORTEILE UND AUSZAHLUNGEN VERWALTEN",
+    "ru": "УПРАВЛЕНИЕ БОНУСАМИ И ВЫВОДАМИ",
+    "fr": "GÉRER AVANTAGES ET RETRAITS"
+  },
+  "ALERTA: ACCESO ALPHA DETECTADO": {
+    "pt": "ALERTA: ACESSO ALPHA DETECTADO",
+    "de": "ALARM: ALPHA-ZUGANG ERKANNT",
+    "ru": "ТРЕВОГА: ОБНАРУЖЕН ДОСТУП ALPHA",
+    "fr": "ALERTE : ACCÈS ALPHA DÉTECTÉ"
+  },
+  "HAS TRASCENDIDO EL FORO. EL ARSENAL TE ESPERA.": {
+    "pt": "VOCÊ TRANSCENDEU O FÓRUM. O ARSENAL TE ESPERA.",
+    "de": "DU HAST DAS FORUM ÜBERWUNDEN. DAS ARSENAL WARTET.",
+    "ru": "ВЫ ПРЕВЗОШЛИ ФОРУМ. АРСЕНАЛ ЖДЁТ.",
+    "fr": "TU AS TRANSCENDÉ LE FORUM. L'ARSENAL T'ATTEND."
+  },
+  "EJECUTAR SECCIÓN X_": {
+    "pt": "EXECUTAR SEÇÃO X_",
+    "de": "SEKTION X AUSFÜHREN_",
+    "ru": "ВЫПОЛНИТЬ РАЗДЕЛ X_",
+    "fr": "EXÉCUTER SECTION X_"
+  },
+  "Sincroniza 500⚡ de energía para desbloquear la Auditoría de Obsolescencia Mundial": {
+    "pt": "Sincronize 500⚡ de energia para desbloquear a Auditoria de Obsolescência Mundial",
+    "de": "Synchronisiere 500⚡ Energie, um das Globale Obsoleszenz-Audit freizuschalten",
+    "ru": "Синхронизируйте 500⚡ энергии, чтобы открыть Мировой аудит устаревания",
+    "fr": "Synchronise 500⚡ d'énergie pour débloquer l'Audit Mondial d'Obsolescence"
+  },
+  "Completa el desafío de seguridad.": {
+    "pt": "Complete o desafio de segurança.",
+    "de": "Schließe die Sicherheitsabfrage ab.",
+    "ru": "Пройдите проверку безопасности.",
+    "fr": "Complète le défi de sécurité."
+  },
+  "Fallo de validación de bot.": {
+    "pt": "Falha na validação de bot.",
+    "de": "Bot-Validierung fehlgeschlagen.",
+    "ru": "Проверка на бота не пройдена.",
+    "fr": "Échec de la validation anti-bot."
+  },
+  "Cargando Sistema Operativo...": {
+    "pt": "Carregando Sistema Operacional...",
+    "de": "Betriebssystem wird geladen...",
+    "ru": "Загрузка операционной системы...",
+    "fr": "Chargement du système d'exploitation..."
+  },
+  "Sincronizar Búnker_": {
+    "pt": "Sincronizar Búnquer_",
+    "de": "Bunker synchronisieren_",
+    "ru": "Синхронизировать Бункер_",
+    "fr": "Synchroniser le Bunker_"
+  },
+  "No se detectan conexiones activas": {
+    "pt": "Nenhuma conexão ativa detectada",
+    "de": "Keine aktiven Verbindungen erkannt",
+    "ru": "Активные соединения не обнаружены",
+    "fr": "Aucune connexion active détectée"
+  },
+  "Conexión en curso_": {
+    "pt": "Conexão em curso_",
+    "de": "Verbindung läuft_",
+    "ru": "Соединение выполняется_",
+    "fr": "Connexion en cours_"
+  },
+  "Suministros Desbloqueados_": {
+    "pt": "Suprimentos Desbloqueados_",
+    "de": "Freigeschaltete Vorräte_",
+    "ru": "Разблокированные припасы_",
+    "fr": "Ressources débloquées_"
+  },
+  "La IA no sustituye al operador; lo convierte en un arma de precisión.": {
+    "pt": "A IA não substitui o operador; o transforma em uma arma de precisão.",
+    "de": "Die KI ersetzt den Operator nicht; sie macht ihn zu einer Präzisionswaffe.",
+    "ru": "ИИ не заменяет оператора; он превращает его в оружие точности.",
+    "fr": "L'IA ne remplace pas l'opérateur ; elle en fait une arme de précision."
+  },
+  "Gestión de tus umbrales activos y dominios": {
+    "pt": "Gestão dos seus umbrais ativos e domínios",
+    "de": "Verwaltung deiner aktiven Schwellen und Domains",
+    "ru": "Управление вашими активными порогами и доменами",
+    "fr": "Gestion de tes seuils actifs et de tes domaines"
+  },
+  "No se han detectado umbrales bajo tu mando": {
+    "pt": "Nenhum umbral detectado sob seu comando",
+    "de": "Keine Schwellen unter deinem Befehl erkannt",
+    "ru": "Под вашим командованием порогов не обнаружено",
+    "fr": "Aucun seuil détecté sous ton commandement"
+  },
+  "Protocolo de Acceso Completado": {
+    "pt": "Protocolo de Acesso Concluído",
+    "de": "Zugangsprotokoll abgeschlossen",
+    "ru": "Протокол доступа завершён",
+    "fr": "Protocole d'accès terminé"
+  },
+  "CAPITAL SINCRONIZADO": {
+    "pt": "CAPITAL SINCRONIZADO",
+    "de": "KAPITAL SYNCHRONISIERT",
+    "ru": "КАПИТАЛ СИНХРОНИЗИРОВАН",
+    "fr": "CAPITAL SYNCHRONISÉ"
+  },
+  "NODO ACTIVADO": {
+    "pt": "NÓ ATIVADO",
+    "de": "KNOTEN AKTIV",
+    "ru": "УЗЕЛ АКТИВЕН",
+    "fr": "NŒUD ACTIF"
+  },
+  ">> EL FLUJO DE ENERGÍA HA SIDO VALIDADO. TU TERMINAL DE ARBITRAJE REFLEJARÁ EL CAPITAL EN LOS PRÓXIMOS CICLOS DE RED.": {
+    "pt": ">> FLUXO DE ENERGIA VALIDADO. SEU TERMINAL DE ARBITRAGEM REFLETIRÁ O CAPITAL NOS PRÓXIMOS CICLOS DE REDE.",
+    "de": ">> ENERGIEFLUSS VALIDIERT. DEIN ARBITRAGE-TERMINAL WIRD DAS KAPITAL IN DEN NÄCHSTEN NETZWERKZYKLEN WIDERSPIEGELN.",
+    "ru": ">> ПОТОК ЭНЕРГИИ ПОДТВЕРЖДЁН. ВАШ ТЕРМИНАЛ АРБИТРАЖА ОТРАЗИТ КАПИТАЛ В СЛЕДУЮЩИХ ЦИКЛАХ СЕТИ.",
+    "fr": ">> FLUX D'ÉNERGIE VALIDÉ. TON TERMINAL D'ARBITRAGE REFLÉTERA LE CAPITAL AUX PROCHAINS CYCLES DU RÉSEAU."
+  },
+  "VOLVER AL MERCADO": {
+    "pt": "VOLTAR AO MERCADO",
+    "de": "ZURÜCK ZUM MARKT",
+    "ru": "НАЗАД НА РЫНОК",
+    "fr": "RETOUR AU MARCHÉ"
+  },
+  "ENTRAR AL UMBRAL": {
+    "pt": "ENTRAR NO UMBRAL",
+    "de": "SCHWELLE BETRETEN",
+    "ru": "ВОЙТИ В ПОРОГ",
+    "fr": "ENTRER DANS LE SEUIL"
+  },
+  "Protocolos de acceso al búnker digital": {
+    "pt": "Protocolos de acesso ao búnquer digital",
+    "de": "Zugangsprotokolle für den digitalen Bunker",
+    "ru": "Протоколы доступа к цифровому бункеру",
+    "fr": "Protocoles d'accès au bunker numérique"
+  },
+  "Pago único de sincronización": {
+    "pt": "Pagamento único de sincronização",
+    "de": "Einmalige Synchronisationsgebühr",
+    "ru": "Разовая плата за синхронизацию",
+    "fr": "Frais de synchronisation unique"
+  },
+  "Acceso Vitalicio al Arsenal": {
+    "pt": "Acesso Vitalício ao Arsenal",
+    "de": "Lebenslanger Zugang zum Arsenal",
+    "ru": "Пожизненный доступ к Арсеналу",
+    "fr": "Accès à vie à l'Arsenal"
+  },
+  "Protocolos de IA Gemini 2.5 Flash": {
+    "pt": "Protocolos de IA Gemini 2.5 Flash",
+    "de": "Gemini 2.5 Flash KI-Protokolle",
+    "ru": "ИИ-протоколы Gemini 2.5 Flash",
+    "fr": "Protocoles IA Gemini 2.5 Flash"
+  },
+  "Sincronía de Energía Ilimitada": {
+    "pt": "Sincronia de Energia Ilimitada",
+    "de": "Unbegrenzte Energie-Synchronität",
+    "ru": "Безлимитная синхронизация энергии",
+    "fr": "Synchronisation d'énergie illimitée"
+  },
+  "Bóveda de Recursos Privada": {
+    "pt": "Cofre de Recursos Privado",
+    "de": "Privater Ressourcen-Tresor",
+    "ru": "Приватное хранилище ресурсов",
+    "fr": "Coffre de ressources privé"
+  },
+  "Gobernanza de Comentarios": {
+    "pt": "Governança de Comentários",
+    "de": "Kommentar-Governance",
+    "ru": "Управление комментариями",
+    "fr": "Gouvernance des commentaires"
+  },
+  "Operado por Nexus Flow · Fundador: Juan Sebastián Campos Malaver": {
+    "pt": "Operado por Nexus Flow · Fundador: Juan Sebastián Campos Malaver",
+    "de": "Betrieben von Nexus Flow · Gründer: Juan Sebastián Campos Malaver",
+    "ru": "Управляется Nexus Flow · Основатель: Juan Sebastián Campos Malaver",
+    "fr": "Exploité par Nexus Flow · Fondateur : Juan Sebastián Campos Malaver"
+  },
+  "Soberanía de datos activa. No hay almacenamiento de activos financieros en nodos locales.": {
+    "pt": "Soberania de dados ativa. Não há armazenamento de ativos financeiros em nós locais.",
+    "de": "Datensouveränität aktiv. Keine Speicherung von Finanzanlagen auf lokalen Knoten.",
+    "ru": "Суверенитет данных активен. Финансовые активы не хранятся на локальных узлах.",
+    "fr": "Souveraineté des données active. Aucun stockage d'actifs financiers sur les nœuds locaux."
+  },
+  "Umbral no almacena datos de pago. Todo es procesado por proveedores externos seguros bajo protocolos internacionales.": {
+    "pt": "A Umbral não armazena dados de pagamento. Tudo é processado por provedores externos seguros sob protocolos internacionais.",
+    "de": "Umbral speichert keine Zahlungsdaten. Alles wird von sicheren Drittanbietern unter internationalen Protokollen verarbeitet.",
+    "ru": "Umbral не хранит платёжные данные. Всё обрабатывается надёжными сторонними провайдерами по международным протоколам.",
+    "fr": "Umbral ne stocke aucune donnée de paiement. Tout est traité par des prestataires tiers sécurisés sous protocoles internationaux."
+  },
+  "Sus datos solo se usan para la sincronización de identidad vía Supabase y el acceso a la infraestructura soberana.": {
+    "pt": "Seus dados só são usados para a sincronização de identidade via Supabase e o acesso à infraestrutura soberana.",
+    "de": "Deine Daten werden nur für die Identitätssynchronisation über Supabase und den Zugang zur souveränen Infrastruktur verwendet.",
+    "ru": "Ваши данные используются только для синхронизации личности через Supabase и доступа к суверенной инфраструктуре.",
+    "fr": "Tes données ne servent qu'à la synchronisation d'identité via Supabase et à l'accès à l'infrastructure souveraine."
+  },
+  "Protegemos la integridad de cada nodo en la red. Tu privacidad no es una opción, es la base de nuestra infraestructura.": {
+    "pt": "Protegemos a integridade de cada nó na rede. Sua privacidade não é uma opção, é a base da nossa infraestrutura.",
+    "de": "Wir schützen die Integrität jedes Knotens im Netzwerk. Deine Privatsphäre ist keine Option, sie ist das Fundament unserer Infrastruktur.",
+    "ru": "Мы защищаем целостность каждого узла в сети. Ваша приватность — не опция, а основа нашей инфраструктуры.",
+    "fr": "Nous protégeons l'intégrité de chaque nœud du réseau. Ta vie privée n'est pas une option, c'est le fondement de notre infrastructure."
+  },
+  "PROTOCOLO DE CONEXIÓN: FASE 01": {
+    "pt": "PROTOCOLO DE CONEXÃO: FASE 01",
+    "de": "VERBINDUNGSPROTOKOLL: PHASE 01",
+    "ru": "ПРОТОКОЛ СОЕДИНЕНИЯ: ФАЗА 01",
+    "fr": "PROTOCOLE DE CONNEXION : PHASE 01"
+  },
+  "VINCULAR NODO": {
+    "pt": "VINCULAR NÓ",
+    "de": "KNOTEN VERKNÜPFEN",
+    "ru": "СВЯЗАТЬ УЗЕЛ",
+    "fr": "LIER LE NŒUD"
+  },
+  "Arquitectura estática de 2010. Sin Arsenal ni IA predictiva.": {
+    "pt": "Arquitetura estática de 2010. Sem Arsenal nem IA preditiva.",
+    "de": "Statische Architektur von 2010. Ohne Arsenal und prädiktive KI.",
+    "ru": "Статичная архитектура 2010 года. Нет Арсенала и предиктивного ИИ.",
+    "fr": "Architecture statique de 2010. Sans Arsenal ni IA prédictive."
+  },
+  "Dispersión total en canales infinitos. Sin Bóveda estructurada.": {
+    "pt": "Dispersão total em canais infinitos. Sem Cofre estruturado.",
+    "de": "Totale Zerstreuung in endlosen Kanälen. Kein strukturierter Tresor.",
+    "ru": "Полное рассеивание в бесконечных каналах. Нет структурированного Хранилища.",
+    "fr": "Dispersion totale dans des canaux infinis. Pas de Coffre structuré."
+  },
+  "Estructura de foro pulida pero inerte. Sin alma de infraestructura.": {
+    "pt": "Estrutura de fórum polida, mas inerte. Sem alma de infraestrutura.",
+    "de": "Polierte, aber leblose Forenstruktur. Ohne Infrastruktur-Seele.",
+    "ru": "Отполированная, но инертная структура форума. Без души инфраструктуры.",
+    "fr": "Structure de forum soignée mais inerte. Sans âme d'infrastructure."
+  },
+  "Propiedad ajena. El algoritmo decide quién ve tu autoridad.": {
+    "pt": "Propriedade alheia. O algoritmo decide quem vê sua autoridade.",
+    "de": "Fremdbesitz. Der Algorithmus entscheidet, wer deine Autorität sieht.",
+    "ru": "Чужая собственность. Алгоритм решает, кто видит ваш авторитет.",
+    "fr": "Propriété d'autrui. L'algorithme décide qui voit ton autorité."
+  },
+  "Simples repositorios de video. Cero construcción de comunidad real.": {
+    "pt": "Simples repositórios de vídeo. Zero construção de comunidade real.",
+    "de": "Einfache Video-Repositorien. Null echter Community-Aufbau.",
+    "ru": "Простые видеохранилища. Ноль реального построения сообщества.",
+    "fr": "Simples dépôts de vidéos. Zéro vraie construction de communauté."
+  },
+  "Red social blanca. Carece de Fricción Heroica y misticismo.": {
+    "pt": "Rede social branca. Carece de Fricção Heroica e misticismo.",
+    "de": "White-Label-Soziales-Netzwerk. Ohne heroische Reibung und Mystik.",
+    "ru": "Белый-лейбл соцсеть. Нет Героического трения и мистицизма.",
+    "fr": "Réseau social en marque blanche. Sans Friction Héroïque ni mysticisme."
+  },
+  "Herramienta de empleo, no de soberanía. Los datos no son tuyos.": {
+    "pt": "Ferramenta de emprego, não de soberania. Os dados não são seus.",
+    "de": "Ein Arbeitswerkzeug, keine Souveränität. Die Daten gehören dir nicht.",
+    "ru": "Инструмент занятости, а не суверенитета. Данные не ваши.",
+    "fr": "Outil d'emploi, pas de souveraineté. Les données ne sont pas les tiennes."
+  },
+  "[ ACCEDER SECCIÓN X — PROTOCOLO ALPHA ]": {
+    "pt": "[ ACESSAR SEÇÃO X — PROTOCOLO ALPHA ]",
+    "de": "[ SEKTION X AUFRUFEN — ALPHA-PROTOKOLL ]",
+    "ru": "[ ОТКРЫТЬ РАЗДЕЛ X — ПРОТОКОЛ ALPHA ]",
+    "fr": "[ ACCÉDER SECTION X — PROTOCOLE ALPHA ]"
+  },
+  "ALTAMENTE CONFIDENCIAL": {
+    "pt": "ALTAMENTE CONFIDENCIAL",
+    "de": "STRENG VERTRAULICH",
+    "ru": "СТРОГО КОНФИДЕНЦИАЛЬНО",
+    "fr": "HAUTEMENT CONFIDENTIEL"
+  },
+  "\"Observamos cómo las estructuras antiguas colapsan bajo su propio peso.\"": {
+    "pt": "\"Observamos como as estruturas antigas colapsam sob seu próprio peso.\"",
+    "de": "\"Wir beobachten, wie alte Strukturen unter ihrem eigenen Gewicht zusammenbrechen.\"",
+    "ru": "\"Мы наблюдаем, как древние структуры рушатся под собственным весом.\"",
+    "fr": "\"Nous observons comment les anciennes structures s'effondrent sous leur propre poids.\""
+  },
+  "Extinction Timeline // Evolución de Red": {
+    "pt": "Linha do Tempo de Extinção // Evolução de Rede",
+    "de": "Aussterbe-Zeitachse // Netzwerk-Evolution",
+    "ru": "Хронология вымирания // Эволюция сети",
+    "fr": "Chronologie de l'extinction // Évolution du réseau"
+  },
+  "Describe la anomalía detectada...": {
+    "pt": "Descreva a anomalia detectada...",
+    "de": "Beschreibe die erkannte Anomalie...",
+    "ru": "Опишите обнаруженную аномалию...",
+    "fr": "Décris l'anomalie détectée..."
+  },
+  "Esta infraestructura SaaS y sus protocolos de gestión son operados legalmente por": {
+    "pt": "Esta infraestrutura SaaS e seus protocolos de gestão são operados legalmente por",
+    "de": "Diese SaaS-Infrastruktur und ihre Verwaltungsprotokolle werden rechtlich betrieben von",
+    "ru": "Эта SaaS-инфраструктура и её протоколы управления юридически эксплуатируются",
+    "fr": "Cette infrastructure SaaS et ses protocoles de gestion sont légalement exploités par"
+  },
+  "Usted reconoce que el pago por expansión constituye la compra de capacidad digital y no la propiedad del software.": {
+    "pt": "Você reconhece que o pagamento por expansão constitui a compra de capacidade digital e não a propriedade do software.",
+    "de": "Du erkennst an, dass die Zahlung für Erweiterung den Kauf digitaler Kapazität darstellt und nicht den Besitz der Software.",
+    "ru": "Вы признаёте, что оплата расширения — это покупка цифровой мощности, а не владение программным обеспечением.",
+    "fr": "Tu reconnais que le paiement pour l'expansion constitue l'achat de capacité numérique et non la propriété du logiciel."
+  },
+  "Debido a la naturaleza de entrega inmediata de los recursos digitales dentro del Umbral, no se ejecutan reembolsos automáticos. No obstante, si el nodo experimenta fallos de sincronía técnica comprobables o errores en el procesamiento del cargo, dispone de un ciclo de 7 días naturales para solicitar una auditoría de su caso contactando a nuestro soporte técnico.": {
+    "pt": "Devido à natureza de entrega imediata dos recursos digitais dentro do Umbral, não são executados reembolsos automáticos. No entanto, se o nó sofrer falhas de sincronia técnica comprováveis ou erros no processamento da cobrança, dispõe de um ciclo de 7 dias corridos para solicitar uma auditoria do seu caso contatando nosso suporte técnico.",
+    "de": "Aufgrund der sofortigen Bereitstellung digitaler Ressourcen innerhalb der Schwelle werden keine automatischen Rückerstattungen durchgeführt. Sollte der Knoten jedoch nachweisbare technische Synchronisationsfehler oder Fehler bei der Abbuchung erfahren, hast du einen Zeitraum von 7 Kalendertagen, um über unseren technischen Support eine Prüfung deines Falls zu beantragen.",
+    "ru": "Из-за немедленной доставки цифровых ресурсов внутри Порога автоматические возвраты не выполняются. Однако если узел испытывает доказуемые технические сбои синхронизации или ошибки обработки платежа, у вас есть 7 календарных дней, чтобы запросить аудит вашего случая, связавшись с техподдержкой.",
+    "fr": "En raison de la nature de livraison immédiate des ressources numériques au sein du Seuil, aucun remboursement automatique n'est exécuté. Toutefois, si le nœud subit des défaillances de synchronisation technique vérifiables ou des erreurs de traitement du paiement, tu disposes d'un cycle de 7 jours calendaires pour demander un audit de ton cas en contactant notre support technique."
+  },
+  "Cualquier disputa relacionada con el uso de esta infraestructura se regirá bajo las leyes de la República de Colombia, bajo la jurisdicción de la residencia del operador principal.": {
+    "pt": "Qualquer disputa relacionada ao uso desta infraestrutura reger-se-á pelas leis da República da Colômbia, sob a jurisdição da residência do operador principal.",
+    "de": "Jegliche Streitigkeit im Zusammenhang mit der Nutzung dieser Infrastruktur unterliegt den Gesetzen der Republik Kolumbien, unter der Gerichtsbarkeit des Wohnsitzes des Hauptbetreibers.",
+    "ru": "Любой спор, связанный с использованием этой инфраструктуры, регулируется законами Республики Колумбия, под юрисдикцией места жительства главного оператора.",
+    "fr": "Tout litige lié à l'utilisation de cette infrastructure sera régi par les lois de la République de Colombie, sous la juridiction de la résidence de l'opérateur principal."
+  },
+  "Llave de rescate inválida o ya utilizada por el sistema.": {
+    "pt": "Chave de resgate inválida ou já utilizada pelo sistema.",
+    "de": "Rettungsschlüssel ungültig oder bereits vom System verbraucht.",
+    "ru": "Ключ восстановления недействителен или уже использован системой.",
+    "fr": "Clé de secours invalide ou déjà consommée par le système."
+  },
+  "Ya existe una solicitud activa de 48h.": {
+    "pt": "Já existe uma solicitação ativa de 48h.",
+    "de": "Es existiert bereits eine aktive 48h-Anfrage.",
+    "ru": "Активный запрос на 48ч уже существует.",
+    "fr": "Une demande active de 48h existe déjà."
+  },
+  "PROTOCOL DE 48H ACTIVADO. El búnker entrará en cuarentena.": {
+    "pt": "PROTOCOLO DE 48H ATIVADO. O búnquer entrará em quarentena.",
+    "de": "48H-PROTOKOLL AKTIVIERT. Der Bunker geht in Quarantäne.",
+    "ru": "ПРОТОКОЛ 48Ч АКТИВИРОВАН. Бункер уходит в карантин.",
+    "fr": "PROTOCOLE 48H ACTIVÉ. Le bunker entre en quarantaine."
+  },
+  "PROTOCOLO ABORTADO. Acceso normal restaurado.": {
+    "pt": "PROTOCOLO ABORTADO. Acesso normal restaurado.",
+    "de": "PROTOKOLL ABGEBROCHEN. Normaler Zugang wiederhergestellt.",
+    "ru": "ПРОТОКОЛ ПРЕРВАН. Обычный доступ восстановлен.",
+    "fr": "PROTOCOLE ABANDONNÉ. Accès normal rétabli."
+  },
+  "Archivo cargado. Procesando biometría...": {
+    "pt": "Arquivo carregado. Processando biometria...",
+    "de": "Datei hochgeladen. Biometrie wird verarbeitet...",
+    "ru": "Файл загружен. Обработка биометрии...",
+    "fr": "Fichier téléversé. Traitement biométrique..."
+  },
+  "Solicitud en proceso. Tiempo restante:": {
+    "pt": "Solicitação em processo. Tempo restante:",
+    "de": "Anfrage läuft. Verbleibende Zeit:",
+    "ru": "Запрос обрабатывается. Осталось времени:",
+    "fr": "Demande en cours. Temps restant :"
+  },
+  "Guarda estos códigos ahora. Si pierdes tu celular, es la ÚNICA forma de recuperar el acceso a Umbral.": {
+    "pt": "Guarde estes códigos agora. Se perder seu celular, é a ÚNICA forma de recuperar o acesso à Umbral.",
+    "de": "Speichere diese Codes jetzt. Wenn du dein Handy verlierst, ist dies der EINZIGE Weg, den Zugang zu Umbral wiederzuerlangen.",
+    "ru": "Сохраните эти коды сейчас. Если потеряете телефон, это ЕДИНСТВЕННЫЙ способ вернуть доступ к Umbral.",
+    "fr": "Enregistre ces codes maintenant. Si tu perds ton téléphone, c'est le SEUL moyen de récupérer l'accès à Umbral."
   }
 };
