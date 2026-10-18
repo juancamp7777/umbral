@@ -4,12 +4,11 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
 import Link from "next/link";
-import { translations } from "../lib/languages"; // Conexión al diccionario
+import { useLang } from "@/context/LanguageContext"; // Idioma global (6 idiomas)
 import EvolucionNodo from "../components/EvolucionNodo";
 export default function HomePage() {
   const router = useRouter();
-  const [lang, setLang] = useState<"es" | "en">("es");
-  const t = translations[lang];
+  const { lang, t } = useLang();
   // Dentro de app/home/page.tsx
   useEffect(() => {
     // 🛡️ PROTOCOLO DE RE-ILUMINACIÓN TÁCTICA
@@ -21,10 +20,6 @@ export default function HomePage() {
     document.body.style.backgroundColor = "#050505";
   }, []);
   useEffect(() => {
-    // Sincronizar idioma con el Header
-    const savedLang = localStorage.getItem("umbral_lang") as "es" | "en";
-    if (savedLang) setLang(savedLang);
-
     const checkUser = async () => {
       const {
         data: { session },
@@ -170,7 +165,7 @@ export default function HomePage() {
               href="/pricing"
               className="text-[10px] text-blue-500 hover:text-white uppercase font-black tracking-widest transition-colors underline decoration-blue-500/30 underline-offset-8 italic"
             >
-              {lang === "es" ? "PRECIOS" : "PRICING"}
+              {t.footerPricing}
             </Link>
 
             {/* ESTA ES LA LÍNEA QUE ARREGLA TODO: Navega internamente a /support */}
@@ -178,7 +173,7 @@ export default function HomePage() {
               href="/support"
               className="text-[10px] text-gray-500 hover:text-blue-400 uppercase font-black tracking-widest transition-colors italic"
             >
-              {lang === "es" ? "SOPORTE TÉCNICO" : "TECHNICAL SUPPORT"}
+              {t.footerSupport}
             </Link>
 
             {/* TÉRMINOS Y CONDICIONES */}

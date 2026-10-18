@@ -119,7 +119,7 @@ export default function Header() {
                   <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500 border border-black/40"></span>
                 </span>
                 <span className="text-sm leading-none">👑</span>
-                {lang === "es" ? "Tu propio Umbral" : "Your own Umbral"}
+                {t.navYourOwn}
               </Link>
 
               {/* 🚀 INYECCIÓN: ACCESO AL MARKETPLACE P2P */}
@@ -147,14 +147,10 @@ export default function Header() {
                 </span>
                 <span className="text-[10px] font-black uppercase tracking-[0.2em] text-blue-400 group-hover:text-white transition-colors">
                   {!user
-                    ? lang === "es"
-                      ? "FUNDAR"
-                      : "FOUND"
+                    ? t.navFound
                     : isAdmin || role === "creator"
-                      ? lang === "es"
-                        ? "CENTRO DE MANDO"
-                        : "COMMAND CENTER"
-                      : "MI NIVEL"}
+                      ? t.navCommandCenter
+                      : t.navMyLevel}
                 </span>
               </Link>
 
@@ -162,7 +158,7 @@ export default function Header() {
                 href="/support"
                 className="text-[10px] font-black text-gray-500 hover:text-blue-400 uppercase tracking-widest transition-colors shrink-0"
               >
-                {lang === "es" ? "Soporte" : "Support"}
+                {t.navSupport}
               </Link>
 
               <Link
@@ -201,7 +197,7 @@ export default function Header() {
                   </svg>
                 </span>
                 <span className="text-[10px] font-black uppercase tracking-[0.25em] text-red-500/90">
-                  {lang === "es" ? "MANIFIESTO" : "MANIFESTO"}
+                  {t.navManifesto}
                 </span>
               </Link>
 
@@ -209,7 +205,7 @@ export default function Header() {
                 href="/admin/benefits"
                 className="px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 text-[9px] font-[1000] uppercase tracking-[0.3em] hover:bg-emerald-50 hover:text-white transition-all shadow-[0_0_15px_rgba(16,185,129,0.2)] shrink-0"
               >
-                BENEFITS
+                {t.navBenefits}
               </Link>
 
               <button

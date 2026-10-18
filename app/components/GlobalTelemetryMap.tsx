@@ -10,11 +10,14 @@ import {
   Graticule,
 } from "react-simple-maps";
 import { supabase } from "@/lib/supabaseClient";
+import { translations } from "@/lib/languages";
 
 // 🛡️ REEMPLAZA LA URL VIEJA POR ESTA:
 const geoUrl = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
 
 export default function GlobalTelemetryMap({ lang }: { lang: string }) {
+  // Diccionario con respaldo a inglés para cualquier clave faltante (6 idiomas)
+  const t: any = { ...(translations.en || {}), ...(translations[lang] || {}) };
   const [leads, setLeads] = useState<any[]>([]);
   const [operators, setOperators] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -90,14 +93,14 @@ export default function GlobalTelemetryMap({ lang }: { lang: string }) {
           </h3>
           <p className="text-[9px] font-mono text-blue-400 animate-pulse uppercase tracking-[0.3em]">
             {operators.length > 0
-              ? `[ ${operators.length} ${lang === "es" ? "OPERADORES ACTIVOS" : "ACTIVE OPERATORS"} ]`
-              : `[ ${lang === "es" ? "ESCANEANDO FRECUENCIAS ALPHA" : "SCANNING ALPHA FREQUENCIES"} ]`}
+              ? `[ ${operators.length} ${t.telActiveOperators} ]`
+              : `[ ${t.telScanning} ]`}
           </p>
         </div>
         <div className="flex gap-8">
           <div className="text-right border-r border-white/10 pr-8">
             <span className="text-[8px] font-black text-blue-500/50 block uppercase italic">
-              {lang === "es" ? "Nodos de Caza" : "Hunting Nodes"}
+              {t.telHuntingNodes}
             </span>
             <span className="text-3xl font-black text-blue-500 italic">
               {leads.reduce((s, l) => s + (l.hits || 0), 0).toString().padStart(2, "0")}
@@ -105,7 +108,7 @@ export default function GlobalTelemetryMap({ lang }: { lang: string }) {
           </div>
           <div className="text-right">
             <span className="text-[8px] font-black text-white/50 block uppercase italic">
-              {lang === "es" ? "Operadores" : "Operators"}
+              {t.telOperators}
             </span>
             <span className="text-3xl font-black text-white italic animate-pulse">
               {operators.length.toString().padStart(2, "0")}
@@ -188,13 +191,7 @@ export default function GlobalTelemetryMap({ lang }: { lang: string }) {
                     [{new Date().toLocaleTimeString()}]
                   </p>
                   <p className="text-[9px] text-gray-300 font-bold uppercase italic tracking-tighter">
-                    {lead.hits > 3
-                      ? lang === "es"
-                        ? "⚠️ CLÚSTER_ALPHA"
-                        : "⚠️ ALPHA_CLUSTER"
-                      : lang === "es"
-                        ? "📡 SEÑAL_RADAR"
-                        : "📡 RADAR_SIGNAL"}
+                    {lead.hits > 3 ? t.telAlphaCluster : t.telRadarSignal}
                   </p>
                   <p className="text-[8px] text-gray-600 font-mono leading-tight">
                     LOC: {lead.location_country || "GLOBAL_NODE"}
@@ -205,7 +202,7 @@ export default function GlobalTelemetryMap({ lang }: { lang: string }) {
               ))}
             <div className="pt-4 animate-pulse text-emerald-500 font-black text-[10px]">
               {">"}{" "}
-              {lang === "es" ? "ESCANEANDO_CÉLULAS..." : "SCANNING_CELLS..."}
+              {t.telScanningCells}
             </div>
           </div>
         </div>
@@ -216,19 +213,19 @@ export default function GlobalTelemetryMap({ lang }: { lang: string }) {
         <div className="flex items-center gap-2">
           <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
           <span className="text-[9px] font-black uppercase text-gray-500 tracking-wider">
-            {lang === "es" ? "Alpha Detectado" : "Alpha Detected"}
+            {t.telAlphaDetected}
           </span>
         </div>
         <div className="flex items-center gap-2">
           <div className="w-2 h-2 bg-red-600 rounded-full"></div>
           <span className="text-[9px] font-black uppercase text-gray-500 tracking-wider">
-            {lang === "es" ? "Objetivo Prioritario" : "Priority Target"}
+            {t.telPriorityTarget}
           </span>
         </div>
         <div className="flex items-center gap-2">
           <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
           <span className="text-[9px] font-black uppercase text-gray-500 tracking-wider">
-            {lang === "es" ? "Operador Online" : "Operator Online"}
+            {t.telOperatorOnline}
           </span>
         </div>
       </div>

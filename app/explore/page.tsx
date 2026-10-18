@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
 import Link from "next/link";
-import { translations } from "../lib/languages";
+import { useLang } from "@/context/LanguageContext";
 import LiquidProtocol from "@/components/LiquidProtocol"; // Asegúrate de que el archivo exista
 
 import GlobalTelemetryMap from "@/components/GlobalTelemetryMap";
@@ -18,15 +18,9 @@ export default function ExplorePage() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [showGuide, setShowGuide] = useState(false);
   const [revealLaw, setRevealLaw] = useState(false);
-  // --- LÓGICA DE IDIOMA ---
-  const [lang, setLang] = useState<"es" | "en">("es");
-  const t = translations[lang];
+  // --- LÓGICA DE IDIOMA (contexto global: sincronizado con el Header, 6 idiomas) ---
+  const { lang, t } = useLang();
   const tenant = useTenant(); // 🏷️ WHITE-LABEL
-
-  useEffect(() => {
-    const savedLang = localStorage.getItem("umbral_lang") as "es" | "en";
-    if (savedLang) setLang(savedLang);
-  }, []);
 
   // --- CARGA DE COMUNIDADES ---
   useEffect(() => {
@@ -109,9 +103,7 @@ export default function ExplorePage() {
                   {t.howToUse}
                 </p>
                 <p className="text-[8px] font-bold text-blue-400 group-hover:text-white uppercase opacity-60">
-                  {lang === "es"
-                    ? "Guía de inicio rápido"
-                    : "Quick start guide"}
+                  {t.quickStartGuide}
                 </p>
               </div>
             </button>
@@ -179,13 +171,7 @@ export default function ExplorePage() {
             className="group flex flex-col items-center gap-2 opacity-70 hover:opacity-100 transition-all duration-[1000ms]"
           >
             <p className="text-[8px] font-[1000] uppercase tracking-[0.8em] italic text-blue-400 [text-shadow:0_1px_8px_rgba(0,0,0,0.95)] group-hover:drop-shadow-[0_0_10px_rgba(168,85,247,0.8)] transition-all">
-              {revealLaw
-                ? lang === "es"
-                  ? "Cerrar Arquitectura"
-                  : "Close Architecture"
-                : lang === "es"
-                  ? "Descifrar Ley de Red"
-                  : "Decrypt Network Law"}
+              {revealLaw ? t.closeArchitecture : t.decryptNetworkLaw}
             </p>
             <div className="flex items-center gap-2">
               <span className="h-[0.5px] w-8 bg-gradient-to-r from-transparent to-blue-600/50"></span>
@@ -214,9 +200,7 @@ export default function ExplorePage() {
                       Broadcaster
                     </h4>
                     <p className="text-[9px] text-gray-600 font-bold uppercase tracking-widest leading-relaxed">
-                      {lang === "es"
-                        ? "Autoridad para emitir señales de alta frecuencia a toda la red."
-                        : "Authority to emit high-frequency signals to the entire network."}
+                      {t.lawBroadcasterDesc}
                     </p>
                   </div>
 
@@ -238,9 +222,7 @@ export default function ExplorePage() {
                       Private Oracle
                     </h4>
                     <p className="text-[9px] text-gray-600 font-bold uppercase tracking-widest leading-relaxed">
-                      {lang === "es"
-                        ? "Sincronía neuronal: El Oráculo aprende de tu conocimiento privado."
-                        : "Neural synchrony: The Oracle learns from your private knowledge."}
+                      {t.lawOracleDesc}
                     </p>
                   </div>
 
@@ -258,9 +240,7 @@ export default function ExplorePage() {
                       Fiscal Sovereignty
                     </h4>
                     <p className="text-[9px] text-gray-600 font-bold uppercase tracking-widest leading-relaxed">
-                      {lang === "es"
-                        ? "Optimización de capital: Reducción permanente de peaje al 3%."
-                        : "Capital optimization: Permanent toll reduction to 3%."}
+                      {t.lawFiscalDesc}
                     </p>
                   </div>
                 </div>
@@ -322,10 +302,7 @@ export default function ExplorePage() {
                   </div>
 
                   <p className="text-gray-500 text-[10px] line-clamp-2 mt-4 font-bold uppercase tracking-widest leading-relaxed opacity-60 group-hover:opacity-100 transition-opacity">
-                    {c.description ||
-                      (lang === "es"
-                        ? "Iniciando protocolos..."
-                        : "Initiating protocols...")}
+                    {c.description || t.initiatingProtocols}
                   </p>
                 </div>
 
