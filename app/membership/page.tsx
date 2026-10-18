@@ -320,10 +320,11 @@ function MembershipContent() {
         <span className="text-lg">💳</span> {lang === "es" ? "Pagar con Tarjeta / Apple Pay" : "Pay with Card / Apple Pay"}
       </button>
       )}
-{/* PAYPAL CONTAINER BLINDADO */}
-      <div 
+{/* PAYPAL CONTAINER BLINDADO (requiere sesión; sin ella PayPal no puede crear la orden) */}
+      {user ? (
+      <div
         id="paypal-stable-container"
-        ref={containerRef} 
+        ref={containerRef}
         className={`min-h-[150px] w-full flex flex-col items-center justify-center transition-all duration-1000 ease-out relative z-10 ${
           isDataReady ? "opacity-100 scale-100" : "opacity-0 scale-95 blur-md"
         }`}
@@ -337,6 +338,16 @@ function MembershipContent() {
           </div>
         )}
       </div>
+      ) : (
+      <div className="min-h-[120px] flex flex-col items-center justify-center gap-3 p-4 rounded-2xl bg-blue-600/10 border border-blue-500/30">
+        <p className="text-[11px] font-black uppercase tracking-widest text-blue-400">
+          {lang === "es" ? "Inicia sesión para pagar" : "Log in to pay"}
+        </p>
+        <a href="/login?redirect=/predator" className="inline-block bg-white text-black text-[10px] font-black px-6 py-2 rounded-full uppercase tracking-widest hover:bg-emerald-500 hover:text-white transition-all">
+          {lang === "es" ? "Iniciar sesión" : "Log in"}
+        </a>
+      </div>
+      )}
 
       {/* METAMASK BOTÓN */}
       {(searchParams.get("type") === "founding" || searchParams.get("type") === "extra_node") && (
