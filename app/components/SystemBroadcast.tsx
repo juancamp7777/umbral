@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 import { useState, useEffect } from "react";
 
 export default function SystemBroadcast({
@@ -67,7 +68,7 @@ The Liquid Protocol has begun.`;
                   <span className="relative inline-flex rounded-full h-3 w-3 bg-red-600"></span>
                 </span>
                 <span className="text-red-500 font-black italic tracking-[0.4em] uppercase group-hover:text-white transition-colors">
-                  {lang === "es" ? "EJECUTAR_ACCESO_V2" : "EXECUTE_ACCESS_V2"}
+                  {tL(lang, "EJECUTAR_ACCESO_V2", "EXECUTE_ACCESS_V2")}
                 </span>
               </div>
             </button>

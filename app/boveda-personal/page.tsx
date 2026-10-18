@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 
 import { useAuth } from "@/context/AuthContext";
 import { supabase } from "@/lib/supabaseClient";
@@ -73,7 +74,7 @@ const getSecureAccessUrl = (resource: VaultResource) => {
       <div className="min-h-screen bg-transparent flex flex-col items-center justify-center">
         <div className="w-16 h-16 border-4 border-fuchsia-500 border-t-transparent rounded-full animate-spin shadow-[0_0_20px_#d946ef]" />
         <p className="mt-6 font-mono text-fuchsia-500 animate-pulse tracking-[0.5em] uppercase text-[10px]">
-          {lang === "es" ? "Descifrando Bóveda..." : "Decrypting Vault..."}
+          {tL(lang, "Descifrando Bóveda...", "Decrypting Vault...")}
         </p>
       </div>
     );
@@ -96,12 +97,10 @@ const getSecureAccessUrl = (resource: VaultResource) => {
               Secure Storage // Inventory
             </h4>
             <h1 className="text-6xl font-[1000] italic tracking-tighter uppercase leading-none text-white drop-shadow-[0_0_15px_rgba(217,70,239,0.4)]">
-              {lang === "es" ? "MI_BÓVEDA" : "MY_VAULT"}
+              {tL(lang, "MI_BÓVEDA", "MY_VAULT")}
             </h1>
             <p className="text-gray-500 text-[10px] font-bold uppercase tracking-widest mt-2 italic">
-              {lang === "es"
-                ? "Protocolos asegurados con AES-256 en la red interna"
-                : "Protocols secured with AES-256 on the internal network"}
+              {tL(lang, "Protocolos asegurados con AES-256 en la red interna", "Protocols secured with AES-256 on the internal network")}
             </p>
           </div>
 
@@ -109,7 +108,7 @@ const getSecureAccessUrl = (resource: VaultResource) => {
             href="/member/dashboard"
             className="px-8 py-3 border border-fuchsia-500/30 rounded-xl text-[9px] font-black uppercase tracking-widest hover:bg-fuchsia-500 hover:text-white transition-all shadow-[0_0_15px_rgba(217,70,239,0.1)]"
           >
-            {lang === "es" ? "← Volver al Hub" : "← Back to Hub"}
+            {tL(lang, "← Volver al Hub", "← Back to Hub")}
           </Link>
         </header>
 
@@ -117,7 +116,7 @@ const getSecureAccessUrl = (resource: VaultResource) => {
           {/* NAVEGACIÓN DE FILTROS */}
           <aside className="space-y-6">
             <h2 className="text-[10px] font-black uppercase tracking-[0.4em] text-gray-600 italic">
-              {lang === "es" ? "Filtros_" : "Filters_"}
+              {tL(lang, "Filtros_", "Filters_")}
             </h2>
             <nav className="flex flex-col gap-2">
               {["TODOS", "PDF", "VIDEO", "LINK"].map((f) => (
@@ -130,7 +129,7 @@ const getSecureAccessUrl = (resource: VaultResource) => {
                       : "bg-white/5 border-white/5 text-gray-500 hover:text-fuchsia-400 hover:border-fuchsia-500/30"
                   }`}
                 >
-                  {f === "TODOS" ? (lang === "es" ? "Todos los Módulos" : "All Modules") : f}
+                  {f === "TODOS" ? (tL(lang, "Todos los Módulos", "All Modules")) : f}
                 </button>
               ))}
             </nav>
@@ -161,7 +160,7 @@ const getSecureAccessUrl = (resource: VaultResource) => {
                         <div className="flex items-center gap-4 mt-2 text-[8px] font-black text-gray-600 uppercase tracking-widest">
                           <span className="text-fuchsia-500/60">Type: {res.file_type}</span>
                           <span className="w-1 h-1 bg-gray-800 rounded-full"></span>
-                          <span>{lang === "es" ? "Autorizado" : "Authorized"}</span>
+                          <span>{tL(lang, "Autorizado", "Authorized")}</span>
                         </div>
                       </div>
                       <span className="text-xl opacity-20 group-hover:opacity-100 group-hover:translate-x-1 transition-all">
@@ -174,12 +173,10 @@ const getSecureAccessUrl = (resource: VaultResource) => {
             ) : (
               <div className="h-64 flex flex-col items-center justify-center border border-dashed border-white/5 rounded-[40px] opacity-30 italic">
                 <p className="text-[10px] font-black uppercase tracking-[0.5em]">
-                  {lang === "es" ? "Bóveda de Seguridad Vacía" : "Security Vault Empty"}
+                  {tL(lang, "Bóveda de Seguridad Vacía", "Security Vault Empty")}
                 </p>
                 <p className="text-[8px] mt-4 uppercase">
-                  {lang === "es"
-                    ? "Sincroniza protocolos en el arsenal para visualizarlos aquí"
-                    : "Synchronize protocols in the arsenal to view them here"}
+                  {tL(lang, "Sincroniza protocolos en el arsenal para visualizarlos aquí", "Synchronize protocols in the arsenal to view them here")}
                 </p>
               </div>
             )}
@@ -188,9 +185,9 @@ const getSecureAccessUrl = (resource: VaultResource) => {
 
         {/* ESTATUS TÉCNICO INFERIOR */}
         <footer className="pt-20 flex flex-col md:flex-row justify-between items-center gap-4 opacity-30 text-[8px] font-mono uppercase tracking-[0.3em]">
-          <p>{lang === "es" ? "Última Sincronización" : "Last Synchronization"}: {new Date().toLocaleDateString()}</p>
-          <p>{lang === "es" ? "Encriptación" : "Encryption"}: AES-256 Quantum-Grade</p>
-          <p>{lang === "es" ? "ID_OPERADOR" : "OPERATOR_ID"}: {user?.id?.slice(0, 12)}</p>
+          <p>{tL(lang, "Última Sincronización", "Last Synchronization")}: {new Date().toLocaleDateString()}</p>
+          <p>{tL(lang, "Encriptación", "Encryption")}: AES-256 Quantum-Grade</p>
+          <p>{tL(lang, "ID_OPERADOR", "OPERATOR_ID")}: {user?.id?.slice(0, 12)}</p>
         </footer>
       </div>
     </main>

@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 
 import { supabase } from "@/lib/supabaseClient";
 import { useState, useEffect } from "react";
@@ -35,7 +36,7 @@ export default function LoginPage() {
     const roleTxt = isSystemAdmin ? "ADMIN SUPREMO" : role.toUpperCase();
 
     setWelcomeMsg(
-      `${lang === "es" ? "BIENVENIDO" : "WELCOME"}, ${roleTxt} ${isSystemAdmin ? "🛡️" : "⚡"}`,
+      `${tL(lang, "BIENVENIDO", "WELCOME")}, ${roleTxt} ${isSystemAdmin ? "🛡️" : "⚡"}`,
     );
 
     setTimeout(() => {
@@ -50,9 +51,7 @@ export default function LoginPage() {
 
     if (!captchaToken) {
       alert(
-        lang === "es"
-          ? "Completa el desafío de seguridad."
-          : "Complete security challenge.",
+        tL(lang, "Completa el desafío de seguridad.", "Complete security challenge."),
       );
       setLoading(false);
       return;
@@ -68,9 +67,7 @@ export default function LoginPage() {
       if (captchaError || !captchaData?.isValid) {
         setCaptchaToken(null);
         throw new Error(
-          lang === "es"
-            ? "Fallo de validación de bot."
-            : "Bot validation failed.",
+          tL(lang, "Fallo de validación de bot.", "Bot validation failed."),
         );
       }
 
@@ -93,7 +90,7 @@ export default function LoginPage() {
 
       if (error)
         throw new Error(
-          lang === "es" ? "Credenciales inválidas" : "Invalid credentials",
+          tL(lang, "Credenciales inválidas", "Invalid credentials"),
         );
 
       // 4. 🔍 GESTIÓN DE MFA (Multi-Factor Authentication)

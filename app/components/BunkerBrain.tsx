@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 import { useState, useEffect } from "react";
 import { supabase } from "@/lib/supabaseClient";
 
@@ -42,9 +43,7 @@ export default function BunkerBrain({ creatorId, lang }: any) {
         setLinkInput("");
         await loadKnowledge();
         alert(
-          lang === "es"
-            ? "VÍNCULO SEMÁNTICO ESTABLECIDO"
-            : "SEMANTIC LINK ESTABLISHED",
+          tL(lang, "VÍNCULO SEMÁNTICO ESTABLECIDO", "SEMANTIC LINK ESTABLISHED"),
         );
       } else {
         throw new Error("Fallo en sincronización");
@@ -52,9 +51,7 @@ export default function BunkerBrain({ creatorId, lang }: any) {
     } catch (error) {
       console.error("Error de Ingesta:", error);
       alert(
-        lang === "es"
-          ? "ERROR EN EL PROTOCOLO DE ENLACE"
-          : "LINK PROTOCOL ERROR",
+        tL(lang, "ERROR EN EL PROTOCOLO DE ENLACE", "LINK PROTOCOL ERROR"),
       );
     } finally {
       setSyncing(false);
@@ -69,12 +66,10 @@ export default function BunkerBrain({ creatorId, lang }: any) {
 
       <header className="mb-10 text-left">
         <h3 className="text-2xl font-[1000] italic uppercase tracking-tighter text-white">
-          {lang === "es" ? "Cerebro del Búnker" : "Bunker Brain"}
+          {tL(lang, "Cerebro del Búnker", "Bunker Brain")}
         </h3>
         <p className="text-[9px] font-black text-purple-500 uppercase tracking-[0.4em] italic">
-          {lang === "es"
-            ? "Nivel 2: Inyección de Sabiduría Externa"
-            : "Level 2: External Wisdom Injection"}
+          {tL(lang, "Nivel 2: Inyección de Sabiduría Externa", "Level 2: External Wisdom Injection")}
         </p>
       </header>
 
@@ -86,9 +81,7 @@ export default function BunkerBrain({ creatorId, lang }: any) {
             value={linkInput}
             onChange={(e) => setLinkInput(e.target.value)}
             placeholder={
-              lang === "es"
-                ? "PEGAR ENLACE DE SABIDURÍA (DOCS, ARTÍCULOS, WEB)..."
-                : "PASTE WISDOM LINK (DOCS, ARTICLES, WEB)..."
+              tL(lang, "PEGAR ENLACE DE SABIDURÍA (DOCS, ARTÍCULOS, WEB)...", "PASTE WISDOM LINK (DOCS, ARTICLES, WEB)...")
             }
             className="w-full bg-black border border-purple-500/20 p-6 rounded-3xl text-xs text-white outline-none focus:border-purple-500 transition-all italic pr-32 shadow-inner"
             required
@@ -99,12 +92,8 @@ export default function BunkerBrain({ creatorId, lang }: any) {
             className="absolute right-3 top-3 bottom-3 px-6 bg-purple-600 hover:bg-white hover:text-black text-white rounded-2xl font-black text-[9px] uppercase tracking-widest transition-all disabled:opacity-50"
           >
             {syncing
-              ? lang === "es"
-                ? "SINCRONIZANDO..."
-                : "SYNCING..."
-              : lang === "es"
-                ? "VINCULAR"
-                : "LINK"}
+              ? tL(lang, "SINCRONIZANDO...", "SYNCING...")
+              : tL(lang, "VINCULAR", "LINK")}
           </button>
         </div>
       </form>
@@ -112,13 +101,11 @@ export default function BunkerBrain({ creatorId, lang }: any) {
       {/* LISTA DE CONOCIMIENTO VINCULADO */}
       <div className="mt-10 space-y-4">
         <p className="text-[7px] font-black text-gray-600 uppercase tracking-[0.3em] mb-2 ml-2 italic">
-          {lang === "es"
-            ? "--- ÍNDICE DE SABIDURÍA ACTIVA ---"
-            : "--- ACTIVE WISDOM INDEX ---"}
+          {tL(lang, "--- ÍNDICE DE SABIDURÍA ACTIVA ---", "--- ACTIVE WISDOM INDEX ---")}
         </p>
         {knowledgeList.length === 0 ? (
           <div className="p-8 border border-dashed border-white/5 rounded-3xl text-center opacity-30 italic text-[9px] uppercase tracking-widest">
-            {lang === "es" ? "Sin señales vinculadas" : "No linked signals"}
+            {tL(lang, "Sin señales vinculadas", "No linked signals")}
           </div>
         ) : (
           knowledgeList.map((k) => (

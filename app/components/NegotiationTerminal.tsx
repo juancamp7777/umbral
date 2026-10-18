@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 
 import { useState, useEffect } from "react";
 import { useAuth } from "@/context/AuthContext";
@@ -48,9 +49,7 @@ export default function NegotiationTerminal({
       
       if (!session) {
         alert(
-          lang === "es"
-            ? "Sesión expirada. Vuelve a iniciar sesión."
-            : "Session expired. Please log in again."
+          tL(lang, "Sesión expirada. Vuelve a iniciar sesión.", "Session expired. Please log in again.")
         );
         setIsNegotiating(false);
         return;
@@ -76,9 +75,7 @@ export default function NegotiationTerminal({
         setNegotiatedData(data.summary);
       } else {
         alert(
-          lang === "es"
-            ? "Fallo en la sincronía del búnker"
-            : "Bunker sync failure",
+          tL(lang, "Fallo en la sincronía del búnker", "Bunker sync failure"),
         );
       }
     } catch (error) {
@@ -104,7 +101,7 @@ export default function NegotiationTerminal({
         </div>
         <div>
           <h3 className="text-sm font-black uppercase italic text-white tracking-widest">
-            {lang === "es" ? "Terminal de Negociación" : "Negotiation Terminal"}
+            {tL(lang, "Terminal de Negociación", "Negotiation Terminal")}
           </h3>
           <p className="text-[10px] text-gray-500 font-mono">
             BUNKER_BRAIN_V3 // LIQUID_PROTOCOL
@@ -115,8 +112,8 @@ export default function NegotiationTerminal({
       {/* DETALLES DEL PRODUCTO */}
       <div className="mb-8">
         <div className="flex justify-between text-[10px] uppercase font-black text-gray-400 mb-1">
-          <span>{lang === "es" ? "Producto" : "Product"}</span>
-          <span>{lang === "es" ? "Precio Base" : "Base Price"}</span>
+          <span>{tL(lang, "Producto", "Product")}</span>
+          <span>{tL(lang, "Precio Base", "Base Price")}</span>
         </div>
         <div className="flex justify-between items-end">
           <h2 className="text-xl font-black italic text-white uppercase">
@@ -134,16 +131,14 @@ export default function NegotiationTerminal({
           <div className="bg-blue-500/5 border border-blue-500/20 p-4 rounded-2xl relative overflow-hidden">
             <div className="absolute top-0 left-0 w-1 h-full bg-blue-500 animate-pulse" />
             <p className="text-[8px] text-blue-400 font-black uppercase mb-2 tracking-[0.3em] italic">
-              {">"} {lang === "es" ? "PROTOCOLO_VOZ_V3:" : "VOICE_PROTOCOL_V3:"}
+              {">"} {tL(lang, "PROTOCOLO_VOZ_V3:", "VOICE_PROTOCOL_V3:")}
             </p>
             <p className="text-[11px] text-white font-mono leading-relaxed italic">
               {currentEnergy > 0
                 ? lang === "es"
                   ? `Firma detectada. Tienes ${currentEnergy}⚡. ¿Cuánta energía estás dispuesto a quemar para reducir la carga fiat?`
                   : `Signature detected. You have ${currentEnergy}⚡. How much energy are you willing to burn to reduce the fiat load?`
-                : lang === "es"
-                  ? "No detecto reservas de energía. El precio estándar es la única ruta de acceso."
-                  : "No energy reserves detected. Standard price is the only access route."}
+                : tL(lang, "No detecto reservas de energía. El precio estándar es la única ruta de acceso.", "No energy reserves detected. Standard price is the only access route.")}
             </p>
           </div>
 
@@ -152,7 +147,7 @@ export default function NegotiationTerminal({
             <div className="px-2">
               <div className="flex justify-between text-[10px] font-black uppercase mb-3 italic">
                 <span className="text-gray-500">
-                  {lang === "es" ? "Sacrificio de Energía" : "Energy Sacrifice"}
+                  {tL(lang, "Sacrificio de Energía", "Energy Sacrifice")}
                 </span>
                 <span className="text-blue-500">{energyToBurn} ⚡</span>
               </div>
@@ -166,9 +161,7 @@ export default function NegotiationTerminal({
                 className="w-full h-1 bg-white/10 rounded-lg appearance-none cursor-pointer accent-blue-500 hover:accent-blue-400 transition-all"
               />
               <p className="text-[7px] text-gray-600 uppercase mt-2 text-center tracking-widest">
-                {lang === "es"
-                  ? "Desliza para ajustar la oferta al búnker"
-                  : "Slide to adjust your offer to the bunker"}
+                {tL(lang, "Desliza para ajustar la oferta al búnker", "Slide to adjust your offer to the bunker")}
               </p>
             </div>
           )}
@@ -186,14 +179,14 @@ export default function NegotiationTerminal({
               ) : (
                 <Zap className="w-4 h-4" />
               )}
-              {lang === "es" ? "PROPONER TRATO" : "PROPOSE DEAL"}
+              {tL(lang, "PROPONER TRATO", "PROPOSE DEAL")}
             </button>
 
             <button
               onClick={onStandardPayment}
               className="w-full py-4 bg-black border border-white/10 rounded-2xl text-[9px] font-black uppercase tracking-[0.4em] text-gray-500 hover:bg-white hover:text-black transition-all italic"
             >
-              {lang === "es" ? "PAGAR SIN REGATEAR" : "PAY WITHOUT HAGGLING"}
+              {tL(lang, "PAGAR SIN REGATEAR", "PAY WITHOUT HAGGLING")}
             </button>
           </div>
         </div>
@@ -203,7 +196,7 @@ export default function NegotiationTerminal({
           <div className="bg-blue-600/5 border border-blue-500/30 rounded-2xl p-6 space-y-3 mb-6">
             <div className="flex justify-between text-xs">
               <span className="text-gray-400 italic">
-                {lang === "es" ? "Precio Negociado:" : "Negotiated Price:"}
+                {tL(lang, "Precio Negociado:", "Negotiated Price:")}
               </span>
               <span className="text-white font-bold">
                 ${negotiatedData.negotiatedPrice}
@@ -213,7 +206,7 @@ export default function NegotiationTerminal({
             {negotiatedData.energyBurned > 0 && (
               <div className="flex justify-between text-xs border-t border-white/5 pt-2">
                 <span className="text-emerald-400 font-black italic">
-                  {lang === "es" ? "ENERGÍA QUEMADA:" : "ENERGY BURNED:"}
+                  {tL(lang, "ENERGÍA QUEMADA:", "ENERGY BURNED:")}
                 </span>
                 <span className="text-emerald-400">
                   -{negotiatedData.energyBurned}⚡
@@ -222,7 +215,7 @@ export default function NegotiationTerminal({
             )}
             <div className="flex justify-between items-center border-t border-white/10 pt-4 mt-2">
               <span className="font-black text-white italic text-sm">
-                {lang === "es" ? "TOTAL A PAGAR:" : "TOTAL DUE:"}
+                {tL(lang, "TOTAL A PAGAR:", "TOTAL DUE:")}
               </span>
               <span className="text-3xl font-[1000] text-white">
                 ${negotiatedData.total}
@@ -235,7 +228,7 @@ export default function NegotiationTerminal({
             className="w-full py-5 bg-blue-600 text-white rounded-2xl font-[1000] text-sm uppercase tracking-[0.3em] shadow-[0_0_30px_rgba(147,51,234,0.4)] hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-3"
           >
             <CreditCard className="w-5 h-5" />
-            {lang === "es" ? "AUTORIZAR PAGO" : "AUTHORIZE PAYMENT"}
+            {tL(lang, "AUTORIZAR PAGO", "AUTHORIZE PAYMENT")}
           </button>
         </div>
       )}

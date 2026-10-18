@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 
 import { useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
@@ -40,9 +41,7 @@ export default function RescateModal({
 
     if (!error) {
       alert(
-        lang === "es"
-          ? "MANIFIESTO_ENVIADO: El enjambre decidirá tu destino."
-          : "MANIFEST_SENT: The swarm will decide your fate.",
+        tL(lang, "MANIFIESTO_ENVIADO: El enjambre decidirá tu destino.", "MANIFEST_SENT: The swarm will decide your fate."),
       );
       onClose();
     } else {
@@ -80,12 +79,10 @@ export default function RescateModal({
             {/* HEADER TÁCTICO */}
             <div className="bg-emerald-500/10 p-8 border-b border-emerald-500/20">
               <h2 className="text-2xl font-[1000] italic uppercase tracking-tighter text-white">
-                {lang === "es" ? "PROPOSICIÓN_DE_RESCATE" : "RESCUE_PROPOSAL"}
+                {tL(lang, "PROPOSICIÓN_DE_RESCATE", "RESCUE_PROPOSAL")}
               </h2>
               <p className="text-[10px] font-black text-emerald-500 uppercase tracking-widest mt-1">
-                {lang === "es"
-                  ? "Bailout Fund // Protocolo de Emergencia v1.1"
-                  : "Bailout Fund // Emergency Protocol v1.1"}
+                {tL(lang, "Bailout Fund // Protocolo de Emergencia v1.1", "Bailout Fund // Emergency Protocol v1.1")}
               </p>
             </div>
 
@@ -93,15 +90,13 @@ export default function RescateModal({
               {/* TÍTULO */}
               <div className="space-y-2">
                 <label className="text-[10px] font-black text-gray-500 uppercase italic">
-                  {lang === "es" ? "Título del Manifiesto" : "Manifest Title"}
+                  {tL(lang, "Título del Manifiesto", "Manifest Title")}
                 </label>
                 <input
                   required
                   className="w-full bg-white/5 border border-white/10 rounded-2xl p-4 text-sm focus:border-emerald-500/50 outline-none transition-all font-bold italic text-white"
                   placeholder={
-                    lang === "es"
-                      ? "EJ: REINYECCIÓN_DE_NODO_CRÍTICO"
-                      : "EG: CRITICAL_NODE_REINJECTION"
+                    tL(lang, "EJ: REINYECCIÓN_DE_NODO_CRÍTICO", "EG: CRITICAL_NODE_REINJECTION")
                   }
                   onChange={(e) =>
                     setFormData({ ...formData, title: e.target.value })
@@ -112,16 +107,14 @@ export default function RescateModal({
               {/* JUSTIFICACIÓN */}
               <div className="space-y-2">
                 <label className="text-[10px] font-black text-gray-500 uppercase italic">
-                  {lang === "es"
-                    ? "Justificación de Rescate"
-                    : "Rescue Justification"}
+                  {tL(lang, "Justificación de Rescate", "Rescue Justification")}
                 </label>
                 <textarea
                   required
                   rows={4}
                   className="w-full bg-white/5 border border-white/10 rounded-2xl p-4 text-sm focus:border-emerald-500/50 outline-none transition-all italic text-white"
                   placeholder={
-                    lang === "es" ? "Explica por qué..." : "Explain why..."
+                    tL(lang, "Explica por qué...", "Explain why...")
                   }
                   onChange={(e) =>
                     setFormData({ ...formData, reason: e.target.value })
@@ -133,7 +126,7 @@ export default function RescateModal({
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <label className="text-[10px] font-black text-gray-500 uppercase italic">
-                    {lang === "es" ? "Energía Requerida" : "Energy Requested"}
+                    {tL(lang, "Energía Requerida", "Energy Requested")}
                   </label>
                   <select
                     className="w-full bg-white/5 border border-white/10 rounded-2xl p-4 text-sm font-black text-emerald-500 outline-none italic"
@@ -145,14 +138,14 @@ export default function RescateModal({
                     }
                   >
                     <option value="500">
-                      500 ⚡ ({lang === "es" ? "Básico" : "Basic"})
+                      500 ⚡ ({tL(lang, "Básico", "Basic")})
                     </option>
                     <option value="1500">
-                      1500 ⚡ ({lang === "es" ? "Refuerzo" : "Reinforcement"})
+                      1500 ⚡ ({tL(lang, "Refuerzo", "Reinforcement")})
                     </option>
                     <option value="5000">
                       5000 ⚡ (
-                      {lang === "es" ? "Reconstrucción" : "Reconstruction"})
+                      {tL(lang, "Reconstrucción", "Reconstruction")})
                     </option>
                   </select>
                 </div>
@@ -167,7 +160,7 @@ export default function RescateModal({
                   onClick={onClose}
                   className="flex-1 px-8 py-4 border border-white/10 rounded-2xl text-[10px] font-black uppercase italic text-gray-400"
                 >
-                  {lang === "es" ? "Abortar_Misión" : "Abort_Mission"}
+                  {tL(lang, "Abortar_Misión", "Abort_Mission")}
                 </motion.button>
                 <motion.button
                   whileHover={{
@@ -181,9 +174,7 @@ export default function RescateModal({
                 >
                   {loading
                     ? "..."
-                    : lang === "es"
-                      ? "INICIAR_PROPUESTA"
-                      : "START_PROPOSAL"}
+                    : tL(lang, "INICIAR_PROPUESTA", "START_PROPOSAL")}
                 </motion.button>
               </div>
             </form>

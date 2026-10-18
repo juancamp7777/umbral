@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
 import { useLang } from "@/context/LanguageContext"; // 🚀 Importación del Núcleo
@@ -25,7 +26,7 @@ export default function ExecutionScore({ userId }: { userId: string }) {
   else if (s >= 70) setGrade("B");
   else {
     // Aplicamos la traducción al estado de baja eficiencia
-    setGrade(lang === "es" ? "C (DISIPACIÓN)" : "C (DISSIPATION)");
+    setGrade(tL(lang, "C (DISIPACIÓN)", "C (DISSIPATION)"));
   }
 }
     };
@@ -60,7 +61,7 @@ export default function ExecutionScore({ userId }: { userId: string }) {
       <div className="flex justify-between items-end">
         <div>
           <p className="text-[10px] font-black uppercase tracking-[0.3em] opacity-50 mb-1">
-            {lang === "es" ? "CAPITAL DE EJECUCIÓN" : "EXECUTION CAPITAL"}
+            {tL(lang, "CAPITAL DE EJECUCIÓN", "EXECUTION CAPITAL")}
           </p>
           <h2 className="text-4xl font-[1000] tracking-tighter italic">
             {score}%
@@ -68,7 +69,7 @@ export default function ExecutionScore({ userId }: { userId: string }) {
         </div>
         <div className="text-right">
           <p className="text-[10px] font-black uppercase tracking-[0.3em] opacity-50">
-            {lang === "es" ? "GRADO" : "GRADE"}
+            {tL(lang, "GRADO", "GRADE")}
           </p>
           <p className="text-2xl font-black italic">{grade}</p>
         </div>

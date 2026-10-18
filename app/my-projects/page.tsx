@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 
 import { useAuth } from "@/context/AuthContext";
 import { useLang } from "@/context/LanguageContext"; // 🚀 Importación vital
@@ -55,12 +56,10 @@ export default function MyProjectsPage() {
       <div className="max-w-6xl mx-auto">
         <header className="mb-16">
           <h2 className="text-6xl md:text-8xl font-black uppercase italic tracking-tighter leading-none mb-4">
-            {lang === "es" ? "Mis Proyectos" : "My Projects"}
+            {tL(lang, "Mis Proyectos", "My Projects")}
           </h2>
           <p className="text-gray-500 text-sm uppercase tracking-[0.4em] font-bold border-l-2 border-blue-600 pl-6">
-            {lang === "es" 
-    ? "Gestión de tus umbrales activos y dominios" 
-    : "Management of your active thresholds and domains"}
+            {tL(lang, "Gestión de tus umbrales activos y dominios", "Management of your active thresholds and domains")}
           </p>
         </header>
 
@@ -70,15 +69,13 @@ export default function MyProjectsPage() {
               📂
             </span>
             <p className="text-gray-500 text-[10px] font-black uppercase tracking-[0.3em] mb-8">
-              {lang === "es" 
-    ? "No se han detectado umbrales bajo tu mando" 
-    : "No thresholds detected under your command"}
+              {tL(lang, "No se han detectado umbrales bajo tu mando", "No thresholds detected under your command")}
             </p>
             <Link
               href="/creator/new-community"
               className="bg-white text-black px-10 py-4 rounded-2xl font-black uppercase text-[10px] tracking-[0.2em] hover:bg-blue-600 hover:text-white transition-all"
             >
-              {lang === "es" ? "+ Fundar primer proyecto" : "+ Initialize first project"}
+              {tL(lang, "+ Fundar primer proyecto", "+ Initialize first project")}
             </Link>
           </div>
         ) : (
@@ -107,7 +104,7 @@ export default function MyProjectsPage() {
                     href={`/${p.slug}`}
                     className="mt-10 flex items-center gap-2 text-[10px] font-black tracking-[0.3em] text-white/40 uppercase group-hover:text-blue-500 transition-all"
                   >
-                    {lang === "es" ? "Gestionar" : "Manage"} <span>→</span>
+                    {tL(lang, "Gestionar", "Manage")} <span>→</span>
                   </Link>
                 </div>
               </div>

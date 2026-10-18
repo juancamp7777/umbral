@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 import React, { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
 
@@ -55,9 +56,7 @@ export default function AuditModule({ communityId, lang }: any) {
             CONTROL_SENTINEL V2.0
           </h2>
           <p className="text-[8px] text-gray-600 font-black uppercase tracking-[0.4em] mt-1">
-            {lang === "es"
-              ? "Monitoreo de la Colmena Activo"
-              : "Hive Monitoring Active"}
+            {tL(lang, "Monitoreo de la Colmena Activo", "Hive Monitoring Active")}
           </p>
         </div>
         <div className="flex items-center gap-3">

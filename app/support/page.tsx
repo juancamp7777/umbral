@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 
 import { useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
@@ -54,7 +55,7 @@ export default function SupportPage() {
             href="/"
             className="text-[11px] font-black text-blue-500 uppercase tracking-[0.6em] mb-6 block hover:text-white transition-all italic hover:translate-x-1"
           >
-            ← {lang === "es" ? "VOLVER AL UMBRAL" : "BACK TO THRESHOLD"}
+            ← {tL(lang, "VOLVER AL UMBRAL", "BACK TO THRESHOLD")}
           </Link>
           <h1 className="text-7xl md:text-9xl font-black uppercase italic tracking-tighter leading-[0.85] text-white">
             {t.supportTitle}
@@ -140,9 +141,7 @@ export default function SupportPage() {
                 rows={8}
                 className="w-full bg-black border border-white/10 rounded-3xl p-6 text-sm focus:border-blue-500 outline-none transition-all resize-none italic"
                 placeholder={
-                  lang === "es"
-                    ? "Describe la anomalía detectada..."
-                    : "Describe the anomaly..."
+                  tL(lang, "Describe la anomalía detectada...", "Describe the anomaly...")
                 }
               />
             </div>
@@ -164,7 +163,7 @@ export default function SupportPage() {
               onClick={() => setSent(false)}
               className="mt-12 text-[10px] font-black text-gray-500 hover:text-white uppercase tracking-[0.3em] transition-colors italic"
             >
-              {lang === "es" ? "ENVIAR OTRO REPORTE" : "SEND ANOTHER REPORT"}
+              {tL(lang, "ENVIAR OTRO REPORTE", "SEND ANOTHER REPORT")}
             </button>
           </div>
         )}

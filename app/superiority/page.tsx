@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 import { useLang } from "@/context/LanguageContext";
 import Link from "next/link";
 import SuperiorityCursor from "@/components/SuperiorityCursor";
@@ -61,9 +62,7 @@ export default function SuperiorityPage() {
 
         <div className="mb-40 text-center opacity-40 hover:opacity-100 transition-opacity">
           <p className="text-[10px] font-mono tracking-[0.8em] uppercase mb-8">
-            {lang === "es"
-              ? "Extinction Timeline // Evolución de Red"
-              : "Extinction Timeline // Network Evolution"}
+            {tL(lang, "Extinction Timeline // Evolución de Red", "Extinction Timeline // Network Evolution")}
           </p>
           <div className="flex flex-col md:flex-row justify-between items-center gap-8 max-w-3xl mx-auto">
             <div className="flex flex-col items-center">
@@ -71,7 +70,7 @@ export default function SuperiorityPage() {
                 Web 2.0 (Social)
               </span>
               <span className="text-[10px] text-gray-800 uppercase mt-2 italic">
-                {lang === "es" ? "Obsoleto" : "Obsolete"}
+                {tL(lang, "Obsoleto", "Obsolete")}
               </span>
             </div>
             <div className="w-px h-8 md:w-20 md:h-px bg-white/10" />
@@ -80,7 +79,7 @@ export default function SuperiorityPage() {
                 Umbral OS
               </span>
               <span className="text-[10px] text-blue-500 uppercase mt-2 italic">
-                {lang === "es" ? "Activo / Dominante" : "Active / Dominant"}
+                {tL(lang, "Activo / Dominante", "Active / Dominant")}
               </span>
             </div>
           </div>
@@ -107,7 +106,7 @@ export default function SuperiorityPage() {
             href="/register"
             className="inline-block bg-black text-white px-10 py-5 md:px-16 md:py-8 rounded-full font-black uppercase text-xs md:text-sm tracking-[0.4em] hover:bg-white hover:text-black hover:scale-105 transition-all active:scale-95"
           >
-            {lang === "es" ? "RECLAMAR PODER" : "CLAIM POWER"}
+            {tL(lang, "RECLAMAR PODER", "CLAIM POWER")}
           </Link>
         </section>
       </div>

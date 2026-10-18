@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 import React from "react";
 
 export default function ResourcesModule({
@@ -46,7 +47,7 @@ export default function ResourcesModule({
           {t.vaultTitle}
         </h3>
         <p className="text-gray-600 text-[9px] font-bold uppercase tracking-widest italic opacity-60">
-          {lang === "es" ? "Protocolos de soberanía" : "Sovereignty protocols"}
+          {tL(lang, "Protocolos de soberanía", "Sovereignty protocols")}
         </p>
       </header>
 
@@ -60,9 +61,7 @@ export default function ResourcesModule({
                 className="w-full py-8 border-2 border-dashed border-blue-600/20 rounded-3xl text-[11px] font-black text-blue-400 uppercase tracking-[0.5em] hover:bg-blue-600/10 hover:border-blue-500/40 transition-all italic shadow-inner"
               >
                 ➕{" "}
-                {lang === "es"
-                  ? "+ SUBIR NUEVO PROTOCOLO AL UMBRAL"
-                  : "+ UPLOAD NEW PROTOCOL TO THRESHOLD"}
+                {tL(lang, "+ SUBIR NUEVO PROTOCOLO AL UMBRAL", "+ UPLOAD NEW PROTOCOL TO THRESHOLD")}
               </button>
             ) : (
               <form
@@ -72,14 +71,12 @@ export default function ResourcesModule({
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div className="space-y-2">
                     <label className="text-[8px] font-black text-blue-500 uppercase tracking-widest ml-2">
-                      {lang === "es" ? "Título del Material" : "Material Title"}
+                      {tL(lang, "Título del Material", "Material Title")}
                     </label>
                     <input
                       className="bg-black border border-white/10 p-5 rounded-2xl text-xs w-full text-white outline-none focus:border-blue-600 transition-all italic shadow-inner"
                       placeholder={
-                        lang === "es"
-                          ? "Ej: Manual de Inversión Soberana"
-                          : "Ex: Sovereign Investment Manual"
+                        tL(lang, "Ej: Manual de Inversión Soberana", "Ex: Sovereign Investment Manual")
                       }
                       value={resourceTitle}
                       onChange={(e) => setResourceTitle(e.target.value)}
@@ -88,9 +85,7 @@ export default function ResourcesModule({
                   </div>
                   <div className="space-y-2">
                     <label className="text-[8px] font-black text-blue-500 uppercase tracking-widest ml-2">
-                      {lang === "es"
-                        ? "Enlace de Transmisión (URL)"
-                        : "Broadcast Link (URL)"}
+                      {tL(lang, "Enlace de Transmisión (URL)", "Broadcast Link (URL)")}
                     </label>
                     <input
                       className="bg-black border border-white/10 p-5 rounded-2xl text-xs w-full text-white outline-none focus:border-blue-600 transition-all shadow-inner"
@@ -102,17 +97,13 @@ export default function ResourcesModule({
                   </div>
                   <div className="space-y-2">
                     <label className="text-[8px] font-black text-blue-500 uppercase tracking-widest ml-2">
-                      {lang === "es"
-                        ? "Frecuencia Requerida (⚡)"
-                        : "Required Frequency (⚡)"}
+                      {tL(lang, "Frecuencia Requerida (⚡)", "Required Frequency (⚡)")}
                     </label>
                     <input
                       type="number"
                       className="bg-black border border-white/10 p-5 rounded-2xl text-xs w-full text-white outline-none focus:border-blue-600 transition-all font-black"
                       placeholder={
-                        lang === "es"
-                          ? "Energía mínima (Ej: 100)"
-                          : "Minimum Energy (Ex: 100)"
+                        tL(lang, "Energía mínima (Ej: 100)", "Minimum Energy (Ex: 100)")
                       }
                       value={energyRequired}
                       onChange={(e) =>
@@ -122,9 +113,7 @@ export default function ResourcesModule({
                   </div>
                   <div className="space-y-2">
                     <label className="text-[8px] font-black text-blue-500 uppercase tracking-widest ml-2">
-                      {lang === "es"
-                        ? "Naturaleza del Archivo"
-                        : "Archive Nature"}
+                      {tL(lang, "Naturaleza del Archivo", "Archive Nature")}
                     </label>
                     <select
                       className="bg-black border border-white/10 p-5 rounded-2xl text-xs w-full text-gray-400 outline-none focus:border-blue-600 transition-all italic cursor-pointer appearance-none"
@@ -132,15 +121,13 @@ export default function ResourcesModule({
                       onChange={(e) => setResourceType(e.target.value)}
                     >
                       <option value="PDF">
-                        {lang === "es" ? "DOCUMENTO PDF" : "PDF DOCUMENT"}
+                        {tL(lang, "DOCUMENTO PDF", "PDF DOCUMENT")}
                       </option>
                       <option value="LINK">
-                        {lang === "es" ? "PORTAL EXTERNO" : "EXTERNAL GATEWAY"}
+                        {tL(lang, "PORTAL EXTERNO", "EXTERNAL GATEWAY")}
                       </option>
                       <option value="VIDEO">
-                        {lang === "es"
-                          ? "TRANSMISIÓN VIDEO"
-                          : "VIDEO BROADCAST"}
+                        {tL(lang, "TRANSMISIÓN VIDEO", "VIDEO BROADCAST")}
                       </option>
                     </select>
                   </div>
@@ -150,14 +137,14 @@ export default function ResourcesModule({
                     type="submit"
                     className="flex-1 bg-blue-600 text-white py-5 rounded-2xl font-black text-[11px] uppercase tracking-[0.3em] hover:bg-white hover:text-black transition-all"
                   >
-                    {lang === "es" ? "ENCRIPTAR Y GUARDAR" : "ENCRYPT AND SAVE"}
+                    {tL(lang, "ENCRIPTAR Y GUARDAR", "ENCRYPT AND SAVE")}
                   </button>
                   <button
                     type="button"
                     onClick={() => setIsResourceModalOpen(false)}
                     className="px-10 border border-white/10 rounded-2xl text-[10px] font-black text-gray-500 uppercase hover:text-white transition-all"
                   >
-                    {lang === "es" ? "ABORTAR" : "ABORT"}
+                    {tL(lang, "ABORTAR", "ABORT")}
                   </button>
                 </div>
               </form>
@@ -247,9 +234,7 @@ export default function ResourcesModule({
                       }`}
                     >
                       {isForbidden
-                        ? lang === "es"
-                          ? "Frecuencia Bloqueada"
-                          : "Frequency Blocked"
+                        ? tL(lang, "Frecuencia Bloqueada", "Frequency Blocked")
                         : res.title}
                     </h4>
 
@@ -276,9 +261,7 @@ export default function ResourcesModule({
                       {!isForbidden ? (
                         <span className="text-emerald-500">
                           ⚡{" "}
-                          {lang === "es"
-                            ? "FRECUENCIA SINCRONIZADA"
-                            : "FREQUENCY_SYNCHRONIZED"}
+                          {tL(lang, "FRECUENCIA SINCRONIZADA", "FREQUENCY_SYNCHRONIZED")}
                         </span>
                       ) : (
                         <span className="text-red-500/60">
@@ -319,9 +302,7 @@ export default function ResourcesModule({
                       rel="noopener noreferrer"
                       className="w-full py-4 bg-emerald-600 text-white rounded-2xl text-[9px] font-black uppercase tracking-[0.3em] flex items-center justify-center gap-2 hover:bg-white hover:text-black transition-all shadow-xl shadow-emerald-900/20"
                     >
-                      {lang === "es"
-                        ? "ACCEDER AL PROTOCOLO ↓"
-                        : "ACCESS PROTOCOL ↓"}
+                      {tL(lang, "ACCEDER AL PROTOCOLO ↓", "ACCESS PROTOCOL ↓")}
                     </a>
                   ) : res.energy_required > 0 ||
                     (currentPrice !== undefined && currentPrice > 0) ? (
@@ -338,7 +319,7 @@ export default function ResourcesModule({
                       }}
                       className="w-full py-4 bg-white/5 hover:bg-white hover:text-black text-white rounded-2xl text-[9px] font-black uppercase tracking-[0.3em] transition-all border border-white/10"
                     >
-                      {lang === "es" ? "ADQUIRIR ACCESO" : "BUY ACCESS"} ($
+                      {tL(lang, "ADQUIRIR ACCESO", "BUY ACCESS")} ($
                       {currentPrice} USD)
                     </button>
                   ) : (
@@ -349,7 +330,7 @@ export default function ResourcesModule({
                       rel="noopener noreferrer"
                       className="w-full py-4 bg-white text-black rounded-2xl text-[9px] font-black uppercase tracking-[0.3em] flex items-center justify-center gap-2 hover:bg-blue-600 hover:text-white transition-all shadow-xl"
                     >
-                      {lang === "es" ? "ACCEDER ↓" : "ACCESS ↓"}
+                      {tL(lang, "ACCEDER ↓", "ACCESS ↓")}
                     </a>
                   )}
 
@@ -359,9 +340,7 @@ export default function ResourcesModule({
                       onClick={() => handlePurgeResource(res.id)}
                       className="w-full mt-3 py-2 bg-transparent border border-red-500/20 text-red-500/40 rounded-xl text-[8px] font-black uppercase tracking-widest hover:bg-red-600 hover:text-white hover:border-transparent transition-all duration-300"
                     >
-                      {lang === "es"
-                        ? "PURGAR SUMINISTRO 💀"
-                        : "PURGE SUPPLY 💀"}
+                      {tL(lang, "PURGAR SUMINISTRO 💀", "PURGE SUPPLY 💀")}
                     </button>
                   )}
                 </div>

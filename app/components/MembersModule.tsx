@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 import React from "react";
 
 export default function MembersModule({
@@ -37,13 +38,11 @@ export default function MembersModule({
       <header className="text-center mb-24 relative">
         <div className="absolute inset-x-0 -top-32 h-64 bg-blue-600/5 blur-[120px] rounded-full -z-10 animate-pulse"></div>
         <h3 className="relative z-10 text-[12px] font-black uppercase tracking-[0.9em] text-blue-500 mb-4 drop-shadow-[0_0_15px_rgba(168,85,247,0.5)] italic">
-          {lang === "es"
-            ? "Sincronización de la Red"
-            : "Network Synchronization"}
+          {tL(lang, "Sincronización de la Red", "Network Synchronization")}
         </h3>
         <div className="flex items-center justify-center gap-6 text-gray-600 text-[10px] font-bold uppercase tracking-[0.3em] italic">
           <span className="w-12 h-[1px] bg-gradient-to-r from-transparent to-gray-800"></span>
-          {lang === "es" ? "Nodos Detectados" : "Nodes Detected"}:
+          {tL(lang, "Nodos Detectados", "Nodes Detected")}:
           {Array.from(new Set(posts.map((p: any) => p.author))).length}
           <span className="w-12 h-[1px] bg-gradient-to-l from-transparent to-gray-800"></span>
         </div>
@@ -69,9 +68,7 @@ export default function MembersModule({
 
             // --- LÓGICA DE RANGO BILINGÜE ---
             const currentRankLabel = isStaff
-              ? lang === "es"
-                ? "◈ AUTORIDAD SUPREMA ◈"
-                : "◈ SUPREME AUTHORITY ◈"
+              ? tL(lang, "◈ AUTORIDAD SUPREMA ◈", "◈ SUPREME AUTHORITY ◈")
               : lang === "es"
                 ? currentRank.title
                 : authorEnergy >= 500
@@ -132,9 +129,7 @@ export default function MembersModule({
                         className={`text-[9px] font-black uppercase tracking-[0.5em] italic mt-2 ${currentRank.color} group-hover:text-purple-500`}
                       >
                         {isStaff
-                          ? lang === "es"
-                            ? "◈ AUTORIDAD SUPREMA ◈"
-                            : "◈ SUPREME AUTHORITY ◈"
+                          ? tL(lang, "◈ AUTORIDAD SUPREMA ◈", "◈ SUPREME AUTHORITY ◈")
                           : currentRankLabel}
                       </p>
                     </div>
@@ -144,9 +139,7 @@ export default function MembersModule({
                   <div className="w-full mt-12 relative">
                     <div className="flex justify-between text-[8px] font-black text-gray-600 uppercase mb-3 tracking-[0.2em] italic">
                       <span>
-                        {lang === "es"
-                          ? "Sincronía del Enlace"
-                          : "Link Synchrony"}
+                        {tL(lang, "Sincronía del Enlace", "Link Synchrony")}
                       </span>
                       <span className="text-white group-hover:text-purple-400">
                         {authorEnergy} ⚡
@@ -171,7 +164,7 @@ export default function MembersModule({
                     <div className="flex gap-8">
                       <div className="flex flex-col">
                         <span className="text-[7px] font-black text-gray-600 uppercase tracking-widest">
-                          {lang === "es" ? "Transmisiones" : "Transmissions"}
+                          {tL(lang, "Transmisiones", "Transmissions")}
                         </span>
                         <span className="text-sm font-black italic text-white">
                           {authorPosts.length}
@@ -179,7 +172,7 @@ export default function MembersModule({
                       </div>
                       <div className="flex flex-col">
                         <span className="text-[7px] font-black text-gray-600 uppercase tracking-widest">
-                          {lang === "es" ? "Frecuencia" : "Frequency"}
+                          {tL(lang, "Frecuencia", "Frequency")}
                         </span>
                         <span className="text-sm font-black italic text-blue-500 group-hover:text-purple-500">
                           {authorEnergy}
@@ -187,7 +180,7 @@ export default function MembersModule({
                       </div>
                     </div>
                     <button className="text-[9px] font-black text-blue-500 uppercase tracking-widest hover:text-white transition-all group/btn flex items-center gap-2">
-                      {lang === "es" ? "ANALIZAR" : "ANALYZE"}{" "}
+                      {tL(lang, "ANALIZAR", "ANALYZE")}{" "}
                       <span className="group-hover/btn:translate-x-1 transition-transform">
                         →
                       </span>

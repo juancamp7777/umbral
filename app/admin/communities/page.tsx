@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
@@ -153,9 +154,7 @@ export default function AdminCommunitiesPage() {
   if (isLoading) {
     return (
       <div className="h-screen bg-[#050505] flex items-center justify-center text-[10px] font-black tracking-[1em] uppercase animate-pulse text-blue-500">
-        {lang === "es"
-          ? "AUTENTICANDO AUTORIDAD..."
-          : "AUTHENTICATING AUTHORITY..."}
+        {tL(lang, "AUTENTICANDO AUTORIDAD...", "AUTHENTICATING AUTHORITY...")}
       </div>
     );
   }
@@ -259,9 +258,9 @@ export default function AdminCommunitiesPage() {
               }`}
             >
               {loading
-                ? (lang === "es" ? "SINCRONIZANDO..." : "SYNCING...")
+                ? (tL(lang, "SINCRONIZANDO...", "SYNCING..."))
                 : communityCount >= 5
-                  ? (lang === "es" ? "DESBLOQUEAR NODO EXTRA ($10)" : "UNLOCK EXTRA NODE ($10)")
+                  ? (tL(lang, "DESBLOQUEAR NODO EXTRA ($10)", "UNLOCK EXTRA NODE ($10)"))
                   : t.adminBtnCreate}
             </button>
 

@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -103,10 +104,10 @@ export default function PaymentSuccessContent() {
               className="text-white font-[1000] tracking-tight uppercase text-4xl animate-pulse"
               style={{ textShadow: `0 0 25px ${themeColor}` }}
             >
-              {lang === "es" ? "ACCESO" : "ACCESS"}
+              {tL(lang, "ACCESO", "ACCESS")}
             </h2>
             <div className="mt-4 text-[9px] text-blue-500/60 tracking-[0.5em] font-black uppercase">
-              {lang === "es" ? "Sincronizando..." : "Syncing..."}
+              {tL(lang, "Sincronizando...", "Syncing...")}
             </div>
           </div>
         </div>{" "}
@@ -157,19 +158,13 @@ export default function PaymentSuccessContent() {
 
         <header className="mb-12">
           <h4 className="text-[10px] font-black uppercase tracking-[0.5em] text-blue-500 italic mb-4">
-            {lang === "es"
-              ? "Protocolo de Acceso Completado"
-              : "Access Protocol Completed"}
+            {tL(lang, "Protocolo de Acceso Completado", "Access Protocol Completed")}
           </h4>
           <h1 className="text-5xl md:text-7xl font-black uppercase italic tracking-tighter leading-none mb-6">
             <GlitchText>
               {isP2P
-                ? lang === "es"
-                  ? "CAPITAL SINCRONIZADO"
-                  : "CAPITAL SYNCED"
-                : lang === "es"
-                  ? "NODO ACTIVADO"
-                  : "NODE ACTIVE"}
+                ? tL(lang, "CAPITAL SINCRONIZADO", "CAPITAL SYNCED")
+                : tL(lang, "NODO ACTIVADO", "NODE ACTIVE")}
             </GlitchText>
           </h1>
         </header>
@@ -181,9 +176,7 @@ export default function PaymentSuccessContent() {
         >
           <p className="text-[11px] font-black uppercase tracking-[0.2em] leading-relaxed text-gray-400">
             {isP2P
-              ? lang === "es"
-                ? ">> EL FLUJO DE ENERGÍA HA SIDO VALIDADO. TU TERMINAL DE ARBITRAJE REFLEJARÁ EL CAPITAL EN LOS PRÓXIMOS CICLOS DE RED."
-                : ">> ENERGY FLOW VALIDATED. YOUR ARBITRAGE TERMINAL WILL REFLECT CAPITAL IN NEXT NETWORK CYCLES."
+              ? tL(lang, ">> EL FLUJO DE ENERGÍA HA SIDO VALIDADO. TU TERMINAL DE ARBITRAJE REFLEJARÁ EL CAPITAL EN LOS PRÓXIMOS CICLOS DE RED.", ">> ENERGY FLOW VALIDATED. YOUR ARBITRAGE TERMINAL WILL REFLECT CAPITAL IN NEXT NETWORK CYCLES.")
               : lang === "es"
                 ? `>> VÍNCULO EXITOSO CON LA FRECUENCIA "${slug}". TU IDENTIDAD AHORA POSEE AUTORIDAD TOTAL SOBRE ESTE NODO.`
                 : `>> SUCCESSFUL LINK WITH FREQUENCY "${slug}". YOUR IDENTITY NOW HAS TOTAL AUTHORITY OVER THIS NODE.`}
@@ -197,12 +190,8 @@ export default function PaymentSuccessContent() {
             className="bg-white text-black py-6 rounded-[25px] font-black uppercase text-[12px] tracking-[0.3em] hover:bg-blue-600 hover:text-white transition-all transform hover:scale-105 active:scale-95 shadow-[0_20px_40px_rgba(0,0,0,0.4)]"
           >
             {isP2P
-              ? lang === "es"
-                ? "VOLVER AL MERCADO"
-                : "BACK TO MARKET"
-              : lang === "es"
-                ? "ENTRAR AL UMBRAL"
-                : "ENTER THRESHOLD"}
+              ? tL(lang, "VOLVER AL MERCADO", "BACK TO MARKET")
+              : tL(lang, "ENTRAR AL UMBRAL", "ENTER THRESHOLD")}
           </Link>
         </div>
 

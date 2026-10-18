@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 import { supabase } from "@/lib/supabaseClient";
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import "@livekit/components-styles";
@@ -297,11 +298,11 @@ function BunkerInterface({
             // 🛡️ LIMITADORES DE SEGURIDAD (ANTI-ARDILLA)
             utterance.pitch = Math.min(Math.max(parsed.pitch || 1.0, 0.8), 1.2);
             utterance.rate = Math.min(Math.max(parsed.rate || 1.0, 0.9), 1.1);
-            utterance.lang = lang === "es" ? "es-ES" : "en-US";
+            utterance.lang = tL(lang, "es-ES", "en-US");
 
             // 🛰️ SELECCIÓN DE VOZ DE ALTA GAMA
             const voices = window.speechSynthesis.getVoices();
-            const targetPrefix = lang === "es" ? "es" : "en";
+            const targetPrefix = tL(lang, "es", "en");
             const bestVoice =
               voices.find(
                 (v) =>
@@ -830,7 +831,7 @@ export default function BunkerComm({
               if (parsed.text) {
                 // 🔊 HABLAR: La IA dobla el mensaje en vivo
                 const voice = new SpeechSynthesisUtterance(parsed.text);
-                voice.lang = lang === "es" ? "es-ES" : "en-US";
+                voice.lang = tL(lang, "es-ES", "en-US");
                 window.speechSynthesis.cancel(); // Corta el audio anterior si hay fila
                 window.speechSynthesis.speak(voice);
 

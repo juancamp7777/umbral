@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 
 import { useEffect, Suspense, useRef, useCallback, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
@@ -195,28 +196,28 @@ function MembershipContent() {
           }
 
           if (isP2P) {
-            toast.success(lang === "es" ? "Transacción P2P enviada a la red" : "P2P Transaction sent", { id: toastId });
+            toast.success(tL(lang, "Transacción P2P enviada a la red", "P2P Transaction sent"), { id: toastId });
             router.push(`/payment-success?type=P2P`);
             return;
           }
 
           if (isPredator) {
             // El grant de has_predator lo hace el WEBHOOK (server-side, seguro). Aquí solo redirigimos.
-            toast.success(lang === "es" ? "¡Pago recibido! Activando MarketPredator…" : "Payment received! Activating MarketPredator…", { id: toastId });
+            toast.success(tL(lang, "¡Pago recibido! Activando MarketPredator…", "Payment received! Activating MarketPredator…"), { id: toastId });
             setTimeout(() => router.push("/predator"), 2500);
             return;
           }
 
           if (isCredits) {
             // El abono de créditos lo hace el WEBHOOK (IA_ENERGY, server-side). Aquí solo confirmamos.
-            toast.success(lang === "es" ? "¡Pago recibido! Cargando tu energía…" : "Payment received! Loading your energy…", { id: toastId });
+            toast.success(tL(lang, "¡Pago recibido! Cargando tu energía…", "Payment received! Loading your energy…"), { id: toastId });
             setTimeout(() => router.push("/dashboard"), 2500);
             return;
           }
 
           if (isWhiteLabel) {
             // La activación del plan la hace el WEBHOOK (server-side). Aquí solo confirmamos.
-            toast.success(lang === "es" ? "¡Pago recibido! Activando tu white-label…" : "Payment received! Activating your white-label…", { id: toastId });
+            toast.success(tL(lang, "¡Pago recibido! Activando tu white-label…", "Payment received! Activating your white-label…"), { id: toastId });
             setTimeout(() => router.push("/white-label"), 2800);
             return;
           }
@@ -305,7 +306,7 @@ function MembershipContent() {
     <div className="relative bg-[#0a0a0a] border border-white/10 p-10 rounded-[40px] max-w-md mx-auto text-center shadow-2xl">
       <Toaster theme="dark" richColors />
       <h2 className="text-2xl font-black text-white italic uppercase mb-2">
-        {isP2P ? "ENERGY_ARBITRAGE" : isPredator ? "MARKETPREDATOR" : isCredits ? (lang === "es" ? "RECARGA DE ENERGÍA" : "ENERGY RECHARGE") : isWhiteLabel ? "WHITE-LABEL" : isProduct ? "UNLOCK_PROTOCOL" : "JOIN_NETWORK"}
+        {isP2P ? "ENERGY_ARBITRAGE" : isPredator ? "MARKETPREDATOR" : isCredits ? (tL(lang, "RECARGA DE ENERGÍA", "ENERGY RECHARGE")) : isWhiteLabel ? "WHITE-LABEL" : isProduct ? "UNLOCK_PROTOCOL" : "JOIN_NETWORK"}
       </h2>
       <p className="text-5xl font-black text-blue-500 italic mb-10">${price.toFixed(2)}</p>
 
@@ -335,7 +336,7 @@ function MembershipContent() {
         }}
         className="w-full bg-white text-black py-4 rounded-[18px] font-[1000] uppercase text-[10px] tracking-[0.3em] transition-all hover:bg-emerald-500 hover:text-white flex items-center justify-center gap-2 mb-4 shadow-[0_10px_30px_rgba(255,255,255,0.05)] active:scale-95"
       >
-        <span className="text-lg">💳</span> {lang === "es" ? "Pagar con Tarjeta / Apple Pay" : "Pay with Card / Apple Pay"}
+        <span className="text-lg">💳</span> {tL(lang, "Pagar con Tarjeta / Apple Pay", "Pay with Card / Apple Pay")}
       </button>
       )}
 {/* PAYPAL CONTAINER BLINDADO (requiere sesión; sin ella PayPal no puede crear la orden) */}
@@ -351,7 +352,7 @@ function MembershipContent() {
           <div className="flex flex-col items-center gap-2">
             <div className="w-8 h-8 border-4 border-blue-500/20 border-t-blue-500 rounded-full animate-spin" />
             <p className="text-[10px] font-black text-gray-500 uppercase tracking-widest italic">
-              {lang === "es" ? "Sincronizando Pasarela..." : "Synchronizing Gateway..."}
+              {tL(lang, "Sincronizando Pasarela...", "Synchronizing Gateway...")}
             </p>
           </div>
         )}
@@ -359,10 +360,10 @@ function MembershipContent() {
       ) : (
       <div className="min-h-[120px] flex flex-col items-center justify-center gap-3 p-4 rounded-2xl bg-blue-600/10 border border-blue-500/30">
         <p className="text-[11px] font-black uppercase tracking-widest text-blue-400">
-          {lang === "es" ? "Inicia sesión para pagar" : "Log in to pay"}
+          {tL(lang, "Inicia sesión para pagar", "Log in to pay")}
         </p>
         <a href="/login?redirect=/predator" className="inline-block bg-white text-black text-[10px] font-black px-6 py-2 rounded-full uppercase tracking-widest hover:bg-emerald-500 hover:text-white transition-all">
-          {lang === "es" ? "Iniciar sesión" : "Log in"}
+          {tL(lang, "Iniciar sesión", "Log in")}
         </a>
       </div>
       )}
@@ -383,10 +384,10 @@ function MembershipContent() {
             </svg>
             <div className="flex flex-col items-start text-left font-bold text-white">
               <span className="text-[10px] text-orange-400 uppercase tracking-[0.4em] leading-none mb-1 group-hover:text-white transition-colors duration-300">
-                {lang === "es" ? "SOBERANÍA WEB3" : "WEB3 SOVEREIGNTY"}
+                {tL(lang, "SOBERANÍA WEB3", "WEB3 SOVEREIGNTY")}
               </span>
               <span className="text-sm tracking-widest uppercase italic">
-                {lang === "es" ? "PAGAR CON METAMASK" : "PAY WITH METAMASK"}
+                {tL(lang, "PAGAR CON METAMASK", "PAY WITH METAMASK")}
               </span>
             </div>
             <div className="ml-auto bg-orange-500/10 border border-orange-500/20 px-3 py-1.5 rounded-lg text-[10px] font-black text-orange-400 group-hover:bg-white group-hover:text-orange-600 transition-all duration-500">USDC</div>

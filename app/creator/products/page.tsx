@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 
 import { useState, useEffect } from "react";
 import { supabase } from "@/lib/supabaseClient";
@@ -55,9 +56,7 @@ export default function CreatorProductsPage() {
   const handleCreateProduct = async () => {
     if (!selectedResource || !price || !selectedComm) {
       alert(
-        lang === "es"
-          ? "Falta elegir el recurso o el precio."
-          : "Missing info.",
+        tL(lang, "Falta elegir el recurso o el precio.", "Missing info."),
       );
       return;
     }
@@ -74,7 +73,7 @@ export default function CreatorProductsPage() {
     });
 
     if (!error) {
-      alert(lang === "es" ? "¡Suministro Monetizado!" : "Supply Monetized!");
+      alert(tL(lang, "¡Suministro Monetizado!", "Supply Monetized!"));
       router.push("/explore");
     } else {
       console.error(error);
@@ -89,27 +88,25 @@ export default function CreatorProductsPage() {
       <div className="max-w-xl mx-auto relative z-10">
         <header className="mb-12 text-center space-y-4">
           <h1 className="text-5xl md:text-7xl font-black uppercase italic tracking-tighter leading-none">
-            {lang === "es" ? "MONETIZAR" : "MONETIZE"}{" "}
+            {tL(lang, "MONETIZAR", "MONETIZE")}{" "}
             <span className="text-blue-500 text-shadow-glow">CONTENIDO</span>
           </h1>
           <p className="text-gray-500 text-[10px] font-black uppercase tracking-[0.5em] opacity-60">
-            {lang === "es"
-              ? "VALORIZA TUS ARCHIVOS Y CARPETAS"
-              : "VALUE YOUR FILES AND FOLDERS"}
+            {tL(lang, "VALORIZA TUS ARCHIVOS Y CARPETAS", "VALUE YOUR FILES AND FOLDERS")}
           </p>
         </header>
 
         <div className="bg-[#0a0a0a] border border-white/5 p-12 rounded-[50px] shadow-2xl backdrop-blur-3xl space-y-10">
           <div className="space-y-4">
             <label className="text-[10px] font-black text-blue-500 uppercase tracking-[0.3em] ml-2">
-              {lang === "es" ? "1. ELEGIR COMUNIDAD" : "1. CHOOSE COMMUNITY"}
+              {tL(lang, "1. ELEGIR COMUNIDAD", "1. CHOOSE COMMUNITY")}
             </label>
             <select
               onChange={(e) => setSelectedComm(e.target.value)}
               className="w-full bg-black border border-white/10 p-6 rounded-2xl outline-none focus:border-blue-600 transition-all text-xs font-bold tracking-widest uppercase cursor-pointer text-white italic"
             >
               <option value="">
-                {lang === "es" ? "--- SELECCIONAR ---" : "--- SELECT ---"}
+                {tL(lang, "--- SELECCIONAR ---", "--- SELECT ---")}
               </option>
               {myCommunities.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -123,9 +120,7 @@ export default function CreatorProductsPage() {
           {/* SELECCIONAR RECURSO (DINÁMICO) */}
           <div className="space-y-4">
             <label className="text-[10px] font-black text-blue-500 uppercase tracking-[0.3em] ml-2">
-              {lang === "es"
-                ? "2. ELEGIR ARCHIVO / CARPETA"
-                : "2. CHOOSE FILE / FOLDER"}
+              {tL(lang, "2. ELEGIR ARCHIVO / CARPETA", "2. CHOOSE FILE / FOLDER")}
             </label>
             <select
               disabled={!selectedComm}
@@ -133,9 +128,7 @@ export default function CreatorProductsPage() {
               className="w-full bg-black border border-white/10 p-6 rounded-2xl outline-none focus:border-blue-600 transition-all text-xs font-bold tracking-widest uppercase cursor-pointer text-white italic disabled:opacity-30"
             >
               <option value="">
-                {lang === "es"
-                  ? "--- VER RECURSOS ---"
-                  : "--- VIEW RESOURCES ---"}
+                {tL(lang, "--- VER RECURSOS ---", "--- VIEW RESOURCES ---")}
               </option>
               {resources.map((r) => (
                 <option key={r.id} value={r.id}>
@@ -153,7 +146,7 @@ export default function CreatorProductsPage() {
 
           <div className="space-y-4">
             <label className="text-[10px] font-black text-blue-500 uppercase tracking-[0.3em] ml-2">
-              {lang === "es" ? "3. PRECIO (USD)" : "3. PRICE (USD)"}
+              {tL(lang, "3. PRECIO (USD)", "3. PRICE (USD)")}
             </label>
             <div className="relative">
               <span className="absolute left-6 top-1/2 -translate-y-1/2 text-blue-600 font-black text-xl">
@@ -176,16 +169,14 @@ export default function CreatorProductsPage() {
           >
             {loading
               ? "..."
-              : lang === "es"
-                ? "ESTABLECER PRECIO"
-                : "SET PRICE"}
+              : tL(lang, "ESTABLECER PRECIO", "SET PRICE")}
           </button>
 
           <Link
             href="/explore"
             className="block text-center text-[9px] font-black text-gray-700 hover:text-blue-400 transition-colors uppercase tracking-[0.3em] pt-4"
           >
-            ← {lang === "es" ? "VOLVER AL EXPLORE" : "BACK TO EXPLORE"}
+            ← {tL(lang, "VOLVER AL EXPLORE", "BACK TO EXPLORE")}
           </Link>
         </div>
       </div>

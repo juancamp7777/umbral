@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 import { useState, useEffect } from "react";
 import { useLang } from "@/context/LanguageContext";
 
@@ -21,12 +22,8 @@ export default function EvolucionNodo() {
         </span>
         <span className="text-[10px] font-black uppercase tracking-[0.5em] text-gray-400 group-hover:text-white transition-colors">
           {isOpen
-            ? lang === "es"
-              ? "[ SELLAR BÓVEDA ]"
-              : "[ SEAL VAULT ]"
-            : lang === "es"
-              ? "[ EJECUTAR AUDITORÍA DE NODO ]"
-              : "[ EXECUTE NODE AUDIT ]"}
+            ? tL(lang, "[ SELLAR BÓVEDA ]", "[ SEAL VAULT ]")
+            : tL(lang, "[ EJECUTAR AUDITORÍA DE NODO ]", "[ EXECUTE NODE AUDIT ]")}
         </span>
       </button>
 
@@ -38,40 +35,30 @@ export default function EvolucionNodo() {
           {/* ERA 01: THE FORUM (DEPRECATED) */}
           <div className="p-16 border-2 border-gray-900 bg-black/40 rounded-[50px] opacity-30 hover:opacity-50 transition-all group relative">
             <span className="text-[10px] font-black tracking-[0.3em] px-4 py-1.5 border border-gray-800 text-gray-600 rounded-full uppercase mb-12 inline-block">
-              {lang === "es" ? "DESFASADO" : "DEPRECATED"}
+              {tL(lang, "DESFASADO", "DEPRECATED")}
             </span>
             <h3 className="text-5xl font-black uppercase italic text-gray-500 mb-4 tracking-tighter leading-none">
-              {lang === "es" ? "ERA 01: EL FORO" : "ERA 01: THE FORUM"}
+              {tL(lang, "ERA 01: EL FORO", "ERA 01: THE FORUM")}
             </h3>
             <p className="text-[11px] font-bold text-gray-700 mb-12 uppercase tracking-[0.2em] border-b border-white/5 pb-8 italic">
-              {lang === "es"
-                ? "Sistemas Pasivos / Redes de Ruido"
-                : "Passive Systems / Noise Networks"}
+              {tL(lang, "Sistemas Pasivos / Redes de Ruido", "Passive Systems / Noise Networks")}
             </p>
             <ul className="space-y-8 text-[15px] font-black text-gray-600 uppercase tracking-tight italic leading-none">
               <li className="flex items-center gap-5">
                 <span className="w-2 h-2 border border-gray-800 rounded-full" />
-                {lang === "es"
-                  ? "SCROLL INFINITO SIN PROPÓSITO"
-                  : "PURPOSE-LESS INFINITE SCROLL"}
+                {tL(lang, "SCROLL INFINITO SIN PROPÓSITO", "PURPOSE-LESS INFINITE SCROLL")}
               </li>
               <li className="flex items-center gap-5">
                 <span className="w-2 h-2 border border-gray-800 rounded-full" />
-                {lang === "es"
-                  ? "RANKING DE BARRAS ESTÁTICAS"
-                  : "STATIC BAR RANKING"}
+                {tL(lang, "RANKING DE BARRAS ESTÁTICAS", "STATIC BAR RANKING")}
               </li>
               <li className="flex items-center gap-5">
                 <span className="w-2 h-2 border border-gray-800 rounded-full" />
-                {lang === "es"
-                  ? "INFORMACIÓN DISPERSA EN CAOS"
-                  : "INFORMATION SCATTERED IN CHAOS"}
+                {tL(lang, "INFORMACIÓN DISPERSA EN CAOS", "INFORMATION SCATTERED IN CHAOS")}
               </li>
               <li className="flex items-center gap-5">
                 <span className="w-2 h-2 border border-gray-800 rounded-full" />
-                {lang === "es"
-                  ? "CONSUMO FRÍO DE CONTENIDO"
-                  : "COLD CONTENT CONSUMPTION"}
+                {tL(lang, "CONSUMO FRÍO DE CONTENIDO", "COLD CONTENT CONSUMPTION")}
               </li>
             </ul>
           </div>
@@ -82,43 +69,33 @@ export default function EvolucionNodo() {
 
             <div className="flex justify-between items-start mb-12">
               <span className="text-[10px] font-black tracking-[0.3em] px-4 py-1.5 border border-red-600 text-red-500 rounded-full uppercase">
-                {lang === "es" ? "ACTIVO" : "ACTIVE"}
+                {tL(lang, "ACTIVO", "ACTIVE")}
               </span>
               <span className="text-3xl animate-pulse text-red-600">⚡</span>
             </div>
 
             <h3 className="text-5xl font-black uppercase italic text-white mb-4 tracking-tighter leading-none">
-              {lang === "es" ? "ERA 02: UMBRAL" : "ERA 02: UMBRAL"}
+              {tL(lang, "ERA 02: UMBRAL", "ERA 02: UMBRAL")}
             </h3>
             <p className="text-[11px] font-bold text-red-500 mb-12 uppercase tracking-[0.2em] border-b border-red-600/20 pb-8 italic">
-              {lang === "es"
-                ? "Infraestructura de Soberanía"
-                : "Sovereignty Infrastructure"}
+              {tL(lang, "Infraestructura de Soberanía", "Sovereignty Infrastructure")}
             </p>
             <ul className="space-y-8 text-[15px] font-black text-white uppercase tracking-tight italic leading-none">
               <li className="flex items-center gap-5 group-hover:translate-x-2 transition-transform duration-500">
                 <span className="text-red-600 text-xl">◈</span>
-                {lang === "es"
-                  ? "ARSENAL OPERATIVO (DEEP WORK)"
-                  : "OPERATIONS ARSENAL (DEEP WORK)"}
+                {tL(lang, "ARSENAL OPERATIVO (DEEP WORK)", "OPERATIONS ARSENAL (DEEP WORK)")}
               </li>
               <li className="flex items-center gap-5 group-hover:translate-x-2 transition-transform duration-500">
                 <span className="text-red-600 text-xl">◈</span>
-                {lang === "es"
-                  ? "IA TÁCTICA (ROADMAPS REALES)"
-                  : "TACTICAL AI (REAL ROADMAPS)"}
+                {tL(lang, "IA TÁCTICA (ROADMAPS REALES)", "TACTICAL AI (REAL ROADMAPS)")}
               </li>
               <li className="flex items-center gap-5 group-hover:translate-x-2 transition-transform duration-500">
                 <span className="text-red-600 text-xl">◈</span>
-                {lang === "es"
-                  ? "BÓVEDA DE RECURSOS ALPHA"
-                  : "ALPHA RESOURCE VAULT"}
+                {tL(lang, "BÓVEDA DE RECURSOS ALPHA", "ALPHA RESOURCE VAULT")}
               </li>
               <li className="flex items-center gap-5 group-hover:translate-x-2 transition-transform duration-500">
                 <span className="text-red-600 text-xl">◈</span>
-                {lang === "es"
-                  ? "SINCRONÍA DE ENERGÍA ⚡"
-                  : "ENERGY SYNCHRONY ⚡"}
+                {tL(lang, "SINCRONÍA DE ENERGÍA ⚡", "ENERGY SYNCHRONY ⚡")}
               </li>
             </ul>
           </div>
@@ -126,9 +103,7 @@ export default function EvolucionNodo() {
 
         <div className="mt-20 text-center opacity-20">
           <p className="text-[8px] font-mono text-white tracking-[1.5em] uppercase italic">
-            {lang === "es"
-              ? "LA SOBERANÍA TÉCNICA NO ES NEGOCIABLE"
-              : "TECHNICAL SOVEREIGNTY IS NOT NEGOTIABLE"}
+            {tL(lang, "LA SOBERANÍA TÉCNICA NO ES NEGOCIABLE", "TECHNICAL SOVEREIGNTY IS NOT NEGOTIABLE")}
           </p>
         </div>
       </div>

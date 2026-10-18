@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 import { useState } from "react";
 import { PaywallModal } from "./PaywallModal";
 
@@ -61,9 +62,7 @@ export default function HiveMindOracle({
     } catch (err) {
       console.error("Fallo en enlace neuronal:", err);
       setAnalysis(
-        lang === "es"
-          ? ">>> ERROR DE SINCRONIZACIÓN: FRECUENCIA INESTABLE."
-          : ">>> SYNC ERROR: UNSTABLE FREQUENCY.",
+        tL(lang, ">>> ERROR DE SINCRONIZACIÓN: FRECUENCIA INESTABLE.", ">>> SYNC ERROR: UNSTABLE FREQUENCY."),
       );
     } finally {
       setLoading(false);
@@ -84,9 +83,7 @@ export default function HiveMindOracle({
               HIVE_MIND_ORACLE // v2.0
             </h3>
             <p className="text-[7px] text-gray-500 font-bold uppercase tracking-widest">
-              {lang === "es"
-                ? "Conciencia Colectiva + Percepción de Operador"
-                : "Collective Consciousness + Operator Perception"}
+              {tL(lang, "Conciencia Colectiva + Percepción de Operador", "Collective Consciousness + Operator Perception")}
             </p>
           </div>
 
@@ -102,12 +99,8 @@ export default function HiveMindOracle({
               className={`px-4 py-1.5 rounded-full border text-[8px] font-black uppercase transition-all ${loading ? "border-emerald-500 text-emerald-500 animate-pulse" : "border-white/10 text-gray-500 hover:border-emerald-500 hover:text-white"}`}
             >
               {loading
-                ? lang === "es"
-                  ? "[ SINCRONIZANDO ]"
-                  : "[ SYNCHRONIZING ]"
-                : lang === "es"
-                  ? "[ ESCANEAR_RED ]"
-                  : "[ SCAN_NETWORK ]"}
+                ? tL(lang, "[ SINCRONIZANDO ]", "[ SYNCHRONIZING ]")
+                : tL(lang, "[ ESCANEAR_RED ]", "[ SCAN_NETWORK ]")}
             </button>
           </div>
         </div>
@@ -117,7 +110,7 @@ export default function HiveMindOracle({
             <div className="p-4 bg-emerald-500/5 border border-emerald-500/10 rounded-2xl shadow-inner">
               <p className="text-[7px] text-emerald-500 font-black uppercase mb-2 tracking-widest italic flex items-center gap-2">
                 <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" />{" "}
-                {lang === "es" ? "RESPUESTA DEL NÚCLEO:" : "CORE RESPONSE:"}
+                {tL(lang, "RESPUESTA DEL NÚCLEO:", "CORE RESPONSE:")}
               </p>
               <p className="text-xs text-gray-300 font-mono leading-relaxed italic">
                 {analysis}
@@ -127,9 +120,7 @@ export default function HiveMindOracle({
         ) : (
           <div className="py-10 text-center border border-dashed border-white/5 rounded-3xl opacity-30 group-hover:opacity-50 transition-opacity">
             <p className="text-[9px] font-black uppercase tracking-[0.4em] italic text-gray-400">
-              {lang === "es"
-                ? "Esperando escaneo de frecuencia..."
-                : "Awaiting frequency scan..."}
+              {tL(lang, "Esperando escaneo de frecuencia...", "Awaiting frequency scan...")}
             </p>
           </div>
         )}

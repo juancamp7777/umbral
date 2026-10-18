@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -42,18 +43,14 @@ export default function TermsPage() {
             </h2>
             <div className="pl-4 border-l border-white/5 space-y-4 text-gray-400 italic">
               <p>
-                {lang === "es"
-                  ? "Esta infraestructura SaaS y sus protocolos de gestión son operados legalmente por"
-                  : "This SaaS infrastructure and its management protocols are legally operated by"}
+                {tL(lang, "Esta infraestructura SaaS y sus protocolos de gestión son operados legalmente por", "This SaaS infrastructure and its management protocols are legally operated by")}
                 <span className="text-white font-black mx-1 tracking-tighter uppercase underline decoration-blue-500/50 decoration-2 underline-offset-4">
                   NEXUS FLOW
                 </span>
                 .
               </p>
               <p>
-                {lang === "es"
-                  ? "Usted reconoce que el pago por expansión constituye la compra de capacidad digital y no la propiedad del software."
-                  : "You acknowledge that payment for expansion constitutes the purchase of digital capacity and not ownership of the software."}
+                {tL(lang, "Usted reconoce que el pago por expansión constituye la compra de capacidad digital y no la propiedad del software.", "You acknowledge that payment for expansion constitutes the purchase of digital capacity and not ownership of the software.")}
               </p>
             </div>
           </section>
@@ -64,9 +61,7 @@ export default function TermsPage() {
               02. {t.legalSection2}
             </h2>
             <p className="text-gray-300 leading-relaxed italic">
-              {lang === "es"
-                ? "Debido a la naturaleza de entrega inmediata de los recursos digitales dentro del Umbral, no se ejecutan reembolsos automáticos. No obstante, si el nodo experimenta fallos de sincronía técnica comprobables o errores en el procesamiento del cargo, dispone de un ciclo de 7 días naturales para solicitar una auditoría de su caso contactando a nuestro soporte técnico."
-                : "Due to the immediate delivery nature of digital resources within the Threshold, automatic refunds are not executed. However, if the node experiences verifiable technical synchrony failures or charge processing errors, you have a 7-day cycle to request a case audit by contacting our technical support."}
+              {tL(lang, "Debido a la naturaleza de entrega inmediata de los recursos digitales dentro del Umbral, no se ejecutan reembolsos automáticos. No obstante, si el nodo experimenta fallos de sincronía técnica comprobables o errores en el procesamiento del cargo, dispone de un ciclo de 7 días naturales para solicitar una auditoría de su caso contactando a nuestro soporte técnico.", "Due to the immediate delivery nature of digital resources within the Threshold, automatic refunds are not executed. However, if the node experiences verifiable technical synchrony failures or charge processing errors, you have a 7-day cycle to request a case audit by contacting our technical support.")}
             </p>
           </section>
 
@@ -76,9 +71,7 @@ export default function TermsPage() {
               03. {t.legalSection3}
             </h2>
             <p className="pl-4 border-l border-white/5 text-gray-400 italic">
-              {lang === "es"
-                ? "Cualquier disputa relacionada con el uso de esta infraestructura se regirá bajo las leyes de la República de Colombia, bajo la jurisdicción de la residencia del operador principal."
-                : "Any dispute related to the use of this infrastructure shall be governed by the laws of the Republic of Colombia, under the jurisdiction of the main operator's residence."}
+              {tL(lang, "Cualquier disputa relacionada con el uso de esta infraestructura se regirá bajo las leyes de la República de Colombia, bajo la jurisdicción de la residencia del operador principal.", "Any dispute related to the use of this infrastructure shall be governed by the laws of the Republic of Colombia, under the jurisdiction of the main operator's residence.")}
             </p>
           </section>
         </div>

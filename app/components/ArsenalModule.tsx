@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 import React from "react";
 import Link from "next/link";
 
@@ -32,12 +33,10 @@ export default function ArsenalModule({
     <section className="animate-in fade-in duration-700 space-y-12 pb-20">
       <header className="text-center mb-16">
         <h3 className="text-[12px] font-black uppercase tracking-[0.9em] text-blue-500 mb-2 italic">
-          {lang === "es" ? "Arsenal de Operaciones" : "Operations Arsenal"}
+          {tL(lang, "Arsenal de Operaciones", "Operations Arsenal")}
         </h3>
         <p className="text-gray-600 text-[9px] font-bold uppercase tracking-widest italic">
-          {lang === "es"
-            ? "Herramientas de Ejecución para Nodos de Élite"
-            : "Execution Tools for Elite Nodes"}
+          {tL(lang, "Herramientas de Ejecución para Nodos de Élite", "Execution Tools for Elite Nodes")}
         </p>
       </header>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -59,20 +58,16 @@ export default function ArsenalModule({
                 Liquidity Protocol v2.0
               </h4>
               <h3 className="text-2xl font-black text-white italic uppercase tracking-tighter">
-                {lang === "es"
-                  ? "Terminal de Arbitraje P2P"
-                  : "P2P Arbitrage Terminal"}
+                {tL(lang, "Terminal de Arbitraje P2P", "P2P Arbitrage Terminal")}
               </h3>
               <p className="text-gray-500 text-[10px] uppercase font-bold tracking-widest mt-2 max-w-md">
-                {lang === "es"
-                  ? "Compra y vende energía (⚡) directamente con otros nodos. Liquidez inmediata bajo protocolo de búnker."
-                  : "Buy and sell energy (⚡) directly with other nodes. Immediate liquidity under bunker protocol."}
+                {tL(lang, "Compra y vende energía (⚡) directamente con otros nodos. Liquidez inmediata bajo protocolo de búnker.", "Buy and sell energy (⚡) directly with other nodes. Immediate liquidity under bunker protocol.")}
               </p>
             </div>
 
             <Link href="/market">
               <button className="px-12 py-5 bg-white text-black font-[1000] text-[10px] uppercase tracking-[0.3em] italic rounded-2xl hover:bg-blue-600 hover:text-white transition-all shadow-[0_10px_40px_rgba(0,0,0,0.5)] active:scale-95">
-                {lang === "es" ? "ENTRAR_A_LA_RED" : "ENTER_NETWORK"}
+                {tL(lang, "ENTRAR_A_LA_RED", "ENTER_NETWORK")}
               </button>
             </Link>
           </div>
@@ -91,12 +86,10 @@ export default function ArsenalModule({
           <div className="flex justify-between items-start mb-8">
             <div>
               <h4 className="text-xl font-black italic uppercase tracking-tighter text-white">
-                {lang === "es" ? "Modo Enfoque" : "Focus Mode"}
+                {tL(lang, "Modo Enfoque", "Focus Mode")}
               </h4>
               <p className="text-[8px] font-black text-blue-500 uppercase tracking-widest mt-1">
-                {lang === "es"
-                  ? "Frecuencia de Trabajo Puro"
-                  : "Pure Work Frequency"}
+                {tL(lang, "Frecuencia de Trabajo Puro", "Pure Work Frequency")}
               </p>
             </div>
             <span className="text-2xl animate-pulse">
@@ -109,9 +102,7 @@ export default function ArsenalModule({
               {new Date(dwTime * 1000).toISOString().substr(11, 8)}
             </div>
             <p className="text-[7px] text-gray-500 uppercase font-black tracking-[0.3em]">
-              {lang === "es"
-                ? "Tiempo de Vida Invertido"
-                : "Invested Life Time"}
+              {tL(lang, "Tiempo de Vida Invertido", "Invested Life Time")}
             </p>
           </div>
 
@@ -130,12 +121,8 @@ export default function ArsenalModule({
             }`}
           >
             {isDeepWorkActive
-              ? lang === "es"
-                ? "DETENER PROTOCOLO"
-                : "STOP PROTOCOL"
-              : lang === "es"
-                ? "INICIAR ENFOQUE"
-                : "START FOCUS"}
+              ? tL(lang, "DETENER PROTOCOLO", "STOP PROTOCOL")
+              : tL(lang, "INICIAR ENFOQUE", "START FOCUS")}
           </button>
         </div>
 
@@ -147,9 +134,7 @@ export default function ArsenalModule({
                 Wealth Forge
               </h4>
               <p className="text-[8px] font-black text-amber-500 uppercase tracking-widest mt-1">
-                {lang === "es"
-                  ? "Proyección de Soberanía"
-                  : "Sovereignty Projection"}
+                {tL(lang, "Proyección de Soberanía", "Sovereignty Projection")}
               </p>
             </div>
             <span className="text-2xl">⚛️</span>
@@ -186,7 +171,7 @@ export default function ArsenalModule({
             />
             <div className="flex justify-between text-[8px] font-black text-gray-500 uppercase tracking-widest">
               <span>Capital: ${capital}</span>
-              <span>{lang === "es" ? "5 Años" : "5 Years"}</span>
+              <span>{tL(lang, "5 Años", "5 Years")}</span>
             </div>
           </div>
         </div>
@@ -195,12 +180,10 @@ export default function ArsenalModule({
         <div className="flex justify-between items-start mb-10 relative z-10">
           <div>
             <h4 className="text-xl font-black italic uppercase tracking-tighter text-white">
-              {lang === "es" ? "Bóveda de Protocolos" : "Protocol Vault"}
+              {tL(lang, "Bóveda de Protocolos", "Protocol Vault")}
             </h4>
             <p className="text-[8px] font-black text-purple-500 uppercase tracking-widest mt-1">
-              {lang === "es"
-                ? "Ingeniería Inversa de Ataque"
-                : "Attack Reverse Engineering"}
+              {tL(lang, "Ingeniería Inversa de Ataque", "Attack Reverse Engineering")}
             </p>
           </div>
           <span className="text-2xl">📜</span>
@@ -210,18 +193,18 @@ export default function ArsenalModule({
           {[
             {
               id: "ventas",
-              label: lang === "es" ? "Estructura de Ventas" : "Sales Structure",
+              label: tL(lang, "Estructura de Ventas", "Sales Structure"),
               icon: "💰",
             },
             {
               id: "contenido",
-              label: lang === "es" ? "Matriz de Viralidad" : "Virality Matrix",
+              label: tL(lang, "Matriz de Viralidad", "Virality Matrix"),
               icon: "📱",
             },
             {
               id: "mindset",
               label:
-                lang === "es" ? "Recalibración Mental" : "Mental Recalibration",
+                tL(lang, "Recalibración Mental", "Mental Recalibration"),
               icon: "🧠",
             },
           ].map((p: any) => (
@@ -244,9 +227,7 @@ export default function ArsenalModule({
           <div className="animate-in slide-in-from-top-4 duration-500 relative z-10">
             <div className="bg-purple-500/5 border border-purple-500/20 rounded-3xl p-8">
               <label className="text-[7px] font-black text-purple-400 uppercase tracking-[0.3em] mb-4 block">
-                {lang === "es"
-                  ? "Entrada de Datos Operativos"
-                  : "Operational Data Entry"}
+                {tL(lang, "Entrada de Datos Operativos", "Operational Data Entry")}
               </label>
 
               <div className="flex flex-col w-full gap-4">
@@ -254,32 +235,24 @@ export default function ArsenalModule({
                 <div className="flex flex-wrap gap-2">
                   {[
                     {
-                      label: lang === "es" ? "📦 LOGÍSTICA" : "📦 LOGISTICS",
+                      label: tL(lang, "📦 LOGÍSTICA", "📦 LOGISTICS"),
                       cmd:
-                        lang === "es"
-                          ? "Solicito estructura de suministros para: "
-                          : "Requesting supply structure for: ",
+                        tL(lang, "Solicito estructura de suministros para: ", "Requesting supply structure for: "),
                     },
                     {
-                      label: lang === "es" ? "🧬 BIO-SQUASH" : "🧬 BIO-SQUASH",
+                      label: tL(lang, "🧬 BIO-SQUASH", "🧬 BIO-SQUASH"),
                       cmd:
-                        lang === "es"
-                          ? "Solicito recalibración mental por: "
-                          : "Requesting mental recalibration for: ",
+                        tL(lang, "Solicito recalibración mental por: ", "Requesting mental recalibration for: "),
                     },
                     {
-                      label: lang === "es" ? "📡 VIRALIDAD" : "📡 VIRALITY",
+                      label: tL(lang, "📡 VIRALIDAD", "📡 VIRALITY"),
                       cmd:
-                        lang === "es"
-                          ? "Analizar matriz de infección viral para: "
-                          : "Analyze viral infection matrix for: ",
+                        tL(lang, "Analizar matriz de infección viral para: ", "Analyze viral infection matrix for: "),
                     },
                     {
-                      label: lang === "es" ? "⚡ MODO DIOS" : "⚡ GOD MODE",
+                      label: tL(lang, "⚡ MODO DIOS", "⚡ GOD MODE"),
                       cmd:
-                        lang === "es"
-                          ? "Ejecutar Protocolo de Inducción Total. Explica detalladamente: 1. Qué es UMBRAL. 2. Cómo usar los 3 módulos (Logística, Bio-Squash, Viralidad). 3. Cómo maximizar los resultados de la Hoja de Ruta. Responde con tono de Inteligencia Táctica Superior."
-                          : "Execute Total Induction Protocol. Explain in detail: 1. What is UMBRAL. 2. How to use the 3 modules (Logistics, Bio-Squash, Virality). 3. How to maximize Roadmap results. Respond with a Superior Tactical Intelligence tone.",
+                        tL(lang, "Ejecutar Protocolo de Inducción Total. Explica detalladamente: 1. Qué es UMBRAL. 2. Cómo usar los 3 módulos (Logística, Bio-Squash, Viralidad). 3. Cómo maximizar los resultados de la Hoja de Ruta. Responde con tono de Inteligencia Táctica Superior.", "Execute Total Induction Protocol. Explain in detail: 1. What is UMBRAL. 2. How to use the 3 modules (Logistics, Bio-Squash, Virality). 3. How to maximize Roadmap results. Respond with a Superior Tactical Intelligence tone."),
                     },
                   ].map((btn) => (
                     <button
@@ -314,7 +287,7 @@ export default function ArsenalModule({
                 onClick={handleUnlockRoadmap} // <--- AGREGAMOS ESTO
                 className="mt-6 w-full py-5 bg-purple-600 text-white rounded-2xl font-black text-[10px] uppercase tracking-[0.4em] hover:bg-purple-500 shadow-lg transition-all active:scale-95"
               >
-                {lang === "es" ? "DESBLOQUEAR HOJA DE RUTA" : "UNLOCK ROADMAP"}
+                {tL(lang, "DESBLOQUEAR HOJA DE RUTA", "UNLOCK ROADMAP")}
               </button>
               {/* INSERTA ESTO AQUÍ ABAJO */}
               {roadmapResult && (

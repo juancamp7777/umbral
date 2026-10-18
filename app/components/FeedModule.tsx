@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 import React from "react";
 
 export default function FeedModule({
@@ -62,12 +63,8 @@ export default function FeedModule({
                     }`}
                   >
                     {stats.totalLikes * 10 >= 500
-                      ? lang === "es"
-                        ? "✦ Consola de Maestro ✦"
-                        : "✦ Master Console ✦"
-                      : lang === "es"
-                        ? "Transmisión de Nodo"
-                        : "Node Transmission"}
+                      ? tL(lang, "✦ Consola de Maestro ✦", "✦ Master Console ✦")
+                      : tL(lang, "Transmisión de Nodo", "Node Transmission")}
                   </span>
                 </div>
 
@@ -75,12 +72,8 @@ export default function FeedModule({
                   className="w-full bg-transparent text-white outline-none italic text-2xl font-medium placeholder:text-gray-800 resize-none"
                   placeholder={
                     stats.totalLikes * 10 >= 500
-                      ? lang === "es"
-                        ? "Dicta tu sabiduría al umbral..."
-                        : "Dictate your wisdom to the threshold..."
-                      : lang === "es"
-                        ? "Iniciando transmisión..."
-                        : "Initiating transmission..."
+                      ? tL(lang, "Dicta tu sabiduría al umbral...", "Dictate your wisdom to the threshold...")
+                      : tL(lang, "Iniciando transmisión...", "Initiating transmission...")
                   }
                   rows={3}
                   value={newPost}
@@ -93,9 +86,7 @@ export default function FeedModule({
                     <div className="flex items-center gap-3">
                       <span>{hasBroadcaster ? "📡" : "🔒"}</span>
                       <p className="text-[10px] font-black uppercase tracking-widest text-white">
-                        {lang === "es"
-                          ? "Transmisión de Alta Frecuencia"
-                          : "High Frequency Broadcast"}
+                        {tL(lang, "Transmisión de Alta Frecuencia", "High Frequency Broadcast")}
                       </p>
                     </div>
                     <input
@@ -108,9 +99,7 @@ export default function FeedModule({
                   </div>
                   {!hasBroadcaster && (
                     <p className="text-[7px] text-blue-400/50 mt-2 italic uppercase">
-                      {lang === "es"
-                        ? "Requiere Protocolo Alpha I (Evolución de Búnker)"
-                        : "Requires Alpha I Protocol (Bunker Evolution)"}
+                      {tL(lang, "Requiere Protocolo Alpha I (Evolución de Búnker)", "Requires Alpha I Protocol (Bunker Evolution)")}
                     </p>
                   )}
                 </div>
@@ -120,32 +109,26 @@ export default function FeedModule({
                     {[
                       {
                         id: "CÓDIGO DE VALOR",
-                        label: lang === "es" ? "CÓDIGO DE VALOR" : "VALUE CODE",
+                        label: tL(lang, "CÓDIGO DE VALOR", "VALUE CODE"),
                         icon: "💠",
                         info:
-                          lang === "es"
-                            ? "Inyecta sabiduría o estrategias técnicas para expandir la base de datos."
-                            : "Inject wisdom or technical strategies to expand the database.",
+                          tL(lang, "Inyecta sabiduría o estrategias técnicas para expandir la base de datos.", "Inject wisdom or technical strategies to expand the database."),
                       },
                       {
                         id: "PETICIÓN DE ENLACE",
                         label:
-                          lang === "es" ? "PETICIÓN DE ENLACE" : "LINK REQUEST",
+                          tL(lang, "PETICIÓN DE ENLACE", "LINK REQUEST"),
                         icon: "📡",
                         info:
-                          lang === "es"
-                            ? "Solicita soporte o conexión con otros nodos para resolver fallos."
-                            : "Request support or connection with other nodes to resolve failures.",
+                          tL(lang, "Solicita soporte o conexión con otros nodos para resolver fallos.", "Request support or connection with other nodes to resolve failures."),
                       },
                       {
                         id: "HITO DE PODER",
                         label:
-                          lang === "es" ? "HITO DE PODER" : "POWER MILESTONE",
+                          tL(lang, "HITO DE PODER", "POWER MILESTONE"),
                         icon: "🏆",
                         info:
-                          lang === "es"
-                            ? "Evidencia de dominio real: resultados, facturación o conquistas."
-                            : "Evidence of real dominance: results, billing, or conquests.",
+                          tL(lang, "Evidencia de dominio real: resultados, facturación o conquistas.", "Evidence of real dominance: results, billing, or conquests."),
                       },
                     ].map((cat) => (
                       <button
@@ -193,7 +176,7 @@ export default function FeedModule({
                   >
                     <p className="text-[9px] text-blue-400 font-bold leading-relaxed italic uppercase tracking-tighter text-center">
                       <span className="text-white mr-2">
-                        {"//"} {lang === "es" ? "PROTOCOLO_" : "PROTOCOL_"}
+                        {"//"} {tL(lang, "PROTOCOLO_", "PROTOCOL_")}
                       </span>
                       {hoveredCategory}
                     </p>
@@ -203,7 +186,7 @@ export default function FeedModule({
                 <div className="flex justify-between items-center mt-6">
                   <div className="flex gap-2">
                     <span className="text-[10px] text-gray-600 font-black italic">
-                      {lang === "es" ? "POTENCIA" : "POWER"}:{" "}
+                      {tL(lang, "POTENCIA", "POWER")}:{" "}
                       {stats.totalLikes * 10} ⚡
                     </span>
                   </div>
@@ -220,12 +203,8 @@ export default function FeedModule({
                     }`}
                   >
                     {posting
-                      ? lang === "es"
-                        ? "Sincronizando..."
-                        : "Syncing..."
-                      : lang === "es"
-                        ? "PUBLICAR TRANSMISIÓN"
-                        : "POST TRANSMISSION"}
+                      ? tL(lang, "Sincronizando...", "Syncing...")
+                      : tL(lang, "PUBLICAR TRANSMISIÓN", "POST TRANSMISSION")}
                   </button>
                 </div>
               </div>
@@ -234,24 +213,24 @@ export default function FeedModule({
           {/* --- CONSOLA DE FILTRADO DE FRECUENCIAS --- */}
           <div className="flex items-center gap-4 mb-10 pb-4 border-b border-white/5 overflow-x-auto scrollbar-hide">
             <span className="text-[8px] font-black text-gray-600 uppercase tracking-[0.3em] italic mr-2 whitespace-nowrap">
-              {lang === "es" ? "Filtrar Señal:" : "Filter Signal:"}
+              {tL(lang, "Filtrar Señal:", "Filter Signal:")}
             </span>
             {[
               {
                 id: "TODOS",
-                label: lang === "es" ? "RED COMPLETA" : "FULL NETWORK",
+                label: tL(lang, "RED COMPLETA", "FULL NETWORK"),
               },
               {
                 id: "CÓDIGO DE VALOR",
-                label: lang === "es" ? "VALOR" : "VALUE",
+                label: tL(lang, "VALOR", "VALUE"),
               },
               {
                 id: "PETICIÓN DE ENLACE",
-                label: lang === "es" ? "ENLACES" : "LINKS",
+                label: tL(lang, "ENLACES", "LINKS"),
               },
               {
                 id: "HITO DE PODER",
-                label: lang === "es" ? "PODER" : "POWER",
+                label: tL(lang, "PODER", "POWER"),
               },
             ].map((filter) => (
               <button
@@ -382,9 +361,7 @@ export default function FeedModule({
                             >
                               <span className="text-[10px]">⚠️</span>
                               <span className="text-[7px] font-black tracking-[0.3em] opacity-0 group-hover/report:opacity-100 transition-all duration-500 italic">
-                                {lang === "es"
-                                  ? "REPORTAR FALLO DE SEÑAL"
-                                  : "REPORT SIGNAL FAILURE"}
+                                {tL(lang, "REPORTAR FALLO DE SEÑAL", "REPORT SIGNAL FAILURE")}
                               </span>
                             </button>
                           )}
@@ -392,12 +369,8 @@ export default function FeedModule({
                             className={`text-[7px] font-black tracking-[0.4em] italic ${isLegendary ? "text-yellow-600 animate-pulse" : "text-blue-500 opacity-50"}`}
                           >
                             {isLegendary
-                              ? lang === "es"
-                                ? "TRANSMISIÓN LEGENDARIA"
-                                : "LEGENDARY TRANSMISSION"
-                              : lang === "es"
-                                ? "Sincronizado"
-                                : "Synchronized"}
+                              ? tL(lang, "TRANSMISIÓN LEGENDARIA", "LEGENDARY TRANSMISSION")
+                              : tL(lang, "Sincronizado", "Synchronized")}
                           </span>
                         </div>
                       </div>
@@ -409,7 +382,7 @@ export default function FeedModule({
                             onClick={() => handleEditPost(post)}
                             className="text-blue-500/40 hover:text-blue-500 transition-all hover:scale-110 uppercase text-[9px] font-black tracking-widest"
                           >
-                            {lang === "es" ? "EDITAR" : "EDIT"}
+                            {tL(lang, "EDITAR", "EDIT")}
                           </button>
                         )}
 
@@ -419,7 +392,7 @@ export default function FeedModule({
                             onClick={() => handleDeletePost(post.id)}
                             className="text-red-500/40 hover:text-red-500 transition-all hover:scale-110 uppercase text-[9px] font-black"
                           >
-                            {lang === "es" ? "BORRAR" : "DELETE"}
+                            {tL(lang, "BORRAR", "DELETE")}
                           </button>
                         )}
                       </div>{" "}
@@ -475,7 +448,7 @@ export default function FeedModule({
         <aside className="hidden lg:block w-80 sticky top-24">
           <div className="bg-[#080808] border border-white/10 rounded-[40px] p-8 shadow-2xl">
             <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-blue-500 italic mb-8">
-              {lang === "es" ? "> TOP_NODOS_" : "> TOP_NODES_"}
+              {tL(lang, "> TOP_NODOS_", "> TOP_NODES_")}
             </h3>
             <div className="space-y-4">
               {Array.from(new Set(posts.map((p: any) => p.author)))

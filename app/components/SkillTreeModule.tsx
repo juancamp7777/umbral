@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 import React, { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -20,93 +21,75 @@ export default function SkillTreeModule({ stats, lang, executionData }: any) {
   const nodes = [
     {
       id: 1,
-      name: lang === "es" ? "NODO_GÉNESIS" : "GENESIS_NODE",
+      name: tL(lang, "NODO_GÉNESIS", "GENESIS_NODE"),
       requirement: 0,
       icon: "🌑",
       desc:
-        lang === "es"
-          ? "Sincronización inicial completada. El búnker reconoce tu firma digital."
-          : "Initial sync complete. Bunker recognizes your digital signature.",
+        tL(lang, "Sincronización inicial completada. El búnker reconoce tu firma digital.", "Initial sync complete. Bunker recognizes your digital signature."),
     },
     {
       id: 2,
-      name: lang === "es" ? "NODO_RESONANCIA" : "RESONANCE_NODE",
+      name: tL(lang, "NODO_RESONANCIA", "RESONANCE_NODE"),
       requirement: 100,
       icon: "📡",
       desc:
-        lang === "es"
-          ? "Tu frecuencia de datos ahora es capaz de alterar transmisiones externas."
-          : "Your data frequency is now capable of altering external transmissions.",
+        tL(lang, "Tu frecuencia de datos ahora es capaz de alterar transmisiones externas.", "Your data frequency is now capable of altering external transmissions."),
     },
     {
       id: 3,
-      name: lang === "es" ? "NODO_AUTORIDAD" : "AUTHORITY_NODE",
+      name: tL(lang, "NODO_AUTORIDAD", "AUTHORITY_NODE"),
       requirement: 500,
       icon: "◈",
       desc:
-        lang === "es"
-          ? "Protocolos de seguridad de nivel Maestro desbloqueados. Eres la ley."
-          : "Master-level security protocols unlocked. You are the law.",
+        tL(lang, "Protocolos de seguridad de nivel Maestro desbloqueados. Eres la ley.", "Master-level security protocols unlocked. You are the law."),
     },
     {
       id: 4,
-      name: lang === "es" ? "NODO_SOBERANÍA" : "SOVEREIGNTY_NODE",
+      name: tL(lang, "NODO_SOBERANÍA", "SOVEREIGNTY_NODE"),
       requirement: 1000,
       icon: "🛡️",
       desc:
-        lang === "es"
-          ? "Identidad inmutable. El sistema no puede borrar tu rastro."
-          : "Immutable identity. The system cannot erase your trace.",
+        tL(lang, "Identidad inmutable. El sistema no puede borrar tu rastro.", "Immutable identity. The system cannot erase your trace."),
     },
     {
       id: 5,
-      name: lang === "es" ? "NODO_ARQUITECTO" : "ARCHITECT_NODE",
+      name: tL(lang, "NODO_ARQUITECTO", "ARCHITECT_NODE"),
       requirement: 2000,
       icon: "📐",
       desc:
-        lang === "es"
-          ? "Permiso para reescribir flujos de datos en tiempo real."
-          : "Permission to rewrite data flows in real-time.",
+        tL(lang, "Permiso para reescribir flujos de datos en tiempo real.", "Permission to rewrite data flows in real-time."),
     },
     {
       id: 6,
-      name: lang === "es" ? "NODO_LEVIATÁN" : "LEVIATHAN_NODE",
+      name: tL(lang, "NODO_LEVIATÁN", "LEVIATHAN_NODE"),
       requirement: 5000,
       icon: "🌊",
       desc:
-        lang === "es"
-          ? "Tu consumo de energía es masivo. Eres un depredador en la red."
-          : "Your energy consumption is massive. You are a predator in the network.",
+        tL(lang, "Tu consumo de energía es masivo. Eres un depredador en la red.", "Your energy consumption is massive. You are a predator in the network."),
     },
     {
       id: 7,
-      name: lang === "es" ? "NODO_ORÁCULO" : "ORACLE_NODE",
+      name: tL(lang, "NODO_ORÁCULO", "ORACLE_NODE"),
       requirement: 10000,
       icon: "👁️",
       desc:
-        lang === "es"
-          ? "Acceso a la visión total. Ves lo que el sistema intenta ocultar."
-          : "Access to total vision. You see what the system tries to hide.",
+        tL(lang, "Acceso a la visión total. Ves lo que el sistema intenta ocultar.", "Access to total vision. You see what the system tries to hide."),
     },
     {
       id: 8,
-      name: lang === "es" ? "NODO_SINGULARIDAD" : "SINGULARITY_NODE",
+      name: tL(lang, "NODO_SINGULARIDAD", "SINGULARITY_NODE"),
       requirement: 20000,
       icon: "⚛️",
       desc:
-        lang === "es"
-          ? "La realidad digital colapsa a tu alrededor. Eres el centro de la red."
-          : "Digital reality collapses around you. You are the center of the network.",
+        tL(lang, "La realidad digital colapsa a tu alrededor. Eres el centro de la red.", "Digital reality collapses around you. You are the center of the network."),
     },
     {
       id: 9,
-      name: lang === "es" ? "MODO_DIOS // ALPHA" : "GOD_MODE // ALPHA",
+      name: tL(lang, "MODO_DIOS // ALPHA", "GOD_MODE // ALPHA"),
       requirement: 100000,
       icon: "☣️",
       desc:
-        lang === "es"
-          ? "CONTROL TOTAL. EL BÚNKER ES TU VOLUNTAD. NADA ESCAPA A TU PODER."
-          : "TOTAL CONTROL. THE BUNKER IS YOUR WILL. NOTHING ESCAPES YOUR POWER.",
+        tL(lang, "CONTROL TOTAL. EL BÚNKER ES TU VOLUNTAD. NADA ESCAPA A TU PODER.", "TOTAL CONTROL. THE BUNKER IS YOUR WILL. NOTHING ESCAPES YOUR POWER."),
     },
   ];
 
@@ -266,7 +249,7 @@ export default function SkillTreeModule({ stats, lang, executionData }: any) {
                   ) : (
                     <div className="flex items-center gap-1 px-3 py-1 text-[9px] font-bold text-white/30 uppercase tracking-[0.2em]">
                       <span className="text-blue-500">●</span>{" "}
-                      {lang === "es" ? "Sincronizado" : "Synced"}
+                      {tL(lang, "Sincronizado", "Synced")}
                     </div>
                   )}
                 </motion.div>
@@ -314,7 +297,7 @@ export default function SkillTreeModule({ stats, lang, executionData }: any) {
             <div className="text-[9px] text-gray-600 border-t border-white/10 pt-4 flex justify-between">
               <span>ADN_SYNC: OK</span>
               <span className="animate-pulse cursor-pointer text-white">
-                {lang === "es" ? "[ CERRAR ]" : "[ CLOSE ]"}
+                {tL(lang, "[ CERRAR ]", "[ CLOSE ]")}
               </span>
             </div>
           </motion.div>

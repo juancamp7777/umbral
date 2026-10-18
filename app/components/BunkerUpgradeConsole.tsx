@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 
 import { useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
@@ -14,36 +15,30 @@ export default function BunkerUpgradeConsole({
   const upgrades = [
     {
       id: "broadcaster",
-      name: lang === "es" ? "Broadcaster de Nodos" : "Node Broadcaster",
+      name: tL(lang, "Broadcaster de Nodos", "Node Broadcaster"),
       cost: 1000,
       icon: "📡",
       desc:
-        lang === "es"
-          ? "Notificaciones push directas a todos tus miembros"
-          : "Direct push notifications to all your members",
+        tL(lang, "Notificaciones push directas a todos tus miembros", "Direct push notifications to all your members"),
       type: "upgrade_bunker",
     },
     {
       id: "private_ia",
-      name: lang === "es" ? "Núcleo IA Privado" : "Private AI Core",
+      name: tL(lang, "Núcleo IA Privado", "Private AI Core"),
       cost: 5000,
       icon: "🧠",
       desc:
-        lang === "es"
-          ? "Entrena a la IA con tus propios archivos secretos"
-          : "Train the AI with your own secret files",
+        tL(lang, "Entrena a la IA con tus propios archivos secretos", "Train the AI with your own secret files"),
       type: "upgrade_bunker",
     },
     {
       id: "tax_break",
       name:
-        lang === "es" ? "Beneficio Fiscal (30 días)" : "Tax Break (30 days)",
+        tL(lang, "Beneficio Fiscal (30 días)", "Tax Break (30 days)"),
       cost: 2000,
       icon: "⚖️",
       desc:
-        lang === "es"
-          ? "Reduce tu comisión del 5% al 3%"
-          : "Reduce your commission from 5% to 3%",
+        tL(lang, "Reduce tu comisión del 5% al 3%", "Reduce your commission from 5% to 3%"),
       type: "tax_break",
     },
   ];
@@ -51,7 +46,7 @@ export default function BunkerUpgradeConsole({
   const handleBurn = async (upgrade: any) => {
     if (currentEnergy < upgrade.cost) {
       return toast.error(
-        lang === "es" ? "FRECUENCIA INSUFICIENTE" : "INSUFFICIENT FREQUENCY",
+        tL(lang, "FRECUENCIA INSUFICIENTE", "INSUFFICIENT FREQUENCY"),
       );
     }
 
@@ -67,7 +62,7 @@ export default function BunkerUpgradeConsole({
       toast.error(error.message);
     } else {
       toast.success(
-        lang === "es" ? "PROTOCOLO ACTIVADO" : "PROTOCOL ACTIVATED",
+        tL(lang, "PROTOCOLO ACTIVADO", "PROTOCOL ACTIVATED"),
       );
       window.location.reload();
     }
@@ -78,7 +73,7 @@ export default function BunkerUpgradeConsole({
     <section className="bg-[#080808] border border-fuchsia-500/20 p-8 rounded-[40px] shadow-2xl relative overflow-hidden">
       <div className="absolute top-0 right-0 p-4 opacity-10 text-4xl">🛠️</div>
       <h3 className="text-xl font-[1000] italic text-white uppercase tracking-tighter mb-8">
-        {lang === "es" ? "Evolución de Búnker" : "Bunker Evolution"}
+        {tL(lang, "Evolución de Búnker", "Bunker Evolution")}
       </h3>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -110,7 +105,7 @@ export default function BunkerUpgradeConsole({
             >
               {loading === u.id
                 ? "..."
-                : `${lang === "es" ? "ACTIVAR" : "ACTIVATE"} (${u.cost}⚡)`}
+                : `${tL(lang, "ACTIVAR", "ACTIVATE")} (${u.cost}⚡)`}
             </button>
           </div>
         ))}

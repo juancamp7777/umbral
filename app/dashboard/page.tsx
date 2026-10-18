@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 import { useState, useEffect } from "react";
 import ExecutionScore from "@/components/ExecutionScore"; // Ajusta la ruta si es necesario
 import { useAuth } from "../context/AuthContext";
@@ -121,28 +122,22 @@ export default function DashboardPage() {
               <span className="text-white font-[1000] text-5xl italic">U</span>
             </div>
             <h2 className="text-5xl font-black uppercase italic tracking-tighter bg-gradient-to-b from-white to-gray-600 bg-clip-text text-transparent">
-              {lang === "es" ? "Vínculo de Identidad" : "Identity Bond"}
+              {tL(lang, "Vínculo de Identidad", "Identity Bond")}
             </h2>
           </header>
 
           <div className="space-y-6 border-y border-white/5 py-10 text-[10px] md:text-[11px] font-black uppercase tracking-[0.3em] leading-loose text-gray-500 italic">
             <p className="flex gap-4 animate-in slide-in-from-left duration-500 delay-200">
               <span className="text-blue-500">01.</span>{" "}
-              {lang === "es"
-                ? "Mi autoridad en la red depende de mi expansión constante."
-                : "My authority depends on constant expansion."}
+              {tL(lang, "Mi autoridad en la red depende de mi expansión constante.", "My authority depends on constant expansion.")}
             </p>
             <p className="flex gap-4 animate-in slide-in-from-left duration-500 delay-300">
               <span className="text-blue-500">02.</span>{" "}
-              {lang === "es"
-                ? "Acepto el tributo del 5% como mantenimiento de la matriz."
-                : "I accept the 5% tribute as matrix maintenance."}
+              {tL(lang, "Acepto el tributo del 5% como mantenimiento de la matriz.", "I accept the 5% tribute as matrix maintenance.")}
             </p>
             <p className="flex gap-4 animate-in slide-in-from-left duration-500 delay-400">
               <span className="text-blue-500">03.</span>{" "}
-              {lang === "es"
-                ? "El capital no reclamado se disolverá si el umbral no es alcanzado."
-                : "Unclaimed capital dissolves if threshold is not met."}
+              {tL(lang, "El capital no reclamado se disolverá si el umbral no es alcanzado.", "Unclaimed capital dissolves if threshold is not met.")}
             </p>
           </div>
 
@@ -150,7 +145,7 @@ export default function DashboardPage() {
             onClick={() => setHasAcceptedRitual(true)}
             className="w-full bg-white text-black py-7 rounded-2xl font-[1000] uppercase tracking-[0.7em] text-[11px] hover:bg-blue-600 hover:text-white transition-all duration-700 active:scale-95 shadow-[0_20px_50px_rgba(255,255,255,0.1)]"
           >
-            {lang === "es" ? "ASUMO EL CÓDIGO" : "I ASSUME THE CODE"}
+            {tL(lang, "ASUMO EL CÓDIGO", "I ASSUME THE CODE")}
           </button>
         </div>
       </div>
@@ -167,7 +162,7 @@ export default function DashboardPage() {
               Creator Command Node
             </h1>
             <p className="text-4xl font-[1000] italic tracking-tighter uppercase">
-              {lang === "es" ? "Dashboard de Autoridad" : "Authority Dashboard"}
+              {tL(lang, "Dashboard de Autoridad", "Authority Dashboard")}
             </p>
           </div>
           <div className="px-6 py-2 border border-white/10 rounded-full bg-white/5">
@@ -204,7 +199,7 @@ export default function DashboardPage() {
           <div className="flex flex-col md:flex-row justify-between items-end gap-12 relative z-10">
             <div className="space-y-4">
               <h3 className="text-gray-600 text-[12px] font-black uppercase tracking-[0.5em] italic">
-                {lang === "es" ? "Capital No Reclamado" : "Unclaimed Capital"}
+                {tL(lang, "Capital No Reclamado", "Unclaimed Capital")}
               </h3>
               <div className="flex items-baseline gap-3">
                 <span className="text-7xl md:text-9xl font-[1000] text-red-600 italic tracking-tighter animate-pulse">
@@ -217,9 +212,7 @@ export default function DashboardPage() {
             </div>
             <div className="md:text-right max-w-sm border-r border-red-900/40 pr-8 py-2">
               <p className="text-[11px] text-gray-500 uppercase leading-relaxed font-black tracking-[0.2em] italic">
-                {lang === "es"
-                  ? "Flujo de energía desviado por falta de expansión. Completa el Nivel 01 para detener la fuga."
-                  : "Energy flow diverted due to lack of expansion. Complete Level 01 to stop the leakage."}
+                {tL(lang, "Flujo de energía desviado por falta de expansión. Completa el Nivel 01 para detener la fuga.", "Energy flow diverted due to lack of expansion. Complete Level 01 to stop the leakage.")}
               </p>
             </div>
           </div>
@@ -235,23 +228,23 @@ export default function DashboardPage() {
         {/* --- GRID DE ESTADÍSTICAS --- */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <StatCard
-            title={lang === "es" ? "Balance Disponible" : "Available Balance"}
+            title={tL(lang, "Balance Disponible", "Available Balance")}
             value={`$${balance?.available_balance || 0}`}
             detail={
-              lang === "es" ? "Liquidez inmediata" : "Immediate liquidity"
+              tL(lang, "Liquidez inmediata", "Immediate liquidity")
             }
             color="emerald"
           />
           <StatCard
-            title={lang === "es" ? "Total Ganado" : "Total Earned"}
+            title={tL(lang, "Total Ganado", "Total Earned")}
             value={`$${balance?.total_earned || 0}`}
             detail={
-              lang === "es" ? "Acumulado histórico" : "Historical accumulated"
+              tL(lang, "Acumulado histórico", "Historical accumulated")
             }
             color="blue"
           />
           <StatCard
-            title={lang === "es" ? "Nodos Activos" : "Active Nodes"}
+            title={tL(lang, "Nodos Activos", "Active Nodes")}
             value={membersCount}
             detail={
               lang === "es"
@@ -274,16 +267,14 @@ export default function DashboardPage() {
               <div className="flex items-center gap-3 mb-2">
                 <span className="h-1.5 w-1.5 bg-red-600 rounded-full animate-pulse shadow-[0_0_10px_rgba(220,38,38,0.5)]" />
                 <h4 className="text-[9px] font-black uppercase tracking-[0.5em] text-red-600 italic">
-                  {lang === "es" ? "Integridad" : "Integrity"}: 94%
+                  {tL(lang, "Integridad", "Integrity")}: 94%
                 </h4>
               </div>
               <h4 className="text-xl font-black uppercase italic tracking-tighter text-gray-400 group-hover:text-white transition-colors">
-                {lang === "es" ? "Decaimiento de Red" : "Network Decay"}
+                {tL(lang, "Decaimiento de Red", "Network Decay")}
               </h4>
               <p className="text-[8px] text-gray-700 uppercase font-black tracking-widest mt-2 italic">
-                {lang === "es"
-                  ? "Sincronía perdiendo fuerza por inactividad"
-                  : "Synchrony losing strength due to inactivity"}
+                {tL(lang, "Sincronía perdiendo fuerza por inactividad", "Synchrony losing strength due to inactivity")}
               </p>
             </div>
 
@@ -301,12 +292,10 @@ export default function DashboardPage() {
           >
             <div className="relative z-10">
               <h4 className="text-2xl font-black uppercase italic tracking-tighter group-hover:text-emerald-500 transition-colors">
-                {lang === "es" ? "Protocolo de Bóveda" : "Vault Protocol"}
+                {tL(lang, "Protocolo de Bóveda", "Vault Protocol")}
               </h4>
               <p className="text-[10px] text-gray-600 uppercase font-black tracking-[0.4em] mt-3 italic">
-                {lang === "es"
-                  ? "GESTIONAR BENEFICIOS Y RETIROS"
-                  : "MANAGE BENEFITS AND WITHDRAWALS"}
+                {tL(lang, "GESTIONAR BENEFICIOS Y RETIROS", "MANAGE BENEFITS AND WITHDRAWALS")}
               </p>
             </div>
             <span className="text-4xl group-hover:translate-x-4 transition-transform duration-500 relative z-10">
@@ -325,15 +314,11 @@ export default function DashboardPage() {
                 <div className="absolute -top-24 -right-24 w-64 h-64 bg-green-600/10 blur-[120px] animate-[pulse_2s_infinite]" />
 
                 <h4 className="text-[10px] font-black text-green-500 uppercase tracking-[0.5em] mb-6 italic animate-[pulse_0.5s_infinite]">
-                  {lang === "es"
-                    ? "ALERTA: ACCESO ALPHA DETECTADO"
-                    : "ALERT: ALPHA ACCESS DETECTED"}
+                  {tL(lang, "ALERTA: ACCESO ALPHA DETECTADO", "ALERT: ALPHA ACCESS DETECTED")}
                 </h4>
 
                 <h3 className="text-2xl font-black uppercase italic tracking-tighter text-white mb-10 max-w-md mx-auto leading-tight">
-                  {lang === "es"
-                    ? "HAS TRASCENDIDO EL FORO. EL ARSENAL TE ESPERA."
-                    : "YOU HAVE TRANSCENDED THE FORUM. THE ARSENAL AWAITS."}
+                  {tL(lang, "HAS TRASCENDIDO EL FORO. EL ARSENAL TE ESPERA.", "YOU HAVE TRANSCENDED THE FORUM. THE ARSENAL AWAITS.")}
                 </h3>
 
                 <Link href="/seccionX">
@@ -348,13 +333,9 @@ export default function DashboardPage() {
                       <span className="relative">
                         {/* Texto con sombra en corto */}
                         <span className="absolute top-0 left-0 -ml-[2px] text-red-500 opacity-80 animate-[ping_0.1s_infinite] mix-blend-screen">
-                          {lang === "es"
-                            ? "EJECUTAR SECCIÓN X_"
-                            : "EXECUTE SECTION X_"}
+                          {tL(lang, "EJECUTAR SECCIÓN X_", "EXECUTE SECTION X_")}
                         </span>
-                        {lang === "es"
-                          ? "EJECUTAR SECCIÓN X_"
-                          : "EXECUTE SECTION X_"}
+                        {tL(lang, "EJECUTAR SECCIÓN X_", "EXECUTE SECTION X_")}
                       </span>
                     </span>
                   </button>
@@ -373,12 +354,10 @@ export default function DashboardPage() {
                 <span className="text-2xl">🔒</span>
               </div>
               <p className="text-[10px] font-black text-gray-500 uppercase tracking-[0.5em] mb-3">
-                {lang === "es" ? "SECCIÓN X BLOQUEADA" : "SECTION X LOCKED"}
+                {tL(lang, "SECCIÓN X BLOQUEADA", "SECTION X LOCKED")}
               </p>
               <p className="text-[8px] text-gray-700 font-bold uppercase tracking-[0.2em] max-w-xs mx-auto">
-                {lang === "es"
-                  ? "Sincroniza 500⚡ de energía para desbloquear la Auditoría de Obsolescencia Mundial"
-                  : "Synchronize 500⚡ of energy to unlock the Global Obsolescence Audit"}
+                {tL(lang, "Sincroniza 500⚡ de energía para desbloquear la Auditoría de Obsolescencia Mundial", "Synchronize 500⚡ of energy to unlock the Global Obsolescence Audit")}
               </p>
             </div>
           )}

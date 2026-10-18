@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -26,7 +27,7 @@ export default function PrivacyPage() {
               ←
             </span>
             <span className="text-[11px] font-black uppercase tracking-[0.6em]">
-              {lang === "es" ? "VOLVER AL UMBRAL" : "BACK TO THRESHOLD"}
+              {tL(lang, "VOLVER AL UMBRAL", "BACK TO THRESHOLD")}
             </span>
           </Link>
 
@@ -54,9 +55,7 @@ export default function PrivacyPage() {
                 Security Status
               </p>
               <p className="text-xs text-gray-400 font-bold leading-relaxed uppercase tracking-widest">
-                {lang === "es"
-                  ? "Soberanía de datos activa. No hay almacenamiento de activos financieros en nodos locales."
-                  : "Data sovereignty active. No storage of financial assets on local nodes."}
+                {tL(lang, "Soberanía de datos activa. No hay almacenamiento de activos financieros en nodos locales.", "Data sovereignty active. No storage of financial assets on local nodes.")}
               </p>
             </div>
 
@@ -78,9 +77,7 @@ export default function PrivacyPage() {
                 Assets
               </h3>
               <p className="text-xl md:text-2xl font-bold text-gray-300 italic tracking-tight leading-snug">
-                {lang === "es"
-                  ? "Umbral no almacena datos de pago. Todo es procesado por proveedores externos seguros bajo protocolos internacionales."
-                  : "Umbral does not store payment data. Everything is processed by secure third-party providers under international protocols."}
+                {tL(lang, "Umbral no almacena datos de pago. Todo es procesado por proveedores externos seguros bajo protocolos internacionales.", "Umbral does not store payment data. Everything is processed by secure third-party providers under international protocols.")}
               </p>
             </section>
 
@@ -89,9 +86,7 @@ export default function PrivacyPage() {
                 <span className="w-8 h-px bg-blue-500/30" /> 02. Identity Nodes
               </h3>
               <p className="text-xl md:text-2xl font-bold text-gray-300 italic tracking-tight leading-snug">
-                {lang === "es"
-                  ? "Sus datos solo se usan para la sincronización de identidad vía Supabase y el acceso a la infraestructura soberana."
-                  : "Your data is only used for identity synchronization via Supabase and access to the sovereign infrastructure."}
+                {tL(lang, "Sus datos solo se usan para la sincronización de identidad vía Supabase y el acceso a la infraestructura soberana.", "Your data is only used for identity synchronization via Supabase and access to the sovereign infrastructure.")}
               </p>
             </section>
 
@@ -101,9 +96,7 @@ export default function PrivacyPage() {
                 Threshold Sovereignty Commitment
               </p>
               <p className="text-sm text-gray-400 font-medium italic text-center leading-relaxed max-w-lg mx-auto uppercase tracking-tighter">
-                {lang === "es"
-                  ? "Protegemos la integridad de cada nodo en la red. Tu privacidad no es una opción, es la base de nuestra infraestructura."
-                  : "We protect the integrity of every node in the network. Your privacy is not an option, it is the foundation of our infrastructure."}
+                {tL(lang, "Protegemos la integridad de cada nodo en la red. Tu privacidad no es una opción, es la base de nuestra infraestructura.", "We protect the integrity of every node in the network. Your privacy is not an option, it is the foundation of our infrastructure.")}
               </p>
             </div>
           </div>

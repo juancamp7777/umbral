@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 
 export const dynamic = "force-dynamic";
 
@@ -78,12 +79,12 @@ function Comments({
   }
 
  async function handleDeleteComment(commentId: string) {
-    if (!confirm(lang === "es" ? "¿Purgar este eco?" : "Purge this echo?")) return;
+    if (!confirm(tL(lang, "¿Purgar este eco?", "Purge this echo?"))) return;
 
     try {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session?.access_token) {
-        toast.error(lang === "es" ? "Sesión no válida" : "Invalid session");
+        toast.error(tL(lang, "Sesión no válida", "Invalid session"));
         return;
       }
       const response = await fetch("/api/comments/delete", {
@@ -98,7 +99,7 @@ function Comments({
       const data = await response.json();
 
       if (response.ok) {
-        toast.success(lang === "es" ? "Eco purgado" : "Echo purged");
+        toast.success(tL(lang, "Eco purgado", "Echo purged"));
         loadComments();
       } else {
         toast.error(data.error || "Error de autoridad");
@@ -119,8 +120,8 @@ function Comments({
 
           // --- RELOJ GALÁCTICO (PUNTO 3) ---
           const date = new Date(c.created_at);
-          const phase = lang === "es" ? "Fase" : "Phase";
-          const sync = lang === "es" ? "Sincronía" : "Sync";
+          const phase = tL(lang, "Fase", "Phase");
+          const sync = tL(lang, "Sincronía", "Sync");
           const orbitalTime = `${phase} ${date.getHours()}.${date.getMinutes()} [${sync} ${date.getDate()}/${date.getMonth() + 1}]`;
 
           return (
@@ -138,7 +139,7 @@ function Comments({
                   {/* EL RELOJ GALÁCTICO EN ACCIÓN */}
                   <span className="text-[7px] text-blue-500/40 uppercase tracking-[0.2em] font-bold">
                     {orbitalTime} —{" "}
-                    {lang === "es" ? "ECO DETECTADO" : "ECHO DETECTED"}
+                    {tL(lang, "ECO DETECTADO", "ECHO DETECTED")}
                   </span>
                 </div>
 
@@ -155,7 +156,7 @@ function Comments({
                       onClick={() => handleDeleteComment(c.id)}
                       className="text-[8px] font-black text-red-500/30 hover:text-red-500 uppercase"
                     >
-                      {lang === "es" ? "Purgar" : "Purge"}
+                      {tL(lang, "Purgar", "Purge")}
                     </button>
                   )}
                 </div>
@@ -181,9 +182,7 @@ function Comments({
         <input
           className="flex-1 bg-transparent px-3 py-2 text-xs text-white outline-none italic"
           placeholder={
-            lang === "es"
-              ? "Aportar a la transmisión..."
-              : "Contribute to the transmission..."
+            tL(lang, "Aportar a la transmisión...", "Contribute to the transmission...")
           }
           value={newComment}
           onChange={(e) => setNewComment(e.target.value)}
@@ -239,12 +238,8 @@ const ResourcePriceConsole = ({
             className="text-[7px] font-black text-blue-400/50 uppercase hover:text-blue-400 transition-colors"
           >
             {isEditingName
-              ? lang === "es"
-                ? "[ CERRAR_EDITOR ]"
-                : "[ CLOSE_EDITOR ]"
-              : lang === "es"
-                ? "[ RECALIBRAR_NODO ]"
-                : "[ RECALIBRATE_NODE ]"}
+              ? tL(lang, "[ CERRAR_EDITOR ]", "[ CLOSE_EDITOR ]")
+              : tL(lang, "[ RECALIBRAR_NODO ]", "[ RECALIBRATE_NODE ]")}
           </button>
 
           {isEditingName && (
@@ -260,7 +255,7 @@ const ResourcePriceConsole = ({
               />
               <div className="mt-2 flex items-center gap-2 bg-black/60 border border-purple-500/30 px-3 py-1.5 rounded-full backdrop-blur-md">
                 <span className="text-[6px] font-black text-purple-400/80 uppercase tracking-[0.2em] italic">
-                  {lang === "es" ? "REQUISITO⚡" : "REQUIREMENT⚡"}
+                  {tL(lang, "REQUISITO⚡", "REQUIREMENT⚡")}
                 </span>
                 <input
                   type="number"
@@ -282,7 +277,7 @@ const ResourcePriceConsole = ({
       {/* CONSOLA DE CAPITAL (BLINDADA PARA EL CERO) */}
       <div className="flex items-center gap-2 bg-black/60 border border-blue-500/30 px-3 py-1.5 rounded-full backdrop-blur-md">
         <span className="text-[6px] font-black text-blue-400/80 uppercase tracking-[0.2em] italic">
-          {lang === "es" ? "VALOR$" : "VALUE$"}
+          {tL(lang, "VALOR$", "VALUE$")}
         </span>
         <div className="flex items-center">
           <span className="text-[10px] font-black text-blue-500 mr-0.5">$</span>
@@ -429,7 +424,7 @@ const ResourcePriceConsole = ({
           }}
           className="px-4 py-1.5 bg-blue-600/20 hover:bg-blue-600 border border-blue-500/40 text-blue-400 hover:text-white rounded-full text-[7px] font-black uppercase tracking-[0.3em] transition-all duration-500 italic shadow-[0_0_20px_rgba(168,85,247,0.2)]"
         >
-          {lang === "es" ? "RECALIBRAR_NODO" : "RECALIBRATE_NODE"}
+          {tL(lang, "RECALIBRAR_NODO", "RECALIBRATE_NODE")}
         </button>
       )}
     </div>
@@ -454,9 +449,7 @@ function TacticalArbitrage({
     // Si no hay recursos, no analizamos para evitar error
     if (!resources || resources.length === 0) {
       alert(
-        lang === "es"
-          ? "Bóveda vacía. Sube suministros primero."
-          : "Vault empty. Upload supplies first.",
+        tL(lang, "Bóveda vacía. Sube suministros primero.", "Vault empty. Upload supplies first."),
       );
       return;
     }
@@ -483,9 +476,7 @@ function TacticalArbitrage({
         market_value: "$" + ((community?.price || 29) * 3.5).toFixed(2),
         directive:
           data.text ||
-          (lang === "es"
-            ? "Aumentar frecuencia de cobro a 150⚡."
-            : "Increase charging frequency to 150⚡."),
+          (tL(lang, "Aumentar frecuencia de cobro a 150⚡.", "Increase charging frequency to 150⚡.")),
       });
     } catch (error) {
       console.error("Neural Link Failure:", error);
@@ -515,12 +506,8 @@ function TacticalArbitrage({
             className="w-full py-4 bg-emerald-600/10 border border-emerald-500/40 rounded-2xl text-[10px] font-black uppercase tracking-[0.4em] text-emerald-400 hover:bg-emerald-600 hover:text-white transition-all italic"
           >
             {analyzing
-              ? lang === "es"
-                ? "ESCANEANDO HUECOS..."
-                : "SCANNING GAPS..."
-              : lang === "es"
-                ? "EJECUTAR AUDITORÍA DE VALOR"
-                : "EXECUTE VALUE AUDIT"}
+              ? tL(lang, "ESCANEANDO HUECOS...", "SCANNING GAPS...")
+              : tL(lang, "EJECUTAR AUDITORÍA DE VALOR", "EXECUTE VALUE AUDIT")}
           </button>
         ) : (
           <div className="space-y-4 animate-in fade-in zoom-in duration-500">
@@ -545,7 +532,7 @@ function TacticalArbitrage({
             <div className="p-4 bg-emerald-500/5 border border-emerald-500/20 rounded-2xl text-left">
               <p className="text-[9px] text-emerald-400 font-bold uppercase italic leading-relaxed">
                 <span className="text-white mr-2">
-                  {lang === "es" ? "DIRECTIVA:" : "DIRECTIVE:"}
+                  {tL(lang, "DIRECTIVA:", "DIRECTIVE:")}
                 </span>
                 {result.directive}
               </p>
@@ -554,9 +541,7 @@ function TacticalArbitrage({
               onClick={() => setResult(null)}
               className="text-[7px] text-gray-600 uppercase font-black tracking-widest hover:text-white transition-colors"
             >
-              {lang === "es"
-                ? "[ RECALIBRAR_SENSOR ]"
-                : "[ RECALIBRATE_SENSOR ]"}
+              {tL(lang, "[ RECALIBRAR_SENSOR ]", "[ RECALIBRATE_SENSOR ]")}
             </button>
           </div>
         )}
@@ -918,39 +903,39 @@ export default function CommunityPage() {
   const tabs = [
     {
       id: "feed",
-      label: lang === "es" ? "Transmisiones" : "Transmissions",
+      label: tL(lang, "Transmisiones", "Transmissions"),
       icon: "⚡",
     },
     {
       id: "comms",
-      label: lang === "es" ? "Comunicaciones" : "Comms",
+      label: tL(lang, "Comunicaciones", "Comms"),
       // 🔒 Si no tiene acceso, le ponemos un candado al icono
       icon:
         isAdmin || isOwner || accessStatus?.status === "ACTIVE" || (FREEMIUM_COMMUNITIES && !!user) ? "📡" : "🔒",
     },
     {
       id: "arsenal",
-      label: lang === "es" ? "Arsenal" : "Arsenal", // Se mantiene igual por branding
+      label: tL(lang, "Arsenal", "Arsenal"), // Se mantiene igual por branding
       icon: "⚔️",
     },
     {
       id: "misiones",
-      label: lang === "es" ? "Misiones" : "Missions",
+      label: tL(lang, "Misiones", "Missions"),
       icon: "🧬",
     },
     {
       id: "eventos",
-      label: lang === "es" ? "Convergencias" : "Convergences",
+      label: tL(lang, "Convergencias", "Convergences"),
       icon: "🗓️",
     },
     {
       id: "recursos",
-      label: lang === "es" ? "Bóveda" : "Vault",
+      label: tL(lang, "Bóveda", "Vault"),
       icon: "📂",
     },
     {
       id: "miembros",
-      label: lang === "es" ? "Nodos" : "Nodes",
+      label: tL(lang, "Nodos", "Nodes"),
       icon: "👥",
     },
   ];
@@ -1260,7 +1245,7 @@ export default function CommunityPage() {
   const handleEditPost = async (post: any) => {
     // 🛡️ PROTOCOLO DE RECODIFICACIÓN
     const newContent = prompt(
-      lang === "es" ? "RECODIFICAR TRANSMISIÓN:" : "RECODE TRANSMISSION:",
+      tL(lang, "RECODIFICAR TRANSMISIÓN:", "RECODE TRANSMISSION:"),
       post.content,
     );
 
@@ -1282,9 +1267,7 @@ export default function CommunityPage() {
       );
 
       alert(
-        lang === "es"
-          ? "⚡ TRANSMISIÓN ACTUALIZADA ETERNAMENTE"
-          : "⚡ TRANSMISSION PERMANENTLY UPDATED",
+        tL(lang, "⚡ TRANSMISIÓN ACTUALIZADA ETERNAMENTE", "⚡ TRANSMISSION PERMANENTLY UPDATED"),
       );
     } else {
       console.error("❌ FALLO DE NÚCLEO:", error);
@@ -1325,9 +1308,7 @@ export default function CommunityPage() {
   }
   const handlePurgeResource = async (resourceId: string) => {
     const confirmPurge = confirm(
-      lang === "es"
-        ? "🚨 ¿EJECUTAR PURGA ATÓMICA? (Esta acción es irreversible)"
-        : "🚨 EXECUTE ATOMIC PURGE? (This action is irreversible)",
+      tL(lang, "🚨 ¿EJECUTAR PURGA ATÓMICA? (Esta acción es irreversible)", "🚨 EXECUTE ATOMIC PURGE? (This action is irreversible)"),
     );
 
     if (!confirmPurge) return;
@@ -1362,7 +1343,7 @@ export default function CommunityPage() {
       setResources((prev) => prev.filter((r) => r.id !== resourceId));
 
       toast.success(
-        lang === "es" ? "💥 NODO EXTERMINADO" : "💥 NODE EXTERMINATED",
+        tL(lang, "💥 NODO EXTERMINADO", "💥 NODE EXTERMINATED"),
       );
 
       // 🔄 HARD REFRESH PARA MATAR LA CACHÉ DE VERCEL
@@ -1525,9 +1506,7 @@ export default function CommunityPage() {
   const handleReportSignal = async (postId: string) => {
     if (
       !confirm(
-        lang === "es"
-          ? "¿NOTIFICAR FALLO EN ESTA SEÑAL?"
-          : "REPORT SIGNAL FAILURE?",
+        tL(lang, "¿NOTIFICAR FALLO EN ESTA SEÑAL?", "REPORT SIGNAL FAILURE?"),
       )
     )
       return;
@@ -1539,9 +1518,7 @@ export default function CommunityPage() {
 
     if (!error) {
       alert(
-        lang === "es"
-          ? "⚠️ BRECHA NOTIFICADA AL NÚCLEO"
-          : "⚠️ BREACH REPORTED TO CORE",
+        tL(lang, "⚠️ BRECHA NOTIFICADA AL NÚCLEO", "⚠️ BREACH REPORTED TO CORE"),
       );
     } else {
       console.error(error);
@@ -1550,15 +1527,13 @@ export default function CommunityPage() {
   const handleRecalibrateBunker = async () => {
     // 📡 Entrada de datos de alta frecuencia
     const newTitle = prompt(
-      lang === "es" ? "NUEVO IDENTIFICADOR DE NÚCLEO:" : "NEW CORE IDENTIFIER:",
+      tL(lang, "NUEVO IDENTIFICADOR DE NÚCLEO:", "NEW CORE IDENTIFIER:"),
       community.title,
     );
     if (!newTitle) return;
 
     const newDescription = prompt(
-      lang === "es"
-        ? "NUEVA TRANSMISIÓN DE MANIFIESTO:"
-        : "NEW MANIFESTO TRANSMISSION:",
+      tL(lang, "NUEVA TRANSMISIÓN DE MANIFIESTO:", "NEW MANIFESTO TRANSMISSION:"),
       community.description,
     );
     if (!newDescription) return;
@@ -1579,9 +1554,7 @@ export default function CommunityPage() {
         description: newDescription,
       });
       alert(
-        lang === "es"
-          ? "⚡ NÚCLEO RECALIBRADO CON ÉXITO"
-          : "⚡ CORE SUCCESSFULLY RECALIBRATED",
+        tL(lang, "⚡ NÚCLEO RECALIBRADO CON ÉXITO", "⚡ CORE SUCCESSFULLY RECALIBRATED"),
       );
     } else {
       console.error(error);
@@ -1589,12 +1562,12 @@ export default function CommunityPage() {
     }
   };
 async function handleDeleteCommunity() {
-    if (!confirm(lang === "es" ? "ACCIÓN IRREVERSIBLE: ¿Eliminar umbral?" : "IRREVERSIBLE ACTION: Delete threshold?")) return;
+    if (!confirm(tL(lang, "ACCIÓN IRREVERSIBLE: ¿Eliminar umbral?", "IRREVERSIBLE ACTION: Delete threshold?"))) return;
 
     try {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session?.access_token) {
-        toast.error(lang === "es" ? "Sesión no válida" : "Invalid session");
+        toast.error(tL(lang, "Sesión no válida", "Invalid session"));
         return;
       }
       const response = await fetch("/api/community/delete", {
@@ -1609,7 +1582,7 @@ async function handleDeleteCommunity() {
       const data = await response.json();
 
       if (response.ok) {
-        toast.success(lang === "es" ? "Umbral disuelto con éxito" : "Threshold successfully dissolved");
+        toast.success(tL(lang, "Umbral disuelto con éxito", "Threshold successfully dissolved"));
         router.push("/explore");
       } else {
         toast.error(data.error || "Fallo de protocolo");
@@ -2025,17 +1998,13 @@ async function handleDeleteCommunity() {
                 className="text-[10px] italic text-gray-400 mt-2 max-w-xs mx-auto opacity-80"
               >
                 {user?.user_metadata?.bio ||
-                  (lang === "es"
-                    ? "Sin manifiesto definido."
-                    : "No manifesto defined.")}
+                  (tL(lang, "Sin manifiesto definido.", "No manifesto defined."))}
               </p>
               <span
                 className={`text-[10px] font-black uppercase tracking-[0.4em] ${rank.color} italic ${isAdmin ? "animate-pulse" : ""}`}
               >
                 {isAdmin
-                  ? lang === "es"
-                    ? "ARQUITECTO SUPREMO // VOLUNTAD DEL UMBRAL"
-                    : "SUPREME ARCHITECT // WILL OF THE THRESHOLD"
+                  ? tL(lang, "ARQUITECTO SUPREMO // VOLUNTAD DEL UMBRAL", "SUPREME ARCHITECT // WILL OF THE THRESHOLD")
                   : rank.title}
               </span>
             </header>
@@ -2043,7 +2012,7 @@ async function handleDeleteCommunity() {
             <div className="grid grid-cols-2 gap-6 mb-12">
               <div className="bg-white/5 border border-white/5 p-6 rounded-[30px] text-center">
                 <p className="text-[8px] text-gray-500 font-black uppercase mb-2">
-                  {lang === "es" ? "Energía de Red" : "Network Energy"}
+                  {tL(lang, "Energía de Red", "Network Energy")}
                 </p>
                 {/* ✅ AHORA CON SALDO NETO */}
                 <p className="text-3xl font-black italic text-blue-500">
@@ -2052,7 +2021,7 @@ async function handleDeleteCommunity() {
               </div>
               <div className="bg-white/5 border border-white/5 p-6 rounded-[30px] text-center">
                 <p className="text-[8px] text-gray-500 font-black uppercase mb-2">
-                  {lang === "es" ? "Aportaciones" : "Contributions"}
+                  {tL(lang, "Aportaciones", "Contributions")}
                 </p>
                 <p className="text-3xl font-black italic">
                   📂 {stats.totalPosts}
@@ -2062,16 +2031,14 @@ async function handleDeleteCommunity() {
 
             <div className="space-y-4">
               <h4 className="text-[9px] font-black text-gray-400 uppercase tracking-widest text-center mb-4 italic">
-                — {lang === "es" ? "Medallas de Conexión" : "Connection Badges"}{" "}
+                — {tL(lang, "Medallas de Conexión", "Connection Badges")}{" "}
                 —
               </h4>
               <div className="flex justify-center gap-4">
                 <div
                   className="w-14 h-14 bg-white/[0.03] border border-white/10 rounded-2xl flex items-center justify-center text-xl grayscale hover:grayscale-0 transition-all cursor-help shadow-lg"
                   title={
-                    lang === "es"
-                      ? "Iniciado: Has entrado al Umbral"
-                      : "Initiate: You have entered the Threshold"
+                    tL(lang, "Iniciado: Has entrado al Umbral", "Initiate: You have entered the Threshold")
                   }
                 >
                   🌑
@@ -2079,9 +2046,7 @@ async function handleDeleteCommunity() {
                 <div
                   className="w-14 h-14 bg-white/[0.03] border border-white/10 rounded-2xl flex items-center justify-center text-xl grayscale hover:grayscale-0 transition-all cursor-help"
                   title={
-                    lang === "es"
-                      ? "Voz: Primer mensaje enviado"
-                      : "Voice: First message sent"
+                    tL(lang, "Voz: Primer mensaje enviado", "Voice: First message sent")
                   }
                 >
                   🗣️
@@ -2089,9 +2054,7 @@ async function handleDeleteCommunity() {
                 <div
                   className="w-14 h-14 bg-white/[0.03] border border-white/10 rounded-2xl flex items-center justify-center text-xl grayscale hover:grayscale-0 transition-all cursor-help"
                   title={
-                    lang === "es"
-                      ? "Sincronía: Has dado 10 likes"
-                      : "Synchrony: You have given 10 likes"
+                    tL(lang, "Sincronía: Has dado 10 likes", "Synchrony: You have given 10 likes")
                   }
                 >
                   ⚡
@@ -2113,9 +2076,7 @@ async function handleDeleteCommunity() {
                         Command Center
                       </span>
                       <span className="text-xs font-black text-white uppercase italic tracking-tighter">
-                        {lang === "es"
-                          ? "Panel de Creador"
-                          : "Creator Dashboard"}
+                        {tL(lang, "Panel de Creador", "Creator Dashboard")}
                       </span>
                     </div>
                     <span className="text-xl group-hover:translate-x-2 transition-transform duration-500">
@@ -2135,14 +2096,12 @@ async function handleDeleteCommunity() {
                       Tactical Hub
                     </span>
                     <span className="text-xs font-[1000] text-white uppercase italic tracking-tighter">
-                      {lang === "es"
-                        ? "Centro de Mando Personal"
-                        : "Personal Command Center"}
+                      {tL(lang, "Centro de Mando Personal", "Personal Command Center")}
                     </span>
                   </div>
                   <div className="flex items-center gap-3">
                     <span className="text-[8px] font-black text-gray-700 uppercase tracking-widest hidden group-hover:block animate-in fade-in slide-in-from-right-2">
-                      {lang === "es" ? "Acceder_" : "Access_"}
+                      {tL(lang, "Acceder_", "Access_")}
                     </span>
                     <span className="text-xl group-hover:rotate-45 transition-transform duration-500">
                       🛡️
@@ -2154,9 +2113,7 @@ async function handleDeleteCommunity() {
             <div className="mt-8 px-10">
               <div className="flex justify-between text-[7px] font-black text-gray-500 uppercase tracking-[0.2em] mb-2">
                 <span>
-                  {lang === "es"
-                    ? "Evolución de Autoridad"
-                    : "Authority Evolution"}
+                  {tL(lang, "Evolución de Autoridad", "Authority Evolution")}
                 </span>
                 <span className="text-blue-500">
                   {effectiveEnergy} / 10000 ⚡ ⚡
@@ -2175,18 +2132,14 @@ async function handleDeleteCommunity() {
               <div className="mb-10 p-8 bg-[#0a0a0a] border-2 border-blue-500/30 rounded-[40px] animate-in zoom-in duration-300 shadow-[0_0_30px_rgba(168,85,247,0.1)]">
                 <p className="text-[9px] text-blue-400 font-black uppercase mb-6 tracking-[0.4em] italic animate-pulse">
                   {">"}{" "}
-                  {lang === "es"
-                    ? "RECODIFICACIÓN DE ESENCIA INICIADA_"
-                    : "ESSENCE RECODING INITIATED_"}
+                  {tL(lang, "RECODIFICACIÓN DE ESENCIA INICIADA_", "ESSENCE RECODING INITIATED_")}
                 </p>
 
                 <div className="space-y-5 text-left">
                   {/* --- CAMPO: CARGA DE EFIGIE (AVATAR) --- */}
                   <div className="flex flex-col items-center mb-6">
                     <label className="text-[7px] text-gray-500 font-black uppercase mb-3 tracking-[0.3em]">
-                      {lang === "es"
-                        ? "Sincronizar Efigie Visual"
-                        : "Sync Visual Effigy"}
+                      {tL(lang, "Sincronizar Efigie Visual", "Sync Visual Effigy")}
                     </label>
                     <div className="relative group">
                       <div
@@ -2245,18 +2198,14 @@ async function handleDeleteCommunity() {
                   {/* CAMPO: ALIAS */}
                   <div>
                     <label className="text-[7px] text-gray-500 font-black uppercase ml-2 mb-1 block tracking-widest">
-                      {lang === "es"
-                        ? "Identificador de Red"
-                        : "Network Identifier"}
+                      {tL(lang, "Identificador de Red", "Network Identifier")}
                     </label>
                     <input
                       value={tempDisplayName}
                       onChange={(e) => setTempDisplayName(e.target.value)}
                       className="w-full bg-white/[0.03] border border-white/10 p-4 rounded-2xl text-xs text-white outline-none focus:border-blue-500 transition-all font-bold italic"
                       placeholder={
-                        lang === "es"
-                          ? "Tu nuevo Alias..."
-                          : "Your new Alias..."
+                        tL(lang, "Tu nuevo Alias...", "Your new Alias...")
                       }
                     />
                   </div>
@@ -2264,18 +2213,14 @@ async function handleDeleteCommunity() {
                   {/* CAMPO: EMPRESA / COLECTIVO */}
                   <div>
                     <label className="text-[7px] text-gray-500 font-black uppercase ml-2 mb-1 block tracking-widest">
-                      {lang === "es"
-                        ? "Filiación / Colectivo"
-                        : "Affiliation / Collective"}
+                      {tL(lang, "Filiación / Colectivo", "Affiliation / Collective")}
                     </label>
                     <input
                       value={tempCompany}
                       onChange={(e) => setTempCompany(e.target.value)}
                       className="w-full bg-white/[0.03] border border-white/10 p-4 rounded-2xl text-xs text-white outline-none focus:border-blue-500 transition-all italic"
                       placeholder={
-                        lang === "es"
-                          ? "Nombre de tu empresa o grupo..."
-                          : "Your company or group name..."
+                        tL(lang, "Nombre de tu empresa o grupo...", "Your company or group name...")
                       }
                     />
                   </div>
@@ -2283,9 +2228,7 @@ async function handleDeleteCommunity() {
                   {/* CAMPO: BIO / MANIFIESTO */}
                   <div>
                     <label className="text-[7px] text-gray-500 font-black uppercase ml-2 mb-1 block tracking-widest">
-                      {lang === "es"
-                        ? "Manifiesto Personal"
-                        : "Personal Manifesto"}
+                      {tL(lang, "Manifiesto Personal", "Personal Manifesto")}
                     </label>
                     <textarea
                       value={tempBio}
@@ -2293,9 +2236,7 @@ async function handleDeleteCommunity() {
                       className="w-full bg-white/[0.03] border border-white/10 p-4 rounded-2xl text-xs text-white outline-none focus:border-blue-500 transition-all italic resize-none"
                       rows={3}
                       placeholder={
-                        lang === "es"
-                          ? "Escribe tu propósito en el Umbral..."
-                          : "Write your purpose in the Threshold..."
+                        tL(lang, "Escribe tu propósito en el Umbral...", "Write your purpose in the Threshold...")
                       }
                     />
                   </div>
@@ -2324,14 +2265,14 @@ async function handleDeleteCommunity() {
                     }}
                     className="flex-1 bg-blue-600 text-white py-4 rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-white hover:text-blue-600 transition-all shadow-lg"
                   >
-                    {lang === "es" ? "SINCRONIZAR_" : "SYNCHRONIZE_"}
+                    {tL(lang, "SINCRONIZAR_", "SYNCHRONIZE_")}
                   </button>
 
                   <button
                     onClick={() => setIsEditingIdentity(false)}
                     className="px-6 text-[9px] font-black text-gray-600 hover:text-red-500 uppercase transition-all"
                   >
-                    {lang === "es" ? "Abortar" : "Abort"}
+                    {tL(lang, "Abortar", "Abort")}
                   </button>
                 </div>
               </div>
@@ -2357,17 +2298,13 @@ async function handleDeleteCommunity() {
                       <div className="flex items-center gap-2 mb-6">
                         <span className="h-[1px] w-8 bg-purple-500/50" />
                         <span className="text-[10px] font-black text-purple-500 uppercase tracking-widest">
-                          {lang === "es"
-                            ? "Maestro del Umbral"
-                            : "Threshold Master"}
+                          {tL(lang, "Maestro del Umbral", "Threshold Master")}
                         </span>
                         <span className="h-[1px] w-8 bg-purple-500/50" />
                       </div>
 
                       <p className="text-[8px] text-gray-500 font-bold uppercase tracking-widest leading-relaxed mb-6 px-4">
-                        {lang === "es"
-                          ? "Este nodo ha demostrado soberanía intelectual y ha generado un flujo de valor superior a 5,000⚡ dentro de la red."
-                          : "This node has demonstrated intellectual sovereignty and has generated a value flow exceeding 5,000⚡ within the network."}
+                        {tL(lang, "Este nodo ha demostrado soberanía intelectual y ha generado un flujo de valor superior a 5,000⚡ dentro de la red.", "This node has demonstrated intellectual sovereignty and has generated a value flow exceeding 5,000⚡ within the network.")}
                       </p>
                       <button
                         onClick={() => {
@@ -2386,9 +2323,7 @@ async function handleDeleteCommunity() {
                         }}
                         className="w-full py-3 bg-purple-600/10 hover:bg-purple-600 text-purple-400 hover:text-white border border-purple-500/20 rounded-xl font-black text-[9px] uppercase tracking-[0.4em] transition-all duration-500 group-hover:scale-[1.02]"
                       >
-                        {lang === "es"
-                          ? "Exportar Credencial"
-                          : "Export Credential"}
+                        {tL(lang, "Exportar Credencial", "Export Credential")}
                       </button>
                     </div>
                   </div>
@@ -2400,12 +2335,8 @@ async function handleDeleteCommunity() {
               className="w-full mt-12 bg-white text-black py-4 rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-blue-600 hover:text-white transition-all shadow-xl"
             >
               {isEditingIdentity
-                ? lang === "es"
-                  ? "VOLVER AL PERFIL"
-                  : "BACK TO PROFILE"
-                : lang === "es"
-                  ? "RECOODIFICAR ESENCIA_"
-                  : "RECODE ESSENCE_"}
+                ? tL(lang, "VOLVER AL PERFIL", "BACK TO PROFILE")
+                : tL(lang, "RECOODIFICAR ESENCIA_", "RECODE ESSENCE_")}
             </button>
           </div>
         </div>
@@ -2425,7 +2356,7 @@ async function handleDeleteCommunity() {
               onClick={handleRecalibrateBunker}
               className="text-[10px] font-black text-blue-500/30 hover:text-blue-500 transition-all hover:scale-110 uppercase tracking-[0.6em] border border-blue-500/10 px-8 py-2.5 rounded-full hover:bg-blue-500/5 hover:shadow-[0_0_20px_rgba(168,85,247,0.1)] italic"
             >
-              [ {lang === "es" ? "RECALIBRAR NÚCLEO" : "RECALIBRATE CORE"} ]
+              [ {tL(lang, "RECALIBRAR NÚCLEO", "RECALIBRATE CORE")} ]
             </button>
           )}
         </header>
@@ -2439,21 +2370,17 @@ async function handleDeleteCommunity() {
                 <div className="space-y-2">
                   <h3 className="text-[12px] font-black uppercase text-blue-500 italic tracking-[0.5em]">
                     {isAdmin
-                      ? lang === "es"
-                        ? "Estatus: Autoridad Global"
-                        : "Status: Global Authority"
-                      : lang === "es"
-                        ? "Estatus: Creador del Umbral"
-                        : "Status: Threshold Creator"}
+                      ? tL(lang, "Estatus: Autoridad Global", "Status: Global Authority")
+                      : tL(lang, "Estatus: Creador del Umbral", "Status: Threshold Creator")}
                   </h3>
                   <div className="flex items-center gap-4 text-[10px] text-gray-500 font-bold uppercase tracking-widest">
                     <span className="flex items-center gap-2">
                       <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />{" "}
-                      {lang === "es" ? "Nodo Activo" : "Active Node"}
+                      {tL(lang, "Nodo Activo", "Active Node")}
                     </span>
                     <span>
                       ⚡ {(stats?.totalLikes || 0) * 10}{" "}
-                      {lang === "es" ? "Energía" : "Energy"}
+                      {tL(lang, "Energía", "Energy")}
                     </span>
                   </div>
                 </div>
@@ -2462,17 +2389,17 @@ async function handleDeleteCommunity() {
                     href="/creator/products"
                     className="bg-white text-black px-10 py-4 rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-blue-600 hover:text-white transition-all active:scale-95 shadow-2xl"
                   >
-                    {lang === "es" ? "💎 Gestionar" : "💎 Manage"}
+                    {tL(lang, "💎 Gestionar", "💎 Manage")}
                   </Link>
                   <button
                     onClick={handleDeleteCommunity}
                     className="group px-6 py-4 rounded-2xl border border-red-500/20 text-red-500 hover:bg-red-500 hover:text-white transition-all duration-500"
                   >
                     <span className="text-[10px] font-black uppercase tracking-widest group-hover:hidden">
-                      {lang === "es" ? "Purgar" : "Purge"}
+                      {tL(lang, "Purgar", "Purge")}
                     </span>
                     <span className="text-[10px] font-black uppercase tracking-widest hidden group-hover:block">
-                      {lang === "es" ? "¿Confirmar?" : "Confirm?"}
+                      {tL(lang, "¿Confirmar?", "Confirm?")}
                     </span>
                   </button>
                 </div>
@@ -2512,9 +2439,7 @@ async function handleDeleteCommunity() {
                           <h4
                             className={`text-[11px] font-black uppercase tracking-[0.3em] ${!paypalEmail ? "text-red-500" : "text-emerald-500"}`}
                           >
-                            {lang === "es"
-                              ? "Nodo de Recolección Fiat"
-                              : "Fiat Collection Node"}
+                            {tL(lang, "Nodo de Recolección Fiat", "Fiat Collection Node")}
                           </h4>
                           <p className="text-[9px] text-gray-600 font-bold uppercase tracking-widest italic">
                             PayPal Business Protocol
@@ -2525,9 +2450,7 @@ async function handleDeleteCommunity() {
                       <input
                         type="email"
                         placeholder={
-                          lang === "es"
-                            ? "correo@paypal-business.com"
-                            : "email@paypal-business.com"
+                          tL(lang, "correo@paypal-business.com", "email@paypal-business.com")
                         }
                         className={`w-full bg-black border p-5 rounded-2xl text-xs text-white outline-none transition-all italic shadow-inner ${
                           !paypalEmail
@@ -2547,9 +2470,7 @@ async function handleDeleteCommunity() {
                               .eq("id", community.id);
                             if (error) throw error;
                             alert(
-                              lang === "es"
-                                ? "✅ NODO FIAT SINCRONIZADO"
-                                : "✅ FIAT NODE SYNCED",
+                              tL(lang, "✅ NODO FIAT SINCRONIZADO", "✅ FIAT NODE SYNCED"),
                             );
                             // Forzamos recarga para apagar la alarma
                             window.location.reload();
@@ -2563,7 +2484,7 @@ async function handleDeleteCommunity() {
                             : "bg-emerald-600/10 text-emerald-500 hover:bg-emerald-600 hover:text-white border border-emerald-500/20"
                         }`}
                       >
-                        {lang === "es" ? "Sincronizar PayPal" : "Sync PayPal"}
+                        {tL(lang, "Sincronizar PayPal", "Sync PayPal")}
                       </button>
                     </div>
                   </div>
@@ -2578,14 +2499,10 @@ async function handleDeleteCommunity() {
                       </div>
                       <div>
                         <h4 className="text-[11px] font-black text-orange-500 uppercase tracking-[0.3em]">
-                          {lang === "es"
-                            ? "Soberanía Web3"
-                            : "Web3 Sovereignty"}
+                          {tL(lang, "Soberanía Web3", "Web3 Sovereignty")}
                         </h4>
                         <p className="text-[9px] text-gray-600 font-bold uppercase tracking-widest italic">
-                          {lang === "es"
-                            ? "Enlace Helio (MetaMask)"
-                            : "Helio Link (MetaMask)"}
+                          {tL(lang, "Enlace Helio (MetaMask)", "Helio Link (MetaMask)")}
                         </p>
                       </div>
                     </div>
@@ -2601,9 +2518,7 @@ async function handleDeleteCommunity() {
                     <div className="bg-orange-600/5 border border-orange-500/20 p-5 rounded-3xl space-y-3">
                       <p className="text-[7px] text-orange-600 font-black uppercase tracking-widest italic leading-relaxed">
                         *{" "}
-                        {lang === "es"
-                          ? "OBLIGATORIO: Split del 5% a wallet:"
-                          : "REQUIRED: 5% Split to wallet:"}
+                        {tL(lang, "OBLIGATORIO: Split del 5% a wallet:", "REQUIRED: 5% Split to wallet:")}
                       </p>
                       <code className="text-[9px] text-white font-mono break-all bg-black/60 p-3 rounded-xl block border border-white/10 select-all">
                         0x8e6a6b308fe0C76145166d75f4DD029BF5315841
@@ -2625,7 +2540,7 @@ async function handleDeleteCommunity() {
                       }}
                       className="w-full py-5 bg-orange-600/10 hover:bg-orange-600 text-orange-500 hover:text-white border border-orange-500/20 rounded-2xl font-black text-[9px] uppercase tracking-[0.4em] transition-all duration-500"
                     >
-                      {lang === "es" ? "Sincronizar MetaMask" : "Sync MetaMask"}
+                      {tL(lang, "Sincronizar MetaMask", "Sync MetaMask")}
                     </button>
                   </div>
                 </div>
@@ -2638,12 +2553,10 @@ async function handleDeleteCommunity() {
                       </div>
                       <div>
                         <h4 className="text-[11px] font-black text-blue-500 uppercase tracking-[0.3em]">
-                          {lang === "es" ? "Valor de Ingreso" : "Entry Value"}
+                          {tL(lang, "Valor de Ingreso", "Entry Value")}
                         </h4>
                         <p className="text-[9px] text-gray-600 font-bold uppercase tracking-widest italic">
-                          {lang === "es"
-                            ? "Configuración de Peaje del Umbral"
-                            : "Threshold Toll Configuration"}
+                          {tL(lang, "Configuración de Peaje del Umbral", "Threshold Toll Configuration")}
                         </p>
                       </div>
                     </div>
@@ -2683,17 +2596,13 @@ async function handleDeleteCommunity() {
                         <span>
                           {(community?.price || 0) >= 30 ? "✅" : "⚡"}
                         </span>
-                        {lang === "es"
-                          ? "Protocolo Alpha: Membresías ≥ $30.00 califican para el bono de $100/100 miembros."
-                          : "Alpha Protocol: Memberships ≥ $30.00 qualify for the $100/100 members bonus."}
+                        {tL(lang, "Protocolo Alpha: Membresías ≥ $30.00 califican para el bono de $100/100 miembros.", "Alpha Protocol: Memberships ≥ $30.00 qualify for the $100/100 members bonus.")}
                       </p>
 
                       {/* Micro-aviso si está por debajo del umbral */}
                       {(community?.price || 0) < 30 && (
                         <p className="text-[6px] text-gray-600 uppercase mt-1 ml-6 font-bold">
-                          {lang === "es"
-                            ? "Actualmente este nodo no acumula para el fondo de recompensa líquido."
-                            : "Currently this node does not accumulate for the liquid reward fund."}
+                          {tL(lang, "Actualmente este nodo no acumula para el fondo de recompensa líquido.", "Currently this node does not accumulate for the liquid reward fund.")}
                         </p>
                       )}
                     </div>
@@ -2737,9 +2646,7 @@ async function handleDeleteCommunity() {
                             result.planId,
                           );
                           alert(
-                            lang === "es"
-                              ? "⚡ VALOR Y PASARELA ACTUALIZADOS"
-                              : "⚡ VALUE AND GATEWAY UPDATED",
+                            tL(lang, "⚡ VALOR Y PASARELA ACTUALIZADOS", "⚡ VALUE AND GATEWAY UPDATED"),
                           );
                           window.location.reload();
                         } else {
@@ -2761,9 +2668,7 @@ async function handleDeleteCommunity() {
                     }}
                     className="mt-8 w-full py-5 bg-blue-600 text-white rounded-2xl font-black text-[9px] uppercase tracking-[0.4em] hover:bg-white hover:text-blue-600 transition-all shadow-xl shadow-blue-900/20"
                   >
-                    {lang === "es"
-                      ? "Actualizar Valor de Acceso"
-                      : "Update Access Value"}
+                    {tL(lang, "Actualizar Valor de Acceso", "Update Access Value")}
                   </button>
                 </div>
               </div>
@@ -2785,18 +2690,14 @@ async function handleDeleteCommunity() {
                   Synergy Engine v1.0
                 </h4>
                 <h3 className="text-xl font-black uppercase italic tracking-tighter text-white">
-                  {lang === "es"
-                    ? "Simulador de Capital Intelectual"
-                    : "Intellectual Capital Simulator"}
+                  {tL(lang, "Simulador de Capital Intelectual", "Intellectual Capital Simulator")}
                 </h3>
               </header>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="space-y-4">
                   <div className="flex justify-between text-[8px] font-black text-gray-500 uppercase">
                     <span>
-                      {lang === "es"
-                        ? "Activos Desbloqueados"
-                        : "Unlocked Assets"}
+                      {tL(lang, "Activos Desbloqueados", "Unlocked Assets")}
                     </span>
                     <span className="text-white">
                       {
@@ -2818,9 +2719,7 @@ async function handleDeleteCommunity() {
                 </div>
                 <div className="bg-white/5 border border-white/5 p-6 rounded-3xl text-center">
                   <span className="text-[7px] font-black text-blue-500 uppercase tracking-widest">
-                    {lang === "es"
-                      ? "Valor Estimado de Identidad"
-                      : "Estimated Identity Value"}
+                    {tL(lang, "Valor Estimado de Identidad", "Estimated Identity Value")}
                   </span>
                   <p className="text-3xl font-black italic text-white mt-2">
                     ${" "}
@@ -2835,9 +2734,7 @@ async function handleDeleteCommunity() {
                 onClick={() => setIsOptimizationOpen(true)}
                 className="w-full mt-8 py-4 bg-white text-black rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-blue-600 hover:text-white transition-all shadow-xl"
               >
-                {lang === "es"
-                  ? "Optimizar Frecuencia de Nodo"
-                  : "Optimize Node Frequency"}
+                {tL(lang, "Optimizar Frecuencia de Nodo", "Optimize Node Frequency")}
               </button>
             </section>
             {/* PIEZA B: GENERADOR DE ENLACES DE AUTORIDAD */}
@@ -2849,12 +2746,10 @@ async function handleDeleteCommunity() {
                   </div>
                   <div>
                     <h4 className="text-[10px] font-black uppercase tracking-widest text-blue-400 italic">
-                      {lang === "es" ? "Expansión de Red" : "Network Expansion"}
+                      {tL(lang, "Expansión de Red", "Network Expansion")}
                     </h4>
                     <h3 className="text-sm font-black uppercase text-white tracking-tighter">
-                      {lang === "es"
-                        ? "Generador de Enlace Ref"
-                        : "Ref Link Generator"}
+                      {tL(lang, "Generador de Enlace Ref", "Ref Link Generator")}
                     </h3>
                   </div>
                 </div>
@@ -2869,12 +2764,8 @@ async function handleDeleteCommunity() {
                   }`}
                 >
                   {copied
-                    ? lang === "es"
-                      ? "¡ENLACE COPIADO!"
-                      : "LINK COPIED!"
-                    : lang === "es"
-                      ? "Copiar Enlace Único"
-                      : "Copy Unique Link"}
+                    ? tL(lang, "¡ENLACE COPIADO!", "LINK COPIED!")
+                    : tL(lang, "Copiar Enlace Único", "Copy Unique Link")}
                 </button>
               </div>
             </section>
@@ -2949,7 +2840,7 @@ async function handleDeleteCommunity() {
                     : ""
                 }`}
               >
-                {lang === "es" ? "🌑 CONSEJO" : "🌑 COUNCIL"}
+                {tL(lang, "🌑 CONSEJO", "🌑 COUNCIL")}
               </span>
 
               {/* 🔒 PROTOCOLO DE ADVERTENCIA: Solo aparece si NO tiene la doble llave */}
@@ -2961,14 +2852,10 @@ async function handleDeleteCommunity() {
                 <>
                   <div className="absolute inset-0 z-40 flex flex-col items-center justify-center bg-black/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-[2px]">
                     <span className="text-[7px] font-[1000] text-purple-400 tracking-tighter animate-pulse px-2 text-center leading-none uppercase">
-                      {lang === "es"
-                        ? "Jerarquía Bloqueada"
-                        : "Hierarchy Locked"}
+                      {tL(lang, "Jerarquía Bloqueada", "Hierarchy Locked")}
                     </span>
                     <span className="text-[7px] font-[1000] text-emerald-400 tracking-tighter animate-pulse px-2 text-center leading-none mt-1 uppercase">
-                      {lang === "es"
-                        ? "Requisito: Pago + 5,000⚡"
-                        : "Requirement: Paid + 5,000⚡"}
+                      {tL(lang, "Requisito: Pago + 5,000⚡", "Requirement: Paid + 5,000⚡")}
                     </span>
                   </div>
 
@@ -2993,9 +2880,7 @@ async function handleDeleteCommunity() {
         {isLocked ? (
           <div className="py-24 bg-white/[0.02] border border-white/10 rounded-[60px] text-center px-10 backdrop-blur-3xl animate-in fade-in zoom-in duration-700">
             <h2 className="text-4xl font-black uppercase italic mb-8 tracking-tighter">
-              {lang === "es"
-                ? "Contenido Bajo Umbral"
-                : "Content Below Threshold"}
+              {tL(lang, "Contenido Bajo Umbral", "Content Below Threshold")}
             </h2>
 
             {/* 💎 BOTÓN DE ACCESO A COMUNIDAD: Precio Dinámico Soberano */}
@@ -3019,7 +2904,7 @@ async function handleDeleteCommunity() {
               }}
               className="bg-white text-black py-6 px-12 rounded-2xl font-black text-xs uppercase shadow-[0_20px_50px_rgba(255,255,255,0.1)] hover:bg-emerald-500 hover:text-white transition-all active:scale-95"
             >
-              {lang === "es" ? "UNIRSE AL UMBRAL" : "JOIN THE THRESHOLD"}
+              {tL(lang, "UNIRSE AL UMBRAL", "JOIN THE THRESHOLD")}
             </button>
           </div>
         ) : (
@@ -3272,9 +3157,7 @@ async function handleDeleteCommunity() {
               onClick={() => setShowPaymentGateway(false)}
               className="absolute -top-12 right-0 text-gray-500 hover:text-white font-black uppercase text-[10px] tracking-[0.3em] transition-all"
             >
-              {lang === "es"
-                ? "[ ABORTAR_CONEXIÓN × ]"
-                : "[ ABORT_CONNECTION × ]"}
+              {tL(lang, "[ ABORTAR_CONEXIÓN × ]", "[ ABORT_CONNECTION × ]")}
             </button>
 
             {/* 🧠 EL NÚCLEO DE NEGOCIACIÓN QUE CONECTA CON TU 5% */}
@@ -3346,12 +3229,10 @@ async function handleDeleteCommunity() {
             </div>
             <header className="mb-10 text-center">
               <h4 className="text-[9px] font-black text-blue-500 uppercase tracking-[0.5em] mb-2 italic">
-                {lang === "es" ? "Intelligence Report" : "Intelligence Report"}
+                {tL(lang, "Intelligence Report", "Intelligence Report")}
               </h4>
               <h3 className="text-2xl font-black uppercase italic tracking-tighter text-white">
-                {lang === "es"
-                  ? "Guía de Escalada de Autoridad"
-                  : "Authority Escalation Guide"}
+                {tL(lang, "Guía de Escalada de Autoridad", "Authority Escalation Guide")}
               </h3>
             </header>
             <div className="space-y-6">
@@ -3359,14 +3240,10 @@ async function handleDeleteCommunity() {
                 <span className="text-2xl">📡</span>
                 <div>
                   <h5 className="text-[10px] font-black text-white uppercase tracking-widest mb-1">
-                    {lang === "es"
-                      ? "Transmisión de Valor (+10⚡)"
-                      : "Value Transmission (+10⚡)"}
+                    {tL(lang, "Transmisión de Valor (+10⚡)", "Value Transmission (+10⚡)")}
                   </h5>
                   <p className="text-[9px] text-gray-500 uppercase leading-relaxed font-bold">
-                    {lang === "es"
-                      ? "Cada reacción en tus posts aumenta tu Capital Intelectual."
-                      : "Every reaction on your posts increases your Intellectual Capital."}
+                    {tL(lang, "Cada reacción en tus posts aumenta tu Capital Intelectual.", "Every reaction on your posts increases your Intellectual Capital.")}
                   </p>
                 </div>
               </div>
@@ -3374,14 +3251,10 @@ async function handleDeleteCommunity() {
                 <span className="text-2xl">🧬</span>
                 <div>
                   <h5 className="text-[10px] font-black text-purple-400 uppercase tracking-widest mb-1">
-                    {lang === "es"
-                      ? "Efecto Maestro (x10⚡)"
-                      : "Master Effect (x10⚡)"}
+                    {tL(lang, "Efecto Maestro (x10⚡)", "Master Effect (x10⚡)")}
                   </h5>
                   <p className="text-[9px] text-gray-500 uppercase leading-relaxed font-bold">
-                    {lang === "es"
-                      ? "Si un Admin reacciona a tu post, tu energía explota instantáneamente."
-                      : "If an Admin reacts to your post, your energy explodes instantly."}
+                    {tL(lang, "Si un Admin reacciona a tu post, tu energía explota instantáneamente.", "If an Admin reacts to your post, your energy explodes instantly.")}
                   </p>
                 </div>
               </div>
@@ -3390,7 +3263,7 @@ async function handleDeleteCommunity() {
               onClick={() => setIsOptimizationOpen(false)}
               className="w-full mt-10 py-4 bg-blue-600 text-white rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-white hover:text-blue-600 transition-all"
             >
-              {lang === "es" ? "Entendido, Jefe" : "Understood, Boss"}
+              {tL(lang, "Entendido, Jefe", "Understood, Boss")}
             </button>
           </div>
         </div>
@@ -3401,20 +3274,16 @@ async function handleDeleteCommunity() {
           <div className="bg-[#0a0a0a] border-2 border-blue-500 p-10 rounded-[40px] text-center shadow-[0_0_50px_rgba(168,85,247,0.3)] max-w-sm">
             <div className="text-4xl mb-4">⚡</div>
             <h3 className="text-2xl font-black uppercase italic text-white mb-4">
-              {lang === "es"
-                ? "¡Bienvenido al Umbral!"
-                : "Welcome to the Threshold!"}
+              {tL(lang, "¡Bienvenido al Umbral!", "Welcome to the Threshold!")}
             </h3>
             <p className="text-gray-400 text-xs uppercase tracking-widest leading-relaxed mb-8">
-              {lang === "es"
-                ? "Has sido invitado a sincronizarte con este nodo de conocimiento."
-                : "You have been invited to synchronize with this knowledge node."}
+              {tL(lang, "Has sido invitado a sincronizarte con este nodo de conocimiento.", "You have been invited to synchronize with this knowledge node.")}
             </p>
             <button
               onClick={() => setShowReferralWelcome(false)}
               className="w-full py-4 bg-blue-600 text-white rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-white hover:text-blue-600 transition-all"
             >
-              {lang === "es" ? "ENTRAR AL SISTEMA" : "ENTER SYSTEM"}
+              {tL(lang, "ENTRAR AL SISTEMA", "ENTER SYSTEM")}
             </button>
           </div>
         </div>

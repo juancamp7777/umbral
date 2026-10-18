@@ -1,3 +1,14 @@
+import { AUTO } from "./auto-translations";
+
+// Textos inline multi-idioma. es/en se devuelven TAL CUAL (nunca se rompen);
+// de/ru/pt/fr buscan su traduccion en AUTO y, si falta, caen a ingles (igual que antes).
+export function tL(lang: string, es: string, en: string): string {
+  if (lang === "es") return es;
+  if (lang === "en") return en;
+  const row = AUTO[es];
+  return (row && (row as any)[lang]) || en;
+}
+
 export const translations: any = {
   es: {
     // --- EXPLORE ---

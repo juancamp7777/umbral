@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -20,15 +21,13 @@ export default function PricingPage() {
             href="/"
             className="text-[10px] font-black uppercase tracking-[0.5em] text-blue-500 hover:text-white transition-all mb-8 inline-block italic"
           >
-            {lang === "es" ? "← VOLVER AL UMBRAL" : "← BACK TO THRESHOLD"}
+            {tL(lang, "← VOLVER AL UMBRAL", "← BACK TO THRESHOLD")}
           </Link>
           <h1 className="text-6xl md:text-8xl font-black uppercase italic tracking-tighter leading-none mb-6">
-            {lang === "es" ? "VALOR DE EXPANSIÓN" : "EXPANSION VALUE"}
+            {tL(lang, "VALOR DE EXPANSIÓN", "EXPANSION VALUE")}
           </h1>
           <p className="text-gray-500 text-[10px] font-bold uppercase tracking-[0.4em] italic">
-            {lang === "es"
-              ? "Protocolos de acceso al búnker digital"
-              : "Access protocols for the digital bunker"}
+            {tL(lang, "Protocolos de acceso al búnker digital", "Access protocols for the digital bunker")}
           </p>
         </header>
 
@@ -45,7 +44,7 @@ export default function PricingPage() {
 
               <div className="mb-10">
                 <h3 className="text-blue-500 font-black text-xs uppercase tracking-[0.4em] mb-2 italic">
-                  {lang === "es" ? "Acceso de Nodo" : "Node Access"}
+                  {tL(lang, "Acceso de Nodo", "Node Access")}
                 </h3>
                 <div className="flex items-baseline gap-2">
                   <span className="text-6xl font-black italic tracking-tighter">
@@ -56,29 +55,17 @@ export default function PricingPage() {
                   </span>
                 </div>
                 <p className="text-gray-500 text-[9px] font-bold uppercase tracking-widest mt-2">
-                  {lang === "es"
-                    ? "Pago único de sincronización"
-                    : "One-time synchronization fee"}
+                  {tL(lang, "Pago único de sincronización", "One-time synchronization fee")}
                 </p>
               </div>
 
               <ul className="space-y-4 mb-12">
                 {[
-                  lang === "es"
-                    ? "Acceso Vitalicio al Arsenal"
-                    : "Lifetime Access to the Arsenal",
-                  lang === "es"
-                    ? "Protocolos de IA Gemini 2.5 Flash"
-                    : "Gemini 2.5 Flash AI Protocols",
-                  lang === "es"
-                    ? "Sincronía de Energía Ilimitada"
-                    : "Unlimited Energy Sync",
-                  lang === "es"
-                    ? "Bóveda de Recursos Privada"
-                    : "Private Resource Vault",
-                  lang === "es"
-                    ? "Gobernanza de Comentarios"
-                    : "Comment Governance",
+                  tL(lang, "Acceso Vitalicio al Arsenal", "Lifetime Access to the Arsenal"),
+                  tL(lang, "Protocolos de IA Gemini 2.5 Flash", "Gemini 2.5 Flash AI Protocols"),
+                  tL(lang, "Sincronía de Energía Ilimitada", "Unlimited Energy Sync"),
+                  tL(lang, "Bóveda de Recursos Privada", "Private Resource Vault"),
+                  tL(lang, "Gobernanza de Comentarios", "Comment Governance"),
                 ].map((item) => (
                   <li
                     key={item}
@@ -93,7 +80,7 @@ export default function PricingPage() {
                 href="/explore"
                 className="block w-full py-5 bg-white text-black text-center rounded-2xl font-black text-[11px] uppercase tracking-[0.3em] hover:bg-blue-600 hover:text-white transition-all shadow-xl shadow-blue-900/10"
               >
-                {lang === "es" ? "ADQUIRIR AUTORIDAD" : "GET AUTHORITY"}
+                {tL(lang, "ADQUIRIR AUTORIDAD", "GET AUTHORITY")}
               </Link>
             </div>
           </section>
@@ -101,9 +88,7 @@ export default function PricingPage() {
 
         <footer className="mt-20 text-center text-[8px] text-gray-600 font-bold uppercase tracking-[0.3em] italic">
           <p>
-            {lang === "es"
-              ? "Operado por Nexus Flow · Fundador: Juan Sebastián Campos Malaver"
-              : "Operated by Nexus Flow · Founder: Juan Sebastián Campos Malaver"}
+            {tL(lang, "Operado por Nexus Flow · Fundador: Juan Sebastián Campos Malaver", "Operated by Nexus Flow · Founder: Juan Sebastián Campos Malaver")}
           </p>
         </footer>
       </div>

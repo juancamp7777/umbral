@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 
 import { useAuth } from "@/context/AuthContext";
 import { supabase } from "@/lib/supabaseClient";
@@ -154,9 +155,7 @@ export default function CreatorDashboard() {
     return (
       <div className="min-h-screen bg-transparent flex items-center justify-center">
         <p className="text-blue-500 font-black tracking-[1em] animate-pulse uppercase text-xs">
-          {lang === "es"
-            ? "Sincronizando Capital..."
-            : "Synchronizing Capital..."}
+          {tL(lang, "Sincronizando Capital...", "Synchronizing Capital...")}
         </p>
       </div>
     );
@@ -171,7 +170,7 @@ export default function CreatorDashboard() {
               Creator Command Node
             </h4>
             <h1 className="text-5xl font-[1000] italic tracking-tighter uppercase">
-              {lang === "es" ? "OPERACIONES_" : "OPERATIONS_"}
+              {tL(lang, "OPERACIONES_", "OPERATIONS_")}
             </h1>
           </div>
           <div className="text-right">
@@ -187,30 +186,30 @@ export default function CreatorDashboard() {
         {/* TARJETAS DE ESTADO */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
           <StatCard
-            title={lang === "es" ? "Balance Disponible" : "Available Balance"}
+            title={tL(lang, "Balance Disponible", "Available Balance")}
             value={`$${balance?.available_balance || 0}`}
-            detail={lang === "es" ? "USD Líquido" : "Liquid USD"}
+            detail={tL(lang, "USD Líquido", "Liquid USD")}
             color="emerald"
           />
           <StatCard
-            title={lang === "es" ? "Total Histórico" : "All-Time Total"}
+            title={tL(lang, "Total Histórico", "All-Time Total")}
             value={`$${balance?.total_earned || 0}`}
-            detail={lang === "es" ? "Capital Generado" : "Generated Capital"}
+            detail={tL(lang, "Capital Generado", "Generated Capital")}
             color="blue"
           />
           <StatCard
-            title={lang === "es" ? "Energía Facturada" : "Billed Energy"}
+            title={tL(lang, "Energía Facturada", "Billed Energy")}
             value={`${energyEarned}⚡`}
             detail={
-              lang === "es" ? "Rayos por Protocolos" : "Bolts from Protocols"
+              tL(lang, "Rayos por Protocolos", "Bolts from Protocols")
             }
             color="purple"
           />
           <StatCard
-            title={lang === "es" ? "Nodos Vendidos" : "Nodes Sold"}
+            title={tL(lang, "Nodos Vendidos", "Nodes Sold")}
             value={transactions.length}
             detail={
-              lang === "es" ? "Transacciones Totales" : "Total Transactions"
+              tL(lang, "Transacciones Totales", "Total Transactions")
             }
             color="blue"
           />
@@ -236,12 +235,10 @@ export default function CreatorDashboard() {
           <div className="flex flex-col md:flex-row justify-between items-center mb-10 gap-6">
             <div>
               <h3 className="text-xl font-[1000] italic uppercase tracking-tighter">
-                {lang === "es" ? "Crecimiento de Red" : "Network Growth"}
+                {tL(lang, "Crecimiento de Red", "Network Growth")}
               </h3>
               <p className="text-[9px] text-gray-600 font-black uppercase tracking-[0.3em] mt-1">
-                {lang === "es"
-                  ? "Flujo de capital entrante"
-                  : "Inbound Capital Flow"}
+                {tL(lang, "Flujo de capital entrante", "Inbound Capital Flow")}
               </p>
             </div>
 
@@ -315,9 +312,7 @@ export default function CreatorDashboard() {
         <div className="space-y-6">
           <div className="flex items-center gap-4">
             <h2 className="text-[10px] font-black uppercase tracking-[0.4em] text-gray-500 italic">
-              {lang === "es"
-                ? "--- Historial de Transmisión ---"
-                : "--- Transmission History ---"}
+              {tL(lang, "--- Historial de Transmisión ---", "--- Transmission History ---")}
             </h2>
             <div className="h-[1px] flex-1 bg-white/5"></div>
           </div>
@@ -325,9 +320,7 @@ export default function CreatorDashboard() {
           {transactions.length === 0 ? (
             <div className="bg-white/[0.02] border border-dashed border-white/10 rounded-[30px] p-20 text-center">
               <p className="text-[10px] font-black uppercase tracking-[0.5em] text-gray-700 italic">
-                {lang === "es"
-                  ? "No se detectan flujos de capital"
-                  : "No capital flows detected"}
+                {tL(lang, "No se detectan flujos de capital", "No capital flows detected")}
               </p>
             </div>
           ) : (
@@ -335,13 +328,13 @@ export default function CreatorDashboard() {
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-white/5 text-[9px] font-black uppercase tracking-widest text-gray-500 italic">
-                    <th className="p-6">{lang === "es" ? "Fecha" : "Date"}</th>
+                    <th className="p-6">{tL(lang, "Fecha", "Date")}</th>
                     <th className="p-6">
-                      {lang === "es" ? "Protocolo" : "Protocol"}
+                      {tL(lang, "Protocolo", "Protocol")}
                     </th>
-                    <th className="p-6">{lang === "es" ? "Valor" : "Value"}</th>
+                    <th className="p-6">{tL(lang, "Valor", "Value")}</th>
                     <th className="p-6 text-right">
-                      {lang === "es" ? "Estatus" : "Status"}
+                      {tL(lang, "Estatus", "Status")}
                     </th>
                   </tr>
                 </thead>

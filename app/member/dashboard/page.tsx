@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 
 import { useAuth } from "@/context/AuthContext";
 import { supabase } from "@/lib/supabaseClient";
@@ -52,9 +53,7 @@ export default function MemberDashboard() {
       <div className="min-h-screen bg-transparent flex flex-col items-center justify-center">
         <div className="w-20 h-20 border-t-2 border-blue-500 rounded-full animate-spin mb-4 shadow-[0_0_20px_#9333ea]" />
         <p className="font-black text-blue-500 animate-pulse tracking-[0.8em] uppercase text-[10px]">
-          {lang === "es"
-            ? "Cargando Sistema Operativo..."
-            : "Loading Operating System..."}
+          {tL(lang, "Cargando Sistema Operativo...", "Loading Operating System...")}
         </p>
       </div>
     );
@@ -79,7 +78,7 @@ export default function MemberDashboard() {
           <div className="flex gap-10">
             <div className="px-6 py-4 bg-blue-600/5 border border-blue-500/20 rounded-3xl backdrop-blur-xl shadow-[0_0_30px_rgba(147,51,234,0.05)]">
               <p className="text-[8px] font-black text-blue-400 uppercase tracking-widest mb-1">
-                {lang === "es" ? "Frecuencia Total" : "Total Frequency"}
+                {tL(lang, "Frecuencia Total", "Total Frequency")}
               </p>
               <p className="text-3xl font-[1000] italic text-white">
                 {(stats?.total_likes || 0) * 10}
@@ -88,7 +87,7 @@ export default function MemberDashboard() {
             </div>
             <div className="px-6 py-4 bg-emerald-600/5 border border-emerald-500/20 rounded-3xl backdrop-blur-xl shadow-[0_0_30px_rgba(16,185,129,0.05)]">
               <p className="text-[8px] font-black text-emerald-400 uppercase tracking-widest mb-1">
-                {lang === "es" ? "Protocolos Activos" : "Active Protocols"}
+                {tL(lang, "Protocolos Activos", "Active Protocols")}
               </p>
               <p className="text-3xl font-[1000] italic text-white">
                 {unlockedCount}
@@ -103,7 +102,7 @@ export default function MemberDashboard() {
           <div className="lg:col-span-2 space-y-10">
             <div className="flex items-center gap-6">
               <h2 className="text-[11px] font-black uppercase tracking-[0.5em] text-gray-500 italic whitespace-nowrap">
-                {lang === "es" ? "Frentes Activos" : "Active Fronts"}
+                {tL(lang, "Frentes Activos", "Active Fronts")}
               </h2>
               <div className="h-[1px] w-full bg-gradient-to-r from-white/10 to-transparent"></div>
             </div>
@@ -138,9 +137,7 @@ export default function MemberDashboard() {
                       </div>
                       <div className="mt-12 flex items-center justify-between">
                         <span className="text-[10px] font-black text-blue-500 tracking-[0.3em] uppercase group-hover:translate-x-2 transition-transform duration-500">
-                          {lang === "es"
-                            ? "Sincronizar Búnker_"
-                            : "Synchronize Bunker_"}
+                          {tL(lang, "Sincronizar Búnker_", "Synchronize Bunker_")}
                         </span>
                         <span className="text-xl opacity-0 group-hover:opacity-100 group-hover:translate-x-0 -translate-x-4 transition-all duration-500">
                           →
@@ -152,15 +149,13 @@ export default function MemberDashboard() {
               ) : (
                 <div className="col-span-2 p-20 bg-white/[0.01] border border-dashed border-white/5 rounded-[50px] text-center group cursor-pointer hover:bg-white/[0.02] transition-all">
                   <p className="text-[10px] font-black uppercase tracking-[0.5em] text-gray-700 italic group-hover:text-blue-500 transition-colors">
-                    {lang === "es"
-                      ? "No se detectan conexiones activas"
-                      : "No active connections detected"}
+                    {tL(lang, "No se detectan conexiones activas", "No active connections detected")}
                   </p>
                   <Link
                     href="/explore"
                     className="text-blue-500 text-[10px] font-black uppercase mt-8 block hover:underline tracking-[0.4em] animate-bounce"
                   >
-                    {lang === "es" ? "Expandir Red →" : "Expand Network →"}
+                    {tL(lang, "Expandir Red →", "Expand Network →")}
                   </Link>
                 </div>
               )}
@@ -171,7 +166,7 @@ export default function MemberDashboard() {
           <div className="space-y-10">
             <div className="flex items-center gap-6">
               <h2 className="text-[11px] font-black uppercase tracking-[0.5em] text-gray-500 italic whitespace-nowrap">
-                {lang === "es" ? "Arsenal de Poder" : "Power Arsenal"}
+                {tL(lang, "Arsenal de Poder", "Power Arsenal")}
               </h2>
             </div>
 
@@ -189,16 +184,12 @@ export default function MemberDashboard() {
               >
                 <div className="flex flex-col text-left">
                   <span className="text-[11px] font-black uppercase tracking-widest text-white italic">
-                    {lang === "es"
-                      ? "Recalibración Mental"
-                      : "Mental Recalibration"}
+                    {tL(lang, "Recalibración Mental", "Mental Recalibration")}
                   </span>
                   <span className="text-[7px] text-purple-400 font-black uppercase mt-1 tracking-widest italic">
                     {myCommunities.length > 0
-                      ? `${lang === "es" ? "Nodo" : "Node"}: ${myCommunities[0].slug}`
-                      : lang === "es"
-                        ? "Conexión en curso_"
-                        : "Connection in progress_"}
+                      ? `${tL(lang, "Nodo", "Node")}: ${myCommunities[0].slug}`
+                      : tL(lang, "Conexión en curso_", "Connection in progress_")}
                   </span>
                 </div>
                 <div className="w-12 h-12 bg-purple-600/20 rounded-2xl flex items-center justify-center text-2xl group-hover:rotate-[360deg] transition-all duration-1000">
@@ -213,12 +204,10 @@ export default function MemberDashboard() {
               >
                 <div className="flex flex-col">
                   <span className="text-[11px] font-black uppercase tracking-widest text-white">
-                    {lang === "es" ? "Mi Bóveda" : "My Vault"}
+                    {tL(lang, "Mi Bóveda", "My Vault")}
                   </span>
                   <span className="text-[7px] text-emerald-400 font-black uppercase mt-1 tracking-widest italic">
-                    {lang === "es"
-                      ? "Suministros Desbloqueados_"
-                      : "Unlocked Supplies_"}
+                    {tL(lang, "Suministros Desbloqueados_", "Unlocked Supplies_")}
                   </span>
                 </div>
                 <div className="w-12 h-12 bg-emerald-600/20 rounded-2xl flex items-center justify-center text-2xl shadow-inner group-hover/btn:scale-110 transition-all">
@@ -229,9 +218,7 @@ export default function MemberDashboard() {
               <div className="pt-10 border-t border-white/5 relative z-10">
                 <div className="p-6 bg-black rounded-3xl border border-white/5 italic">
                   <p className="text-[9px] text-gray-500 font-black uppercase tracking-[0.2em] leading-relaxed">
-                    {lang === "es"
-                      ? "La IA no sustituye al operador; lo convierte en un arma de precisión."
-                      : "AI does not replace the operator; it turns them into a precision weapon."}
+                    {tL(lang, "La IA no sustituye al operador; lo convierte en un arma de precisión.", "AI does not replace the operator; it turns them into a precision weapon.")}
                   </p>
                 </div>
               </div>

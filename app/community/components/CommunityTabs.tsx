@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 import { useLang } from "../../context/LanguageContext";
 
 // 🛡️ Cascarón Visual Blindado
@@ -16,13 +17,13 @@ export default function CommunityTabs({
   const { lang } = useLang();
 
   const tabs = [
-    { id: "feed", label: lang === "es" ? "Transmisiones" : "Transmissions", icon: "⚡" },
-    { id: "comms", label: lang === "es" ? "Comunicaciones" : "Comms", icon: "📡" },
+    { id: "feed", label: tL(lang, "Transmisiones", "Transmissions"), icon: "⚡" },
+    { id: "comms", label: tL(lang, "Comunicaciones", "Comms"), icon: "📡" },
     { id: "arsenal", label: "Arsenal", icon: "⚔️" },
-    { id: "misiones", label: lang === "es" ? "Misiones" : "Missions", icon: "🧬" },
-    { id: "eventos", label: lang === "es" ? "Convergencias" : "Convergences", icon: "🗓️" },
-    { id: "recursos", label: lang === "es" ? "Bóveda" : "Vault", icon: "📂" },
-    { id: "miembros", label: lang === "es" ? "Nodos" : "Nodes", icon: "👥" },
+    { id: "misiones", label: tL(lang, "Misiones", "Missions"), icon: "🧬" },
+    { id: "eventos", label: tL(lang, "Convergencias", "Convergences"), icon: "🗓️" },
+    { id: "recursos", label: tL(lang, "Bóveda", "Vault"), icon: "📂" },
+    { id: "miembros", label: tL(lang, "Nodos", "Nodes"), icon: "👥" },
   ];
 
   return (
@@ -51,7 +52,7 @@ export default function CommunityTabs({
               : "bg-black border-white/5 text-gray-700 hover:border-purple-500/50 hover:text-white"
           }`}
         >
-          🌑 {lang === "es" ? "CONSEJO" : "COUNCIL"}
+          🌑 {tL(lang, "CONSEJO", "COUNCIL")}
         </button>
       </nav>
 

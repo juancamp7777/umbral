@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 import React from "react";
 import BunkerPlayer from "./BunkerPlayer"; // Asegúrate de que la ruta sea correcta
 
@@ -41,9 +42,7 @@ export default function EventsModule({
       <header className="text-center mb-16 relative">
         <div className="absolute inset-x-0 -top-20 h-40 bg-purple-600/5 blur-[100px] rounded-full -z-10 animate-pulse" />
         <h3 className="relative z-10 text-[12px] font-black uppercase tracking-[0.9em] text-purple-500 mb-2 italic">
-          {lang === "es"
-            ? "CONVERGENCIAS PROGRAMADAS"
-            : "SCHEDULED CONVERGENCES"}
+          {tL(lang, "CONVERGENCIAS PROGRAMADAS", "SCHEDULED CONVERGENCES")}
         </h3>
       </header>
 
@@ -57,9 +56,7 @@ export default function EventsModule({
                 className="w-full py-8 border-2 border-dashed border-purple-500/20 rounded-3xl text-[11px] font-black text-purple-400 uppercase tracking-[0.5em] hover:bg-purple-600/10 transition-all italic shadow-inner"
               >
                 ➕{" "}
-                {lang === "es"
-                  ? "ABRIR PORTAL DE CONVERGENCIA"
-                  : "OPEN CONVERGENCE PORTAL"}
+                {tL(lang, "ABRIR PORTAL DE CONVERGENCIA", "OPEN CONVERGENCE PORTAL")}
               </button>
             ) : (
               <form
@@ -214,7 +211,7 @@ export default function EventsModule({
                 {/* 💰 INYECCIÓN DE VALOR COMERCIAL (Pégalo aquí) */}
                 <div className="mb-6 flex items-center gap-2 bg-black/60 border border-purple-500/30 px-3 py-1.5 rounded-full backdrop-blur-md w-fit">
                   <span className="text-[6px] font-black text-purple-400/80 uppercase tracking-[0.2em] italic">
-                    {lang === "es" ? "VALOR$" : "VALUE$"}
+                    {tL(lang, "VALOR$", "VALUE$")}
                   </span>
                   <div className="flex items-center">
                     <span className="text-[10px] font-black text-purple-500 mr-0.5">
@@ -263,9 +260,7 @@ export default function EventsModule({
                           }
                           className="w-full py-4 bg-white text-black rounded-2xl text-[9px] font-[1000] uppercase tracking-[0.3em] hover:bg-emerald-500 hover:text-white transition-all shadow-[0_0_20px_rgba(255,255,255,0.1)]"
                         >
-                          {lang === "es"
-                            ? "ACCEDER A TRANSMISIÓN EXTERNA ↓"
-                            : "ACCESS EXTERNAL FEED ↓"}
+                          {tL(lang, "ACCEDER A TRANSMISIÓN EXTERNA ↓", "ACCESS EXTERNAL FEED ↓")}
                         </button>
                       )}
                     </>
@@ -295,9 +290,7 @@ export default function EventsModule({
                       onClick={() => handlePurgeResource(event.id)} // Usamos event.id aquí
                       className="w-full mt-3 py-2 bg-transparent border border-red-500/20 text-red-500/40 rounded-xl text-[8px] font-black uppercase tracking-widest hover:bg-red-600 hover:text-white hover:border-transparent transition-all duration-300"
                     >
-                      {lang === "es"
-                        ? "PURGAR SUMINISTRO 💀"
-                        : "PURGE SUPPLY 💀"}
+                      {tL(lang, "PURGAR SUMINISTRO 💀", "PURGE SUPPLY 💀")}
                     </button>
                   )}
                   <p className="text-center text-[7px] text-gray-600 font-bold uppercase tracking-widest italic">

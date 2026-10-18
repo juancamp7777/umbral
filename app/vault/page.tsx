@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
@@ -96,7 +97,7 @@ export default function VaultPage() {
             href="/support"
             className="text-[9px] font-black uppercase tracking-[0.2em] text-blue-500/60 hover:text-blue-400 transition-all border-b border-blue-500/20 pb-1"
           >
-            {lang === "es" ? "¿Problemas con la red?" : "Network issues?"} —&gt;
+            {tL(lang, "¿Problemas con la red?", "Network issues?")} —&gt;
           </Link>
         </div>
       )}

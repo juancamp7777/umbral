@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useLang } from "../context/LanguageContext"; // Cambiado para usar el contexto real
@@ -64,9 +65,7 @@ export default function RegisterPage() {
             <div className="space-y-8 mb-20">
               <div className="inline-block px-6 py-2 border border-blue-500/30 rounded-full bg-blue-500/5 backdrop-blur-md">
                 <span className="text-[11px] font-[1000] uppercase tracking-[0.6em] text-blue-400">
-                  {lang === "es"
-                    ? "PROTOCOLO DE CONEXIÓN: FASE 01"
-                    : "CONNECTION PROTOCOL: PHASE 01"}
+                  {tL(lang, "PROTOCOLO DE CONEXIÓN: FASE 01", "CONNECTION PROTOCOL: PHASE 01")}
                 </span>
               </div>
               <h1 className="text-7xl md:text-9xl font-[1000] tracking-tighter italic uppercase leading-[0.85] transition-all">
@@ -159,9 +158,7 @@ export default function RegisterPage() {
               >
                 {loading
                   ? ". . ."
-                  : lang === "es"
-                    ? "VINCULAR NODO"
-                    : "LINK NODE"}
+                  : tL(lang, "VINCULAR NODO", "LINK NODE")}
               </button>
 
               <button
@@ -169,7 +166,7 @@ export default function RegisterPage() {
                 onClick={() => setStep(1)}
                 className="mt-8 text-[10px] font-black text-gray-600 hover:text-white uppercase tracking-[0.4em] transition-colors"
               >
-                {lang === "es" ? "← REGRESAR" : "← GO BACK"}
+                {tL(lang, "← REGRESAR", "← GO BACK")}
               </button>
             </form>
           </div>

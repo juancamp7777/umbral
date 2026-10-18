@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 
 import { supabase } from "@/lib/supabaseClient";
 import { useState, useEffect } from "react";
@@ -165,7 +166,7 @@ export default function MfaVerificationPage() {
       // --- 🛡️ FIN PROTOCOLO ---
     } catch (error: any) {
       alert(
-        lang === "es" ? "Secuencia de acceso abortada." : "Access aborted.",
+        tL(lang, "Secuencia de acceso abortada.", "Access aborted."),
       );
       setLoading(false);
     }
@@ -182,7 +183,7 @@ export default function MfaVerificationPage() {
       } = await supabase.auth.getUser();
       if (!user)
         throw new Error(
-          lang === "es" ? "Sesión no encontrada" : "Session not found",
+          tL(lang, "Sesión no encontrada", "Session not found"),
         );
 
       // 2. Criptografía: Convertimos la llave UMB- en su huella digital SHA-256
@@ -200,9 +201,7 @@ export default function MfaVerificationPage() {
 
       if (error || !isValid) {
         throw new Error(
-          lang === "es"
-            ? "Llave de rescate inválida o ya utilizada por el sistema."
-            : "Recovery key invalid or already consumed by the system.",
+          tL(lang, "Llave de rescate inválida o ya utilizada por el sistema.", "Recovery key invalid or already consumed by the system."),
         );
       }
 
@@ -230,16 +229,12 @@ export default function MfaVerificationPage() {
 
       if (error)
         throw new Error(
-          lang === "es"
-            ? "Ya existe una solicitud activa de 48h."
-            : "An active 48h request already exists.",
+          tL(lang, "Ya existe una solicitud activa de 48h.", "An active 48h request already exists."),
         );
 
       setRequestPending(true);
       alert(
-        lang === "es"
-          ? "PROTOCOL DE 48H ACTIVADO. El búnker entrará en cuarentena."
-          : "48H PROTOCOL ACTIVATED. Vault entering quarantine.",
+        tL(lang, "PROTOCOL DE 48H ACTIVADO. El búnker entrará en cuarentena.", "48H PROTOCOL ACTIVATED. Vault entering quarantine."),
       );
     } catch (error: any) {
       alert(error.message);
@@ -267,9 +262,7 @@ export default function MfaVerificationPage() {
 
       setRequestPending(false);
       alert(
-        lang === "es"
-          ? "PROTOCOLO ABORTADO. Acceso normal restaurado."
-          : "PROTOCOL ABORTED. Normal access restored.",
+        tL(lang, "PROTOCOLO ABORTADO. Acceso normal restaurado.", "PROTOCOL ABORTED. Normal access restored."),
       );
     } catch (error: any) {
       alert("Error: " + error.message);
@@ -311,9 +304,7 @@ export default function MfaVerificationPage() {
         .upsert({ user_id: user.id, ...updateField });
 
       alert(
-        lang === "es"
-          ? "Archivo cargado. Procesando biometría..."
-          : "File uploaded. Processing biometrics...",
+        tL(lang, "Archivo cargado. Procesando biometría...", "File uploaded. Processing biometrics..."),
       );
     } catch (error: any) {
       alert("Error de carga: " + error.message);
@@ -359,9 +350,7 @@ export default function MfaVerificationPage() {
               ⚠️ BÓVEDA EN CUARENTENA
             </p>
             <p className="text-gray-400 text-[10px] uppercase leading-relaxed font-medium mb-6 text-center">
-              {lang === "es"
-                ? "Solicitud en proceso. Tiempo restante:"
-                : "Request in progress. Time left:"}
+              {tL(lang, "Solicitud en proceso. Tiempo restante:", "Request in progress. Time left:")}
               <br />
               <span className="text-white font-mono text-2xl block mt-2 tracking-widest">
                 {timeLeft}
@@ -470,12 +459,10 @@ export default function MfaVerificationPage() {
 
             <div className="text-center mb-8">
               <h2 className="text-2xl font-black text-white uppercase italic tracking-tighter mb-2">
-                ⚠️ {lang === "es" ? "LLAVES DE EMERGENCIA" : "EMERGENCY KEYS"}
+                ⚠️ {tL(lang, "LLAVES DE EMERGENCIA", "EMERGENCY KEYS")}
               </h2>
               <p className="text-[9px] text-gray-500 uppercase tracking-[0.3em] leading-relaxed font-bold">
-                {lang === "es"
-                  ? "Guarda estos códigos ahora. Si pierdes tu celular, es la ÚNICA forma de recuperar el acceso a Umbral."
-                  : "Save these codes now. If you lose your phone, this is the ONLY way to regain access to Umbral."}
+                {tL(lang, "Guarda estos códigos ahora. Si pierdes tu celular, es la ÚNICA forma de recuperar el acceso a Umbral.", "Save these codes now. If you lose your phone, this is the ONLY way to regain access to Umbral.")}
               </p>
             </div>
 
@@ -497,7 +484,7 @@ export default function MfaVerificationPage() {
               }}
               className="w-full bg-white text-black font-black py-5 rounded-2xl hover:bg-red-600 hover:text-white transition-all uppercase text-[10px] tracking-[0.4em] shadow-xl"
             >
-              {lang === "es" ? "HE GUARDADO LAS LLAVES" : "KEYS SECURED"}
+              {tL(lang, "HE GUARDADO LAS LLAVES", "KEYS SECURED")}
             </button>
           </div>
         </div>

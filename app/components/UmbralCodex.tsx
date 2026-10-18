@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { useAuth } from "../context/AuthContext";
@@ -177,14 +178,12 @@ export default function UmbralCodex() {
             : `>>> PRIMARY ARCHITECT: SECTOR ${pathname.toUpperCase()} UNDER SURVEILLANCE.`;
       } else if (userCredits === 5) {
         msg =
-          lang === "es"
-            ? ">>> BIENVENIDA: 5 unidades de energía activas."
-            : ">>> WELCOME: 5 energy units active.";
+          tL(lang, ">>> BIENVENIDA: 5 unidades de energía activas.", ">>> WELCOME: 5 energy units active.");
       } else {
         const pathKey =
           Object.keys(intelligenceMap).find((key) => pathname.includes(key)) ||
           "/";
-        msg = intelligenceMap[pathKey][lang === "es" ? "es" : "en"];
+        msg = intelligenceMap[pathKey][tL(lang, "es", "en")];
       }
       setBriefing(msg);
     };
@@ -206,11 +205,11 @@ export default function UmbralCodex() {
         );
 
         if (matchedKey) {
-          const liveMsg = intentsMap[matchedKey][lang === "es" ? "es" : "en"];
+          const liveMsg = intentsMap[matchedKey][tL(lang, "es", "en")];
           setIsMinimized(false);
           setIsProcessing(true);
           setBriefing(
-            `>>> ${lang === "es" ? "ACCIÓN DETECTADA" : "ACTION DETECTED"}: ${liveMsg}`,
+            `>>> ${tL(lang, "ACCIÓN DETECTADA", "ACTION DETECTED")}: ${liveMsg}`,
           );
 
           setTimeout(() => {

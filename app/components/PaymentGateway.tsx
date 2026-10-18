@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 
 import { useLang } from "@/context/LanguageContext";
 import { useEffect, useState } from "react";
@@ -96,7 +97,7 @@ export default function PaymentGateway({
             onClick={onClose}
             className="absolute top-6 right-8 text-gray-600 hover:text-purple-400 transition-colors text-[9px] font-black uppercase tracking-[0.3em]"
           >
-            {lang === "es" ? "Cerrar" : "Close"}
+            {tL(lang, "Cerrar", "Close")}
           </button>
         )}
 
@@ -190,7 +191,7 @@ export default function PaymentGateway({
               }}
               className="w-full bg-blue-600/10 border border-blue-500/30 text-blue-400 py-3.5 rounded-[18px] font-black uppercase text-[9px] tracking-[0.3em] transition-all hover:bg-blue-600 hover:text-white"
             >
-              {lang === "es" ? "Pagar con PayPal" : "Pay with PayPal"}
+              {tL(lang, "Pagar con PayPal", "Pay with PayPal")}
             </button>
 
             {/* 🦊 BOTÓN 3: METAMASK (HELIO) */}
@@ -234,7 +235,7 @@ export default function PaymentGateway({
               onClick={onPayWithEnergy}
               className="w-full bg-purple-600 hover:bg-white hover:text-black text-white py-4 rounded-[20px] font-black uppercase text-[10px] tracking-[0.4em] transition-all duration-500 shadow-[0_10px_20px_rgba(168,85,247,0.2)] active:scale-95"
             >
-              {lang === "es" ? "USAR ENERGÍA" : "USE ENERGY"}
+              {tL(lang, "USAR ENERGÍA", "USE ENERGY")}
             </button>
           ) : (
             <div className="text-[8px] font-black text-red-500/60 uppercase tracking-[0.3em] leading-relaxed italic">

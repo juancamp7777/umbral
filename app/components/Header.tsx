@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 import { useState, useEffect } from "react"; // <--- AGREGAMOS useEffect AQUÍ
 import { supabase } from "../lib/supabaseClient"; // <--- AGREGAMOS ESTE IMPORT (Verifica que la ruta a tu lib sea correcta)
 import Link from "next/link";
@@ -132,7 +133,7 @@ export default function Header() {
                   <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-blue-500"></span>
                 </span>
                 <span className="text-[10px] font-black uppercase tracking-[0.2em] text-blue-400 group-hover:text-blue-300 transition-colors">
-                  {lang === "es" ? "TERMINAL_VOID" : "VOID_TERMINAL"}
+                  {tL(lang, "TERMINAL_VOID", "VOID_TERMINAL")}
                 </span>
               </Link>
               
@@ -251,7 +252,7 @@ export default function Header() {
                     href={isAdmin ? "/creator/new-community" : "/membership?price=29.00&type=founding"}
                     className="bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-black px-4 py-2 rounded-full transition-all shadow-lg uppercase tracking-widest whitespace-nowrap shrink-0"
                   >
-                    {isAdmin ? "MASTER" : (lang === "es" ? "FUNDAR" : "FOUND")}
+                    {isAdmin ? "MASTER" : (tL(lang, "FUNDAR", "FOUND"))}
                   </Link>
                 )}
 
@@ -269,7 +270,7 @@ export default function Header() {
                   onClick={() => logout()}
                   className="text-[10px] font-black text-gray-500 hover:text-blue-400 uppercase tracking-widest transition-colors shrink-0"
                 >
-                  {lang === "es" ? "SALIR" : "EXIT"}
+                  {tL(lang, "SALIR", "EXIT")}
                 </button>
               </>
             ) : (
@@ -304,59 +305,49 @@ export default function Header() {
                 onClick={() => setShowRules(false)}
                 className="absolute top-8 right-8 text-gray-500 hover:text-white transition-all font-black text-[10px] uppercase tracking-[0.3em] z-50"
               >
-                [ {lang === "es" ? "Cerrar" : "Close"} ]
+                [ {tL(lang, "Cerrar", "Close")} ]
               </button>
 
               <h2 className="text-4xl font-black uppercase italic tracking-tighter mb-8 bg-gradient-to-r from-blue-500 to-white bg-clip-text text-transparent">
-                {lang === "es" ? "Protocolo Umbral" : "Threshold Protocol"}
+                {tL(lang, "Protocolo Umbral", "Threshold Protocol")}
               </h2>
 
               <div className="space-y-8 text-left">
                 <section className="space-y-2">
                   <h3 className="text-[10px] font-black text-blue-500 uppercase tracking-[0.3em]">
-                    01. {lang === "es" ? "La Ley del Cinco" : "The Law of Five"}
+                    01. {tL(lang, "La Ley del Cinco", "The Law of Five")}
                   </h3>
                   <p className="text-xs text-gray-400 leading-relaxed font-medium uppercase tracking-wider">
-                    {lang === "es"
-                      ? "Tienes derecho a manifestar hasta 5 Nodos de Realidad. La expansión al 6º portal requiere un Canon de $10 USD."
-                      : "You have the right to manifest up to 5 Reality Nodes. Expansion to the 6th portal requires a $10 USD Canon."}
+                    {tL(lang, "Tienes derecho a manifestar hasta 5 Nodos de Realidad. La expansión al 6º portal requiere un Canon de $10 USD.", "You have the right to manifest up to 5 Reality Nodes. Expansion to the 6th portal requires a $10 USD Canon.")}
                   </p>
                 </section>
 
                 <section className="space-y-2">
                   <h3 className="text-[10px] font-black text-blue-500 uppercase tracking-[0.3em]">
                     02.{" "}
-                    {lang === "es"
-                      ? "El Tributo de Sincronía"
-                      : "The Synchrony Tribute"}
+                    {tL(lang, "El Tributo de Sincronía", "The Synchrony Tribute")}
                   </h3>
                   <p className="text-xs text-gray-400 leading-relaxed font-medium uppercase tracking-wider">
-                    {lang === "es"
-                      ? "El creador recibe el 95% de cada carga de energía. La red retiene el 5% como tributo."
-                      : "The creator receives 95% of each energy charge. The network retains 5% as tribute."}
+                    {tL(lang, "El creador recibe el 95% de cada carga de energía. La red retiene el 5% como tributo.", "The creator receives 95% of each energy charge. The network retains 5% as tribute.")}
                   </p>
                 </section>
 
                 <section className="space-y-2">
                   <h3 className="text-[10px] font-black text-blue-500 uppercase tracking-[0.3em]">
-                    03. {lang === "es" ? "Vínculo de Red" : "Network Bond"}
+                    03. {tL(lang, "Vínculo de Red", "Network Bond")}
                   </h3>
                   <p className="text-xs text-gray-400 leading-relaxed font-medium uppercase tracking-wider">
-                    {lang === "es"
-                      ? "Los Iniciados tributan al Creador; los Creadores tributan a la Matriz."
-                      : "Initiates tribute to the Creator; Creators tribute to the Matrix."}
+                    {tL(lang, "Los Iniciados tributan al Creador; los Creadores tributan a la Matriz.", "Initiates tribute to the Creator; Creators tribute to the Matrix.")}
                   </p>
                 </section>
 
                 <section className="space-y-2">
                   <h3 className="text-[10px] font-black text-blue-500 uppercase tracking-[0.3em]">
                     04.{" "}
-                    {lang === "es" ? "Protocolo de Gracia" : "Grace Protocol"}
+                    {tL(lang, "Protocolo de Gracia", "Grace Protocol")}
                   </h3>
                   <p className="text-xs text-gray-400 leading-relaxed font-medium uppercase tracking-wider">
-                    {lang === "es"
-                      ? "Ante un fallo de energía, la Red otorga 7 rotaciones (días) de Gracia."
-                      : "In case of energy failure, the Network grants 7 rotations (days) of Grace."}
+                    {tL(lang, "Ante un fallo de energía, la Red otorga 7 rotaciones (días) de Gracia.", "In case of energy failure, the Network grants 7 rotations (days) of Grace.")}
                   </p>
                 </section>
               </div>
@@ -365,9 +356,7 @@ export default function Header() {
                 onClick={() => setShowRules(false)}
                 className="mt-12 w-full py-5 bg-blue-600 text-white rounded-2xl font-black text-[10px] uppercase tracking-[0.4em] hover:bg-white hover:text-black transition-all"
               >
-                {lang === "es"
-                  ? "He Entendido el Código"
-                  : "I have understood the Code"}
+                {tL(lang, "He Entendido el Código", "I have understood the Code")}
               </button>
             </div>
           </div>,
