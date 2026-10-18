@@ -49,7 +49,7 @@ export default function MemberDashboard() {
   }, [user, isLoading]);
   if (isLoading)
     return (
-      <div className="min-h-screen bg-black flex flex-col items-center justify-center">
+      <div className="min-h-screen bg-transparent flex flex-col items-center justify-center">
         <div className="w-20 h-20 border-t-2 border-blue-500 rounded-full animate-spin mb-4 shadow-[0_0_20px_#9333ea]" />
         <p className="font-black text-blue-500 animate-pulse tracking-[0.8em] uppercase text-[10px]">
           {lang === "es"
@@ -60,7 +60,7 @@ export default function MemberDashboard() {
     );
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white p-6 pt-32 selection:bg-blue-600/30 overflow-x-hidden">
+    <main className="min-h-screen bg-transparent text-white p-6 pt-32 selection:bg-blue-600/30 overflow-x-hidden">
       {/* CAPA DE AMBIENTE GALÁCTICO */}
       <div className="fixed inset-0 bg-[radial-gradient(circle_at_20%_30%,_rgba(147,51,234,0.05)_0%,_transparent_50%)] pointer-events-none" />
       <div className="fixed inset-0 bg-[radial-gradient(circle_at_80%_70%,_rgba(168,85,247,0.05)_0%,_transparent_50%)] pointer-events-none" />

@@ -8,7 +8,7 @@ export default function MarketPage() {
   const { lang } = useLang();
 
   return (
-    <main className="min-h-screen bg-[#050505] pt-32 p-6">
+    <main className="min-h-screen bg-transparent pt-32 p-6">
       <div className="max-w-7xl mx-auto">
         {/* 🚀 INYECCIÓN DE LA TERMINAL BLINDADA */}
         <ArbitrageTerminal user={user} lang={lang} />

@@ -57,7 +57,7 @@ export default function AdminStats() {
 
   if (loading)
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen bg-[#050505]">
+      <div className="flex flex-col items-center justify-center min-h-screen bg-transparent">
         <div className="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mb-6 shadow-[0_0_30px_#9333ea]"></div>
         <p className="text-[10px] font-black text-blue-500 uppercase tracking-[1em] animate-pulse">
           Sincronizando Matriz...
@@ -66,7 +66,7 @@ export default function AdminStats() {
     );
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white p-6 pt-32 selection:bg-blue-600/30">
+    <main className="min-h-screen bg-transparent text-white p-6 pt-32 selection:bg-blue-600/30">
       <div className="max-w-7xl mx-auto space-y-12">
         {/* --- HEADER TÁCTICO --- */}
         <header className="flex flex-col md:flex-row justify-between items-start md:items-end border-b border-white/5 pb-10 gap-6">

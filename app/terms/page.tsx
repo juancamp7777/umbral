@@ -14,7 +14,7 @@ export default function TermsPage() {
   }, []);
 
   return (
-    <div className="bg-[#050505] text-gray-300 min-h-screen py-20 px-6 font-sans">
+    <div className="bg-transparent text-gray-300 min-h-screen py-20 px-6 font-sans">
       <div className="max-w-4xl mx-auto border border-white/10 bg-[#0a0a0a] p-8 md:p-12 rounded-2xl shadow-2xl relative overflow-hidden">
         {/* EFECTO ATMOSFÉRICO DE LUJO */}
         <div className="absolute -top-24 -left-24 w-48 h-48 bg-blue-600/10 blur-[100px] pointer-events-none"></div>

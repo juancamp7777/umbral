@@ -358,7 +358,7 @@ function MembershipContent() {
 
 export default function MembershipPage() {
   return (
-    <main className="min-h-screen bg-[#050505] flex items-center justify-center p-6 pt-32 text-white">
+    <main className="min-h-screen bg-transparent flex items-center justify-center p-6 pt-32 text-white">
       <Suspense fallback={<div>Iniciando...</div>}>
         <MembershipContent />
       </Suspense>

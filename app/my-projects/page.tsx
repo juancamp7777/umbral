@@ -51,7 +51,7 @@ export default function MyProjectsPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white pt-32 pb-20 px-6 font-sans">
+    <main className="min-h-screen bg-transparent text-white pt-32 pb-20 px-6 font-sans">
       <div className="max-w-6xl mx-auto">
         <header className="mb-16">
           <h2 className="text-6xl md:text-8xl font-black uppercase italic tracking-tighter leading-none mb-4">

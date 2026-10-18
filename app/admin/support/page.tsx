@@ -58,7 +58,7 @@ export default function AdminSupportPage() {
   );
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white p-8 md:p-20 selection:bg-emerald-500/30">
+    <main className="min-h-screen bg-transparent text-white p-8 md:p-20 selection:bg-emerald-500/30">
       <header className="mb-12 border-l-4 border-emerald-500 pl-8 space-y-2">
         <h1 className="text-5xl md:text-7xl font-[1000] uppercase italic tracking-tighter leading-none">
           GESTIÓN_DE_INCIDENCIAS

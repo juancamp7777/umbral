@@ -4,7 +4,7 @@ import AuditModule from "@/components/AuditModule";
 
 export default function BunkerControl() {
   return (
-    <main className="min-h-screen bg-black p-10 font-mono">
+    <main className="min-h-screen bg-transparent p-10 font-mono">
       {/* Encabezado de Seguridad con escape de caracteres >>> */}
       <header className="max-w-7xl mx-auto mb-12">
         <h1 className="text-red-500 font-[1000] text-3xl italic uppercase tracking-tighter border-b border-red-500/20 pb-4">

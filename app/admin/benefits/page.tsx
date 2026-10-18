@@ -47,7 +47,7 @@ export default function BenefitsPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white p-8 md:p-20 relative overflow-hidden">
+    <main className="min-h-screen bg-transparent text-white p-8 md:p-20 relative overflow-hidden">
       {/* Resplandor Esmeralda de fondo */}
       <div className="absolute -top-24 -right-24 w-96 h-96 bg-emerald-500/10 blur-[120px]" />
 

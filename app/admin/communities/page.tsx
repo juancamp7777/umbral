@@ -165,7 +165,7 @@ export default function AdminCommunitiesPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white pt-32 pb-20 px-6 font-sans relative overflow-hidden">
+    <main className="min-h-screen bg-transparent text-white pt-32 pb-20 px-6 font-sans relative overflow-hidden">
       {/* --- EL AURA DEL ARQUITECTO --- */}
       <div className="absolute top-0 right-0 h-[600px] w-[600px] bg-blue-600/5 blur-[150px] -z-10" />
       <div className="max-w-4xl mx-auto relative z-10">

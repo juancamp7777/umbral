@@ -69,10 +69,10 @@ export default function GovernancePage() {
     }
   };
 
-  if (loading) return <div className="min-h-screen bg-black" />;
+  if (loading) return <div className="min-h-screen bg-transparent" />;
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white p-8 pt-32 selection:bg-emerald-500/30">
+    <main className="min-h-screen bg-transparent text-white p-8 pt-32 selection:bg-emerald-500/30">
       <div className="max-w-6xl mx-auto space-y-16">
         {/* TITULAR DE COMANDO */}
         <header className="border-l-4 border-emerald-500 pl-8">

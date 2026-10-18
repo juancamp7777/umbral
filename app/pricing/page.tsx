@@ -14,7 +14,7 @@ export default function PricingPage() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white font-sans py-32 px-6 relative overflow-hidden">
+    <main className="min-h-screen bg-transparent text-white font-sans py-32 px-6 relative overflow-hidden">
       {/* EFECTO DE FONDO: RADIAL GLOW */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-blue-600/5 blur-[120px] rounded-full" />

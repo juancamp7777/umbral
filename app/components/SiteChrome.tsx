@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import FilamentCore from "./FilamentCore";
 import UmbralCodex from "./UmbralCodex";
 import ExecutionPulse from "./ExecutionPulse";
 import LockdownOverlay from "./LockdownOverlay";
@@ -18,6 +19,13 @@ export default function SiteChrome() {
 
   return (
     <>
+      {/* 🌌 NÚCLEO GLOBAL VIVO: fondo de filamentos en TODAS las páginas internas.
+          Fijo, detrás de todo (-z-10), sin bloquear clics. Reacciona al mouse en
+          cualquier página (listeners en window) y las ondas salen al hacer clic. */}
+      <div aria-hidden className="fixed inset-0 -z-10 pointer-events-none" style={{ opacity: 0.4 }}>
+        <FilamentCore />
+      </div>
+
       {/* 🛰️ EL CODEX */}
       <UmbralCodex />
       <ExecutionPulse />

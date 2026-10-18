@@ -66,13 +66,13 @@ export default function ExplorePage() {
 
   if (loading)
     return (
-      <div className="min-h-screen bg-[#050505] flex items-center justify-center text-blue-500 font-black animate-pulse uppercase tracking-[1em] text-[10px]">
+      <div className="min-h-screen bg-transparent flex items-center justify-center text-blue-500 font-black animate-pulse uppercase tracking-[1em] text-[10px]">
         {t.syncing}
       </div>
     );
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white pt-32 pb-20 px-6 font-sans">
+    <main className="min-h-screen bg-transparent text-white pt-32 pb-20 px-6 font-sans">
       <div className="max-w-7xl mx-auto">
         {/* --- HEADER --- */}
         <header className="mb-16 flex flex-col md:flex-row justify-between items-end gap-8 border-l-2 border-blue-600 pl-8">

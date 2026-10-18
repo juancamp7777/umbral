@@ -152,7 +152,7 @@ export default function CreatorDashboard() {
 
   if (isLoading || loadingData)
     return (
-      <div className="min-h-screen bg-black flex items-center justify-center">
+      <div className="min-h-screen bg-transparent flex items-center justify-center">
         <p className="text-blue-500 font-black tracking-[1em] animate-pulse uppercase text-xs">
           {lang === "es"
             ? "Sincronizando Capital..."
@@ -162,7 +162,7 @@ export default function CreatorDashboard() {
     );
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white p-8 pt-32 selection:bg-blue-600/30">
+    <main className="min-h-screen bg-transparent text-white p-8 pt-32 selection:bg-blue-600/30">
       <div className="max-w-6xl mx-auto space-y-12">
         {/* HEADER TÁCTICO */}
         <header className="flex justify-between items-end border-b border-white/5 pb-10">

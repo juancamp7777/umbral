@@ -17,7 +17,7 @@ export default function ForbiddenTrap() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-black flex flex-col items-center justify-center p-6 text-center">
+    <main className="min-h-screen bg-transparent flex flex-col items-center justify-center p-6 text-center">
       <div className="w-16 h-16 border-2 border-red-600 rounded-full flex items-center justify-center animate-pulse mb-6">
         <span className="text-red-600 font-black">!</span>
       </div>

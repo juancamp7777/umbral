@@ -51,7 +51,7 @@ export default function DevHubPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white p-8 md:p-20">
+    <main className="min-h-screen bg-transparent text-white p-8 md:p-20">
       <header className="max-w-4xl mx-auto mb-16 border-l-4 border-emerald-500 pl-6">
         <h1 className="text-4xl font-black uppercase italic tracking-tighter">
           {t.devHubTitle}

@@ -130,7 +130,7 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="relative min-h-screen flex items-center justify-center px-6 overflow-hidden bg-[#050505] font-sans text-white">
+    <main className="relative min-h-screen flex items-center justify-center px-6 overflow-hidden bg-transparent font-sans text-white">
       {/* Background Glow */}
       <div className="absolute top-1/2 left-1/2 -z-10 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-600/10 blur-[150px] animate-pulse" />
 

@@ -40,7 +40,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     <LanguageContext.Provider
       value={{ lang, setLang: handleSetLang, t: currentT }}
     >
-      {mounted ? children : <div className="bg-black min-h-screen" />}
+      {mounted ? children : <div className="bg-transparent min-h-screen" />}
     </LanguageContext.Provider>
   );
 }

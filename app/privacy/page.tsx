@@ -14,7 +14,7 @@ export default function PrivacyPage() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white p-6 md:p-20 relative overflow-hidden font-sans selection:bg-blue-600/30">
+    <main className="min-h-screen bg-transparent text-white p-6 md:p-20 relative overflow-hidden font-sans selection:bg-blue-600/30">
       {/* --- INFRAESTRUCTURA ATMOSFÉRICA (ESTÉTICA DOMINANTE) --- */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-blue-500/20 to-transparent" />

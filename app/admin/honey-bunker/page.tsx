@@ -65,7 +65,7 @@ export default function UmbralBunkerMobile() {
   };
 
   return (
-    <div className="min-h-screen bg-[#020202] text-blue-400 font-mono p-4 md:p-10 selection:bg-blue-500/30">
+    <div className="min-h-screen bg-transparent text-blue-400 font-mono p-4 md:p-10 selection:bg-blue-500/30">
       <Toaster theme="dark" position="top-center" />
 
       <header className="mb-6 border-b border-blue-900/40 pb-4 flex flex-col items-center">

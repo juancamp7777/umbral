@@ -53,7 +53,7 @@ export default function PaymentSuccessContent() {
 
   if (isActivating) {
     return (
-      <div className="min-h-screen bg-[#00000a] flex flex-col items-center justify-center relative font-mono selection:bg-[#39ff14] selection:text-black">
+      <div className="min-h-screen bg-transparent flex flex-col items-center justify-center relative font-mono selection:bg-[#39ff14] selection:text-black">
         {/* --- 1. CAPA DE FONDO (Sin recortes) --- */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute inset-0 opacity-[0.05] text-[8px] text-blue-400 break-all leading-none">
@@ -130,7 +130,7 @@ export default function PaymentSuccessContent() {
   }
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white font-sans selection:bg-blue-500/30 flex flex-col items-center justify-center p-6 overflow-hidden relative">
+    <main className="min-h-screen bg-transparent text-white font-sans selection:bg-blue-500/30 flex flex-col items-center justify-center p-6 overflow-hidden relative">
       {/* CAPA DE PULSO ATMOSFÉRICO (IGUAL A TU COMMUNITY PAGE) */}
       <div className="fixed inset-0 pointer-events-none z-0 bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.05)_0%,transparent_70%)] animate-pulse" />
 

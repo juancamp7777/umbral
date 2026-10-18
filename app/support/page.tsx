@@ -40,7 +40,7 @@ export default function SupportPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white p-6 md:p-12 lg:p-20 flex flex-col items-center relative overflow-hidden font-sans selection:bg-blue-600/30">
+    <main className="min-h-screen bg-transparent text-white p-6 md:p-12 lg:p-20 flex flex-col items-center relative overflow-hidden font-sans selection:bg-blue-600/30">
       {/* EFECTOS DE FONDO (LUJO SOBERANO) */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[2px] bg-gradient-to-r from-transparent via-blue-500/80 to-transparent animate-pulse" />

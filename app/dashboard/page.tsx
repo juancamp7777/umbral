@@ -158,7 +158,7 @@ export default function DashboardPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white pt-32 pb-20 px-6 font-sans selection:bg-blue-600/30">
+    <main className="min-h-screen bg-transparent text-white pt-32 pb-20 px-6 font-sans selection:bg-blue-600/30">
       <div className="max-w-6xl mx-auto space-y-16">
         {/* --- HEADER DE ESTADO --- */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 border-b border-white/5 pb-10">

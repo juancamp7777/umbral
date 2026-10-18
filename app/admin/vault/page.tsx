@@ -96,7 +96,7 @@ export default function AdminVault() {
   if (authLoading || !isAdmin) return <div className="h-screen bg-[#020202]" />;
 
   return (
-    <main className="min-h-screen bg-[#020202] text-white p-6 md:p-12 pt-32 font-mono selection:bg-emerald-500/30">
+    <main className="min-h-screen bg-transparent text-white p-6 md:p-12 pt-32 font-mono selection:bg-emerald-500/30">
       <div className="max-w-7xl mx-auto">
         <header className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
           <div>

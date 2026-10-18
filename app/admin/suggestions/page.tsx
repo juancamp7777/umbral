@@ -52,7 +52,7 @@ export default function AdminSuggestionsPage() {
   );
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white p-8 md:p-20 selection:bg-emerald-500/30">
+    <main className="min-h-screen bg-transparent text-white p-8 md:p-20 selection:bg-emerald-500/30">
       <header className="mb-12 border-l-4 border-emerald-500 pl-6">
         <h1 className="text-4xl md:text-6xl font-[1000] uppercase italic tracking-tighter leading-none">
           GESTIÓN_DE_PROTOCOLOS

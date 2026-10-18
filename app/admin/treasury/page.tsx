@@ -54,7 +54,7 @@ export default function AdminTreasury() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white p-8 pt-32 selection:bg-emerald-500/30">
+    <main className="min-h-screen bg-transparent text-white p-8 pt-32 selection:bg-emerald-500/30">
       <div className="max-w-7xl mx-auto space-y-12">
         
         {/* HEADER DE MANDO FINANCIERO */}

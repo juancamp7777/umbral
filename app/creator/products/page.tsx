@@ -87,7 +87,7 @@ export default function CreatorProductsPage() {
     setLoading(false);
   };
   return (
-    <main className="min-h-screen bg-[#050505] text-white pt-32 pb-20 px-6 font-sans relative overflow-hidden">
+    <main className="min-h-screen bg-transparent text-white pt-32 pb-20 px-6 font-sans relative overflow-hidden">
       <div className="absolute top-1/2 left-1/2 -z-10 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-600/5 blur-[120px]" />
 
       <div className="max-w-xl mx-auto relative z-10">

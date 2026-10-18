@@ -44,7 +44,7 @@ export default function HomePage() {
   }, [router]);
 
   return (
-    <main className="relative min-h-screen bg-[#050505] text-white overflow-hidden font-sans">
+    <main className="relative min-h-screen bg-transparent text-white overflow-hidden font-sans">
       {/* --- EFECTOS VISUALES DE ALTA GAMA --- */}
       <div className="absolute top-[-20%] left-1/2 -z-0 h-[800px] w-[800px] -translate-x-1/2 rounded-full bg-blue-600/10 blur-[150px] animate-pulse" />
       <div className="absolute bottom-[-10%] right-[-10%] -z-0 h-[400px] w-[400px] rounded-full bg-indigo-600/5 blur-[120px]" />

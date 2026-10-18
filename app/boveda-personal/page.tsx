@@ -70,7 +70,7 @@ const getSecureAccessUrl = (resource: VaultResource) => {
 
   if (isLoading || loadingData)
     return (
-      <div className="min-h-screen bg-[#050505] flex flex-col items-center justify-center">
+      <div className="min-h-screen bg-transparent flex flex-col items-center justify-center">
         <div className="w-16 h-16 border-4 border-fuchsia-500 border-t-transparent rounded-full animate-spin shadow-[0_0_20px_#d946ef]" />
         <p className="mt-6 font-mono text-fuchsia-500 animate-pulse tracking-[0.5em] uppercase text-[10px]">
           {lang === "es" ? "Descifrando Bóveda..." : "Decrypting Vault..."}
@@ -83,7 +83,7 @@ const getSecureAccessUrl = (resource: VaultResource) => {
     : resources.filter((r) => r.file_type === filter);
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white p-6 pt-32 selection:bg-fuchsia-500/30">
+    <main className="min-h-screen bg-transparent text-white p-6 pt-32 selection:bg-fuchsia-500/30">
       {/* 🟣 EFECTOS ATMOSFÉRICOS CIBERPUNK */}
       <div className="fixed inset-0 bg-[radial-gradient(circle_at_50%_-20%,_rgba(192,38,211,0.15)_0%,_transparent_50%)] pointer-events-none" />
       <div className="fixed inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.03] pointer-events-none" />

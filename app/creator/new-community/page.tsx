@@ -114,7 +114,7 @@ export default function NewCommunityPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white pt-32 pb-20 px-6 overflow-hidden relative">
+    <main className="min-h-screen bg-transparent text-white pt-32 pb-20 px-6 overflow-hidden relative">
       {/* Efecto de fondo estilo Landing */}
       <div className="absolute top-[-10%] left-1/2 -z-0 h-[600px] w-[600px] -translate-x-1/2 rounded-full bg-blue-600/10 blur-[120px]" />
 

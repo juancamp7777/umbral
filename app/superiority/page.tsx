@@ -15,7 +15,7 @@ export default function SuperiorityPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-black text-white overflow-hidden relative font-sans">
+    <main className="min-h-screen bg-transparent text-white overflow-hidden relative font-sans">
       {/* EFECTO DE FONDO: RUIDO DIGITAL */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[url('https://media.giphy.com/media/oEI9uWUicG3II/giphy.gif')] bg-cover" />
 

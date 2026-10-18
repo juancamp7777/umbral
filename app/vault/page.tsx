@@ -41,7 +41,7 @@ export default function VaultPage() {
 
   if (loading)
     return (
-      <div className="min-h-screen bg-black flex items-center justify-center text-blue-500 uppercase text-xs tracking-[1em] animate-pulse">
+      <div className="min-h-screen bg-transparent flex items-center justify-center text-blue-500 uppercase text-xs tracking-[1em] animate-pulse">
         {t?.finalVaultSync || "SYNCING..."}
       </div>
     );
@@ -50,7 +50,7 @@ export default function VaultPage() {
     // La 'key={lang}' obliga a la página a refrescarse por completo si cambias el idioma
     <main
       key={lang}
-      className="min-h-screen bg-[#050505] text-white p-8 md:p-20"
+      className="min-h-screen bg-transparent text-white p-8 md:p-20"
     >
       <header className="mb-16 border-l-4 border-blue-600 pl-6">
         <h1 className="text-4xl font-black uppercase italic tracking-tighter">

@@ -327,7 +327,7 @@ export default function MfaVerificationPage() {
     }
   };
   return (
-    <main className="min-h-screen flex items-center justify-center bg-[#050505] px-6 font-sans overflow-hidden relative">
+    <main className="min-h-screen flex items-center justify-center bg-transparent px-6 font-sans overflow-hidden relative">
       <div className="absolute top-1/2 left-1/2 -z-10 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-red-600/10 blur-[120px] animate-pulse" />
 
       <div className="w-full max-w-md bg-[#0a0a0a] border border-white/5 p-12 rounded-[50px] shadow-2xl">

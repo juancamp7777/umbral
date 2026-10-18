@@ -39,7 +39,7 @@ export default function SignUpPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white flex items-center justify-center px-6">
+    <main className="min-h-screen bg-transparent text-white flex items-center justify-center px-6">
       <div className="max-w-md w-full bg-[#0a0a0a] border border-white/10 p-10 rounded-[40px] shadow-2xl">
         <div className="text-center mb-10">
           <h1 className="text-3xl font-black uppercase italic tracking-tighter">

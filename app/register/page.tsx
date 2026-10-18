@@ -52,7 +52,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <main className="relative min-h-screen bg-[#050505] text-white flex flex-col items-center justify-center px-6 overflow-hidden font-sans">
+    <main className="relative min-h-screen bg-transparent text-white flex flex-col items-center justify-center px-6 overflow-hidden font-sans">
       {/* --- INFRAESTRUCTURA DE ATMÓSFERA (LOS GRADIENTES QUE FALTABAN) --- */}
       <div className="absolute top-[-10%] left-[-10%] -z-0 h-[600px] w-[600px] rounded-full bg-blue-600/10 blur-[150px] animate-pulse" />
       <div className="absolute bottom-[-10%] right-[-10%] -z-0 h-[600px] w-[600px] rounded-full bg-indigo-600/10 blur-[150px] animate-pulse" />
