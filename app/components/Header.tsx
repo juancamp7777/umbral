@@ -108,7 +108,20 @@ export default function Header() {
               >
                 {t.navExplore}
               </Link>
-              
+
+              {/* 👑 WHITE-LABEL — "tu propia plataforma" (botón estrella, muy llamativo) */}
+              <Link
+                href="/white-label"
+                className="relative flex items-center gap-2 px-4 py-1.5 rounded-full font-black uppercase tracking-[0.2em] text-[10px] text-black bg-gradient-to-r from-blue-500 to-emerald-400 shadow-[0_0_22px_rgba(147,51,234,0.55)] hover:shadow-[0_0_34px_rgba(16,185,129,0.7)] hover:scale-105 active:scale-95 transition-all shrink-0"
+              >
+                <span className="absolute -top-1.5 -right-1.5 flex h-3 w-3">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500 border border-black/40"></span>
+                </span>
+                <span className="text-sm leading-none">👑</span>
+                {lang === "es" ? "Tu propio Umbral" : "Your own Umbral"}
+              </Link>
+
               {/* 🚀 INYECCIÓN: ACCESO AL MARKETPLACE P2P */}
               <Link
                 href="/market"

@@ -125,6 +125,13 @@ export default function Landing() {
             <div className="ul-nlinks">
               <a href="#manifiesto">Manifiesto</a>
               <a href="#protocolo">Protocolo</a>
+              <Link
+                href="/white-label"
+                className="ul-btn"
+                style={{ background: "linear-gradient(90deg,var(--violet),var(--green))", color: "#06130d", border: "none", boxShadow: "0 0 22px rgba(171,123,255,.5)", fontWeight: 800 }}
+              >
+                👑 Tu propio Umbral
+              </Link>
               <Link href="/login" className="ul-btn ul-btn-ghost">Entrar</Link>
             </div>
           </div>

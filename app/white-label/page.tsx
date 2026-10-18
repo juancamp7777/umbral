@@ -1,11 +1,96 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
 import { useAuth } from "@/context/AuthContext";
 import { useLang } from "@/context/LanguageContext";
-import { Globe, Palette, Sparkles, Check } from "lucide-react";
+import { Globe, Palette, Check, Shield, Zap, Users } from "lucide-react";
+
+// 🎨 Skins de ejemplo para el preview en vivo (marca propia de cada creador)
+const SKINS = [
+  { name: "Academia Alfa", slug: "academia-alfa", primary: "#9333ea", accent: "#10b981", logo: "👑", tag: { es: "Trading & mentoría", en: "Trading & mentorship" } },
+  { name: "FitClub", slug: "fitclub", primary: "#f97316", accent: "#84cc16", logo: "💪", tag: { es: "Comunidad fitness", en: "Fitness community" } },
+  { name: "CryptoVault", slug: "cryptovault", primary: "#06b6d4", accent: "#eab308", logo: "◈", tag: { es: "Señales cripto", en: "Crypto signals" } },
+  { name: "Mindful", slug: "mindful", primary: "#f43f5e", accent: "#14b8a6", logo: "🧘", tag: { es: "Bienestar & hábitos", en: "Wellness & habits" } },
+  { name: "Noir Studio", slug: "noir-studio", primary: "#b9a4ff", accent: "#f59e0b", logo: "◆", tag: { es: "Diseño & arte", en: "Design & art" } },
+];
+
+function hexA(hex: string, a: number) {
+  const h = hex.replace("#", "");
+  const n = parseInt(h.length === 3 ? h.split("").map((c) => c + c).join("") : h, 16);
+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
+}
+
+// ▶ Preview: un mini-Umbral que se re-pinta con la marca activa (color+logo+nombre)
+function SkinFrame({ skin, es }: { skin: typeof SKINS[number]; es: boolean }) {
+  const T = "all .8s cubic-bezier(.4,0,.2,1)";
+  return (
+    <div
+      className="rounded-2xl overflow-hidden border w-full"
+      style={{
+        background: "#070707",
+        borderColor: hexA(skin.primary, 0.35),
+        boxShadow: `0 30px 80px -20px ${hexA(skin.primary, 0.45)}, inset 0 0 80px ${hexA(skin.primary, 0.06)}`,
+        transition: T,
+      }}
+    >
+      {/* chrome del navegador */}
+      <div className="flex items-center gap-2 px-4 py-2.5 border-b border-white/5" style={{ background: "#0c0c0c" }}>
+        <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+        <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+        <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+        <div className="ml-3 flex-1 rounded-md px-3 py-1 text-[10px] font-mono text-gray-400 truncate" style={{ background: "#000", transition: T }}>
+          <span style={{ color: skin.accent, transition: T }}>●</span> {skin.slug}.umbral.network
+        </div>
+      </div>
+
+      {/* header del tenant */}
+      <div className="flex items-center gap-3 px-5 py-3 border-b border-white/5">
+        <div className="h-8 w-8 rounded-lg grid place-items-center text-base" style={{ background: skin.primary, transition: T }}>
+          {skin.logo}
+        </div>
+        <span className="text-base font-[1000] italic tracking-tight text-white">{skin.name}</span>
+        <div className="ml-auto flex gap-2">
+          {["", ""].map((_, i) => (
+            <span key={i} className="px-3 py-1 rounded-full text-[8px] font-black uppercase tracking-widest" style={{ color: skin.primary, border: `1px solid ${hexA(skin.primary, 0.4)}`, transition: T }}>
+              {i === 0 ? (es ? "Comunidades" : "Communities") : (es ? "Bóveda" : "Vault")}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* hero del tenant */}
+      <div className="px-5 py-7 relative">
+        <p className="text-[9px] font-black uppercase tracking-[0.4em] mb-2" style={{ color: skin.primary, transition: T }}>
+          {es ? "Tu plataforma" : "Your platform"}
+        </p>
+        <h3 className="text-2xl md:text-3xl font-[1000] italic uppercase tracking-tighter text-white leading-[0.95]">
+          {skin.tag[es ? "es" : "en"]}
+        </h3>
+        <div className="mt-4 flex items-center gap-3">
+          <span className="px-5 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest text-black" style={{ background: skin.accent, transition: T }}>
+            {es ? "Unirme" : "Join"}
+          </span>
+          <span className="text-[10px] font-black uppercase tracking-widest" style={{ color: skin.accent, transition: T }}>
+            {es ? "12 comunidades activas" : "12 active communities"}
+          </span>
+        </div>
+      </div>
+
+      {/* cards de comunidad */}
+      <div className="grid grid-cols-2 gap-3 px-5 pb-6">
+        {[0, 1].map((i) => (
+          <div key={i} className="rounded-xl p-4 border" style={{ background: "#0a0a0a", borderColor: hexA(skin.primary, 0.18), transition: T }}>
+            <div className="w-full h-12 rounded-lg mb-3" style={{ background: `linear-gradient(135deg, ${hexA(skin.primary, 0.5)}, ${hexA(skin.accent, 0.35)})`, transition: T }} />
+            <div className="h-2 w-3/4 rounded bg-white/15 mb-1.5" />
+            <div className="h-2 w-1/2 rounded bg-white/8" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function WhiteLabelPage() {
   const { user, isLoading } = useAuth();
@@ -13,6 +98,17 @@ export default function WhiteLabelPage() {
   const es = lang === "es";
   const router = useRouter();
 
+  // --- showcase ---
+  const [active, setActive] = useState(0);
+  const paused = useRef(false);
+  useEffect(() => {
+    const reduce = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    const id = setInterval(() => { if (!paused.current) setActive((a) => (a + 1) % SKINS.length); }, 3600);
+    return () => clearInterval(id);
+  }, []);
+
+  // --- onboarding ---
   const [tenant, setTenant] = useState<any>(null);
   const [checking, setChecking] = useState(true);
   const [name, setName] = useState("");
@@ -32,12 +128,9 @@ export default function WhiteLabelPage() {
     })();
   }, [user?.id]);
 
-  const active =
-    tenant?.plan === "whitelabel" &&
-    (!tenant?.plan_expires_at || new Date(tenant.plan_expires_at) > new Date());
-
-  const goActivate = (tid: string) =>
-    router.push(`/membership?type=whitelabel&tenant=${tid}&price=49`);
+  const activeTenant = tenant?.plan === "whitelabel" && (!tenant?.plan_expires_at || new Date(tenant.plan_expires_at) > new Date());
+  const goActivate = (tid: string) => router.push(`/membership?type=whitelabel&tenant=${tid}&price=49`);
+  const scrollToForm = () => document.getElementById("crear")?.scrollIntoView({ behavior: "smooth" });
 
   const createTenant = async () => {
     setErr(null); setBusy(true);
@@ -64,132 +157,176 @@ export default function WhiteLabelPage() {
         return;
       }
       goActivate(data.id);
-    } catch (e: any) {
-      setErr(e.message); setBusy(false);
-    }
+    } catch (e: any) { setErr(e.message); setBusy(false); }
   };
 
-  if (isLoading || checking) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
-      </div>
-    );
-  }
-
-  if (!user) {
-    return (
-      <main className="min-h-screen flex flex-col items-center justify-center px-6 text-center gap-6">
-        <h1 className="text-4xl font-[1000] italic uppercase tracking-tighter text-white">
-          {es ? "Tu propia plataforma" : "Your own platform"}
-        </h1>
-        <p className="text-gray-400 max-w-md">
-          {es ? "Inicia sesión para armar tu Umbral con tu dominio y tu marca." : "Log in to build your Umbral with your own domain and brand."}
-        </p>
-        <a href="/login?redirect=/white-label" className="bg-emerald-500 hover:bg-emerald-400 text-black font-black uppercase tracking-widest text-xs px-10 py-4 rounded-2xl">
-          {es ? "Iniciar sesión" : "Log in"}
-        </a>
-      </main>
-    );
-  }
+  const skin = SKINS[active];
 
   return (
-    <main className="min-h-screen max-w-3xl mx-auto px-6 py-16">
-      <div className="text-center mb-10">
-        <p className="text-[11px] font-black uppercase tracking-[0.5em] text-blue-400 mb-3">
-          {es ? "Herramienta de lujo" : "Luxury tool"}
-        </p>
-        <h1 className="text-5xl md:text-6xl font-[1000] italic uppercase tracking-tighter text-white leading-[0.95]">
-          {es ? (<>Tu propio <span className="text-blue-500">Umbral</span></>) : (<>Your own <span className="text-blue-500">Umbral</span></>)}
-        </h1>
-        <p className="mt-4 text-gray-400 max-w-xl mx-auto">
-          {es
-            ? "Tu dominio, tu logo, tus colores, tus comunidades — sobre el mismo motor. Crear y aprender es gratis; tener tu plataforma de marca es el plan premium."
-            : "Your domain, your logo, your colors, your communities — on the same engine. Creating and learning is free; having your branded platform is the premium plan."}
-        </p>
-      </div>
-
-      {/* Ya tiene tenant */}
-      {tenant ? (
-        <div className="bg-[#0a0a0a] border border-blue-500/20 rounded-[32px] p-8 space-y-5">
-          <div className="flex items-center gap-3">
-            <Globe className="w-6 h-6 text-blue-500" />
-            <h2 className="text-2xl font-black italic uppercase tracking-tight text-white">{tenant.name}</h2>
-            {active && (
-              <span className="ml-auto flex items-center gap-1 text-[10px] font-black uppercase tracking-widest text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded-full">
-                <Check size={12} /> {es ? "Activo" : "Active"}
-              </span>
-            )}
-          </div>
-          <div className="text-sm text-gray-400 font-mono">
-            {es ? "Tu subdominio" : "Your subdomain"}:{" "}
-            <span className="text-blue-400">{tenant.slug}.umbral.network</span>
-          </div>
-          <div className="flex gap-3">
-            <span className="w-8 h-8 rounded-lg border border-white/10" style={{ background: tenant.brand_primary }} />
-            <span className="w-8 h-8 rounded-lg border border-white/10" style={{ background: tenant.brand_accent }} />
-          </div>
-          {active ? (
-            <p className="text-[11px] text-gray-500 uppercase tracking-widest">
-              {es ? "Plan white-label activo." : "White-label plan active."}
-              {tenant.plan_expires_at && <> {es ? "Vence" : "Renews"}: {new Date(tenant.plan_expires_at).toLocaleDateString()}</>}
-            </p>
-          ) : (
-            <button onClick={() => goActivate(tenant.id)} className="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-black uppercase tracking-widest text-xs px-8 py-4 rounded-2xl">
-              {es ? "Activar white-label — $49 / 30 días" : "Activate white-label — $49 / 30 days"}
+    <main className="min-h-screen">
+      {/* ===================== HERO + SHOWCASE ===================== */}
+      <section className="max-w-6xl mx-auto px-6 pt-16 pb-12 grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <p className="text-[11px] font-black uppercase tracking-[0.5em] text-blue-400 mb-4">
+            {es ? "White-label" : "White-label"}
+          </p>
+          <h1 className="text-5xl md:text-6xl font-[1000] italic uppercase tracking-tighter text-white leading-[0.9]">
+            {es ? "Deja de alquilar la casa de otro." : "Stop renting someone else's house."}
+          </h1>
+          <p className="mt-6 text-gray-400 text-base md:text-lg leading-relaxed max-w-md">
+            {es
+              ? "Monta TU plataforma: tu dominio, tu logo, tus colores, tus comunidades — sobre el mismo motor de Umbral (IA, pagos, búnker cifrado). No un perfil más en Skool o Discord: una casa que es tuya."
+              : "Launch YOUR platform: your domain, your logo, your colors, your communities — on the same Umbral engine (AI, payments, encrypted vault). Not one more profile on Skool or Discord: a house that's yours."}
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <button onClick={scrollToForm} className="bg-emerald-500 hover:bg-emerald-400 text-black font-black uppercase tracking-widest text-xs px-9 py-4 rounded-2xl transition-all active:scale-95 shadow-[0_0_40px_rgba(16,185,129,0.35)]">
+              {es ? "Crear la mía — $49/30 días" : "Create mine — $49/30 days"}
             </button>
-          )}
+            <span className="text-[11px] font-black uppercase tracking-widest text-gray-500">
+              {es ? "Crear y aprender es gratis" : "Creating & learning is free"}
+            </span>
+          </div>
         </div>
-      ) : (
-        /* Form de creación */
-        <div className="bg-[#0a0a0a] border border-blue-500/20 rounded-[32px] p-8 space-y-6">
-          <div className="flex items-center gap-2 text-blue-400"><Sparkles size={16} /><span className="text-[10px] font-black uppercase tracking-widest">{es ? "Arma tu plataforma" : "Build your platform"}</span></div>
 
-          <div>
-            <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">{es ? "Nombre de tu marca" : "Your brand name"}</label>
-            <input value={name} onChange={(e) => setName(e.target.value)} placeholder={es ? "Academia Alfa" : "Alpha Academy"} className="mt-2 w-full bg-black border border-white/10 rounded-2xl p-4 text-sm text-gray-200 focus:border-blue-500/50 outline-none" />
+        {/* showcase en vivo */}
+        <div onMouseEnter={() => (paused.current = true)} onMouseLeave={() => (paused.current = false)}>
+          <SkinFrame skin={skin} es={es} />
+          {/* selector de marca (clic = cambia el skin) */}
+          <div className="mt-5 flex flex-wrap gap-2 justify-center">
+            {SKINS.map((s, i) => (
+              <button
+                key={s.slug}
+                onClick={() => setActive(i)}
+                className="flex items-center gap-2 px-3 py-1.5 rounded-full text-[10px] font-black transition-all"
+                style={{
+                  background: i === active ? hexA(s.primary, 0.18) : "transparent",
+                  border: `1px solid ${i === active ? s.primary : "rgba(255,255,255,0.1)"}`,
+                  color: i === active ? "#fff" : "#8a8a8a",
+                }}
+              >
+                <span className="w-2.5 h-2.5 rounded-full" style={{ background: s.primary }} />
+                {s.name}
+              </button>
+            ))}
           </div>
-
-          <div>
-            <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">{es ? "Tu enlace (subdominio)" : "Your link (subdomain)"}</label>
-            <div className="mt-2 flex items-center bg-black border border-white/10 rounded-2xl overflow-hidden focus-within:border-blue-500/50">
-              <input value={slug} onChange={(e) => setSlug(e.target.value.toLowerCase())} placeholder="academia-alfa" className="flex-1 bg-transparent p-4 text-sm text-gray-200 outline-none" />
-              <span className="px-4 text-xs text-gray-500 font-mono">.umbral.network</span>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="text-[10px] font-black uppercase tracking-widest text-blue-400 flex items-center gap-1"><Palette size={12} /> {es ? "Color de marca" : "Brand color"}</label>
-              <div className="mt-2 flex items-center gap-3 bg-black border border-white/10 rounded-2xl p-2">
-                <input type="color" value={primary} onChange={(e) => setPrimary(e.target.value)} className="w-10 h-10 rounded-lg bg-transparent border-0 cursor-pointer" />
-                <span className="text-xs text-gray-400 font-mono uppercase">{primary}</span>
-              </div>
-            </div>
-            <div>
-              <label className="text-[10px] font-black uppercase tracking-widest text-blue-400 flex items-center gap-1"><Palette size={12} /> {es ? "Color de acción" : "Action color"}</label>
-              <div className="mt-2 flex items-center gap-3 bg-black border border-white/10 rounded-2xl p-2">
-                <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-10 h-10 rounded-lg bg-transparent border-0 cursor-pointer" />
-                <span className="text-xs text-gray-400 font-mono uppercase">{accent}</span>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">{es ? "URL de tu logo (opcional)" : "Your logo URL (optional)"}</label>
-            <input value={logo} onChange={(e) => setLogo(e.target.value)} placeholder="https://…/logo.png" className="mt-2 w-full bg-black border border-white/10 rounded-2xl p-4 text-sm text-gray-200 focus:border-blue-500/50 outline-none" />
-          </div>
-
-          {err && <p className="text-[11px] text-red-400 font-bold uppercase tracking-widest">{err}</p>}
-
-          <button onClick={createTenant} disabled={busy || !name || !slug} className="w-full bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 text-black font-black uppercase tracking-widest text-xs px-8 py-4 rounded-2xl transition-all active:scale-95">
-            {busy ? (es ? "Creando…" : "Creating…") : (es ? "Crear y activar — $49 / 30 días" : "Create & activate — $49 / 30 days")}
-          </button>
-          <p className="text-center text-[9px] text-gray-600 uppercase tracking-[0.3em]">
-            {es ? "Primero creas tu plataforma, luego el pago la activa." : "First you create your platform, then payment activates it."}
+          <p className="mt-3 text-center text-[10px] font-bold uppercase tracking-[0.3em] text-gray-600">
+            {es ? "El mismo motor — tu marca" : "The same engine — your brand"}
           </p>
         </div>
-      )}
+      </section>
+
+      {/* ===================== VALOR ===================== */}
+      <section className="max-w-6xl mx-auto px-6 py-12 grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+        {(es
+          ? [
+              { icon: <Globe size={20} />, t: "Tu dominio", d: "tunombre.umbral.network al instante, o tu propio dominio." },
+              { icon: <Palette size={20} />, t: "Tu marca", d: "Logo, nombre y colores propios en toda la interfaz." },
+              { icon: <Users size={20} />, t: "Tus comunidades", d: "Solo las tuyas. Tus miembros no ven a nadie más." },
+              { icon: <Zap size={20} />, t: "El mismo motor", d: "IA, pagos, búnker cifrado y energía — ya incluidos." },
+            ]
+          : [
+              { icon: <Globe size={20} />, t: "Your domain", d: "yourname.umbral.network instantly, or your own domain." },
+              { icon: <Palette size={20} />, t: "Your brand", d: "Your logo, name and colors across the whole interface." },
+              { icon: <Users size={20} />, t: "Your communities", d: "Only yours. Your members see no one else." },
+              { icon: <Zap size={20} />, t: "The same engine", d: "AI, payments, encrypted vault and energy — included." },
+            ]
+        ).map((f, i) => (
+          <div key={i} className="bg-[#0a0a0a] border border-white/5 rounded-[28px] p-7 hover:border-blue-500/30 transition-colors">
+            <div className="text-blue-500 mb-4">{f.icon}</div>
+            <h3 className="text-lg font-black uppercase italic tracking-tight text-white mb-1.5">{f.t}</h3>
+            <p className="text-sm text-gray-400 leading-relaxed">{f.d}</p>
+          </div>
+        ))}
+      </section>
+
+      {/* ===================== PRICING ===================== */}
+      <section className="max-w-3xl mx-auto px-6 py-10">
+        <div className="rounded-[32px] border border-emerald-500/20 bg-gradient-to-b from-emerald-500/[0.04] to-transparent p-8 flex flex-col md:flex-row items-center gap-6">
+          <div className="flex-1 text-center md:text-left">
+            <p className="text-[10px] font-black uppercase tracking-[0.3em] text-emerald-400 mb-1">
+              {es ? "Gratis crear + aprender · de pago tener marca propia" : "Free to create + learn · paid to own your brand"}
+            </p>
+            <div className="flex items-baseline gap-2 justify-center md:justify-start">
+              <span className="text-5xl font-[1000] italic text-white">$49</span>
+              <span className="text-sm text-gray-500 font-bold uppercase tracking-widest">{es ? "/ 30 días" : "/ 30 days"}</span>
+            </div>
+          </div>
+          <button onClick={scrollToForm} className="bg-emerald-500 hover:bg-emerald-400 text-black font-black uppercase tracking-widest text-xs px-8 py-4 rounded-2xl transition-all active:scale-95 shrink-0">
+            {es ? "Montar mi plataforma" : "Build my platform"}
+          </button>
+        </div>
+      </section>
+
+      {/* ===================== CREAR (form / estado) ===================== */}
+      <section id="crear" className="max-w-2xl mx-auto px-6 py-14 scroll-mt-24">
+        {isLoading || checking ? (
+          <div className="flex justify-center py-10"><div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" /></div>
+        ) : !user ? (
+          <div className="text-center bg-[#0a0a0a] border border-blue-500/20 rounded-[32px] p-10">
+            <h2 className="text-2xl font-black italic uppercase tracking-tight text-white mb-3">{es ? "Crea tu cuenta para empezar" : "Create your account to start"}</h2>
+            <p className="text-gray-400 mb-6">{es ? "Ser creador es gratis. El white-label se activa cuando quieras." : "Being a creator is free. White-label activates whenever you want."}</p>
+            <a href="/register?redirect=/white-label" className="inline-block bg-emerald-500 hover:bg-emerald-400 text-black font-black uppercase tracking-widest text-xs px-10 py-4 rounded-2xl">{es ? "Crear cuenta" : "Create account"}</a>
+          </div>
+        ) : tenant ? (
+          <div className="bg-[#0a0a0a] border border-blue-500/20 rounded-[32px] p-8 space-y-5">
+            <div className="flex items-center gap-3">
+              <div className="h-9 w-9 rounded-lg grid place-items-center text-white font-black" style={{ background: tenant.brand_primary }}>{(tenant.name || "U").charAt(0)}</div>
+              <h2 className="text-2xl font-black italic uppercase tracking-tight text-white">{tenant.name}</h2>
+              {activeTenant && <span className="ml-auto flex items-center gap-1 text-[10px] font-black uppercase tracking-widest text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded-full"><Check size={12} /> {es ? "Activo" : "Active"}</span>}
+            </div>
+            <div className="text-sm text-gray-400 font-mono">{es ? "Tu subdominio" : "Your subdomain"}: <span className="text-blue-400">{tenant.slug}.umbral.network</span></div>
+            <div className="flex gap-3">
+              <span className="w-8 h-8 rounded-lg border border-white/10" style={{ background: tenant.brand_primary }} />
+              <span className="w-8 h-8 rounded-lg border border-white/10" style={{ background: tenant.brand_accent }} />
+            </div>
+            {activeTenant ? (
+              <p className="text-[11px] text-gray-500 uppercase tracking-widest">{es ? "Plan white-label activo." : "White-label plan active."}{tenant.plan_expires_at && <> {es ? "Vence" : "Renews"}: {new Date(tenant.plan_expires_at).toLocaleDateString()}</>}</p>
+            ) : (
+              <button onClick={() => goActivate(tenant.id)} className="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-black uppercase tracking-widest text-xs px-8 py-4 rounded-2xl">{es ? "Activar — $49 / 30 días" : "Activate — $49 / 30 days"}</button>
+            )}
+          </div>
+        ) : (
+          <div className="bg-[#0a0a0a] border border-blue-500/20 rounded-[32px] p-8 space-y-6">
+            <h2 className="text-2xl font-black italic uppercase tracking-tight text-white">{es ? "Arma tu plataforma" : "Build your platform"}</h2>
+            <div>
+              <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">{es ? "Nombre de tu marca" : "Your brand name"}</label>
+              <input value={name} onChange={(e) => setName(e.target.value)} placeholder={es ? "Academia Alfa" : "Alpha Academy"} className="mt-2 w-full bg-black border border-white/10 rounded-2xl p-4 text-sm text-gray-200 focus:border-blue-500/50 outline-none" />
+            </div>
+            <div>
+              <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">{es ? "Tu enlace (subdominio)" : "Your link (subdomain)"}</label>
+              <div className="mt-2 flex items-center bg-black border border-white/10 rounded-2xl overflow-hidden focus-within:border-blue-500/50">
+                <input value={slug} onChange={(e) => setSlug(e.target.value.toLowerCase())} placeholder="academia-alfa" className="flex-1 bg-transparent p-4 text-sm text-gray-200 outline-none" />
+                <span className="px-4 text-xs text-gray-500 font-mono">.umbral.network</span>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="text-[10px] font-black uppercase tracking-widest text-blue-400 flex items-center gap-1"><Palette size={12} /> {es ? "Color de marca" : "Brand color"}</label>
+                <div className="mt-2 flex items-center gap-3 bg-black border border-white/10 rounded-2xl p-2">
+                  <input type="color" value={primary} onChange={(e) => setPrimary(e.target.value)} className="w-10 h-10 rounded-lg bg-transparent border-0 cursor-pointer" />
+                  <span className="text-xs text-gray-400 font-mono uppercase">{primary}</span>
+                </div>
+              </div>
+              <div>
+                <label className="text-[10px] font-black uppercase tracking-widest text-blue-400 flex items-center gap-1"><Palette size={12} /> {es ? "Color de acción" : "Action color"}</label>
+                <div className="mt-2 flex items-center gap-3 bg-black border border-white/10 rounded-2xl p-2">
+                  <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-10 h-10 rounded-lg bg-transparent border-0 cursor-pointer" />
+                  <span className="text-xs text-gray-400 font-mono uppercase">{accent}</span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">{es ? "URL de tu logo (opcional)" : "Your logo URL (optional)"}</label>
+              <input value={logo} onChange={(e) => setLogo(e.target.value)} placeholder="https://…/logo.png" className="mt-2 w-full bg-black border border-white/10 rounded-2xl p-4 text-sm text-gray-200 focus:border-blue-500/50 outline-none" />
+            </div>
+            {err && <p className="text-[11px] text-red-400 font-bold uppercase tracking-widest">{err}</p>}
+            <button onClick={createTenant} disabled={busy || !name || !slug} className="w-full bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 text-black font-black uppercase tracking-widest text-xs px-8 py-4 rounded-2xl transition-all active:scale-95">
+              {busy ? (es ? "Creando…" : "Creating…") : (es ? "Crear y activar — $49 / 30 días" : "Create & activate — $49 / 30 days")}
+            </button>
+            <p className="text-center text-[9px] text-gray-600 uppercase tracking-[0.3em]">{es ? "Primero creas tu plataforma, luego el pago la activa." : "First you create your platform, then payment activates it."}</p>
+          </div>
+        )}
+      </section>
     </main>
   );
 }
