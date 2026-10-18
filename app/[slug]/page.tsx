@@ -12,7 +12,6 @@ import { checkAccessStatus } from "@/lib/accessControl";
 import { FREEMIUM_COMMUNITIES, WHITE_LABEL } from "@/lib/config";
 import { useTenant } from "@/context/TenantContext";
 import { MASTER_TENANT_ID } from "@/lib/tenant-constants";
-import { translations } from "../lib/languages";
 import { toast, Toaster } from "sonner";
 import PaymentGateway from "../components/PaymentGateway";
 import HiveMindOracle from "../components/HiveMindOracle";
@@ -698,10 +697,9 @@ export default function CommunityPage() {
   const [unlockedResources, setUnlockedResources] = useState<string[]>([]);
   // 🔥 NUEVO: Aquí guardamos cuánta energía hemos gastado en total
   const [spentEnergy, setSpentEnergy] = useState(0);
-  const [lang, setLang] = useState<"es" | "en">("es");
   // --- 🛡️ SISTEMA DE BLOQUEO DE PETICIONES (ANTI-429) ---
   const requestLock = useRef(false);
-  const t = translations[lang];
+  const { lang, t } = useLang();
   // --- PROTOCOLO DE DETECCIÓN DE REFERIDOS (ACTUALIZADO) ---
   // --- PROTOCOLO DE DETECCIÓN DE REFERIDOS (VERSIÓN BLINDADA V4) ---
   // --- PROTOCOLO DE DETECCIÓN DE REFERIDOS (VERSIÓN ALPHA - FUERZA BRUTA) ---
@@ -728,11 +726,6 @@ export default function CommunityPage() {
       return () => clearTimeout(timer);
     }
   }, [slug, user, posts]); // Escucha todo
-  // --- EFECTOS INICIALES (Idioma y PayPal) ---
-  useEffect(() => {
-    const savedLang = localStorage.getItem("umbral_lang") as "es" | "en";
-    if (savedLang) setLang(savedLang);
-  }, []);
 
   useEffect(() => {
     if (community?.paypal_email) {
