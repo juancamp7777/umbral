@@ -178,9 +178,7 @@ export default function PaymentGateway({
               className="w-full bg-white text-black py-4 rounded-[18px] font-[1000] uppercase text-[9px] tracking-[0.3em] transition-all hover:bg-blue-600 hover:text-white flex items-center justify-center gap-2 shadow-[0_10px_30px_rgba(255,255,255,0.1)]"
             >
               <span className="text-sm"></span>{" "}
-              {lang === "es"
-                ? `Pagar $${price} con Tarjeta`
-                : `Pay $${price} with Card`}
+              {`${tL(lang, "Pagar", "Pay")} $${price} ${tL(lang, "con Tarjeta", "with Card")}`}
             </button>
 
             {/* 🔵 BOTÓN 2: PAYPAL */}
@@ -239,9 +237,7 @@ export default function PaymentGateway({
             </button>
           ) : (
             <div className="text-[8px] font-black text-red-500/60 uppercase tracking-[0.3em] leading-relaxed italic">
-              {lang === "es"
-                ? `FRECUENCIA INSUFICIENTE (TIENES ${userEnergy}⚡)`
-                : `INSUFFICIENT FREQUENCY (YOU HAVE ${userEnergy}⚡)`}
+              {`${tL(lang, "FRECUENCIA INSUFICIENTE (TIENES", "INSUFFICIENT FREQUENCY (YOU HAVE")} ${userEnergy}⚡)`}
             </div>
           )}
         </div>

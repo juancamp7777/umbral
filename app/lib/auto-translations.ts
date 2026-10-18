@@ -3450,5 +3450,41 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "Zuerst erstellst du deine Plattform, dann aktiviert die Zahlung sie.",
     "ru": "Сначала вы создаёте платформу, затем оплата её активирует.",
     "fr": "D'abord tu crées ta plateforme, puis le paiement l'active."
+  },
+  "Pagar": {
+    "pt": "Pagar",
+    "de": "Zahle",
+    "ru": "Оплатить",
+    "fr": "Payer"
+  },
+  "con Tarjeta": {
+    "pt": "com Cartão",
+    "de": "mit Karte",
+    "ru": "картой",
+    "fr": "par carte"
+  },
+  "FRECUENCIA INSUFICIENTE (TIENES": {
+    "pt": "FREQUÊNCIA INSUFICIENTE (VOCÊ TEM",
+    "de": "UNZUREICHENDE FREQUENZ (DU HAST",
+    "ru": "НЕДОСТАТОЧНАЯ ЧАСТОТА (У ВАС",
+    "fr": "FRÉQUENCE INSUFFISANTE (TU AS"
+  },
+  "Conexión Segura // Nodo:": {
+    "pt": "Conexão Segura // Nó:",
+    "de": "Sichere Verbindung // Knoten:",
+    "ru": "Безопасное соединение // Узел:",
+    "fr": "Connexion sécurisée // Nœud :"
+  },
+  "Firma detectada. Tienes": {
+    "pt": "Assinatura detectada. Você tem",
+    "de": "Signatur erkannt. Du hast",
+    "ru": "Подпись обнаружена. У вас",
+    "fr": "Signature détectée. Tu as"
+  },
+  "¿Cuánta energía estás dispuesto a quemar para reducir la carga fiat?": {
+    "pt": "Quanta energia você está disposto a queimar para reduzir a carga fiat?",
+    "de": "Wie viel Energie willst du verbrennen, um die Fiat-Last zu senken?",
+    "ru": "Сколько энергии вы готовы сжечь, чтобы снизить фиат-нагрузку?",
+    "fr": "Combien d'énergie es-tu prêt à brûler pour réduire la charge fiat ?"
   }
 };

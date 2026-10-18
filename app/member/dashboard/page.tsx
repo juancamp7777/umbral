@@ -129,9 +129,7 @@ export default function MemberDashboard() {
                         <div className="flex items-center gap-2">
                           <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse shadow-[0_0_10px_#10b981]"></span>
                           <p className="text-[9px] text-gray-500 font-bold uppercase tracking-widest italic">
-                            {lang === "es"
-                              ? `Conexión Segura // Nodo: ${c.slug}`
-                              : `Secure Connection // Node: ${c.slug}`}
+                            {`${tL(lang, "Conexión Segura // Nodo:", "Secure Connection // Node:")} ${c.slug}`}
                           </p>
                         </div>
                       </div>

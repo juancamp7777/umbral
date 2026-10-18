@@ -278,9 +278,7 @@ export default function EventsModule({
                       }}
                       className="w-full py-4 bg-white/5 hover:bg-white hover:text-black text-white rounded-2xl text-[9px] font-black uppercase tracking-[0.3em] transition-all border border-white/10"
                     >
-                      {lang === "es"
-                        ? `ADQUIRIR ACCESO ($${event.price} USD)`
-                        : `BUY ACCESS ($${event.price} USD)`}
+                      {`${tL(lang, "ADQUIRIR ACCESO", "BUY ACCESS")} ($${event.price} USD)`}
                     </button>
                   )}
 

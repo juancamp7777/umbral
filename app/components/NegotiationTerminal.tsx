@@ -135,9 +135,7 @@ export default function NegotiationTerminal({
             </p>
             <p className="text-[11px] text-white font-mono leading-relaxed italic">
               {currentEnergy > 0
-                ? lang === "es"
-                  ? `Firma detectada. Tienes ${currentEnergy}⚡. ¿Cuánta energía estás dispuesto a quemar para reducir la carga fiat?`
-                  : `Signature detected. You have ${currentEnergy}⚡. How much energy are you willing to burn to reduce the fiat load?`
+                ? `${tL(lang, "Firma detectada. Tienes", "Signature detected. You have")} ${currentEnergy}⚡. ${tL(lang, "¿Cuánta energía estás dispuesto a quemar para reducir la carga fiat?", "How much energy are you willing to burn to reduce the fiat load?")}`
                 : tL(lang, "No detecto reservas de energía. El precio estándar es la única ruta de acceso.", "No energy reserves detected. Standard price is the only access route.")}
             </p>
           </div>

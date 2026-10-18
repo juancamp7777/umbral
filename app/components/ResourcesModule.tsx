@@ -266,9 +266,7 @@ export default function ResourcesModule({
                       ) : (
                         <span className="text-red-500/60">
                           ⚠️{" "}
-                          {lang === "es"
-                            ? `FRECUENCIA INSUFICIENTE (TIENES ${userEnergy}⚡)`
-                            : `INSUFFICIENT FREQUENCY (YOU HAVE ${userEnergy}⚡)`}
+                          {`${tL(lang, "FRECUENCIA INSUFICIENTE (TIENES", "INSUFFICIENT FREQUENCY (YOU HAVE")} ${userEnergy}⚡)`}
                         </span>
                       )}
                     </p>
