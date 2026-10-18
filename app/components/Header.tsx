@@ -4,11 +4,13 @@ import { supabase } from "../lib/supabaseClient"; // <--- AGREGAMOS ESTE IMPORT 
 import Link from "next/link";
 import { useAuth } from "../context/AuthContext";
 import { useLang } from "../context/LanguageContext";
+import { useTenant } from "../context/TenantContext";
 import { createPortal } from "react-dom";
 export default function Header() {
   const { user, isAdmin, isCreator, logout, role } = useAuth();
   const [showRules, setShowRules] = useState(false);
   const { lang, setLang, t } = useLang();
+  const tenant = useTenant(); // 🏷️ WHITE-LABEL: marca del tenant (maestro = "Umbral")
   // --- INYECCIÓN DE SINCRONÍA ---
   const [pulseStatus, setPulseStatus] = useState<
     "alpha" | "drift" | "critical"
@@ -82,13 +84,19 @@ export default function Header() {
           <div className="flex items-center gap-8 shrink-0">
             <Link href="/" className="flex items-center gap-2 group shrink-0">
               <div
-                className={`h-8 w-8 rounded-lg flex items-center justify-center transition-all duration-500 group-hover:rotate-12 border-2 ${pulseStyles[pulseStatus]}`}
+                className={`h-8 w-8 rounded-lg flex items-center justify-center transition-all duration-500 group-hover:rotate-12 border-2 overflow-hidden ${pulseStyles[pulseStatus]}`}
               >
-                <span className="text-white font-black text-sm">U</span>
+                {tenant?.logo_url ? (
+                  <img src={tenant.logo_url} alt={tenant?.name || "Umbral"} className="h-full w-full object-cover" />
+                ) : (
+                  <span className="text-white font-black text-sm">
+                    {(tenant?.name || "U").charAt(0).toUpperCase()}
+                  </span>
+                )}
               </div>
 
               <span className="text-xl font-bold tracking-tighter bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">
-                Umbral
+                {tenant?.name || "Umbral"}
               </span>
             </Link>
 
