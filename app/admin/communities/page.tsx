@@ -256,7 +256,7 @@ export default function AdminCommunitiesPage() {
             <button
               onClick={handleCreateCommunity}
               disabled={loading}
-              className={`w-full text-white p-7 rounded-[24px] font-black uppercase tracking-[0.5em] text-[11px] transition-all duration-700 shadow-[0_0_40px_rgba(37,99,235,0.2)] active:scale-95 disabled:opacity-50 ${
+              className={`w-full text-white p-7 rounded-[24px] font-black uppercase tracking-[0.5em] text-[11px] transition-all duration-700 shadow-[0_0_40px_rgba(147,51,234,0.2)] active:scale-95 disabled:opacity-50 ${
                 communityCount >= 5 
                   ? "bg-purple-600 hover:bg-purple-500 shadow-[0_0_40px_rgba(168,85,247,0.4)]" 
                   : "bg-blue-600 hover:bg-white hover:text-black"
@@ -306,7 +306,7 @@ export default function AdminCommunitiesPage() {
         {/* BARRA DE PODER */}
         <div className="w-full h-2 bg-white/5 rounded-full mb-4 relative overflow-hidden">
           <div
-            className="absolute top-0 left-0 h-full bg-blue-600 shadow-[0_0_20px_rgba(37,99,235,0.6)] transition-all duration-[2000ms] ease-out"
+            className="absolute top-0 left-0 h-full bg-blue-600 shadow-[0_0_20px_rgba(147,51,234,0.6)] transition-all duration-[2000ms] ease-out"
             style={{
               width: `${(profile.active_members_count / (profile.active_members_count < 100 ? 100 : 500)) * 100}%`,
             }}

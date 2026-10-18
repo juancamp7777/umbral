@@ -38,13 +38,13 @@ export default function SuperiorityPage() {
               whileHover={{
                 scale: 1.02,
                 x: 10,
-                borderColor: "#2563eb",
+                borderColor: "#9333ea",
               }}
               transition={{ type: "spring", stiffness: 400, damping: 10 }}
               className="group border-l border-white/10 pl-8 py-10 hover:border-blue-600 transition-all duration-500"
             >
               <motion.span
-                whileHover={{ color: "rgba(37, 99, 235, 0.4)" }}
+                whileHover={{ color: "rgba(147,51,234, 0.4)" }}
                 className="text-7xl font-black text-white/5 group-hover:text-blue-600/20 transition-all"
               >
                 0{i + 1}
@@ -89,7 +89,7 @@ export default function SuperiorityPage() {
         {/* CTA FINAL: RECLAMAR PODER */}
         <section
           id="superiority-cta"
-          className="bg-blue-600 p-12 md:p-24 rounded-[40px] md:rounded-[80px] text-black text-center transform -rotate-1 hover:rotate-0 transition-all duration-700 cursor-none shadow-[0_0_100px_rgba(37,99,235,0.4)]"
+          className="bg-blue-600 p-12 md:p-24 rounded-[40px] md:rounded-[80px] text-black text-center transform -rotate-1 hover:rotate-0 transition-all duration-700 cursor-none shadow-[0_0_100px_rgba(147,51,234,0.4)]"
         >
           <h2 className="text-4xl md:text-7xl font-[1000] uppercase italic tracking-tighter leading-none mb-12">
             {lang === "es" ? (

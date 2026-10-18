@@ -36,7 +36,7 @@ export default function MembersModule({
 
       <header className="text-center mb-24 relative">
         <div className="absolute inset-x-0 -top-32 h-64 bg-blue-600/5 blur-[120px] rounded-full -z-10 animate-pulse"></div>
-        <h3 className="relative z-10 text-[12px] font-black uppercase tracking-[0.9em] text-blue-500 mb-4 drop-shadow-[0_0_15px_rgba(59,130,246,0.5)] italic">
+        <h3 className="relative z-10 text-[12px] font-black uppercase tracking-[0.9em] text-blue-500 mb-4 drop-shadow-[0_0_15px_rgba(168,85,247,0.5)] italic">
           {lang === "es"
             ? "Sincronización de la Red"
             : "Network Synchronization"}

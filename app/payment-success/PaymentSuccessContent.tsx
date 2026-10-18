@@ -34,7 +34,7 @@ export default function PaymentSuccessContent() {
   const type = searchParams.get("type");
   const subscriptionId = searchParams.get("subscription_id");
   const isP2P = type === "P2P";
-  const themeColor = isP2P ? "#39ff14" : "#2563eb"; // Verde P2P vs Azul Community
+  const themeColor = isP2P ? "#39ff14" : "#9333ea"; // Verde P2P vs Azul Community
 
   useEffect(() => {
     const activate = async () => {
@@ -86,7 +86,7 @@ export default function PaymentSuccessContent() {
               transition={{ repeat: Infinity, duration: 3, ease: "linear" }}
               className="w-40 h-40 border-2 border-transparent border-t-blue-500 rounded-full flex items-center justify-center"
             >
-              <div className="absolute top-0 w-2 h-2 bg-blue-400 rounded-full shadow-[0_0_20px_#3b82f6]" />
+              <div className="absolute top-0 w-2 h-2 bg-blue-400 rounded-full shadow-[0_0_20px_#a855f7]" />
             </motion.div>
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="w-24 h-24 clip-path-hexagon flex items-center justify-center border-2 border-blue-500/50 bg-blue-500/10">
@@ -132,7 +132,7 @@ export default function PaymentSuccessContent() {
   return (
     <main className="min-h-screen bg-[#050505] text-white font-sans selection:bg-blue-500/30 flex flex-col items-center justify-center p-6 overflow-hidden relative">
       {/* CAPA DE PULSO ATMOSFÉRICO (IGUAL A TU COMMUNITY PAGE) */}
-      <div className="fixed inset-0 pointer-events-none z-0 bg-[radial-gradient(circle_at_center,rgba(59,130,246,0.05)_0%,transparent_70%)] animate-pulse" />
+      <div className="fixed inset-0 pointer-events-none z-0 bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.05)_0%,transparent_70%)] animate-pulse" />
 
       {/* 🛡️ CONTENEDOR BRUTALISTA DE IMPACTO */}
       <motion.section
@@ -149,7 +149,7 @@ export default function PaymentSuccessContent() {
         <motion.div
           initial={{ y: -20 }}
           animate={{ y: 0 }}
-          className="w-32 h-32 mx-auto mb-12 flex items-center justify-center text-6xl bg-blue-900/20 border-2 border-blue-500/40 rounded-[35px] shadow-[0_0_50px_rgba(37,99,235,0.2)] transform rotate-3"
+          className="w-32 h-32 mx-auto mb-12 flex items-center justify-center text-6xl bg-blue-900/20 border-2 border-blue-500/40 rounded-[35px] shadow-[0_0_50px_rgba(147,51,234,0.2)] transform rotate-3"
           style={{ borderColor: themeColor }}
         >
           {isP2P ? "⚡" : "🛡️"}

@@ -208,7 +208,7 @@ export default function NewCommunityPage() {
             <button
               type="button"
               onClick={() => setIsPremium(!isPremium)}
-              className={`w-14 h-8 rounded-full transition-all relative ${isPremium ? "bg-blue-600 shadow-[0_0_15px_rgba(37,99,235,0.4)]" : "bg-gray-800"}`}
+              className={`w-14 h-8 rounded-full transition-all relative ${isPremium ? "bg-blue-600 shadow-[0_0_15px_rgba(147,51,234,0.4)]" : "bg-gray-800"}`}
             >
               <div
                 className={`absolute top-1 w-6 h-6 bg-white rounded-full transition-all ${isPremium ? "left-7" : "left-1"}`}

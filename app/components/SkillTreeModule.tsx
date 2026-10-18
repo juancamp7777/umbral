@@ -236,7 +236,7 @@ export default function SkillTreeModule({ stats, lang, executionData }: any) {
                   whileTap={{ scale: 0.8 }}
                   onClick={() => handleNodeClick(node)}
                   style={hexagonStyle}
-                  className={`cursor-pointer w-28 h-28 p-[3px] transition-all duration-500 ${isUnlocked ? (node.id === 9 ? "bg-red-600 shadow-[0_0_60px_red]" : "bg-blue-500 shadow-[0_0_30px_rgba(59,130,246,0.5)]") : "bg-gray-800 opacity-30"}`}
+                  className={`cursor-pointer w-28 h-28 p-[3px] transition-all duration-500 ${isUnlocked ? (node.id === 9 ? "bg-red-600 shadow-[0_0_60px_red]" : "bg-blue-500 shadow-[0_0_30px_rgba(168,85,247,0.5)]") : "bg-gray-800 opacity-30"}`}
                 >
                   <div
                     style={hexagonStyle}

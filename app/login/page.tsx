@@ -147,7 +147,7 @@ export default function LoginPage() {
         )}
 
         <div className="text-center mb-12">
-          <div className="inline-flex h-16 w-16 rounded-[22px] bg-blue-600 items-center justify-center mb-8 shadow-[0_0_40px_rgba(37,99,235,0.5)] transform hover:rotate-12 transition-transform duration-500">
+          <div className="inline-flex h-16 w-16 rounded-[22px] bg-blue-600 items-center justify-center mb-8 shadow-[0_0_40px_rgba(147,51,234,0.5)] transform hover:rotate-12 transition-transform duration-500">
             <span className="text-white font-black text-3xl italic">U</span>
           </div>
           <h1 className="text-4xl font-black tracking-tighter uppercase italic leading-none">
@@ -200,7 +200,7 @@ export default function LoginPage() {
 
           <button
             disabled={loading || !captchaToken}
-            className="w-full bg-blue-600 text-white font-black py-6 rounded-2xl hover:bg-blue-500 transition-all shadow-[0_0_30px_rgba(37,99,235,0.3)] disabled:opacity-30 uppercase text-[11px] tracking-[0.4em]"
+            className="w-full bg-blue-600 text-white font-black py-6 rounded-2xl hover:bg-blue-500 transition-all shadow-[0_0_30px_rgba(147,51,234,0.3)] disabled:opacity-30 uppercase text-[11px] tracking-[0.4em]"
           >
             {loading ? "..." : t.btnLogin}
           </button>

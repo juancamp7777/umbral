@@ -232,7 +232,7 @@ export default function NegotiationTerminal({
 
           <button
             onClick={handlePaymentRedirect}
-            className="w-full py-5 bg-blue-600 text-white rounded-2xl font-[1000] text-sm uppercase tracking-[0.3em] shadow-[0_0_30px_rgba(37,99,235,0.4)] hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-3"
+            className="w-full py-5 bg-blue-600 text-white rounded-2xl font-[1000] text-sm uppercase tracking-[0.3em] shadow-[0_0_30px_rgba(147,51,234,0.4)] hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-3"
           >
             <CreditCard className="w-5 h-5" />
             {lang === "es" ? "AUTORIZAR PAGO" : "AUTHORIZE PAYMENT"}

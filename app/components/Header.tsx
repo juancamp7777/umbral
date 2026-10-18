@@ -57,7 +57,7 @@ export default function Header() {
   }, [user?.id]);
   const pulseStyles = {
     alpha:
-      "bg-blue-600 border-transparent shadow-[0_0_15px_rgba(37,99,235,0.4)]",
+      "bg-blue-600 border-transparent shadow-[0_0_15px_rgba(147,51,234,0.4)]",
     drift:
       "bg-yellow-500 border-yellow-300 border-2 animate-pulse shadow-[0_0_30px_rgba(234,179,8,1)] scale-110",
     critical:
@@ -181,7 +181,7 @@ export default function Header() {
                 onClick={() => setShowRules(true)}
                 className="flex items-center gap-2 group px-3 py-1 rounded-full border border-blue-500/10 hover:border-blue-500/30 transition-all shrink-0"
               >
-                <div className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-pulse shadow-[0_0_10px_rgba(59,130,246,0.8)]" />
+                <div className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-pulse shadow-[0_0_10px_rgba(168,85,247,0.8)]" />
                 <span className="text-[10px] font-black uppercase tracking-[0.4em] text-blue-500/80 group-hover:text-blue-400 transition-colors">
                   {t.navAuthority}
                 </span>

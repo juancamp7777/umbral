@@ -41,7 +41,7 @@ export default function ResourcesModule({
         <div className="absolute inset-x-0 -top-20 h-40 bg-blue-600/5 blur-[100px] rounded-full -z-10 animate-pulse" />
         <h3
           lang="es" // <--- Añade esto aquí también
-          className="relative z-10 text-[12px] font-black uppercase tracking-[0.9em] text-blue-500 mb-2 drop-shadow-[0_0_15px_rgba(59,130,246,0.4)] italic"
+          className="relative z-10 text-[12px] font-black uppercase tracking-[0.9em] text-blue-500 mb-2 drop-shadow-[0_0_15px_rgba(168,85,247,0.4)] italic"
         >
           {t.vaultTitle}
         </h3>

@@ -58,7 +58,7 @@ export default function AdminStats() {
   if (loading)
     return (
       <div className="flex flex-col items-center justify-center min-h-screen bg-[#050505]">
-        <div className="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mb-6 shadow-[0_0_30px_#2563eb]"></div>
+        <div className="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mb-6 shadow-[0_0_30px_#9333ea]"></div>
         <p className="text-[10px] font-black text-blue-500 uppercase tracking-[1em] animate-pulse">
           Sincronizando Matriz...
         </p>
@@ -72,7 +72,7 @@ export default function AdminStats() {
         <header className="flex flex-col md:flex-row justify-between items-start md:items-end border-b border-white/5 pb-10 gap-6">
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <div className="bg-blue-600 p-2 rounded-lg shadow-[0_0_15px_#2563eb]">
+              <div className="bg-blue-600 p-2 rounded-lg shadow-[0_0_15px_#9333ea]">
                 <ShieldCheck size={20} className="text-white" />
               </div>
               <h4 className="text-[10px] font-black text-blue-500 uppercase tracking-[0.5em] italic">

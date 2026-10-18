@@ -425,7 +425,7 @@ const ResourcePriceConsole = ({
               );
             }
           }}
-          className="px-4 py-1.5 bg-blue-600/20 hover:bg-blue-600 border border-blue-500/40 text-blue-400 hover:text-white rounded-full text-[7px] font-black uppercase tracking-[0.3em] transition-all duration-500 italic shadow-[0_0_20px_rgba(59,130,246,0.2)]"
+          className="px-4 py-1.5 bg-blue-600/20 hover:bg-blue-600 border border-blue-500/40 text-blue-400 hover:text-white rounded-full text-[7px] font-black uppercase tracking-[0.3em] transition-all duration-500 italic shadow-[0_0_20px_rgba(168,85,247,0.2)]"
         >
           {lang === "es" ? "RECALIBRAR_NODO" : "RECALIBRATE_NODE"}
         </button>
@@ -1836,7 +1836,7 @@ async function handleDeleteCommunity() {
       style={{
         backgroundColor: "#050505",
         backgroundImage: `
-          radial-gradient(circle at top right, rgba(37, 99, 235, ${Math.min((stats.totalLikes * 10) / 2000, 0.15)}), transparent), 
+          radial-gradient(circle at top right, rgba(147,51,234, ${Math.min((stats.totalLikes * 10) / 2000, 0.15)}), transparent), 
           radial-gradient(circle at bottom left, rgba(168, 85, 247, ${Math.min((stats.totalLikes * 10) / 2000, 0.1)}), transparent)
         `,
       }}
@@ -1847,7 +1847,7 @@ async function handleDeleteCommunity() {
       <div
         className="fixed inset-0 pointer-events-none z-0"
         style={{
-          background: `radial-gradient(circle at center, rgba(59, 130, 246, ${Math.min((stats.totalLikes * 10) / 3000, 0.05)}) 0%, transparent 70%)`,
+          background: `radial-gradient(circle at center, rgba(168,85,247, ${Math.min((stats.totalLikes * 10) / 3000, 0.05)}) 0%, transparent 70%)`,
           animation: "pulse 8s infinite ease-in-out",
         }}
       />
@@ -1874,7 +1874,7 @@ async function handleDeleteCommunity() {
       <nav className="fixed top-20 w-full z-[200] bg-transparent flex items-center px-6 justify-between transition-all duration-700 h-20">
         <Link
           href="/"
-          className="text-2xl font-black italic tracking-tighter uppercase hover:text-blue-500 transition-all drop-shadow-[0_0_10px_rgba(59,130,246,0.3)]"
+          className="text-2xl font-black italic tracking-tighter uppercase hover:text-blue-500 transition-all drop-shadow-[0_0_10px_rgba(168,85,247,0.3)]"
         >
           UMBRAL
         </Link>
@@ -2153,7 +2153,7 @@ async function handleDeleteCommunity() {
               </div>
               <div className="h-1 bg-white/5 rounded-full overflow-hidden border border-white/5">
                 <div
-                  className="h-full bg-blue-600 transition-all duration-1000 shadow-[0_0_10px_#2563eb]"
+                  className="h-full bg-blue-600 transition-all duration-1000 shadow-[0_0_10px_#9333ea]"
                   style={{
                     width: `${Math.min(100, (effectiveEnergy / 10000) * 100)}%`,
                   }}
@@ -2161,7 +2161,7 @@ async function handleDeleteCommunity() {
               </div>
             </div>
             {isEditingIdentity && (
-              <div className="mb-10 p-8 bg-[#0a0a0a] border-2 border-blue-500/30 rounded-[40px] animate-in zoom-in duration-300 shadow-[0_0_30px_rgba(59,130,246,0.1)]">
+              <div className="mb-10 p-8 bg-[#0a0a0a] border-2 border-blue-500/30 rounded-[40px] animate-in zoom-in duration-300 shadow-[0_0_30px_rgba(168,85,247,0.1)]">
                 <p className="text-[9px] text-blue-400 font-black uppercase mb-6 tracking-[0.4em] italic animate-pulse">
                   {">"}{" "}
                   {lang === "es"
@@ -2412,7 +2412,7 @@ async function handleDeleteCommunity() {
           {(isAdmin || user?.id === community?.owner_id) && (
             <button
               onClick={handleRecalibrateBunker}
-              className="text-[10px] font-black text-blue-500/30 hover:text-blue-500 transition-all hover:scale-110 uppercase tracking-[0.6em] border border-blue-500/10 px-8 py-2.5 rounded-full hover:bg-blue-500/5 hover:shadow-[0_0_20px_rgba(59,130,246,0.1)] italic"
+              className="text-[10px] font-black text-blue-500/30 hover:text-blue-500 transition-all hover:scale-110 uppercase tracking-[0.6em] border border-blue-500/10 px-8 py-2.5 rounded-full hover:bg-blue-500/5 hover:shadow-[0_0_20px_rgba(168,85,247,0.1)] italic"
             >
               [ {lang === "es" ? "RECALIBRAR NÚCLEO" : "RECALIBRATE CORE"} ]
             </button>
@@ -2798,7 +2798,7 @@ async function handleDeleteCommunity() {
                   </div>
                   <div className="h-2 bg-black rounded-full overflow-hidden border border-white/5">
                     <div
-                      className="h-full bg-blue-600 shadow-[0_0_15px_#2563eb]"
+                      className="h-full bg-blue-600 shadow-[0_0_15px_#9333ea]"
                       style={{
                         width: `${(resources.filter((r) => stats.totalLikes * 10 >= r.energy_required).length / (resources.length || 1)) * 100}%`,
                       }}
@@ -2830,7 +2830,7 @@ async function handleDeleteCommunity() {
               </button>
             </section>
             {/* PIEZA B: GENERADOR DE ENLACES DE AUTORIDAD */}
-            <section className="p-8 bg-black border border-blue-500/20 rounded-[40px] relative overflow-hidden group hover:border-blue-500/50 hover:shadow-[0_0_40px_rgba(37,99,235,0.15)] transition-all duration-500">
+            <section className="p-8 bg-black border border-blue-500/20 rounded-[40px] relative overflow-hidden group hover:border-blue-500/50 hover:shadow-[0_0_40px_rgba(147,51,234,0.15)] transition-all duration-500">
               <div className="flex flex-col md:flex-row items-center justify-between gap-6">
                 <div className="flex items-center gap-5">
                   <div className="w-12 h-12 bg-blue-600/10 rounded-2xl flex items-center justify-center text-xl group-hover:rotate-12 transition-transform">
@@ -2879,7 +2879,7 @@ async function handleDeleteCommunity() {
               onClick={() => setActiveTab(tab.id)}
               className={`flex-auto min-w-[120px] flex items-center justify-center gap-3 px-4 py-4 rounded-2xl font-black uppercase text-[10px] tracking-[0.2em] transition-all duration-500 ${
                 activeTab === tab.id
-                  ? "bg-blue-600 text-white shadow-[0_0_25px_rgba(37,99,235,0.4)] scale-[1.02] border border-blue-500/50"
+                  ? "bg-blue-600 text-white shadow-[0_0_25px_rgba(147,51,234,0.4)] scale-[1.02] border border-blue-500/50"
                   : "text-gray-500 hover:text-white hover:bg-white/5 border border-transparent"
               }`}
             >
@@ -3055,7 +3055,7 @@ async function handleDeleteCommunity() {
 
                 <div
                   id="bunker-container"
-                  className="w-full max-w-5xl h-[750px] bg-black/40 border border-white/5 rounded-[50px] overflow-hidden backdrop-blur-3xl shadow-[0_0_100px_rgba(37,99,235,0.1)]"
+                  className="w-full max-w-5xl h-[750px] bg-black/40 border border-white/5 rounded-[50px] overflow-hidden backdrop-blur-3xl shadow-[0_0_100px_rgba(147,51,234,0.1)]"
                 >
                   {/* 🛡️ VERIFICACIÓN DE AUTORIDAD EN TIEMPO REAL */}
                   {isAdmin || isOwner || accessStatus?.status === "ACTIVE" ? (
@@ -3326,7 +3326,7 @@ async function handleDeleteCommunity() {
       {/* --- MODAL: PROTOCOLO DE OPTIMIZACIÓN --- */}
       {isOptimizationOpen && (
         <div className="fixed inset-0 z-[110] bg-black/80 backdrop-blur-xl flex items-center justify-center p-6 animate-in fade-in duration-500">
-          <div className="bg-[#080808] border border-blue-500/30 w-full max-w-lg rounded-[50px] p-10 relative overflow-hidden shadow-[0_0_50px_rgba(59,130,246,0.2)]">
+          <div className="bg-[#080808] border border-blue-500/30 w-full max-w-lg rounded-[50px] p-10 relative overflow-hidden shadow-[0_0_50px_rgba(168,85,247,0.2)]">
             <div
               className="absolute top-8 right-8 text-gray-500 hover:text-white cursor-pointer font-black"
               onClick={() => setIsOptimizationOpen(false)}
@@ -3387,7 +3387,7 @@ async function handleDeleteCommunity() {
       {/* PEGA AQUÍ EL BLOQUE DE REFERIDOS */}
       {showReferralWelcome && (
         <div className="fixed inset-0 z-[999] bg-black/60 backdrop-blur-md flex items-center justify-center p-6 animate-in fade-in duration-500">
-          <div className="bg-[#0a0a0a] border-2 border-blue-500 p-10 rounded-[40px] text-center shadow-[0_0_50px_rgba(59,130,246,0.3)] max-w-sm">
+          <div className="bg-[#0a0a0a] border-2 border-blue-500 p-10 rounded-[40px] text-center shadow-[0_0_50px_rgba(168,85,247,0.3)] max-w-sm">
             <div className="text-4xl mb-4">⚡</div>
             <h3 className="text-2xl font-black uppercase italic text-white mb-4">
               {lang === "es"

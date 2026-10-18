@@ -134,7 +134,7 @@ export default function ArbitrageTerminal({ user, lang }: any) {
                     <motion.button
                       whileHover={{
                         scale: 1.05,
-                        backgroundColor: "#2563eb",
+                        backgroundColor: "#9333ea",
                         color: "#fff",
                       }}
                       whileTap={{ scale: 0.95 }}

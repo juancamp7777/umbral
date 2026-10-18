@@ -37,7 +37,7 @@ export default function CreatePost({
   }
 
   return (
-    <div className="bg-[#121212] border border-[#2a2a2a] p-6 rounded-3xl shadow-2xl mb-10 transition-all hover:border-[#3b82f6]/50">
+    <div className="bg-[#121212] border border-[#2a2a2a] p-6 rounded-3xl shadow-2xl mb-10 transition-all hover:border-[#a855f7]/50">
       <div className="flex gap-4">
         <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center font-bold text-white shadow-lg">
           {user?.email?.[0].toUpperCase()}

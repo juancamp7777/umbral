@@ -95,7 +95,7 @@ const PostCard = memo(
               isLiked ? 'bg-blue-600/10 border-blue-500/50' : 'bg-white/5 border-white/5 hover:border-blue-500/50'
             }`}
           >
-            <span className={`text-xl transition-transform duration-500 ${isLiked ? 'scale-125 drop-shadow-[0_0_12px_rgba(59,130,246,0.8)]' : 'group-hover/btn:scale-125 grayscale opacity-50'}`}>
+            <span className={`text-xl transition-transform duration-500 ${isLiked ? 'scale-125 drop-shadow-[0_0_12px_rgba(168,85,247,0.8)]' : 'group-hover/btn:scale-125 grayscale opacity-50'}`}>
               ⚡
             </span>
             <div className="flex flex-col items-start">

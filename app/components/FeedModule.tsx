@@ -48,7 +48,7 @@ export default function FeedModule({
                 stats.totalLikes * 10 >= 500
                   ? "bg-gradient-to-r from-purple-600 via-blue-500 to-purple-600 animate-pulse shadow-[0_0_40px_rgba(168,85,247,0.2)]"
                   : stats.totalLikes * 10 >= 100
-                    ? "bg-gradient-to-r from-blue-600 to-blue-900 shadow-[0_0_20px_rgba(59,130,246,0.1)]"
+                    ? "bg-gradient-to-r from-blue-600 to-blue-900 shadow-[0_0_20px_rgba(168,85,247,0.1)]"
                     : "bg-white/10"
               }`}
             >
@@ -216,7 +216,7 @@ export default function FeedModule({
                         ? "bg-white/5 text-gray-700 cursor-not-allowed"
                         : stats.totalLikes * 10 >= 500
                           ? "bg-purple-600 text-white shadow-[0_0_30px_rgba(168,85,247,0.4)] hover:bg-white hover:text-purple-600 animate-[pulse_4s_infinite_ease-in-out]"
-                          : "bg-blue-600 text-white shadow-[0_0_30px_rgba(37,99,235,0.3)] hover:scale-105 animate-[pulse_4s_infinite_ease-in-out]"
+                          : "bg-blue-600 text-white shadow-[0_0_30px_rgba(147,51,234,0.3)] hover:scale-105 animate-[pulse_4s_infinite_ease-in-out]"
                     }`}
                   >
                     {posting
@@ -259,7 +259,7 @@ export default function FeedModule({
                 onClick={() => setFilterCategory(filter.id)}
                 className={`px-4 py-2 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all whitespace-nowrap ${
                   filterCategory === filter.id
-                    ? "bg-blue-600/10 text-blue-500 border border-blue-500/30 shadow-[0_0_15px_rgba(59,130,246,0.1)]"
+                    ? "bg-blue-600/10 text-blue-500 border border-blue-500/30 shadow-[0_0_15px_rgba(168,85,247,0.1)]"
                     : "text-gray-600 hover:text-white"
                 }`}
               >
@@ -318,7 +318,7 @@ export default function FeedModule({
                             ? "bg-amber-500/10 border-amber-500/30 text-amber-500 shadow-[0_0_15px_rgba(245,158,11,0.2)]"
                             : post.category === "PETICIÓN DE ENLACE"
                               ? "bg-purple-500/10 border-purple-500/30 text-purple-400 shadow-[0_0_15px_rgba(168,85,247,0.2)]"
-                              : "bg-blue-600/10 border-blue-500/20 text-blue-500 shadow-[0_0_15px_rgba(59,130,246,0.1)]"
+                              : "bg-blue-600/10 border-blue-500/20 text-blue-500 shadow-[0_0_15px_rgba(168,85,247,0.1)]"
                         }`}
                       >
                         {lang === "es"

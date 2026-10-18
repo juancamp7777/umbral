@@ -100,7 +100,7 @@ export default function MarketPredator() {
 
       {/* --- PANEL DE MANDO --- */}
       <div className="bg-[#0a0a0a] border-2 border-blue-500/20 p-10 rounded-[50px] shadow-2xl relative overflow-hidden group">
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(59,130,246,0.05)_1px,transparent_1px)] bg-[size:100%_4px] pointer-events-none" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(168,85,247,0.05)_1px,transparent_1px)] bg-[size:100%_4px] pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row justify-between items-center gap-8">
           <div className="text-center md:text-left">
@@ -116,7 +116,7 @@ export default function MarketPredator() {
           <button
             onClick={runRadar} disabled={scanning}
             className={`px-12 py-6 rounded-[25px] font-[1000] uppercase tracking-[0.4em] text-[11px] transition-all duration-500 flex items-center gap-4 ${
-              scanning ? "bg-white/5 text-gray-600 cursor-wait" : "bg-blue-600 text-white hover:bg-white hover:text-black shadow-[0_0_40px_rgba(37,99,235,0.4)] active:scale-95"
+              scanning ? "bg-white/5 text-gray-600 cursor-wait" : "bg-blue-600 text-white hover:bg-white hover:text-black shadow-[0_0_40px_rgba(147,51,234,0.4)] active:scale-95"
             }`}
           >
             {scanning ? "RASTREANDO_SECTORES..." : "EJECUTAR_RADAR_ALPHA"}

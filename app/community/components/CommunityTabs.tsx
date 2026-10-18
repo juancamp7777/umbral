@@ -34,7 +34,7 @@ export default function CommunityTabs({
             onClick={() => setActiveTab(tab.id)} // 👈 Usa tu función original
             className={`flex-1 min-w-[140px] flex items-center justify-center gap-3 py-4 rounded-xl font-black uppercase text-[10px] tracking-[0.2em] transition-all duration-500 ${
               activeTab === tab.id
-                ? "bg-blue-600 text-white shadow-[0_0_25px_rgba(37,99,235,0.4)] scale-[1.05]"
+                ? "bg-blue-600 text-white shadow-[0_0_25px_rgba(147,51,234,0.4)] scale-[1.05]"
                 : "text-gray-600 hover:text-white hover:bg-white/5"
             }`}
           >

@@ -917,8 +917,8 @@ export default function BunkerComm({
           margin: 6px !important;
         }
         .lk-participant-tile[data-lk-speaking="true"] {
-          border-color: #3b82f6 !important;
-          box-shadow: 0 0 30px rgba(59, 130, 246, 0.6) !important;
+          border-color: #a855f7 !important;
+          box-shadow: 0 0 30px rgba(168,85,247, 0.6) !important;
           transform: scale(1.02);
         }
         .interrogation-active
@@ -958,7 +958,7 @@ export default function BunkerComm({
           cursor: pointer;
         }
         .alpha-btn.active {
-          background: #1d4ed8;
+          background: #7e22ce;
         }
         .active-gold {
           background: #fbbf24 !important;

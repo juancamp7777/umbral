@@ -264,8 +264,8 @@ export default function CreatorDashboard() {
               <AreaChart data={chartData}>
                 <defs>
                   <linearGradient id="colorTotal" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#2563eb" stopOpacity={0.3} />
-                    <stop offset="95%" stopColor="#2563eb" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#9333ea" stopOpacity={0.3} />
+                    <stop offset="95%" stopColor="#9333ea" stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid
@@ -296,12 +296,12 @@ export default function CreatorDashboard() {
                     borderRadius: "15px",
                     fontSize: "10px",
                   }}
-                  itemStyle={{ color: "#2563eb", fontWeight: "bold" }}
+                  itemStyle={{ color: "#9333ea", fontWeight: "bold" }}
                 />
                 <Area
                   type="monotone"
                   dataKey="total"
-                  stroke="#2563eb"
+                  stroke="#9333ea"
                   strokeWidth={4}
                   fillOpacity={1}
                   fill="url(#colorTotal)"

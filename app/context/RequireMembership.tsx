@@ -74,7 +74,7 @@ export default function RequireMembership({
       <div className="absolute -top-20 -left-20 w-64 h-64 bg-blue-600/20 rounded-full blur-[100px]"></div>
 
       <div className="relative z-10">
-        <span className="text-6xl mb-6 block drop-shadow-[0_0_15px_rgba(59,130,246,0.5)]">
+        <span className="text-6xl mb-6 block drop-shadow-[0_0_15px_rgba(168,85,247,0.5)]">
           💎
         </span>
         <h2 className="text-3xl font-black italic uppercase tracking-tighter mb-4 text-white">
@@ -97,7 +97,7 @@ export default function RequireMembership({
               router.push(`/membership?price=${price}&commId=${communityId}`);
             }
           }}
-          className="bg-blue-600 hover:bg-blue-500 text-white font-black uppercase italic px-10 py-4 rounded-full text-xs tracking-widest transition-all hover:scale-105 active:scale-95 shadow-[0_0_30px_rgba(37,99,235,0.3)]"
+          className="bg-blue-600 hover:bg-blue-500 text-white font-black uppercase italic px-10 py-4 rounded-full text-xs tracking-widest transition-all hover:scale-105 active:scale-95 shadow-[0_0_30px_rgba(147,51,234,0.3)]"
         >
           Adquirir Acceso — ${price} USD
         </button>

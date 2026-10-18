@@ -49,7 +49,7 @@ export default function ArsenalModule({
           userEnergy={userEnergy}
         />
         {/* ⚡ CARD DE ACCESO AL MARKETPLACE P2P */}
-        <div className="md:col-span-2 bg-[#050505] border border-blue-500/30 p-8 rounded-[40px] relative overflow-hidden group hover:border-blue-500 transition-all duration-500 shadow-[0_0_30px_rgba(59,130,246,0.1)]">
+        <div className="md:col-span-2 bg-[#050505] border border-blue-500/30 p-8 rounded-[40px] relative overflow-hidden group hover:border-blue-500 transition-all duration-500 shadow-[0_0_30px_rgba(168,85,247,0.1)]">
           {/* Efecto de radar de fondo */}
           <div className="absolute -right-20 -bottom-20 w-64 h-64 bg-blue-600/10 blur-[80px] group-hover:bg-blue-600/20 transition-all" />
 
@@ -86,7 +86,7 @@ export default function ArsenalModule({
         />
         {/* --- HERRAMIENTA 1: DEEP WORK TRACKER --- */}
         <div
-          className={`p-10 rounded-[40px] border transition-all duration-1000 ${isDeepWorkActive ? "bg-blue-600/20 border-blue-500 shadow-[0_0_50px_rgba(59,130,246,0.2)]" : "bg-[#080808] border-white/5"}`}
+          className={`p-10 rounded-[40px] border transition-all duration-1000 ${isDeepWorkActive ? "bg-blue-600/20 border-blue-500 shadow-[0_0_50px_rgba(168,85,247,0.2)]" : "bg-[#080808] border-white/5"}`}
         >
           <div className="flex justify-between items-start mb-8">
             <div>

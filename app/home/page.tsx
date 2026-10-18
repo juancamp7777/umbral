@@ -67,7 +67,7 @@ export default function HomePage() {
         <div className="mt-12 flex flex-col md:flex-row gap-6">
           <Link
             href="/explore"
-            className="bg-blue-600 hover:bg-blue-500 text-white px-12 py-5 rounded-2xl font-black text-xs uppercase tracking-[0.3em] transition-all shadow-[0_0_40px_rgba(37,99,235,0.3)] active:scale-95"
+            className="bg-emerald-500 hover:bg-emerald-400 text-black px-12 py-5 rounded-2xl font-black text-xs uppercase tracking-[0.3em] transition-all shadow-[0_0_40px_rgba(16,185,129,0.35)] active:scale-95"
           >
             {t.heroCTA}
           </Link>
@@ -146,7 +146,7 @@ export default function HomePage() {
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12 text-center md:text-left">
           <div className="space-y-4">
             <div className="flex items-center gap-3 opacity-60 hover:opacity-100 transition-opacity justify-center md:justify-start">
-              <div className="w-8 h-8 bg-blue-600 rounded flex items-center justify-center font-black text-white text-xs shadow-[0_0_15px_rgba(37,99,235,0.4)]">
+              <div className="w-8 h-8 bg-gradient-to-br from-violet-600 to-emerald-500 rounded flex items-center justify-center font-black text-white text-xs shadow-[0_0_15px_rgba(147,51,234,0.4)]">
                 U
               </div>
               <div>

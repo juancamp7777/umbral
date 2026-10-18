@@ -2,7 +2,7 @@ export default function Loading() {
   return (
     <main className="min-h-screen bg-[#050505] flex flex-col items-center justify-center space-y-8">
       {/* Logo Umbral pulsando */}
-      <div className="relative h-16 w-16 bg-blue-600 rounded-2xl flex items-center justify-center animate-pulse shadow-[0_0_40px_rgba(37,99,235,0.4)]">
+      <div className="relative h-16 w-16 bg-blue-600 rounded-2xl flex items-center justify-center animate-pulse shadow-[0_0_40px_rgba(147,51,234,0.4)]">
         <span className="text-white font-black text-2xl">U</span>
       </div>
 

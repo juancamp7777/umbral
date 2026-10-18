@@ -65,7 +65,7 @@ export default function TermsPage() {
           </section>
 
           {/* SECCIÓN 2: POLÍTICA DE REEMBOLSO (BLINDAJE PADDLE) */}
-          <section className="p-8 bg-blue-900/5 border border-blue-500/20 rounded-[30px] shadow-[0_0_30px_rgba(59,130,246,0.05)]">
+          <section className="p-8 bg-blue-900/5 border border-blue-500/20 rounded-[30px] shadow-[0_0_30px_rgba(168,85,247,0.05)]">
             <h2 className="text-blue-400 font-black text-xs uppercase tracking-[0.4em] mb-4 italic flex items-center gap-2">
               02. {t.legalSection2}
             </h2>

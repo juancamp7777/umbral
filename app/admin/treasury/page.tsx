@@ -48,7 +48,7 @@ export default function AdminTreasury() {
   );
 
   const pieData = [
-    { name: "Membresías (5%)", value: Number(metrics?.total_membership_fees || 0), color: "#3b82f6" },
+    { name: "Membresías (5%)", value: Number(metrics?.total_membership_fees || 0), color: "#a855f7" },
     { name: "Arbitraje (10%)", value: Number(metrics?.total_p2p_fees || 0), color: "#a855f7" },
     { name: "Nodos Extra ($10)", value: Number(metrics?.total_extra_node_fees || 0), color: "#10b981" },
   ];

@@ -157,7 +157,7 @@ export default function GlobalTelemetryMap({ lang }: { lang: string }) {
               >
                 <circle
                   r={marker.authority_score > 0.8 ? 3 : 2}
-                  fill={marker.authority_score > 0.8 ? "#ef4444" : "#2563eb"}
+                  fill={marker.authority_score > 0.8 ? "#ef4444" : "#9333ea"}
                 />
               </Marker>
             ))}

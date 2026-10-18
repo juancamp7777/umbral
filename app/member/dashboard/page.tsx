@@ -50,7 +50,7 @@ export default function MemberDashboard() {
   if (isLoading)
     return (
       <div className="min-h-screen bg-black flex flex-col items-center justify-center">
-        <div className="w-20 h-20 border-t-2 border-blue-500 rounded-full animate-spin mb-4 shadow-[0_0_20px_#2563eb]" />
+        <div className="w-20 h-20 border-t-2 border-blue-500 rounded-full animate-spin mb-4 shadow-[0_0_20px_#9333ea]" />
         <p className="font-black text-blue-500 animate-pulse tracking-[0.8em] uppercase text-[10px]">
           {lang === "es"
             ? "Cargando Sistema Operativo..."
@@ -62,7 +62,7 @@ export default function MemberDashboard() {
   return (
     <main className="min-h-screen bg-[#050505] text-white p-6 pt-32 selection:bg-blue-600/30 overflow-x-hidden">
       {/* CAPA DE AMBIENTE GALÁCTICO */}
-      <div className="fixed inset-0 bg-[radial-gradient(circle_at_20%_30%,_rgba(37,99,235,0.05)_0%,_transparent_50%)] pointer-events-none" />
+      <div className="fixed inset-0 bg-[radial-gradient(circle_at_20%_30%,_rgba(147,51,234,0.05)_0%,_transparent_50%)] pointer-events-none" />
       <div className="fixed inset-0 bg-[radial-gradient(circle_at_80%_70%,_rgba(168,85,247,0.05)_0%,_transparent_50%)] pointer-events-none" />
 
       <div className="max-w-6xl mx-auto space-y-16 relative z-10">
@@ -77,7 +77,7 @@ export default function MemberDashboard() {
             </h1>
           </div>
           <div className="flex gap-10">
-            <div className="px-6 py-4 bg-blue-600/5 border border-blue-500/20 rounded-3xl backdrop-blur-xl shadow-[0_0_30px_rgba(37,99,235,0.05)]">
+            <div className="px-6 py-4 bg-blue-600/5 border border-blue-500/20 rounded-3xl backdrop-blur-xl shadow-[0_0_30px_rgba(147,51,234,0.05)]">
               <p className="text-[8px] font-black text-blue-400 uppercase tracking-widest mb-1">
                 {lang === "es" ? "Frecuencia Total" : "Total Frequency"}
               </p>

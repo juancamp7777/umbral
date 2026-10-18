@@ -19,7 +19,7 @@ function StatCard({
   color?: "blue" | "emerald" | "red";
 }) {
   const colors = {
-    blue: "border-blue-500/20 text-blue-500 shadow-[0_0_20px_rgba(37,99,235,0.05)]",
+    blue: "border-blue-500/20 text-blue-500 shadow-[0_0_20px_rgba(147,51,234,0.05)]",
     emerald:
       "border-emerald-500/20 text-emerald-500 shadow-[0_0_20px_rgba(16,185,129,0.05)]",
     red: "border-red-500/20 text-red-500 shadow-[0_0_20px_rgba(220,38,38,0.05)]",
@@ -117,7 +117,7 @@ export default function DashboardPage() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-blue-900/10 via-black to-black opacity-60" />
         <div className="relative max-w-xl w-full space-y-12 animate-in fade-in zoom-in duration-1000">
           <header className="text-center space-y-6">
-            <div className="h-24 w-24 bg-blue-600 mx-auto rounded-3xl flex items-center justify-center animate-bounce shadow-[0_0_60px_rgba(37,99,235,0.4)] rotate-12 transition-transform">
+            <div className="h-24 w-24 bg-blue-600 mx-auto rounded-3xl flex items-center justify-center animate-bounce shadow-[0_0_60px_rgba(147,51,234,0.4)] rotate-12 transition-transform">
               <span className="text-white font-[1000] text-5xl italic">U</span>
             </div>
             <h2 className="text-5xl font-black uppercase italic tracking-tighter bg-gradient-to-b from-white to-gray-600 bg-clip-text text-transparent">

@@ -170,7 +170,7 @@ export default function ExplorePage() {
             onClick={() => setRevealLaw(!revealLaw)}
             className="group flex flex-col items-center gap-2 opacity-30 hover:opacity-100 transition-all duration-[1000ms]"
           >
-            <p className="text-[7px] font-[1000] uppercase tracking-[0.8em] italic text-blue-500 group-hover:drop-shadow-[0_0_10px_rgba(59,130,246,0.8)] transition-all">
+            <p className="text-[7px] font-[1000] uppercase tracking-[0.8em] italic text-blue-500 group-hover:drop-shadow-[0_0_10px_rgba(168,85,247,0.8)] transition-all">
               {revealLaw
                 ? lang === "es"
                   ? "Cerrar Arquitectura"
