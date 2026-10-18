@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -54,7 +55,7 @@ function SkinFrame({ skin, es }: { skin: typeof SKINS[number]; es: boolean }) {
         <div className="ml-auto flex gap-2">
           {["", ""].map((_, i) => (
             <span key={i} className="px-3 py-1 rounded-full text-[8px] font-black uppercase tracking-widest" style={{ color: skin.primary, border: `1px solid ${hexA(skin.primary, 0.4)}`, transition: T }}>
-              {i === 0 ? (es ? "Comunidades" : "Communities") : (es ? "Bóveda" : "Vault")}
+              {i === 0 ? (tL(lang, "Comunidades", "Communities")) : (tL(lang, "Bóveda", "Vault"))}
             </span>
           ))}
         </div>
@@ -63,17 +64,17 @@ function SkinFrame({ skin, es }: { skin: typeof SKINS[number]; es: boolean }) {
       {/* hero del tenant */}
       <div className="px-5 py-7 relative">
         <p className="text-[9px] font-black uppercase tracking-[0.4em] mb-2" style={{ color: skin.primary, transition: T }}>
-          {es ? "Tu plataforma" : "Your platform"}
+          {tL(lang, "Tu plataforma", "Your platform")}
         </p>
         <h3 className="text-2xl md:text-3xl font-[1000] italic uppercase tracking-tighter text-white leading-[0.95]">
-          {skin.tag[es ? "es" : "en"]}
+          {skin.tag[tL(lang, "es", "en")]}
         </h3>
         <div className="mt-4 flex items-center gap-3">
           <span className="px-5 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest text-black" style={{ background: skin.accent, transition: T }}>
-            {es ? "Unirme" : "Join"}
+            {tL(lang, "Unirme", "Join")}
           </span>
           <span className="text-[10px] font-black uppercase tracking-widest" style={{ color: skin.accent, transition: T }}>
-            {es ? "12 comunidades activas" : "12 active communities"}
+            {tL(lang, "12 comunidades activas", "12 active communities")}
           </span>
         </div>
       </div>
@@ -150,7 +151,7 @@ export default function WhiteLabelPage() {
     setErr(null); setBusy(true);
     try {
       const { data: { session } } = await supabase.auth.getSession();
-      if (!session?.access_token) { setErr(es ? "Inicia sesión primero." : "Log in first."); setBusy(false); return; }
+      if (!session?.access_token) { setErr(tL(lang, "Inicia sesión primero.", "Log in first.")); setBusy(false); return; }
       const res = await fetch("/api/tenant/create", {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${session.access_token}` },
@@ -159,11 +160,11 @@ export default function WhiteLabelPage() {
       const data = await res.json();
       if (!res.ok) {
         const map: Record<string, string> = {
-          SLUG_INVALIDO: es ? "Ese enlace no es válido (3–30: letras, números, guiones)." : "Invalid link (3–30: letters, numbers, hyphens).",
-          SLUG_RESERVADO: es ? "Ese enlace está reservado." : "That link is reserved.",
-          SLUG_OCUPADO: es ? "Ese enlace ya está tomado." : "That link is already taken.",
-          YA_TIENES_TENANT: es ? "Ya tienes tu Umbral creado." : "You already have your Umbral.",
-          NO_AUTENTICADO: es ? "Inicia sesión primero." : "Log in first.",
+          SLUG_INVALIDO: tL(lang, "Ese enlace no es válido (3–30: letras, números, guiones).", "Invalid link (3–30: letters, numbers, hyphens)."),
+          SLUG_RESERVADO: tL(lang, "Ese enlace está reservado.", "That link is reserved."),
+          SLUG_OCUPADO: tL(lang, "Ese enlace ya está tomado.", "That link is already taken."),
+          YA_TIENES_TENANT: tL(lang, "Ya tienes tu Umbral creado.", "You already have your Umbral."),
+          NO_AUTENTICADO: tL(lang, "Inicia sesión primero.", "Log in first."),
         };
         setErr(map[data.error] || data.detail || data.error || "Error");
         if (data.error === "YA_TIENES_TENANT") { const { data: t } = await supabase.from("tenants").select("*").eq("owner_id", user!.id).maybeSingle(); setTenant(t); }
@@ -196,10 +197,10 @@ export default function WhiteLabelPage() {
       <section className="max-w-6xl mx-auto px-6 pt-16 pb-12 grid lg:grid-cols-2 gap-12 items-center">
         <div>
           <p className="text-[11px] font-black uppercase tracking-[0.5em] text-blue-400 mb-4">
-            {es ? "White-label" : "White-label"}
+            {tL(lang, "White-label", "White-label")}
           </p>
           <h1 className="text-5xl md:text-6xl font-[1000] italic uppercase tracking-tighter text-white leading-[0.9]">
-            {es ? "Deja de alquilar la casa de otro." : "Stop renting someone else's house."}
+            {tL(lang, "Deja de alquilar la casa de otro.", "Stop renting someone else's house.")}
           </h1>
           <p className="mt-6 text-gray-400 text-base md:text-lg leading-relaxed max-w-md">
             {es
@@ -208,10 +209,10 @@ export default function WhiteLabelPage() {
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <button onClick={scrollToForm} className="bg-emerald-500 hover:bg-emerald-400 text-black font-black uppercase tracking-widest text-xs px-9 py-4 rounded-2xl transition-all active:scale-95 shadow-[0_0_40px_rgba(16,185,129,0.35)]">
-              {es ? "Crear la mía — $49/30 días" : "Create mine — $49/30 days"}
+              {tL(lang, "Crear la mía — $49/30 días", "Create mine — $49/30 days")}
             </button>
             <span className="text-[11px] font-black uppercase tracking-widest text-gray-500">
-              {es ? "Crear y aprender es gratis" : "Creating & learning is free"}
+              {tL(lang, "Crear y aprender es gratis", "Creating & learning is free")}
             </span>
           </div>
         </div>
@@ -238,7 +239,7 @@ export default function WhiteLabelPage() {
             ))}
           </div>
           <p className="mt-3 text-center text-[10px] font-bold uppercase tracking-[0.3em] text-gray-600">
-            {es ? "El mismo motor — tu marca" : "The same engine — your brand"}
+            {tL(lang, "El mismo motor — tu marca", "The same engine — your brand")}
           </p>
         </div>
       </section>
@@ -272,15 +273,15 @@ export default function WhiteLabelPage() {
         <div className="rounded-[32px] border border-emerald-500/20 bg-gradient-to-b from-emerald-500/[0.04] to-transparent p-8 flex flex-col md:flex-row items-center gap-6">
           <div className="flex-1 text-center md:text-left">
             <p className="text-[10px] font-black uppercase tracking-[0.3em] text-emerald-400 mb-1">
-              {es ? "Gratis crear + aprender · de pago tener marca propia" : "Free to create + learn · paid to own your brand"}
+              {tL(lang, "Gratis crear + aprender · de pago tener marca propia", "Free to create + learn · paid to own your brand")}
             </p>
             <div className="flex items-baseline gap-2 justify-center md:justify-start">
               <span className="text-5xl font-[1000] italic text-white">$49</span>
-              <span className="text-sm text-gray-500 font-bold uppercase tracking-widest">{es ? "/ 30 días" : "/ 30 days"}</span>
+              <span className="text-sm text-gray-500 font-bold uppercase tracking-widest">{tL(lang, "/ 30 días", "/ 30 days")}</span>
             </div>
           </div>
           <button onClick={scrollToForm} className="bg-emerald-500 hover:bg-emerald-400 text-black font-black uppercase tracking-widest text-xs px-8 py-4 rounded-2xl transition-all active:scale-95 shrink-0">
-            {es ? "Montar mi plataforma" : "Build my platform"}
+            {tL(lang, "Montar mi plataforma", "Build my platform")}
           </button>
         </div>
       </section>
@@ -291,42 +292,42 @@ export default function WhiteLabelPage() {
           <div className="flex justify-center py-10"><div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" /></div>
         ) : !user ? (
           <div className="text-center bg-[#0a0a0a] border border-blue-500/20 rounded-[32px] p-10">
-            <h2 className="text-2xl font-black italic uppercase tracking-tight text-white mb-3">{es ? "Crea tu cuenta para empezar" : "Create your account to start"}</h2>
-            <p className="text-gray-400 mb-6">{es ? "Ser creador es gratis. El white-label se activa cuando quieras." : "Being a creator is free. White-label activates whenever you want."}</p>
-            <a href="/register?redirect=/white-label" className="inline-block bg-emerald-500 hover:bg-emerald-400 text-black font-black uppercase tracking-widest text-xs px-10 py-4 rounded-2xl">{es ? "Crear cuenta" : "Create account"}</a>
+            <h2 className="text-2xl font-black italic uppercase tracking-tight text-white mb-3">{tL(lang, "Crea tu cuenta para empezar", "Create your account to start")}</h2>
+            <p className="text-gray-400 mb-6">{tL(lang, "Ser creador es gratis. El white-label se activa cuando quieras.", "Being a creator is free. White-label activates whenever you want.")}</p>
+            <a href="/register?redirect=/white-label" className="inline-block bg-emerald-500 hover:bg-emerald-400 text-black font-black uppercase tracking-widest text-xs px-10 py-4 rounded-2xl">{tL(lang, "Crear cuenta", "Create account")}</a>
           </div>
         ) : tenant ? (
           <div className="bg-[#0a0a0a] border border-blue-500/20 rounded-[32px] p-8 space-y-5">
             <div className="flex items-center gap-3">
               <div className="h-9 w-9 rounded-lg grid place-items-center text-white font-black" style={{ background: tenant.brand_primary }}>{(tenant.name || "U").charAt(0)}</div>
               <h2 className="text-2xl font-black italic uppercase tracking-tight text-white">{tenant.name}</h2>
-              {activeTenant && <span className="ml-auto flex items-center gap-1 text-[10px] font-black uppercase tracking-widest text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded-full"><Check size={12} /> {es ? "Activo" : "Active"}</span>}
+              {activeTenant && <span className="ml-auto flex items-center gap-1 text-[10px] font-black uppercase tracking-widest text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded-full"><Check size={12} /> {tL(lang, "Activo", "Active")}</span>}
             </div>
-            <div className="text-sm text-gray-400 font-mono">{es ? "Tu subdominio" : "Your subdomain"}: <span className="text-blue-400">{tenant.slug}.umbral.network</span></div>
+            <div className="text-sm text-gray-400 font-mono">{tL(lang, "Tu subdominio", "Your subdomain")}: <span className="text-blue-400">{tenant.slug}.umbral.network</span></div>
             <div className="flex items-center gap-3">
               <span className="w-8 h-8 rounded-lg border border-white/10" style={{ background: tenant.brand_primary }} />
               <span className="w-8 h-8 rounded-lg border border-white/10" style={{ background: tenant.brand_accent }} />
               <button onClick={() => setEditing((v) => !v)} className="ml-auto text-[10px] font-black uppercase tracking-widest text-blue-400 hover:text-white transition-colors">
-                {editing ? (es ? "Cerrar" : "Close") : (es ? "✎ Editar marca" : "✎ Edit brand")}
+                {editing ? (tL(lang, "Cerrar", "Close")) : (tL(lang, "✎ Editar marca", "✎ Edit brand"))}
               </button>
             </div>
 
             {editing && (
               <div className="space-y-4 border-t border-white/5 pt-5">
                 <div>
-                  <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">{es ? "Nombre de marca" : "Brand name"}</label>
+                  <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">{tL(lang, "Nombre de marca", "Brand name")}</label>
                   <input value={eName} onChange={(e) => setEName(e.target.value)} className="mt-2 w-full bg-black border border-white/10 rounded-2xl p-3 text-sm text-gray-200 focus:border-blue-500/50 outline-none" />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">{es ? "Color de marca" : "Brand color"}</label>
+                    <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">{tL(lang, "Color de marca", "Brand color")}</label>
                     <div className="mt-2 flex items-center gap-3 bg-black border border-white/10 rounded-2xl p-2">
                       <input type="color" value={ePrimary} onChange={(e) => setEPrimary(e.target.value)} className="w-9 h-9 rounded-lg bg-transparent border-0 cursor-pointer" />
                       <span className="text-xs text-gray-400 font-mono uppercase">{ePrimary}</span>
                     </div>
                   </div>
                   <div>
-                    <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">{es ? "Color de acción" : "Action color"}</label>
+                    <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">{tL(lang, "Color de acción", "Action color")}</label>
                     <div className="mt-2 flex items-center gap-3 bg-black border border-white/10 rounded-2xl p-2">
                       <input type="color" value={eAccent} onChange={(e) => setEAccent(e.target.value)} className="w-9 h-9 rounded-lg bg-transparent border-0 cursor-pointer" />
                       <span className="text-xs text-gray-400 font-mono uppercase">{eAccent}</span>
@@ -334,34 +335,34 @@ export default function WhiteLabelPage() {
                   </div>
                 </div>
                 <div>
-                  <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">{es ? "URL de tu logo" : "Your logo URL"}</label>
+                  <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">{tL(lang, "URL de tu logo", "Your logo URL")}</label>
                   <input value={eLogo} onChange={(e) => setELogo(e.target.value)} placeholder="https://…/logo.png" className="mt-2 w-full bg-black border border-white/10 rounded-2xl p-3 text-sm text-gray-200 focus:border-blue-500/50 outline-none" />
                 </div>
                 <label className="flex items-center gap-3 cursor-pointer select-none">
                   <input type="checkbox" checked={eNucleo} onChange={(e) => setENucleo(e.target.checked)} className="w-4 h-4 accent-emerald-500" />
-                  <span className="text-xs font-bold text-gray-300">{es ? "Fondo de núcleo animado" : "Animated core background"}</span>
+                  <span className="text-xs font-bold text-gray-300">{tL(lang, "Fondo de núcleo animado", "Animated core background")}</span>
                 </label>
                 <button onClick={saveEdits} disabled={saving2} className="w-full bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 text-black font-black uppercase tracking-widest text-xs px-8 py-3.5 rounded-2xl transition-all active:scale-95">
-                  {saving2 ? (es ? "Guardando…" : "Saving…") : (es ? "Guardar cambios" : "Save changes")}
+                  {saving2 ? (tL(lang, "Guardando…", "Saving…")) : (tL(lang, "Guardar cambios", "Save changes"))}
                 </button>
               </div>
             )}
 
             {activeTenant ? (
-              <p className="text-[11px] text-gray-500 uppercase tracking-widest">{es ? "Plan white-label activo." : "White-label plan active."}{tenant.plan_expires_at && <> {es ? "Vence" : "Renews"}: {new Date(tenant.plan_expires_at).toLocaleDateString()}</>}</p>
+              <p className="text-[11px] text-gray-500 uppercase tracking-widest">{tL(lang, "Plan white-label activo.", "White-label plan active.")}{tenant.plan_expires_at && <> {tL(lang, "Vence", "Renews")}: {new Date(tenant.plan_expires_at).toLocaleDateString()}</>}</p>
             ) : (
-              <button onClick={() => goActivate(tenant.id)} className="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-black uppercase tracking-widest text-xs px-8 py-4 rounded-2xl">{es ? "Activar — $49 / 30 días" : "Activate — $49 / 30 days"}</button>
+              <button onClick={() => goActivate(tenant.id)} className="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-black uppercase tracking-widest text-xs px-8 py-4 rounded-2xl">{tL(lang, "Activar — $49 / 30 días", "Activate — $49 / 30 days")}</button>
             )}
           </div>
         ) : (
           <div className="bg-[#0a0a0a] border border-blue-500/20 rounded-[32px] p-8 space-y-6">
-            <h2 className="text-2xl font-black italic uppercase tracking-tight text-white">{es ? "Arma tu plataforma" : "Build your platform"}</h2>
+            <h2 className="text-2xl font-black italic uppercase tracking-tight text-white">{tL(lang, "Arma tu plataforma", "Build your platform")}</h2>
             <div>
-              <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">{es ? "Nombre de tu marca" : "Your brand name"}</label>
-              <input value={name} onChange={(e) => setName(e.target.value)} placeholder={es ? "Academia Alfa" : "Alpha Academy"} className="mt-2 w-full bg-black border border-white/10 rounded-2xl p-4 text-sm text-gray-200 focus:border-blue-500/50 outline-none" />
+              <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">{tL(lang, "Nombre de tu marca", "Your brand name")}</label>
+              <input value={name} onChange={(e) => setName(e.target.value)} placeholder={tL(lang, "Academia Alfa", "Alpha Academy")} className="mt-2 w-full bg-black border border-white/10 rounded-2xl p-4 text-sm text-gray-200 focus:border-blue-500/50 outline-none" />
             </div>
             <div>
-              <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">{es ? "Tu enlace (subdominio)" : "Your link (subdomain)"}</label>
+              <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">{tL(lang, "Tu enlace (subdominio)", "Your link (subdomain)")}</label>
               <div className="mt-2 flex items-center bg-black border border-white/10 rounded-2xl overflow-hidden focus-within:border-blue-500/50">
                 <input value={slug} onChange={(e) => setSlug(e.target.value.toLowerCase())} placeholder="academia-alfa" className="flex-1 bg-transparent p-4 text-sm text-gray-200 outline-none" />
                 <span className="px-4 text-xs text-gray-500 font-mono">.umbral.network</span>
@@ -369,14 +370,14 @@ export default function WhiteLabelPage() {
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="text-[10px] font-black uppercase tracking-widest text-blue-400 flex items-center gap-1"><Palette size={12} /> {es ? "Color de marca" : "Brand color"}</label>
+                <label className="text-[10px] font-black uppercase tracking-widest text-blue-400 flex items-center gap-1"><Palette size={12} /> {tL(lang, "Color de marca", "Brand color")}</label>
                 <div className="mt-2 flex items-center gap-3 bg-black border border-white/10 rounded-2xl p-2">
                   <input type="color" value={primary} onChange={(e) => setPrimary(e.target.value)} className="w-10 h-10 rounded-lg bg-transparent border-0 cursor-pointer" />
                   <span className="text-xs text-gray-400 font-mono uppercase">{primary}</span>
                 </div>
               </div>
               <div>
-                <label className="text-[10px] font-black uppercase tracking-widest text-blue-400 flex items-center gap-1"><Palette size={12} /> {es ? "Color de acción" : "Action color"}</label>
+                <label className="text-[10px] font-black uppercase tracking-widest text-blue-400 flex items-center gap-1"><Palette size={12} /> {tL(lang, "Color de acción", "Action color")}</label>
                 <div className="mt-2 flex items-center gap-3 bg-black border border-white/10 rounded-2xl p-2">
                   <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="w-10 h-10 rounded-lg bg-transparent border-0 cursor-pointer" />
                   <span className="text-xs text-gray-400 font-mono uppercase">{accent}</span>
@@ -384,14 +385,14 @@ export default function WhiteLabelPage() {
               </div>
             </div>
             <div>
-              <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">{es ? "URL de tu logo (opcional)" : "Your logo URL (optional)"}</label>
+              <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">{tL(lang, "URL de tu logo (opcional)", "Your logo URL (optional)")}</label>
               <input value={logo} onChange={(e) => setLogo(e.target.value)} placeholder="https://…/logo.png" className="mt-2 w-full bg-black border border-white/10 rounded-2xl p-4 text-sm text-gray-200 focus:border-blue-500/50 outline-none" />
             </div>
             {err && <p className="text-[11px] text-red-400 font-bold uppercase tracking-widest">{err}</p>}
             <button onClick={createTenant} disabled={busy || !name || !slug} className="w-full bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 text-black font-black uppercase tracking-widest text-xs px-8 py-4 rounded-2xl transition-all active:scale-95">
-              {busy ? (es ? "Creando…" : "Creating…") : (es ? "Crear y activar — $49 / 30 días" : "Create & activate — $49 / 30 days")}
+              {busy ? (tL(lang, "Creando…", "Creating…")) : (tL(lang, "Crear y activar — $49 / 30 días", "Create & activate — $49 / 30 days"))}
             </button>
-            <p className="text-center text-[9px] text-gray-600 uppercase tracking-[0.3em]">{es ? "Primero creas tu plataforma, luego el pago la activa." : "First you create your platform, then payment activates it."}</p>
+            <p className="text-center text-[9px] text-gray-600 uppercase tracking-[0.3em]">{tL(lang, "Primero creas tu plataforma, luego el pago la activa.", "First you create your platform, then payment activates it.")}</p>
           </div>
         )}
       </section>

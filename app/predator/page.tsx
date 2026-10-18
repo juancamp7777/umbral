@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 
 import { useAuth } from "@/context/AuthContext";
 import { useLang } from "@/context/LanguageContext";
@@ -34,7 +35,7 @@ export default function PredatorPage() {
             <Search className="w-10 h-10 text-blue-500" /> MarketPredator
           </h1>
           <p className="text-[11px] font-black uppercase tracking-[0.4em] text-blue-400">
-            {es ? "Radar de prospección · Matriz Multi-Vector" : "Prospecting radar · Multi-Vector Matrix"}
+            {tL(lang, "Radar de prospección · Matriz Multi-Vector", "Prospecting radar · Multi-Vector Matrix")}
           </p>
         </header>
         <RadarConfigPanel />
@@ -49,7 +50,7 @@ export default function PredatorPage() {
       {/* HERO */}
       <section className="max-w-5xl mx-auto px-6 pt-20 pb-10 text-center">
         <p className="text-[11px] font-black uppercase tracking-[0.5em] text-blue-400 mb-5">
-          {es ? "Herramienta de lujo" : "Luxury tool"}
+          {tL(lang, "Herramienta de lujo", "Luxury tool")}
         </p>
         <h1 className="text-5xl md:text-7xl font-[1000] italic uppercase tracking-tighter text-white leading-[0.95]">
           {es ? (
@@ -74,7 +75,7 @@ export default function PredatorPage() {
             onClick={goUnlock}
             className="bg-emerald-500 hover:bg-emerald-400 text-black font-black uppercase tracking-widest text-xs px-10 py-5 rounded-2xl transition-all active:scale-95 shadow-[0_0_40px_rgba(16,185,129,0.35)]"
           >
-            {es ? "Desbloquear MarketPredator →" : "Unlock MarketPredator →"}
+            {tL(lang, "Desbloquear MarketPredator →", "Unlock MarketPredator →")}
           </button>
         </div>
       </section>
@@ -82,7 +83,7 @@ export default function PredatorPage() {
       {/* MAPA EN VIVO (gancho público, anonimizado) */}
       <section className="max-w-6xl mx-auto px-6 py-10">
         <p className="text-center text-[10px] font-black uppercase tracking-[0.4em] text-gray-500 mb-4">
-          {es ? "Inteligencia capturada en tiempo real" : "Intelligence captured in real time"}
+          {tL(lang, "Inteligencia capturada en tiempo real", "Intelligence captured in real time")}
         </p>
         <GlobalTelemetryMap lang={lang} />
       </section>
@@ -119,7 +120,7 @@ export default function PredatorPage() {
       {/* CÓMO FUNCIONA */}
       <section className="max-w-4xl mx-auto px-6 py-12">
         <h2 className="text-3xl font-black uppercase italic tracking-tighter text-white text-center mb-10">
-          {es ? "De cero a clientes en 3 pasos" : "From zero to clients in 3 steps"}
+          {tL(lang, "De cero a clientes en 3 pasos", "From zero to clients in 3 steps")}
         </h2>
         <div className="grid md:grid-cols-3 gap-8">
           {(es
@@ -147,7 +148,7 @@ export default function PredatorPage() {
       <section className="max-w-3xl mx-auto px-6 py-16 text-center">
         <Lock className="w-8 h-8 text-blue-500 mx-auto mb-5" />
         <h2 className="text-4xl font-black uppercase italic tracking-tighter text-white">
-          {es ? "Desbloquea tu radar" : "Unlock your radar"}
+          {tL(lang, "Desbloquea tu radar", "Unlock your radar")}
         </h2>
         <p className="text-gray-400 mt-3 mb-8">
           {es
@@ -158,7 +159,7 @@ export default function PredatorPage() {
           onClick={goUnlock}
           className="bg-emerald-500 hover:bg-emerald-400 text-black font-black uppercase tracking-widest text-xs px-12 py-5 rounded-2xl transition-all active:scale-95 shadow-[0_0_40px_rgba(16,185,129,0.35)]"
         >
-          {es ? "Desbloquear MarketPredator →" : "Unlock MarketPredator →"}
+          {tL(lang, "Desbloquear MarketPredator →", "Unlock MarketPredator →")}
         </button>
       </section>
     </main>

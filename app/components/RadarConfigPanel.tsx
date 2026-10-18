@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
@@ -70,14 +71,14 @@ export default function RadarConfigPanel() {
       { onConflict: "owner_id" },
     );
     setSaving(false);
-    if (error) toast.error((es ? "No se pudo guardar: " : "Could not save: ") + error.message);
-    else toast.success(es ? "Radar configurado." : "Radar configured.");
+    if (error) toast.error((tL(lang, "No se pudo guardar: ", "Could not save: ")) + error.message);
+    else toast.success(tL(lang, "Radar configurado.", "Radar configured."));
   };
 
   if (loading)
     return (
       <div className="p-8 text-center text-gray-600 text-xs uppercase tracking-widest animate-pulse">
-        {es ? "Cargando configuración…" : "Loading configuration…"}
+        {tL(lang, "Cargando configuración…", "Loading configuration…")}
       </div>
     );
 
@@ -86,13 +87,13 @@ export default function RadarConfigPanel() {
       <div className="flex items-center gap-3">
         <Settings className="w-5 h-5 text-blue-500" />
         <h3 className="text-lg font-black uppercase italic tracking-tight text-white">
-          {es ? "Configura tu radar" : "Configure your radar"}
+          {tL(lang, "Configura tu radar", "Configure your radar")}
         </h3>
       </div>
 
       <div>
         <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">
-          {es ? "Palabras clave / señales (una por línea)" : "Keywords / signals (one per line)"}
+          {tL(lang, "Palabras clave / señales (una por línea)", "Keywords / signals (one per line)")}
         </label>
         <textarea
           value={keywords}
@@ -109,7 +110,7 @@ export default function RadarConfigPanel() {
 
       <div>
         <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">
-          {es ? "Plataformas" : "Platforms"}
+          {tL(lang, "Plataformas", "Platforms")}
         </label>
         <div className="mt-2 flex flex-wrap gap-2">
           {PLATFORM_OPTIONS.map((p) => (
@@ -132,20 +133,20 @@ export default function RadarConfigPanel() {
       <div className="grid grid-cols-2 gap-4">
         <div>
           <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">
-            {es ? "Idioma del mensaje" : "Message language"}
+            {tL(lang, "Idioma del mensaje", "Message language")}
           </label>
           <select
             value={language}
             onChange={(e) => setLanguage(e.target.value)}
             className="mt-2 w-full bg-black border border-white/10 rounded-2xl p-3 text-sm text-gray-200 focus:border-blue-500/50 outline-none"
           >
-            <option value="es">{es ? "Español" : "Spanish"}</option>
-            <option value="en">{es ? "Inglés" : "English"}</option>
+            <option value="es">{tL(lang, "Español", "Spanish")}</option>
+            <option value="en">{tL(lang, "Inglés", "English")}</option>
           </select>
         </div>
         <div>
           <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">
-            {es ? "Leads por corrida (1–15)" : "Leads per run (1–15)"}
+            {tL(lang, "Leads por corrida (1–15)", "Leads per run (1–15)")}
           </label>
           <input
             type="number"
@@ -160,7 +161,7 @@ export default function RadarConfigPanel() {
 
       <div>
         <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">
-          {es ? "Tono / instrucciones del mensaje (opcional)" : "Message tone / instructions (optional)"}
+          {tL(lang, "Tono / instrucciones del mensaje (opcional)", "Message tone / instructions (optional)")}
         </label>
         <textarea
           value={tone}
@@ -180,7 +181,7 @@ export default function RadarConfigPanel() {
         disabled={saving}
         className="flex items-center gap-3 bg-emerald-500 hover:bg-emerald-400 text-black font-black uppercase tracking-widest text-xs px-8 py-4 rounded-2xl transition-all active:scale-95 disabled:opacity-50"
       >
-        <Save size={16} /> {saving ? (es ? "Guardando…" : "Saving…") : (es ? "Guardar configuración" : "Save configuration")}
+        <Save size={16} /> {saving ? (tL(lang, "Guardando…", "Saving…")) : (tL(lang, "Guardar configuración", "Save configuration"))}
       </button>
     </div>
   );

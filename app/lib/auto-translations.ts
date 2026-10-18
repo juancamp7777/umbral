@@ -2916,5 +2916,539 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "Speichere diese Codes jetzt. Wenn du dein Handy verlierst, ist dies der EINZIGE Weg, den Zugang zu Umbral wiederzuerlangen.",
     "ru": "Сохраните эти коды сейчас. Если потеряете телефон, это ЕДИНСТВЕННЫЙ способ вернуть доступ к Umbral.",
     "fr": "Enregistre ces codes maintenant. Si tu perds ton téléphone, c'est le SEUL moyen de récupérer l'accès à Umbral."
+  },
+  "Por defecto": {
+    "pt": "Padrão",
+    "de": "Standard",
+    "ru": "По умолчанию",
+    "fr": "Par défaut"
+  },
+  "Tras generar ~$2.000 en ventas": {
+    "pt": "Após gerar ~$2.000 em vendas",
+    "de": "Nach ~$2.000 Umsatz",
+    "ru": "После ~$2 000 продаж",
+    "fr": "Après ~2 000 $ de ventes"
+  },
+  "Tras generar ~$10.000 en ventas": {
+    "pt": "Após gerar ~$10.000 em vendas",
+    "de": "Nach ~$10.000 Umsatz",
+    "ru": "После ~$10 000 продаж",
+    "fr": "Après ~10 000 $ de ventes"
+  },
+  "Recompensas de Creador": {
+    "pt": "Recompensas de Criador",
+    "de": "Creator-Belohnungen",
+    "ru": "Награды создателя",
+    "fr": "Récompenses du créateur"
+  },
+  "Entre más vendes, más ganas — y nunca pierdes": {
+    "pt": "Quanto mais você vende, mais ganha — e nunca perde",
+    "de": "Je mehr du verkaufst, desto mehr verdienst du — und du verlierst nie",
+    "ru": "Чем больше продаёшь, тем больше зарабатываешь — и никогда не теряешь",
+    "fr": "Plus tu vends, plus tu gagnes — et tu ne perds jamais"
+  },
+  "Comisión por volumen": {
+    "pt": "Comissão por volume",
+    "de": "Volumenbasierte Gebühr",
+    "ru": "Комиссия по объёму",
+    "fr": "Commission au volume"
+  },
+  "Siempre ganas más en total": {
+    "pt": "Você sempre ganha mais no total",
+    "de": "Du verdienst insgesamt immer mehr",
+    "ru": "В сумме вы всегда зарабатываете больше",
+    "fr": "Tu gagnes toujours plus au total"
+  },
+  "Regalo de bienvenida": {
+    "pt": "Presente de boas-vindas",
+    "de": "Willkommensgeschenk",
+    "ru": "Приветственный подарок",
+    "fr": "Cadeau de bienvenue"
+  },
+  "créditos de energía IA": {
+    "pt": "créditos de energia IA",
+    "de": "KI-Energie-Credits",
+    "ru": "кредиты энергии ИИ",
+    "fr": "crédits d'énergie IA"
+  },
+  "Se acredita solo cuando haces tu primera venta.": {
+    "pt": "Creditado automaticamente na sua primeira venda.",
+    "de": "Wird automatisch bei deinem ersten Verkauf gutgeschrieben.",
+    "ru": "Начисляется автоматически при первой продаже.",
+    "fr": "Crédité automatiquement lors de ta première vente."
+  },
+  "Sincronizando Matriz Multi-Vector...": {
+    "pt": "Sincronizando Matriz Multi-Vetor...",
+    "de": "Multi-Vektor-Matrix wird synchronisiert...",
+    "ru": "Синхронизация мультивекторной матрицы...",
+    "fr": "Synchronisation de la matrice multi-vecteur..."
+  },
+  "Firma no detectada. Inicia sesión.": {
+    "pt": "Assinatura não detectada. Faça login.",
+    "de": "Signatur nicht erkannt. Bitte anmelden.",
+    "ru": "Подпись не обнаружена. Войдите.",
+    "fr": "Signature non détectée. Connecte-toi."
+  },
+  "Fallo en la señal": {
+    "pt": "Falha no sinal",
+    "de": "Signalfehler",
+    "ru": "Сбой сигнала",
+    "fr": "Défaillance du signal"
+  },
+  "Error de protocolo": {
+    "pt": "Erro de protocolo",
+    "de": "Protokollfehler",
+    "ru": "Ошибка протокола",
+    "fr": "Erreur de protocole"
+  },
+  "Mensaje copiado. Iniciando exfiltración...": {
+    "pt": "Mensagem copiada. Iniciando exfiltração...",
+    "de": "Nachricht kopiert. Exfiltration wird gestartet...",
+    "ru": "Сообщение скопировано. Запуск эксфильтрации...",
+    "fr": "Message copié. Démarrage de l'exfiltration..."
+  },
+  "Objetivo purgado del radar.": {
+    "pt": "Objetivo purgado do radar.",
+    "de": "Ziel aus dem Radar gelöscht.",
+    "ru": "Цель удалена с радара.",
+    "fr": "Cible purgée du radar."
+  },
+  "PREDADOR_DE_MERCADO": {
+    "pt": "MARKET_PREDATOR",
+    "de": "MARKET_PREDATOR",
+    "ru": "MARKET_PREDATOR",
+    "fr": "MARKET_PREDATOR"
+  },
+  "Matriz Multi-Vector": {
+    "pt": "Matriz Multi-Vetor",
+    "de": "Multi-Vektor-Matrix",
+    "ru": "Мультивекторная матрица",
+    "fr": "Matrice multi-vecteur"
+  },
+  "RASTREANDO_SECTORES...": {
+    "pt": "RASTREANDO_SETORES...",
+    "de": "SEKTOREN_SCANNEN...",
+    "ru": "СКАН_СЕКТОРОВ...",
+    "fr": "ANALYSE_SECTEURS..."
+  },
+  "EJECUTAR_RADAR_ALPHA": {
+    "pt": "EXECUTAR_RADAR_ALPHA",
+    "de": "ALPHA_RADAR_STARTEN",
+    "ru": "ЗАПУСК_АЛЬФА_РАДАРА",
+    "fr": "LANCER_RADAR_ALPHA"
+  },
+  "Bóveda de Objetivos Vacía": {
+    "pt": "Cofre de Objetivos Vazio",
+    "de": "Zieltresor leer",
+    "ru": "Хранилище целей пусто",
+    "fr": "Coffre de cibles vide"
+  },
+  "Detectado:": {
+    "pt": "Detectado:",
+    "de": "Erkannt:",
+    "ru": "Обнаружено:",
+    "fr": "Détecté :"
+  },
+  "🤖 Draft Generado por Gemini:": {
+    "pt": "🤖 Rascunho gerado pelo Gemini:",
+    "de": "🤖 Von Gemini generierter Entwurf:",
+    "ru": "🤖 Черновик от Gemini:",
+    "fr": "🤖 Brouillon généré par Gemini :"
+  },
+  "Esperando respuesta...": {
+    "pt": "Aguardando resposta...",
+    "de": "Warte auf Antwort...",
+    "ru": "Ожидание ответа...",
+    "fr": "En attente de réponse..."
+  },
+  "INFILTRADO": {
+    "pt": "INFILTRADO",
+    "de": "INFILTRIERT",
+    "ru": "ПРОНИКНУТО",
+    "fr": "INFILTRÉ"
+  },
+  "CONTACTAR": {
+    "pt": "CONTATAR",
+    "de": "KONTAKTIEREN",
+    "ru": "СВЯЗАТЬСЯ",
+    "fr": "CONTACTER"
+  },
+  "Purgar objetivo": {
+    "pt": "Purgar objetivo",
+    "de": "Ziel löschen",
+    "ru": "Удалить цель",
+    "fr": "Purger la cible"
+  },
+  "⚠️ [ALERTA: NÚCLEO DE ENERGÍA AGOTADO]": {
+    "pt": "⚠️ [ALERTA: NÚCLEO DE ENERGIA ESGOTADO]",
+    "de": "⚠️ [ALARM: ENERGIEKERN ERSCHÖPFT]",
+    "ru": "⚠️ [ТРЕВОГА: ЭНЕРГОЯДРО ИСТОЩЕНО]",
+    "fr": "⚠️ [ALERTE : NOYAU D'ÉNERGIE ÉPUISÉ]"
+  },
+  "UNIDADES DE ENERGÍA": {
+    "pt": "UNIDADES DE ENERGIA",
+    "de": "ENERGIEEINHEITEN",
+    "ru": "ЕДИНИЦЫ ЭНЕРГИИ",
+    "fr": "UNITÉS D'ÉNERGIE"
+  },
+  "[ VOLVER_AL_MODO_BABEL ]": {
+    "pt": "[ VOLTAR_AO_MODO_BABEL ]",
+    "de": "[ ZURÜCK_ZUM_BABEL_MODUS ]",
+    "ru": "[ НАЗАД_В_РЕЖИМ_ВАВИЛОН ]",
+    "fr": "[ RETOUR_AU_MODE_BABEL ]"
+  },
+  "No se pudo guardar: ": {
+    "pt": "Não foi possível salvar: ",
+    "de": "Konnte nicht gespeichert werden: ",
+    "ru": "Не удалось сохранить: ",
+    "fr": "Impossible d'enregistrer : "
+  },
+  "Radar configurado.": {
+    "pt": "Radar configurado.",
+    "de": "Radar konfiguriert.",
+    "ru": "Радар настроен.",
+    "fr": "Radar configuré."
+  },
+  "Cargando configuración…": {
+    "pt": "Carregando configuração…",
+    "de": "Konfiguration wird geladen…",
+    "ru": "Загрузка настроек…",
+    "fr": "Chargement de la configuration…"
+  },
+  "Configura tu radar": {
+    "pt": "Configure seu radar",
+    "de": "Konfiguriere deinen Radar",
+    "ru": "Настройте свой радар",
+    "fr": "Configure ton radar"
+  },
+  "Palabras clave / señales (una por línea)": {
+    "pt": "Palavras-chave / sinais (uma por linha)",
+    "de": "Schlüsselwörter / Signale (eins pro Zeile)",
+    "ru": "Ключевые слова / сигналы (по одному в строке)",
+    "fr": "Mots-clés / signaux (un par ligne)"
+  },
+  "Plataformas": {
+    "pt": "Plataformas",
+    "de": "Plattformen",
+    "ru": "Платформы",
+    "fr": "Plateformes"
+  },
+  "Idioma del mensaje": {
+    "pt": "Idioma da mensagem",
+    "de": "Nachrichtensprache",
+    "ru": "Язык сообщения",
+    "fr": "Langue du message"
+  },
+  "Español": {
+    "pt": "Espanhol",
+    "de": "Spanisch",
+    "ru": "Испанский",
+    "fr": "Espagnol"
+  },
+  "Inglés": {
+    "pt": "Inglês",
+    "de": "Englisch",
+    "ru": "Английский",
+    "fr": "Anglais"
+  },
+  "Leads por corrida (1–15)": {
+    "pt": "Leads por execução (1–15)",
+    "de": "Leads pro Durchlauf (1–15)",
+    "ru": "Лиды за запуск (1–15)",
+    "fr": "Leads par exécution (1–15)"
+  },
+  "Tono / instrucciones del mensaje (opcional)": {
+    "pt": "Tom / instruções da mensagem (opcional)",
+    "de": "Ton / Anweisungen der Nachricht (optional)",
+    "ru": "Тон / инструкции сообщения (необязательно)",
+    "fr": "Ton / instructions du message (optionnel)"
+  },
+  "Guardando…": {
+    "pt": "Salvando…",
+    "de": "Wird gespeichert…",
+    "ru": "Сохранение…",
+    "fr": "Enregistrement…"
+  },
+  "Guardar configuración": {
+    "pt": "Salvar configuração",
+    "de": "Konfiguration speichern",
+    "ru": "Сохранить настройки",
+    "fr": "Enregistrer la configuration"
+  },
+  "Radar de prospección · Matriz Multi-Vector": {
+    "pt": "Radar de prospecção · Matriz Multi-Vetor",
+    "de": "Prospecting-Radar · Multi-Vektor-Matrix",
+    "ru": "Радар поиска · Мультивекторная матрица",
+    "fr": "Radar de prospection · Matrice multi-vecteur"
+  },
+  "Herramienta de lujo": {
+    "pt": "Ferramenta de luxo",
+    "de": "Luxus-Werkzeug",
+    "ru": "Премиум-инструмент",
+    "fr": "Outil de luxe"
+  },
+  "Desbloquear MarketPredator →": {
+    "pt": "Desbloquear MarketPredator →",
+    "de": "MarketPredator freischalten →",
+    "ru": "Открыть MarketPredator →",
+    "fr": "Débloquer MarketPredator →"
+  },
+  "Inteligencia capturada en tiempo real": {
+    "pt": "Inteligência capturada em tempo real",
+    "de": "Informationen in Echtzeit erfasst",
+    "ru": "Разведданные в реальном времени",
+    "fr": "Renseignement capturé en temps réel"
+  },
+  "De cero a clientes en 3 pasos": {
+    "pt": "De zero a clientes em 3 passos",
+    "de": "Von null zu Kunden in 3 Schritten",
+    "ru": "От нуля до клиентов за 3 шага",
+    "fr": "De zéro à des clients en 3 étapes"
+  },
+  "Desbloquea tu radar": {
+    "pt": "Desbloqueie seu radar",
+    "de": "Schalte deinen Radar frei",
+    "ru": "Откройте свой радар",
+    "fr": "Débloque ton radar"
+  },
+  "Comunidades": {
+    "pt": "Comunidades",
+    "de": "Communities",
+    "ru": "Сообщества",
+    "fr": "Communautés"
+  },
+  "Tu plataforma": {
+    "pt": "Sua plataforma",
+    "de": "Deine Plattform",
+    "ru": "Ваша платформа",
+    "fr": "Ta plateforme"
+  },
+  "Unirme": {
+    "pt": "Entrar",
+    "de": "Beitreten",
+    "ru": "Присоединиться",
+    "fr": "Rejoindre"
+  },
+  "12 comunidades activas": {
+    "pt": "12 comunidades ativas",
+    "de": "12 aktive Communities",
+    "ru": "12 активных сообществ",
+    "fr": "12 communautés actives"
+  },
+  "Inicia sesión primero.": {
+    "pt": "Faça login primeiro.",
+    "de": "Melde dich zuerst an.",
+    "ru": "Сначала войдите.",
+    "fr": "Connecte-toi d'abord."
+  },
+  "Ese enlace no es válido (3–30: letras, números, guiones).": {
+    "pt": "Esse enlace não é válido (3–30: letras, números, hífens).",
+    "de": "Dieser Link ist ungültig (3–30: Buchstaben, Zahlen, Bindestriche).",
+    "ru": "Недопустимая ссылка (3–30: буквы, цифры, дефисы).",
+    "fr": "Lien invalide (3–30 : lettres, chiffres, tirets)."
+  },
+  "Ese enlace está reservado.": {
+    "pt": "Esse enlace está reservado.",
+    "de": "Dieser Link ist reserviert.",
+    "ru": "Эта ссылка зарезервирована.",
+    "fr": "Ce lien est réservé."
+  },
+  "Ese enlace ya está tomado.": {
+    "pt": "Esse enlace já está em uso.",
+    "de": "Dieser Link ist bereits vergeben.",
+    "ru": "Эта ссылка уже занята.",
+    "fr": "Ce lien est déjà pris."
+  },
+  "Ya tienes tu Umbral creado.": {
+    "pt": "Você já tem seu Umbral criado.",
+    "de": "Du hast dein Umbral bereits.",
+    "ru": "У вас уже есть ваш Umbral.",
+    "fr": "Tu as déjà ton Umbral."
+  },
+  "White-label": {
+    "pt": "White-label",
+    "de": "White-label",
+    "ru": "White-label",
+    "fr": "White-label"
+  },
+  "Deja de alquilar la casa de otro.": {
+    "pt": "Pare de alugar a casa de outro.",
+    "de": "Hör auf, das Haus eines anderen zu mieten.",
+    "ru": "Хватит арендовать чужой дом.",
+    "fr": "Arrête de louer la maison d'un autre."
+  },
+  "Crear la mía — $49/30 días": {
+    "pt": "Criar a minha — $49/30 dias",
+    "de": "Meine erstellen — $49/30 Tage",
+    "ru": "Создать свою — $49/30 дней",
+    "fr": "Créer la mienne — 49 $/30 jours"
+  },
+  "Crear y aprender es gratis": {
+    "pt": "Criar e aprender é grátis",
+    "de": "Erstellen & Lernen ist kostenlos",
+    "ru": "Создавать и учиться — бесплатно",
+    "fr": "Créer et apprendre est gratuit"
+  },
+  "El mismo motor — tu marca": {
+    "pt": "O mesmo motor — sua marca",
+    "de": "Dieselbe Engine — deine Marke",
+    "ru": "Тот же движок — ваш бренд",
+    "fr": "Le même moteur — ta marque"
+  },
+  "Gratis crear + aprender · de pago tener marca propia": {
+    "pt": "Grátis criar + aprender · pago ter marca própria",
+    "de": "Kostenlos erstellen + lernen · kostenpflichtig für eigene Marke",
+    "ru": "Бесплатно создавать + учиться · платно иметь свой бренд",
+    "fr": "Gratuit pour créer + apprendre · payant pour ta propre marque"
+  },
+  "/ 30 días": {
+    "pt": "/ 30 dias",
+    "de": "/ 30 Tage",
+    "ru": "/ 30 дней",
+    "fr": "/ 30 jours"
+  },
+  "Montar mi plataforma": {
+    "pt": "Montar minha plataforma",
+    "de": "Meine Plattform aufbauen",
+    "ru": "Построить мою платформу",
+    "fr": "Construire ma plateforme"
+  },
+  "Crea tu cuenta para empezar": {
+    "pt": "Crie sua conta para começar",
+    "de": "Erstelle dein Konto, um zu starten",
+    "ru": "Создайте аккаунт, чтобы начать",
+    "fr": "Crée ton compte pour commencer"
+  },
+  "Ser creador es gratis. El white-label se activa cuando quieras.": {
+    "pt": "Ser criador é grátis. O white-label se ativa quando você quiser.",
+    "de": "Creator zu sein ist kostenlos. White-Label aktivierst du, wann du willst.",
+    "ru": "Быть создателем бесплатно. White-label включается когда захотите.",
+    "fr": "Être créateur est gratuit. Le white-label s'active quand tu veux."
+  },
+  "Crear cuenta": {
+    "pt": "Criar conta",
+    "de": "Konto erstellen",
+    "ru": "Создать аккаунт",
+    "fr": "Créer un compte"
+  },
+  "Activo": {
+    "pt": "Ativo",
+    "de": "Aktiv",
+    "ru": "Активно",
+    "fr": "Actif"
+  },
+  "Tu subdominio": {
+    "pt": "Seu subdomínio",
+    "de": "Deine Subdomain",
+    "ru": "Ваш субдомен",
+    "fr": "Ton sous-domaine"
+  },
+  "✎ Editar marca": {
+    "pt": "✎ Editar marca",
+    "de": "✎ Marke bearbeiten",
+    "ru": "✎ Изменить бренд",
+    "fr": "✎ Modifier la marque"
+  },
+  "Nombre de marca": {
+    "pt": "Nome de marca",
+    "de": "Markenname",
+    "ru": "Название бренда",
+    "fr": "Nom de la marque"
+  },
+  "Color de marca": {
+    "pt": "Cor de marca",
+    "de": "Markenfarbe",
+    "ru": "Цвет бренда",
+    "fr": "Couleur de la marque"
+  },
+  "Color de acción": {
+    "pt": "Cor de ação",
+    "de": "Aktionsfarbe",
+    "ru": "Цвет действия",
+    "fr": "Couleur d'action"
+  },
+  "URL de tu logo": {
+    "pt": "URL do seu logo",
+    "de": "URL deines Logos",
+    "ru": "URL вашего логотипа",
+    "fr": "URL de ton logo"
+  },
+  "Fondo de núcleo animado": {
+    "pt": "Fundo de núcleo animado",
+    "de": "Animierter Kern-Hintergrund",
+    "ru": "Анимированный фон ядра",
+    "fr": "Fond de noyau animé"
+  },
+  "Guardar cambios": {
+    "pt": "Salvar alterações",
+    "de": "Änderungen speichern",
+    "ru": "Сохранить изменения",
+    "fr": "Enregistrer les modifications"
+  },
+  "Plan white-label activo.": {
+    "pt": "Plano white-label ativo.",
+    "de": "White-Label-Plan aktiv.",
+    "ru": "План white-label активен.",
+    "fr": "Plan white-label actif."
+  },
+  "Vence": {
+    "pt": "Renova",
+    "de": "Verlängert",
+    "ru": "Продление",
+    "fr": "Renouvellement"
+  },
+  "Activar — $49 / 30 días": {
+    "pt": "Ativar — $49 / 30 dias",
+    "de": "Aktivieren — $49 / 30 Tage",
+    "ru": "Активировать — $49 / 30 дней",
+    "fr": "Activer — 49 $ / 30 jours"
+  },
+  "Arma tu plataforma": {
+    "pt": "Monte sua plataforma",
+    "de": "Baue deine Plattform",
+    "ru": "Постройте свою платформу",
+    "fr": "Construis ta plateforme"
+  },
+  "Nombre de tu marca": {
+    "pt": "Nome da sua marca",
+    "de": "Name deiner Marke",
+    "ru": "Название вашего бренда",
+    "fr": "Le nom de ta marque"
+  },
+  "Academia Alfa": {
+    "pt": "Academia Alfa",
+    "de": "Alpha-Akademie",
+    "ru": "Академия Альфа",
+    "fr": "Académie Alpha"
+  },
+  "Tu enlace (subdominio)": {
+    "pt": "Seu enlace (subdomínio)",
+    "de": "Dein Link (Subdomain)",
+    "ru": "Ваша ссылка (субдомен)",
+    "fr": "Ton lien (sous-domaine)"
+  },
+  "URL de tu logo (opcional)": {
+    "pt": "URL do seu logo (opcional)",
+    "de": "URL deines Logos (optional)",
+    "ru": "URL вашего логотипа (необязательно)",
+    "fr": "URL de ton logo (optionnel)"
+  },
+  "Creando…": {
+    "pt": "Criando…",
+    "de": "Wird erstellt…",
+    "ru": "Создание…",
+    "fr": "Création…"
+  },
+  "Crear y activar — $49 / 30 días": {
+    "pt": "Criar e ativar — $49 / 30 dias",
+    "de": "Erstellen & aktivieren — $49 / 30 Tage",
+    "ru": "Создать и активировать — $49 / 30 дней",
+    "fr": "Créer et activer — 49 $ / 30 jours"
+  },
+  "Primero creas tu plataforma, luego el pago la activa.": {
+    "pt": "Primeiro você cria sua plataforma, depois o pagamento a ativa.",
+    "de": "Zuerst erstellst du deine Plattform, dann aktiviert die Zahlung sie.",
+    "ru": "Сначала вы создаёте платформу, затем оплата её активирует.",
+    "fr": "D'abord tu crées ta plateforme, puis le paiement l'active."
   }
 };

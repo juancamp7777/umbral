@@ -1,4 +1,5 @@
 "use client";
+import { tL } from "@/lib/languages";
 import { useLang } from "@/context/LanguageContext";
 import { Percent, Gift, TrendingUp } from "lucide-react";
 
@@ -7,9 +8,9 @@ export default function BenefitsPage() {
   const es = lang === "es";
 
   const tiers = [
-    { rate: "5%", when: es ? "Por defecto" : "Default" },
-    { rate: "4%", when: es ? "Tras generar ~$2.000 en ventas" : "After ~$2,000 in sales" },
-    { rate: "3%", when: es ? "Tras generar ~$10.000 en ventas" : "After ~$10,000 in sales" },
+    { rate: "5%", when: tL(lang, "Por defecto", "Default") },
+    { rate: "4%", when: tL(lang, "Tras generar ~$2.000 en ventas", "After ~$2,000 in sales") },
+    { rate: "3%", when: tL(lang, "Tras generar ~$10.000 en ventas", "After ~$10,000 in sales") },
   ];
 
   return (
@@ -18,10 +19,10 @@ export default function BenefitsPage() {
 
       <header className="mb-16 border-l-4 border-emerald-500 pl-8">
         <h1 className="text-5xl md:text-6xl font-[1000] uppercase italic tracking-tighter">
-          {es ? "Recompensas de Creador" : "Creator Rewards"}
+          {tL(lang, "Recompensas de Creador", "Creator Rewards")}
         </h1>
         <p className="text-emerald-500/60 text-[10px] font-black uppercase tracking-[0.4em] mt-4">
-          {es ? "Entre más vendes, más ganas — y nunca pierdes" : "The more you sell, the more you earn — and you never lose"}
+          {tL(lang, "Entre más vendes, más ganas — y nunca pierdes", "The more you sell, the more you earn — and you never lose")}
         </p>
       </header>
 
@@ -32,7 +33,7 @@ export default function BenefitsPage() {
             <Percent size={22} />
           </div>
           <h3 className="text-2xl font-black uppercase italic mb-3">
-            {es ? "Comisión por volumen" : "Volume-based fee"}
+            {tL(lang, "Comisión por volumen", "Volume-based fee")}
           </h3>
           <p className="text-gray-400 text-sm leading-relaxed mb-8">
             {es
@@ -48,7 +49,7 @@ export default function BenefitsPage() {
             ))}
           </div>
           <p className="mt-5 flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-emerald-500/70">
-            <TrendingUp size={13} /> {es ? "Siempre ganas más en total" : "You always earn more overall"}
+            <TrendingUp size={13} /> {tL(lang, "Siempre ganas más en total", "You always earn more overall")}
           </p>
         </div>
 
@@ -58,7 +59,7 @@ export default function BenefitsPage() {
             <Gift size={22} />
           </div>
           <h3 className="text-2xl font-black uppercase italic mb-3">
-            {es ? "Regalo de bienvenida" : "Welcome gift"}
+            {tL(lang, "Regalo de bienvenida", "Welcome gift")}
           </h3>
           <p className="text-gray-400 text-sm leading-relaxed mb-8">
             {es
@@ -67,10 +68,10 @@ export default function BenefitsPage() {
           </p>
           <div className="bg-black/40 border border-blue-500/20 rounded-2xl px-6 py-5 flex items-baseline gap-3">
             <span className="text-4xl font-[1000] italic text-blue-400">+50</span>
-            <span className="text-[11px] font-black uppercase tracking-widest text-gray-400">{es ? "créditos de energía IA" : "AI energy credits"}</span>
+            <span className="text-[11px] font-black uppercase tracking-widest text-gray-400">{tL(lang, "créditos de energía IA", "AI energy credits")}</span>
           </div>
           <p className="mt-5 text-[10px] font-black uppercase tracking-widest text-gray-600">
-            {es ? "Se acredita solo cuando haces tu primera venta." : "Credited automatically on your first sale."}
+            {tL(lang, "Se acredita solo cuando haces tu primera venta.", "Credited automatically on your first sale.")}
           </p>
         </div>
       </div>
