@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
 import { useAuth } from "@/context/AuthContext";
+import { useLang } from "@/context/LanguageContext";
 import { toast } from "sonner";
 import { Settings, Save } from "lucide-react";
 
@@ -18,6 +19,8 @@ const PLATFORM_OPTIONS = [
 
 export default function RadarConfigPanel() {
   const { user } = useAuth();
+  const { lang } = useLang();
+  const es = lang === "es";
   const [keywords, setKeywords] = useState("");
   const [platforms, setPlatforms] = useState<string[]>([
     "youtube.com", "linkedin.com", "reddit.com", "x.com",
@@ -67,14 +70,14 @@ export default function RadarConfigPanel() {
       { onConflict: "owner_id" },
     );
     setSaving(false);
-    if (error) toast.error("No se pudo guardar: " + error.message);
-    else toast.success("Radar configurado.");
+    if (error) toast.error((es ? "No se pudo guardar: " : "Could not save: ") + error.message);
+    else toast.success(es ? "Radar configurado." : "Radar configured.");
   };
 
   if (loading)
     return (
       <div className="p-8 text-center text-gray-600 text-xs uppercase tracking-widest animate-pulse">
-        Cargando configuración…
+        {es ? "Cargando configuración…" : "Loading configuration…"}
       </div>
     );
 
@@ -83,26 +86,30 @@ export default function RadarConfigPanel() {
       <div className="flex items-center gap-3">
         <Settings className="w-5 h-5 text-blue-500" />
         <h3 className="text-lg font-black uppercase italic tracking-tight text-white">
-          Configura tu radar
+          {es ? "Configura tu radar" : "Configure your radar"}
         </h3>
       </div>
 
       <div>
         <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">
-          Palabras clave / señales (una por línea)
+          {es ? "Palabras clave / señales (una por línea)" : "Keywords / signals (one per line)"}
         </label>
         <textarea
           value={keywords}
           onChange={(e) => setKeywords(e.target.value)}
           rows={5}
-          placeholder={"alternativa a skool\nharto de las comisiones de hotmart\nbuscando CRM para coaches"}
+          placeholder={
+            es
+              ? "alternativa a skool\nharto de las comisiones de hotmart\nbuscando CRM para coaches"
+              : "alternative to skool\nfed up with hotmart fees\nlooking for a CRM for coaches"
+          }
           className="mt-2 w-full bg-black border border-white/10 rounded-2xl p-4 text-sm text-gray-200 focus:border-blue-500/50 outline-none font-mono"
         />
       </div>
 
       <div>
         <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">
-          Plataformas
+          {es ? "Plataformas" : "Platforms"}
         </label>
         <div className="mt-2 flex flex-wrap gap-2">
           {PLATFORM_OPTIONS.map((p) => (
@@ -125,20 +132,20 @@ export default function RadarConfigPanel() {
       <div className="grid grid-cols-2 gap-4">
         <div>
           <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">
-            Idioma del mensaje
+            {es ? "Idioma del mensaje" : "Message language"}
           </label>
           <select
             value={language}
             onChange={(e) => setLanguage(e.target.value)}
             className="mt-2 w-full bg-black border border-white/10 rounded-2xl p-3 text-sm text-gray-200 focus:border-blue-500/50 outline-none"
           >
-            <option value="es">Español</option>
-            <option value="en">Inglés</option>
+            <option value="es">{es ? "Español" : "Spanish"}</option>
+            <option value="en">{es ? "Inglés" : "English"}</option>
           </select>
         </div>
         <div>
           <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">
-            Leads por corrida (1–15)
+            {es ? "Leads por corrida (1–15)" : "Leads per run (1–15)"}
           </label>
           <input
             type="number"
@@ -153,13 +160,17 @@ export default function RadarConfigPanel() {
 
       <div>
         <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">
-          Tono / instrucciones del mensaje (opcional)
+          {es ? "Tono / instrucciones del mensaje (opcional)" : "Message tone / instructions (optional)"}
         </label>
         <textarea
           value={tone}
           onChange={(e) => setTone(e.target.value)}
           rows={2}
-          placeholder="Cercano, directo, sin sonar a vendedor. Preséntate como fundador."
+          placeholder={
+            es
+              ? "Cercano, directo, sin sonar a vendedor. Preséntate como fundador."
+              : "Warm, direct, without sounding salesy. Introduce yourself as the founder."
+          }
           className="mt-2 w-full bg-black border border-white/10 rounded-2xl p-4 text-sm text-gray-200 focus:border-blue-500/50 outline-none"
         />
       </div>
@@ -169,7 +180,7 @@ export default function RadarConfigPanel() {
         disabled={saving}
         className="flex items-center gap-3 bg-emerald-500 hover:bg-emerald-400 text-black font-black uppercase tracking-widest text-xs px-8 py-4 rounded-2xl transition-all active:scale-95 disabled:opacity-50"
       >
-        <Save size={16} /> {saving ? "Guardando…" : "Guardar configuración"}
+        <Save size={16} /> {saving ? (es ? "Guardando…" : "Saving…") : (es ? "Guardar configuración" : "Save configuration")}
       </button>
     </div>
   );

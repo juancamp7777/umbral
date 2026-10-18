@@ -2,10 +2,13 @@
 
 import { useState, useEffect } from "react";
 import { supabase } from "@/lib/supabaseClient";
+import { useLang } from "@/context/LanguageContext";
 import { toast, Toaster } from "sonner";
 import { Search, ShieldAlert, Zap, ExternalLink, Copy, Trash2, Clock } from "lucide-react";
 
 export default function MarketPredator() {
+  const { lang } = useLang();
+  const es = lang === "es";
   const [leads, setLeads] = useState<any[]>([]);
   const [scanning, setScanning] = useState(false);
 
@@ -22,34 +25,36 @@ export default function MarketPredator() {
 
   const runRadar = async () => {
     setScanning(true);
-    const toastId = toast.loading("Sincronizando Matriz Multi-Vector...");
+    const toastId = toast.loading(es ? "Sincronizando Matriz Multi-Vector..." : "Syncing Multi-Vector Matrix...");
 
     try {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) {
-        toast.error("Firma no detectada. Inicia sesión.", { id: toastId });
+        toast.error(es ? "Firma no detectada. Inicia sesión." : "Signature not detected. Please log in.", { id: toastId });
         setScanning(false);
         return;
       }
 
-      const res = await fetch("/api/v1/radar/harvest", { 
+      const res = await fetch("/api/v1/radar/harvest", {
         method: "POST",
         headers: { "Authorization": `Bearer ${session.access_token}` }
       });
-      
+
       const data = await res.json();
 
       if (data.success) {
         toast.success(
-          `Operación exitosa: ${data.targets_captured} capturados de ${data.fresh_leads_analyzed} frescos.`,
+          es
+            ? `Operación exitosa: ${data.targets_captured} capturados de ${data.fresh_leads_analyzed} frescos.`
+            : `Operation successful: ${data.targets_captured} captured out of ${data.fresh_leads_analyzed} fresh.`,
           { id: toastId },
         );
         fetchLeads();
       } else {
-        throw new Error(data.error || "Fallo en la señal");
+        throw new Error(data.error || (es ? "Fallo en la señal" : "Signal failure"));
       }
     } catch (err: any) {
-      toast.error(`Error de protocolo: ${err.message}`, { id: toastId });
+      toast.error(`${es ? "Error de protocolo" : "Protocol error"}: ${err.message}`, { id: toastId });
     } finally {
       setScanning(false);
     }
@@ -58,7 +63,7 @@ export default function MarketPredator() {
   const handleContact = async (lead: any) => {
     if (lead.bunker_brain_draft) {
       navigator.clipboard.writeText(lead.bunker_brain_draft);
-      toast.info("Mensaje copiado. Iniciando exfiltración...", {
+      toast.info(es ? "Mensaje copiado. Iniciando exfiltración..." : "Message copied. Starting exfiltration...", {
         icon: <Copy size={16} className="text-blue-500" />,
       });
     }
@@ -79,14 +84,14 @@ export default function MarketPredator() {
   const handlePurge = async (leadId: string) => {
     try {
       setLeads((prev) => prev.filter((l) => l.id !== leadId)); // Eliminar de UI al instante
-      
+
       // Hacemos "Soft Delete" para que Exa no lo vuelva a meter mañana
       await supabase
         .from("tactical_leads")
         .update({ outreach_status: "PURGED" })
         .eq("id", leadId);
-        
-      toast.success("Objetivo purgado del radar.");
+
+      toast.success(es ? "Objetivo purgado del radar." : "Target purged from the radar.");
     } catch (err) {
       console.error("Error al purgar:", err);
     }
@@ -106,10 +111,10 @@ export default function MarketPredator() {
           <div className="text-center md:text-left">
             <h2 className="text-4xl font-[1000] italic text-white uppercase tracking-tighter flex items-center gap-4">
               <Search className={`w-8 h-8 ${scanning ? "animate-spin text-blue-500" : "text-gray-500"}`} />
-              PREDADOR_DE_MERCADO
+              {es ? "PREDADOR_DE_MERCADO" : "MARKET_PREDATOR"}
             </h2>
             <p className="text-[10px] font-black text-blue-500 uppercase tracking-[0.5em] mt-2 italic">
-              Umbral OS // Matriz Multi-Vector v3.0
+              Umbral OS // {es ? "Matriz Multi-Vector" : "Multi-Vector Matrix"} v3.0
             </p>
           </div>
 
@@ -119,7 +124,9 @@ export default function MarketPredator() {
               scanning ? "bg-white/5 text-gray-600 cursor-wait" : "bg-blue-600 text-white hover:bg-white hover:text-black shadow-[0_0_40px_rgba(147,51,234,0.4)] active:scale-95"
             }`}
           >
-            {scanning ? "RASTREANDO_SECTORES..." : "EJECUTAR_RADAR_ALPHA"}
+            {scanning
+              ? (es ? "RASTREANDO_SECTORES..." : "SCANNING_SECTORS...")
+              : (es ? "EJECUTAR_RADAR_ALPHA" : "RUN_ALPHA_RADAR")}
             <Zap className={scanning ? "animate-pulse" : ""} size={16} />
           </button>
         </div>
@@ -129,7 +136,7 @@ export default function MarketPredator() {
       <div className="grid gap-6">
         {leads.length === 0 && !scanning ? (
           <div className="p-20 border-2 border-dashed border-white/5 rounded-[50px] text-center opacity-20 italic uppercase font-black text-xs tracking-[1em]">
-            Bóveda de Objetivos Vacía
+            {es ? "Bóveda de Objetivos Vacía" : "Target Vault Empty"}
           </div>
         ) : (
           leads.map((lead) => (
@@ -142,14 +149,14 @@ export default function MarketPredator() {
                   >
                     {lead.source_platform} // SCORE: {Math.round(lead.authority_score * 100)}
                   </span>
-                  
+
                   {lead.authority_score > 0.9 && <ShieldAlert className="text-emerald-500 w-4 h-4 animate-pulse" />}
 
                   {/* 🕒 RELOJ Y FECHA DE CAPTURA */}
                   {lead.created_at && (
                     <div className="flex items-center gap-1 text-gray-500 text-[10px] font-mono bg-white/5 px-2 py-1 rounded-md">
                       <Clock size={12} />
-                      {new Date(lead.created_at).toLocaleString("es-ES", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}
+                      {new Date(lead.created_at).toLocaleString(es ? "es-ES" : "en-US", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}
                     </div>
                   )}
                 </div>
@@ -160,16 +167,16 @@ export default function MarketPredator() {
 
                 <div className="bg-black/60 p-4 rounded-2xl border border-white/5 italic">
                   <p className="text-[10px] text-gray-500 uppercase tracking-widest leading-relaxed">
-                    <span className="text-blue-500 mr-2">Detectado:</span>"{lead.detected_friction}"
+                    <span className="text-blue-500 mr-2">{es ? "Detectado:" : "Detected:"}</span>"{lead.detected_friction}"
                   </p>
                 </div>
-                
+
                 <div className="bg-blue-600/5 p-4 rounded-2xl border border-blue-500/10 mt-3 group-hover:border-blue-500/30 transition-all">
                   <p className="text-[9px] font-black text-blue-500 uppercase tracking-[0.3em] mb-2 italic">
-                    🤖 Draft Generado por Gemini:
+                    {es ? "🤖 Draft Generado por Gemini:" : "🤖 Draft Generated by Gemini:"}
                   </p>
                   <p className="text-[11px] text-gray-300 leading-relaxed font-mono selection:bg-blue-500/40">
-                    {lead.bunker_brain_draft || "Esperando respuesta..."}
+                    {lead.bunker_brain_draft || (es ? "Esperando respuesta..." : "Awaiting response...")}
                   </p>
                 </div>
               </div>
@@ -181,9 +188,11 @@ export default function MarketPredator() {
                     lead.outreach_status === "INFILTRATING" ? "bg-emerald-500/10 text-emerald-500 border border-emerald-500/20" : "bg-white text-black hover:bg-blue-600 hover:text-white"
                   }`}
                 >
-                  {lead.outreach_status === "INFILTRATING" ? <><ShieldAlert size={14} /> INFILTRADO</> : <><Copy size={14} /> CONTACTAR</>}
+                  {lead.outreach_status === "INFILTRATING"
+                    ? <><ShieldAlert size={14} /> {es ? "INFILTRADO" : "INFILTRATED"}</>
+                    : <><Copy size={14} /> {es ? "CONTACTAR" : "CONTACT"}</>}
                 </button>
-                
+
                 <a href={lead.target_handle} target="_blank" className="p-5 bg-white/5 border border-white/10 rounded-2xl text-gray-500 hover:text-blue-500 hover:border-blue-500/50 transition-all">
                   <ExternalLink size={18} />
                 </a>
@@ -192,7 +201,7 @@ export default function MarketPredator() {
                 <button
                   onClick={() => handlePurge(lead.id)}
                   className="p-5 bg-red-500/5 border border-red-500/20 rounded-2xl text-red-500 hover:bg-red-500 hover:text-white transition-all flex items-center justify-center group"
-                  title="Purgar objetivo"
+                  title={es ? "Purgar objetivo" : "Purge target"}
                 >
                   <Trash2 size={18} className="group-hover:scale-110 transition-transform" />
                 </button>

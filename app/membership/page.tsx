@@ -296,7 +296,7 @@ function MembershipContent() {
     <div className="relative bg-[#0a0a0a] border border-white/10 p-10 rounded-[40px] max-w-md mx-auto text-center shadow-2xl">
       <Toaster theme="dark" richColors />
       <h2 className="text-2xl font-black text-white italic uppercase mb-2">
-        {isP2P ? "ENERGY_ARBITRAGE" : isPredator ? "MARKETPREDATOR" : isCredits ? "RECARGA DE ENERGÍA" : isProduct ? "UNLOCK_PROTOCOL" : "JOIN_NETWORK"}
+        {isP2P ? "ENERGY_ARBITRAGE" : isPredator ? "MARKETPREDATOR" : isCredits ? (lang === "es" ? "RECARGA DE ENERGÍA" : "ENERGY RECHARGE") : isProduct ? "UNLOCK_PROTOCOL" : "JOIN_NETWORK"}
       </h2>
       <p className="text-5xl font-black text-blue-500 italic mb-10">${price.toFixed(2)}</p>
 

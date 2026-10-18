@@ -138,6 +138,7 @@ export default function HiveMindOracle({
       <PaywallModal
         isOpen={isPaywallOpen}
         onClose={() => setIsPaywallOpen(false)}
+        lang={lang}
       />
     </div>
   );
