@@ -14,6 +14,16 @@ export async function GET(req: Request) {
   }
 
   try {
+    // 🚫 RETIRADO: el bono de $100 por "miembros" es farmeable bajo freemium (miembros gratis).
+    // Las recompensas ahora son GANA-GANA, atadas a ventas REALES y procesadas en el webhook:
+    //   • Comisión por volumen (5% → 4% → 3% según lo que el creador ya generó).
+    //   • Regalo de bienvenida: 50 créditos de energía en la primera venta real.
+    return NextResponse.json({
+      success: true,
+      message: "Recompensas por volumen activas; bono por miembros retirado (freemium-safe).",
+    });
+
+    // --- código legacy (inalcanzable, conservado como referencia) ---
     // 1. OBTENER TODAS LAS COMUNIDADES ACTIVAS
     const { data: communities } = await supabaseAdmin
       .from("communities")

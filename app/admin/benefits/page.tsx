@@ -1,159 +1,85 @@
 "use client";
 import { useLang } from "@/context/LanguageContext";
-import { useAuth } from "@/context/AuthContext"; // Importación necesaria
-import { useState, useEffect } from "react";
-import { supabase } from "@/lib/supabaseClient";
+import { Percent, Gift, TrendingUp } from "lucide-react";
 
 export default function BenefitsPage() {
-  const { t, lang } = useLang(); // Extraemos 'lang' aquí
-  const { user, isLoading } = useAuth(); // Obtenemos el usuario
-  const [membersCount, setMembersCount] = useState(0);
+  const { lang } = useLang();
+  const es = lang === "es";
 
-  // Efecto para cargar los miembros reales y activar el botón
-  useEffect(() => {
-    async function loadMembers() {
-      if (!user) return;
-      const { count } = await supabase
-        .from("subscriptions")
-        .select("*", { count: "exact", head: true })
-        .eq("status", "active");
-      setMembersCount(count || 0);
-    }
-    if (!isLoading) loadMembers();
-  }, [user, isLoading]);
-  // Función de Ejecución de Retiro
-  async function handleWithdrawalRequest() {
-    if (membersCount < 100) return;
-
-    try {
-      const { error } = await supabase.from("payout_requests").insert([
-        {
-          creator_id: user.id,
-          amount: 100,
-          status: "PENDING",
-          members_verified: membersCount,
-        },
-      ]);
-
-      if (error) throw error;
-      alert(
-        lang === "es"
-          ? "SOLICITUD ENVIADA AL BÚNKER SUPREMO"
-          : "REQUEST SENT TO SUPREME BUNKER",
-      );
-    } catch (err) {
-      console.error("VAULT ERROR:", err);
-    }
-  }
+  const tiers = [
+    { rate: "5%", when: es ? "Por defecto" : "Default" },
+    { rate: "4%", when: es ? "Tras generar ~$2.000 en ventas" : "After ~$2,000 in sales" },
+    { rate: "3%", when: es ? "Tras generar ~$10.000 en ventas" : "After ~$10,000 in sales" },
+  ];
 
   return (
     <main className="min-h-screen bg-transparent text-white p-8 md:p-20 relative overflow-hidden">
-      {/* Resplandor Esmeralda de fondo */}
       <div className="absolute -top-24 -right-24 w-96 h-96 bg-emerald-500/10 blur-[120px]" />
 
-      <header className="mb-20 border-l-4 border-emerald-500 pl-8">
+      <header className="mb-16 border-l-4 border-emerald-500 pl-8">
         <h1 className="text-5xl md:text-6xl font-[1000] uppercase italic tracking-tighter">
-          {t.benefitsTitle}
+          {es ? "Recompensas de Creador" : "Creator Rewards"}
         </h1>
         <p className="text-emerald-500/60 text-[10px] font-black uppercase tracking-[0.4em] mt-4">
-          {t.benefitsSub}
+          {es ? "Entre más vendes, más ganas — y nunca pierdes" : "The more you sell, the more you earn — and you never lose"}
         </p>
       </header>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl">
-        {/* TARJETA DE BONO 100 */}
-        <div className="bg-gradient-to-br from-[#0a0a0a] to-[#0f1a15] border border-emerald-500/20 p-10 rounded-[40px] shadow-2xl group hover:border-emerald-500/50 transition-all">
-          <div className="w-12 h-12 bg-emerald-500/20 rounded-2xl flex items-center justify-center mb-6 text-emerald-500 font-black">
-            100
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl">
+        {/* COMISIÓN POR VOLUMEN */}
+        <div className="bg-gradient-to-br from-[#0a0a0a] to-[#0f1a15] border border-emerald-500/20 p-10 rounded-[40px] shadow-2xl">
+          <div className="w-12 h-12 bg-emerald-500/15 rounded-2xl flex items-center justify-center mb-6 text-emerald-400">
+            <Percent size={22} />
           </div>
-          <h3 className="text-2xl font-black uppercase italic mb-4">
-            {t.benefit1Title}
+          <h3 className="text-2xl font-black uppercase italic mb-3">
+            {es ? "Comisión por volumen" : "Volume-based fee"}
           </h3>
-          <p className="text-gray-500 text-xs font-bold leading-relaxed uppercase tracking-widest">
-            {t.benefit1Desc}
+          <p className="text-gray-400 text-sm leading-relaxed mb-8">
+            {es
+              ? "Mientras más ventas reales generas, menor es tu comisión. Baja sola, automáticamente — sin trámites."
+              : "The more real sales you generate, the lower your fee. It drops automatically — no paperwork."}
           </p>
-          <div className="mt-8 pt-8 border-t border-white/5">
-            <span className="text-3xl font-[1000] text-emerald-500">
-              $100.00 USD
-            </span>
+          <div className="space-y-3">
+            {tiers.map((t, i) => (
+              <div key={i} className="flex items-center justify-between bg-black/40 border border-white/5 rounded-2xl px-5 py-3">
+                <span className="text-2xl font-[1000] italic text-emerald-400">{t.rate}</span>
+                <span className="text-[10px] font-black uppercase tracking-widest text-gray-500 text-right">{t.when}</span>
+              </div>
+            ))}
           </div>
+          <p className="mt-5 flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-emerald-500/70">
+            <TrendingUp size={13} /> {es ? "Siempre ganas más en total" : "You always earn more overall"}
+          </p>
         </div>
 
-        {/* TARJETA DE COMISIÓN 500 */}
-        <div className="bg-gradient-to-br from-[#0a0a0a] to-[#1a1a0f] border border-yellow-500/20 p-10 rounded-[40px] shadow-2xl group hover:border-yellow-500/50 transition-all">
-          <div className="w-12 h-12 bg-yellow-500/20 rounded-2xl flex items-center justify-center mb-6 text-yellow-500 font-black">
-            500
+        {/* REGALO DE BIENVENIDA */}
+        <div className="bg-gradient-to-br from-[#0a0a0a] to-[#1a0f1a] border border-blue-500/20 p-10 rounded-[40px] shadow-2xl">
+          <div className="w-12 h-12 bg-blue-500/15 rounded-2xl flex items-center justify-center mb-6 text-blue-400">
+            <Gift size={22} />
           </div>
-          <h3 className="text-2xl font-black uppercase italic mb-4">
-            {t.benefit2Title}
+          <h3 className="text-2xl font-black uppercase italic mb-3">
+            {es ? "Regalo de bienvenida" : "Welcome gift"}
           </h3>
-          <p className="text-gray-500 text-xs font-bold leading-relaxed uppercase tracking-widest">
-            {t.benefit2Desc}
+          <p className="text-gray-400 text-sm leading-relaxed mb-8">
+            {es
+              ? "En tu PRIMERA venta real te regalamos energía para el Oráculo IA — para que pruebes las herramientas premium sin pagar."
+              : "On your FIRST real sale we gift you AI Oracle energy — so you can try the premium tools for free."}
           </p>
-          <div className="mt-8 pt-8 border-t border-white/5">
-            <span className="text-3xl font-[1000] text-yellow-500">3% FEE</span>
+          <div className="bg-black/40 border border-blue-500/20 rounded-2xl px-6 py-5 flex items-baseline gap-3">
+            <span className="text-4xl font-[1000] italic text-blue-400">+50</span>
+            <span className="text-[11px] font-black uppercase tracking-widest text-gray-400">{es ? "créditos de energía IA" : "AI energy credits"}</span>
           </div>
+          <p className="mt-5 text-[10px] font-black uppercase tracking-widest text-gray-600">
+            {es ? "Se acredita solo cuando haces tu primera venta." : "Credited automatically on your first sale."}
+          </p>
         </div>
       </div>
 
-      {/* NODO DE RETIRO (1% CANON) */}
-      <section className="mt-16 p-12 bg-[#0a0a0a] border border-emerald-500/20 rounded-[50px] relative overflow-hidden group shadow-2xl animate-in fade-in slide-in-from-bottom duration-1000 max-w-5xl">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-8 relative z-10">
-          <div className="space-y-4">
-            <h3 className="text-emerald-500 text-[10px] font-black uppercase tracking-[0.6em] italic">
-              {lang === "es"
-                ? "LIQUIDEZ DISPONIBLE (1% CANON)"
-                : "AVAILABLE LIQUIDITY (1% FEE)"}
-            </h3>
-            <div className="flex items-baseline gap-4">
-              <p className="text-7xl font-[1000] italic tracking-tighter text-white">
-                ${(membersCount >= 100 ? 100 : 0).toLocaleString()}
-              </p>
-              <span className="text-xl text-emerald-900 font-black uppercase italic tracking-widest">
-                USD
-              </span>
-            </div>
-            <p className="text-[9px] text-gray-600 font-black uppercase tracking-widest max-w-sm italic leading-relaxed">
-              {lang === "es"
-                ? "Fondo de recompensa activado por expansión real. Basado en el 1% del tributo de 100 miembros verificados."
-                : "Reward fund activated by real expansion. Based on 1% tribute from 100 verified members."}
-            </p>
-          </div>
-
-          {/* BOTÓN CON ESTRATEGIA MATRIX DESBLOQUEADA */}
-          <button
-            onClick={handleWithdrawalRequest} // <--- AGREGA ESTA LÍNEA EXACTAMENTE AQUÍ
-            disabled={membersCount < 100}
-            className={`px-16 py-8 rounded-3xl font-[1000] uppercase tracking-[0.5em] text-[11px] transition-all duration-300 shadow-2xl relative overflow-hidden border-2 ${
-              membersCount >= 100
-                ? "matrix-active-node cursor-pointer scale-105"
-                : "bg-white/5 text-gray-800 cursor-not-allowed border-white/5 opacity-50"
-            }`}
-          >
-            {/* LEYENDA TÉCNICA (SOLO SI ESTÁ ACTIVO) */}
-            {membersCount >= 100 && (
-              <span className="absolute top-1 left-1 text-[6px] font-mono opacity-40 animate-pulse">
-                AUTH_SIG: 0x100_VERIFIED
-              </span>
-            )}
-
-            <span className="relative z-10">
-              {membersCount >= 100
-                ? lang === "es"
-                  ? "EJECUTAR RETIRO"
-                  : "EXECUTE WITHDRAWAL"
-                : lang === "es"
-                  ? "NODO BLOQUEADO"
-                  : "NODE LOCKED"}
-            </span>
-          </button>
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-emerald-500/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-[4000ms] ease-in-out" />
-      </section>
-
-      <footer className="mt-20 max-w-2xl">
+      <footer className="mt-16 max-w-2xl">
         <p className="text-[9px] font-mono text-gray-600 uppercase tracking-widest leading-loose">
-          {t.benefitsNote}
+          {es
+            ? "Todas las recompensas están atadas a ventas reales. No dependen de miembros gratis — la plataforma gana contigo, nunca a tu costa."
+            : "All rewards are tied to real sales. They don't depend on free members — the platform wins with you, never at your expense."}
         </p>
       </footer>
     </main>

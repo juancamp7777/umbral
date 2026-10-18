@@ -305,8 +305,9 @@ export async function POST(req: NextRequest) {
       // ⚡ EJECUCIÓN DE LIQUIDACIÓN Y PEAJE
       if (finalCommunityId && finalOwnerId) {
         const { data: activeCommission } = await supabase.rpc("get_active_commission", { target_community_id: finalCommunityId });
-
-        const tasaComision = activeCommission || 0.05;
+        const { data: volRate } = await supabase.rpc("get_creator_rate", { p_creator: finalOwnerId });
+        // 🎁 El creador siempre paga la MENOR tarifa (override o por volumen): nunca más que antes.
+        const tasaComision = Math.min(Number(activeCommission || 0.05), Number(volRate || 0.05));
         const miComision = amount * tasaComision;
         const pagoCreador = amount - miComision;
 
@@ -319,6 +320,15 @@ export async function POST(req: NextRequest) {
         await supabase.from("platform_earnings").insert({
           community_id: finalCommunityId, amount: miComision, source: "product_sale", details: `PAYPAL_TX: ${txRef} | Com. ${tasaComision * 100}% - Activo: ${productId}`,
         });
+
+        // 🎁 Regalo de bienvenida: 50 créditos de energía IA en la PRIMERA venta real del creador.
+        // Cuesta ~centavos (tokens), vale mucho, y solo tras generar ingresos reales → gana-gana.
+        const { data: giftDone } = await supabase.from("creator_gifts").select("id").eq("creator_id", finalOwnerId).eq("gift_type", "welcome_credits").maybeSingle();
+        if (!giftDone) {
+          await supabase.rpc("increment_credits", { user_id: finalOwnerId, amount_to_add: 50 });
+          await supabase.from("creator_gifts").insert({ creator_id: finalOwnerId, gift_type: "welcome_credits", detail: "50 creditos por primera venta real" });
+          await sendTelegram(`🎁 *REGALO DE BIENVENIDA*\n50 creditos de energia a ${finalOwnerId} (primera venta real).`);
+        }
 
         await sendTelegram(`💰 *VENTA DE ACTIVO DETECTADA*\nMonto: $${amount}\nTu Comisión: $${miComision.toFixed(2)}\nComunidad: ${finalCommunityId}\nActivo ID: ${productId}`);
         console.log("✅ [SISTEMA]: Activo liquidado con éxito.");
@@ -350,8 +360,8 @@ export async function POST(req: NextRequest) {
         await sendTelegram(`👑 *TRIBUTO RECIBIDO*\nMonto: $${amount}\nTipo: ${amount > 20 ? "Suscripción" : "Fee"}`);
       } else if (comm?.owner_id) {
         const { data: activeCommSub } = await supabase.rpc("get_active_commission", { target_community_id: comm.id });
-
-        const tasaSub = activeCommSub || 0.05;
+        const { data: volRateSub } = await supabase.rpc("get_creator_rate", { p_creator: comm.owner_id });
+        const tasaSub = Math.min(Number(activeCommSub || 0.05), Number(volRateSub || 0.05));
         miComision = amount * tasaSub;
         const pagoCreadorSub = amount - miComision;
 
