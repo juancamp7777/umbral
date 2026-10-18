@@ -10,6 +10,7 @@ import SiteChrome from "./components/SiteChrome";
 import MainContainer from "./components/MainContainer";
 import { TenantProvider } from "./context/TenantContext";
 import { getTenant } from "./lib/tenant";
+import { tenantThemeCss } from "./lib/theme";
 import Script from "next/script"; // 🛰️ SISTEMA DE SOPORTE DE SCRIPTS
 
 export const metadata: Metadata = {
@@ -87,9 +88,12 @@ export default async function RootLayout({
 }) {
   // 🏷️ WHITE-LABEL: con WHITE_LABEL=false esto devuelve el tenant maestro al instante.
   const tenant = await getTenant();
+  const themeCss = tenantThemeCss(tenant); // "" para el maestro → usa defaults de globals.css
   return (
     <html lang="es">
       <head>
+        {/* 🎨 WHITE-LABEL: paleta del tenant (vacío para el maestro) */}
+        {themeCss ? <style dangerouslySetInnerHTML={{ __html: themeCss }} /> : null}
         {/* 🛰️ CARGA DEL NÚCLEO PADDLE (VITAL PARA EL OVERLAY) */}
         <Script
           src="https://cdn.paddle.com/paddle/v2/paddle.js"

@@ -4,6 +4,37 @@
 @tailwind components;
 @tailwind utilities;
 
+/* 🎨 WHITE-LABEL — paleta por tenant como variables CSS (canales "R G B").
+   Los DEFAULTS son los colores actuales EXACTOS (violeta de marca + emerald de dinero),
+   así el tenant maestro (umbral.network) se ve idéntico. Un tenant con marca propia
+   sobreescribe estas variables vía un <style> inyectado en el layout.
+   Las escalas blue/indigo (marca) y emerald (acento) de Tailwind apuntan a estas vars. */
+:root {
+  --brand-50: 250 245 255;
+  --brand-100: 243 232 255;
+  --brand-200: 233 213 255;
+  --brand-300: 216 180 254;
+  --brand-400: 192 132 252;
+  --brand-500: 168 85 247;
+  --brand-600: 147 51 234;
+  --brand-700: 126 34 206;
+  --brand-800: 107 33 168;
+  --brand-900: 88 28 135;
+  --brand-950: 59 7 100;
+
+  --accent-50: 236 253 245;
+  --accent-100: 209 250 229;
+  --accent-200: 167 243 208;
+  --accent-300: 110 231 183;
+  --accent-400: 52 211 153;
+  --accent-500: 16 185 129;
+  --accent-600: 5 150 105;
+  --accent-700: 4 120 87;
+  --accent-800: 6 95 70;
+  --accent-900: 6 78 59;
+  --accent-950: 2 44 34;
+}
+
 /* --- 🛡️ HACK 1: BLINDAJE MÓVIL SUPREMO (Nivel iOS/Android) --- */
 @media (max-width: 768px) {
   html {

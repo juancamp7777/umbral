@@ -55,12 +55,12 @@ export default function PredatorPage() {
           {es ? (
             <>
               Encuentra clientes que{" "}
-              <span className="text-[#a855f7]">ya están pidiendo</span> lo que vendes.
+              <span className="text-blue-500">ya están pidiendo</span> lo que vendes.
             </>
           ) : (
             <>
               Find clients who are{" "}
-              <span className="text-[#a855f7]">already asking</span> for what you sell.
+              <span className="text-blue-500">already asking</span> for what you sell.
             </>
           )}
         </h1>
