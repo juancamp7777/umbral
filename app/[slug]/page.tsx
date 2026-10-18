@@ -9,6 +9,7 @@ import { useEffect, useState, useCallback, useRef } from "react";
 import { supabase } from "@/lib/supabaseClient";
 import { useLang } from "@/context/LanguageContext";
 import { checkAccessStatus } from "@/lib/accessControl";
+import { FREEMIUM_COMMUNITIES } from "@/lib/config";
 import { translations } from "../lib/languages";
 import { toast, Toaster } from "sonner";
 import PaymentGateway from "../components/PaymentGateway";
@@ -930,7 +931,7 @@ export default function CommunityPage() {
       label: lang === "es" ? "Comunicaciones" : "Comms",
       // 🔒 Si no tiene acceso, le ponemos un candado al icono
       icon:
-        isAdmin || isOwner || accessStatus?.status === "ACTIVE" ? "📡" : "🔒",
+        isAdmin || isOwner || accessStatus?.status === "ACTIVE" || (FREEMIUM_COMMUNITIES && !!user) ? "📡" : "🔒",
     },
     {
       id: "arsenal",
@@ -1198,6 +1199,7 @@ export default function CommunityPage() {
             status.status === "ACTIVE" || status.status === "GRACE";
 
           if (
+            FREEMIUM_COMMUNITIES || // 🎛️ comunidades gratis para usuarios logueados
             isAdmin ||
             user.id === comm.owner_id ||
             esGratis ||
@@ -3058,7 +3060,7 @@ async function handleDeleteCommunity() {
                   className="w-full max-w-5xl h-[750px] bg-black/40 border border-white/5 rounded-[50px] overflow-hidden backdrop-blur-3xl shadow-[0_0_100px_rgba(147,51,234,0.1)]"
                 >
                   {/* 🛡️ VERIFICACIÓN DE AUTORIDAD EN TIEMPO REAL */}
-                  {isAdmin || isOwner || accessStatus?.status === "ACTIVE" ? (
+                  {isAdmin || isOwner || accessStatus?.status === "ACTIVE" || (FREEMIUM_COMMUNITIES && !!user) ? (
                     <BunkerComm
                       userIdentity={
                         user?.user_metadata?.display_name ||

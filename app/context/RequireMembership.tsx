@@ -3,6 +3,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useRouter, usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
+import { FREEMIUM_COMMUNITIES } from "@/lib/config";
 
 export default function RequireMembership({
   children,
@@ -29,6 +30,13 @@ export default function RequireMembership({
 
       // 1. Si es Admin o el Creador de la comunidad, acceso total
       if (role === "admin" || role === "creator") {
+        setHasAccess(true);
+        setCheckingAccess(false);
+        return;
+      }
+
+      // 🎛️ FREEMIUM: comunidades gratis para todo usuario logueado (maquinaria de pago intacta)
+      if (FREEMIUM_COMMUNITIES) {
         setHasAccess(true);
         setCheckingAccess(false);
         return;
