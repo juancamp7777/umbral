@@ -79,12 +79,12 @@ export async function POST(req: Request) {
     // --- 🛒 ESCENARIO B: PRODUCTOS / VIDEOS / PDFS (Radar de Triple Frecuencia) ---
     // 🛡️ CÁMARA 3: LANZAMOS EL RADAR PARALELO
     const [resProd, resRes, resEv] = await Promise.all([
-      supabase.from("community_products").select("community_id, owner_id").eq("id", idFragment).maybeSingle(),
+      supabase.from("community_products").select("community_id, creator_id").eq("id", idFragment).maybeSingle(),
       supabase.from("community_resources").select("community_id").eq("id", idFragment).maybeSingle(),
       supabase.from("community_events").select("community_id").eq("id", idFragment).maybeSingle()
     ]);
 
-    let finalOwnerId = resProd.data?.owner_id;
+    let finalOwnerId = resProd.data?.creator_id;
     let finalCommunityId = resProd.data?.community_id;
     let isDigitalAsset = !!resProd.data;
 

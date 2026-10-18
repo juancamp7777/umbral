@@ -92,7 +92,7 @@ export async function POST(req: NextRequest) {
 
       // 🛡️ CÁMARA 3: EL RADAR DE TRIPLE FRECUENCIA (Lanza las 3 búsquedas en paralelo)
       const [resProd, resEvent, resRes] = await Promise.all([
-        supabase.from("community_products").select("id, community_id, owner_id").eq("id", productId).maybeSingle(),
+        supabase.from("community_products").select("id, community_id, creator_id").eq("id", productId).maybeSingle(),
         supabase.from("community_events").select("community_id").eq("id", productId).maybeSingle(),
         supabase.from("community_resources").select("community_id").eq("id", productId).maybeSingle()
       ]);
@@ -100,7 +100,7 @@ export async function POST(req: NextRequest) {
       // 🔗 RE-CONEXIÓN DE TU VARIABLE MADRE
       const item = resProd.data; // Aquí está tu variable 'item' original
 
-      let finalOwnerId = item?.owner_id;
+      let finalOwnerId = item?.creator_id;
       let finalCommunityId = item?.community_id;
 
       // 2. 🎬 Si no es producto (item), usamos la respuesta ya cargada del radar de EVENTOS

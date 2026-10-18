@@ -218,7 +218,7 @@ export async function POST(req: NextRequest) {
 
       // 🛡️ CÁMARA 3: RADAR DE TRIPLE FRECUENCIA (Búsqueda en paralelo ultrarrápida)
       const [resProd, resRes, resEv] = await Promise.all([
-        supabase.from("community_products").select("community_id, owner_id").eq("id", productId).maybeSingle(),
+        supabase.from("community_products").select("community_id, creator_id").eq("id", productId).maybeSingle(),
         supabase.from("community_resources").select("community_id").eq("id", productId).maybeSingle(),
         supabase.from("community_events").select("community_id").eq("id", productId).maybeSingle()
       ]);
@@ -228,7 +228,7 @@ export async function POST(req: NextRequest) {
 
       if (item) {
         finalCommunityId = item.community_id;
-        finalOwnerId = item.owner_id;
+        finalOwnerId = item.creator_id;
       }
 
       // 2. Si no es producto, usar datos de Recursos
