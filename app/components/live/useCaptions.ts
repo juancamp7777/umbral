@@ -48,6 +48,8 @@ type Opts = {
   roomName: string;
   me: { identity: string; name: string; host: boolean };
   speak: string;
+  /** Idioma en que YO leo. Si no es el que hablo, también me traduzco (así un profe prueba solo). */
+  listen?: string;
   generate: boolean;
   micOn: boolean;
   recordingId: string | null;
@@ -70,6 +72,8 @@ export function useCaptions(o: Opts) {
   recordingRef.current = recordingId;
   const speakRef = useRef(speak);
   speakRef.current = speak;
+  const listenRef = useRef(o.listen);
+  listenRef.current = o.listen;
   const meRef = useRef(me);
   meRef.current = me;
 
@@ -170,6 +174,9 @@ export function useCaptions(o: Opts) {
         const l = p.attributes?.lang;
         if (l && l !== from) set.add(l);
       });
+      // Vista previa: me leo en mi idioma de escucha (sirve para probar la traducción sin nadie más).
+      const mine = listenRef.current;
+      if (mine && mine !== from) set.add(mine);
       return Array.from(set);
     },
     [room],

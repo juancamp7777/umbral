@@ -1,6 +1,6 @@
 // Auto-generado. Traducciones pt/de/ru/fr de textos inline de la plataforma.
 // Clave = texto en espanol EXACTO. Regenerar desde scratchpad; no editar a mano.
-export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: string }> = {
+export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: string }> =  {
   "¿Purgar este eco?": {
     "pt": "Purgar este eco?",
     "de": "Dieses Echo löschen?",
@@ -6282,5 +6282,173 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "Der Community beitreten",
     "ru": "Вступить в сообщество",
     "fr": "Rejoindre la communauté"
+  },
+  "Tu comunidad con página propia": {
+    "pt": "Sua comunidade com página própria",
+    "de": "Deine Community mit eigener Seite",
+    "ru": "Ваше сообщество со своей страницей",
+    "fr": "Ta communauté avec sa propre page"
+  },
+  "Sala en vivo con subtítulos y voz traducidos a 13 idiomas": {
+    "pt": "Sala ao vivo com legendas e voz traduzidas em 13 idiomas",
+    "de": "Live-Raum mit übersetzten Untertiteln und Stimme in 13 Sprachen",
+    "ru": "Живой эфир с переведёнными субтитрами и голосом на 13 языках",
+    "fr": "Salle en direct avec sous-titres et voix traduits en 13 langues"
+  },
+  "Clases grabadas con subtítulos y chat": {
+    "pt": "Aulas gravadas com legendas e chat",
+    "de": "Aufgezeichnete Kurse mit Untertiteln und Chat",
+    "ru": "Записанные занятия с субтитрами и чатом",
+    "fr": "Cours enregistrés avec sous-titres et chat"
+  },
+  "Eventos y clases programadas con enlace para invitar": {
+    "pt": "Eventos e aulas agendadas com link de convite",
+    "de": "Events und geplante Kurse mit Einladungslink",
+    "ru": "События и запланированные занятия со ссылкой-приглашением",
+    "fr": "Événements et cours programmés avec lien d'invitation"
+  },
+  "Vende productos, recursos y clases: lo que pagan por PayPal te llega directo": {
+    "pt": "Venda produtos, recursos e aulas: o que pagam por PayPal chega direto para você",
+    "de": "Verkaufe Produkte, Ressourcen und Kurse: PayPal-Zahlungen gehen direkt an dich",
+    "ru": "Продавайте продукты, материалы и занятия: оплата через PayPal приходит вам напрямую",
+    "fr": "Vends des produits, des ressources et des cours : les paiements PayPal t'arrivent directement"
+  },
+  "Al empezar": {
+    "pt": "Ao começar",
+    "de": "Zum Start",
+    "ru": "На старте",
+    "fr": "Au début"
+  },
+  "Después de ~$2.000 en ventas": {
+    "pt": "Depois de ~$2.000 em vendas",
+    "de": "Ab ~2.000 $ Umsatz",
+    "ru": "После ~$2 000 продаж",
+    "fr": "Après ~2 000 $ de ventes"
+  },
+  "Después de ~$10.000 en ventas": {
+    "pt": "Depois de ~$10.000 em vendas",
+    "de": "Ab ~10.000 $ Umsatz",
+    "ru": "После ~$10 000 продаж",
+    "fr": "Après ~10 000 $ de ventes"
+  },
+  "¿Cómo pago la comisión?": {
+    "pt": "Como pago a comissão?",
+    "de": "Wie bezahle ich die Provision?",
+    "ru": "Как оплатить комиссию?",
+    "fr": "Comment payer la commission ?"
+  },
+  "El dinero de cada venta por PayPal te llega directo. La comisión se va sumando en tu panel de creador y la pagas desde ahí.": {
+    "pt": "O dinheiro de cada venda por PayPal chega direto para você. A comissão vai somando no seu painel de criador e você a paga por lá.",
+    "de": "Das Geld aus jedem PayPal-Verkauf geht direkt an dich. Die Provision summiert sich in deinem Creator-Dashboard, und du bezahlst sie dort.",
+    "ru": "Деньги за каждую продажу через PayPal приходят вам напрямую. Комиссия накапливается в вашей панели автора, и вы оплачиваете её оттуда.",
+    "fr": "L'argent de chaque vente PayPal t'arrive directement. La commission s'additionne dans ton tableau de bord créateur et tu la paies depuis là."
+  },
+  "¿Qué pasa si no la pago?": {
+    "pt": "E se eu não pagar?",
+    "de": "Was passiert, wenn ich sie nicht bezahle?",
+    "ru": "Что будет, если не оплатить?",
+    "fr": "Que se passe-t-il si je ne la paie pas ?"
+  },
+  "Si pasa de $50 o lleva más de 15 días sin pagar, tus cobros por PayPal se pausan. Se reactivan apenas la pagas.": {
+    "pt": "Se passar de $50 ou ficar mais de 15 dias sem pagar, seus recebimentos por PayPal são pausados. Voltam assim que você pagar.",
+    "de": "Wenn sie 50 $ übersteigt oder länger als 15 Tage offen ist, werden deine PayPal-Zahlungen pausiert. Sobald du zahlst, laufen sie wieder.",
+    "ru": "Если сумма превысит $50 или останется неоплаченной больше 15 дней, приём оплат через PayPal приостанавливается. Он возобновится сразу после оплаты.",
+    "fr": "Si elle dépasse 50 $ ou reste impayée plus de 15 jours, tes paiements PayPal sont mis en pause. Ils reprennent dès que tu paies."
+  },
+  "¿La sala en vivo tiene costo?": {
+    "pt": "A sala ao vivo tem custo?",
+    "de": "Kostet der Live-Raum etwas?",
+    "ru": "Живой эфир платный?",
+    "fr": "La salle en direct est-elle payante ?"
+  },
+  "No. Crear salas y entrar a ellas es gratis, con la traducción incluida.": {
+    "pt": "Não. Criar salas e entrar nelas é grátis, com a tradução incluída.",
+    "de": "Nein. Räume erstellen und beitreten ist kostenlos, inklusive Übersetzung.",
+    "ru": "Нет. Создавать комнаты и входить в них бесплатно, перевод включён.",
+    "fr": "Non. Créer des salles et y entrer est gratuit, traduction comprise."
+  },
+  "Volver": {
+    "pt": "Voltar",
+    "de": "Zurück",
+    "ru": "Назад",
+    "fr": "Retour"
+  },
+  "Crear es gratis": {
+    "pt": "Criar é grátis",
+    "de": "Erstellen ist kostenlos",
+    "ru": "Создавать — бесплатно",
+    "fr": "Créer, c'est gratuit"
+  },
+  "Fundar tu comunidad no cuesta nada. Umbral solo gana una comisión cuando tú vendes.": {
+    "pt": "Fundar sua comunidade não custa nada. A Umbral só ganha uma comissão quando você vende.",
+    "de": "Deine Community zu gründen kostet nichts. Umbral verdient nur eine Provision, wenn du verkaufst.",
+    "ru": "Создать своё сообщество ничего не стоит. Umbral получает комиссию, только когда вы продаёте.",
+    "fr": "Fonder ta communauté ne coûte rien. Umbral ne gagne une commission que lorsque tu vends."
+  },
+  "Para creadores": {
+    "pt": "Para criadores",
+    "de": "Für Creator",
+    "ru": "Для авторов",
+    "fr": "Pour les créateurs"
+  },
+  "para siempre": {
+    "pt": "para sempre",
+    "de": "für immer",
+    "ru": "навсегда",
+    "fr": "pour toujours"
+  },
+  "Crear mi comunidad": {
+    "pt": "Criar minha comunidade",
+    "de": "Meine Community erstellen",
+    "ru": "Создать сообщество",
+    "fr": "Créer ma communauté"
+  },
+  "Comisión por venta": {
+    "pt": "Comissão por venda",
+    "de": "Provision pro Verkauf",
+    "ru": "Комиссия с продажи",
+    "fr": "Commission par vente"
+  },
+  "solo cuando vendes": {
+    "pt": "só quando você vende",
+    "de": "nur wenn du verkaufst",
+    "ru": "только когда вы продаёте",
+    "fr": "seulement quand tu vends"
+  },
+  "Mientras más vendes, menos pagas. Baja sola, sin trámites:": {
+    "pt": "Quanto mais você vende, menos paga. Baixa sozinha, sem burocracia:",
+    "de": "Je mehr du verkaufst, desto weniger zahlst du. Sie sinkt automatisch, ohne Papierkram:",
+    "ru": "Чем больше продаёте, тем меньше платите. Снижается сама, без бумажной волокиты:",
+    "fr": "Plus tu vends, moins tu paies. Elle baisse toute seule, sans démarches :"
+  },
+  "Sin mensualidad ni costo por miembro.": {
+    "pt": "Sem mensalidade nem custo por membro.",
+    "de": "Keine Monatsgebühr und keine Kosten pro Mitglied.",
+    "ru": "Без ежемесячной платы и без оплаты за участника.",
+    "fr": "Sans abonnement mensuel ni coût par membre."
+  },
+  "Para miembros": {
+    "pt": "Para membros",
+    "de": "Für Mitglieder",
+    "ru": "Для участников",
+    "fr": "Pour les membres"
+  },
+  "Entrar a las comunidades es gratis. Solo pagas lo que cada creador venda: productos, recursos o clases.": {
+    "pt": "Entrar nas comunidades é grátis. Você só paga pelo que cada criador vende: produtos, recursos ou aulas.",
+    "de": "Communities beizutreten ist kostenlos. Du zahlst nur, was jeder Creator verkauft: Produkte, Ressourcen oder Kurse.",
+    "ru": "Вступать в сообщества бесплатно. Вы платите только за то, что продаёт автор: продукты, материалы или занятия.",
+    "fr": "Rejoindre les communautés est gratuit. Tu ne paies que ce que vend chaque créateur : produits, ressources ou cours."
+  },
+  "Explorar comunidades": {
+    "pt": "Explorar comunidades",
+    "de": "Communities entdecken",
+    "ru": "Смотреть сообщества",
+    "fr": "Explorer les communautés"
+  },
+  "Preguntas frecuentes": {
+    "pt": "Perguntas frequentes",
+    "de": "Häufige Fragen",
+    "ru": "Частые вопросы",
+    "fr": "Questions fréquentes"
   }
 };

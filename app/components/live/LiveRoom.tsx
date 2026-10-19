@@ -243,7 +243,7 @@ function RoomShell({
 
   const interpreter = useInterpreter({ room, enabled: voiceOn, listen, ttsUntilRef: ttsUntil });
   const captions = useCaptions({
-    room, bus, roomName, me, speak, generate: genCaptions, micOn: isMicrophoneEnabled, recordingId: meta.recordingId,
+    room, bus, roomName, me, speak, listen, generate: genCaptions, micOn: isMicrophoneEnabled, recordingId: meta.recordingId,
     ttsUntilRef: ttsUntil, onFinal: interpreter.onFinal, simulated,
   });
   const chat = useLiveChat({
