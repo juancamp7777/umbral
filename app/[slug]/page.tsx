@@ -2357,21 +2357,25 @@ async function handleDeleteCommunity() {
         </div>
       )}
       <div className="max-w-3xl mx-auto pt-40 px-6">
-        <header className="text-center mb-16 animate-in fade-in slide-in-from-top-4 duration-1000">
-          <h1 className="text-6xl md:text-8xl font-black uppercase italic tracking-tighter mb-6 leading-none shadow-blue-900/10">
+        <header className="text-center mb-14 animate-in fade-in slide-in-from-top-4 duration-1000">
+          <p className="mb-4 text-sm font-semibold text-blue-300">
+            {tL(lang, "Comunidad", "Community")}
+            {user && (isAdmin ? ` · ${tL(lang, "Entras como admin", "You enter as admin")}` : isOwner ? ` · ${tL(lang, "Entras como profe", "You enter as host")}` : "")}
+          </p>
+          <h1 className="font-display text-5xl md:text-7xl font-extrabold tracking-tight mb-5 leading-[0.98]">
             {community.title}
           </h1>
-          <p className="text-gray-400 text-xl italic max-w-xl mx-auto border-l-2 border-blue-600/30 px-6 leading-relaxed mb-10">
+          <p className="mx-auto max-w-xl text-lg leading-relaxed text-gray-400 mb-8">
             {community.description}
           </p>
 
-          {/* 🔒 ACCESO DE ADMIN: RECALIBRACIÓN DEL NÚCLEO */}
+          {/* Editar comunidad (dueño o admin) */}
           {(isAdmin || user?.id === community?.owner_id) && (
             <button
               onClick={handleRecalibrateBunker}
-              className="text-[10px] font-black text-blue-500/30 hover:text-blue-500 transition-all hover:scale-110 uppercase tracking-[0.6em] border border-blue-500/10 px-8 py-2.5 rounded-full hover:bg-blue-500/5 hover:shadow-[0_0_20px_rgba(168,85,247,0.1)] italic"
+              className="rounded-full border border-white/10 px-6 py-2.5 text-sm font-semibold text-gray-400 transition hover:border-white/25 hover:text-white"
             >
-              [ {tL(lang, "RECALIBRAR NÚCLEO", "RECALIBRATE CORE")} ]
+              {tL(lang, "Editar comunidad", "Edit community")}
             </button>
           )}
         </header>
@@ -2693,84 +2697,42 @@ async function handleDeleteCommunity() {
         {/* --- SECCIÓN DE HERRAMIENTAS DE SERVICIO (UNIFICADAS) --- */}
         {/* --- SECCIÓN DE HERRAMIENTAS DE SERVICIO (UNIFICADAS) --- */}
         {!isLocked && (
-          <div className="space-y-6 mb-12">
-            {/* PIEZA A: SYNERGY ENGINE */}
-            <section className="p-8 bg-gradient-to-br from-blue-900/10 to-purple-900/10 border border-white/5 rounded-[40px] backdrop-blur-3xl relative overflow-hidden group">
-              <div className="absolute top-0 right-0 p-6 opacity-20 group-hover:rotate-12 transition-all">
-                <span className="text-3xl">⚛️</span>
-              </div>
-              <header className="mb-8">
-                <h4 className="text-[10px] font-black uppercase tracking-[0.4em] text-blue-400 italic mb-2">
-                  Synergy Engine v1.0
-                </h4>
-                <h3 className="text-xl font-black uppercase italic tracking-tighter text-white">
-                  {tL(lang, "Simulador de Capital Intelectual", "Intellectual Capital Simulator")}
-                </h3>
-              </header>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div className="space-y-4">
-                  <div className="flex justify-between text-[8px] font-black text-gray-500 uppercase">
-                    <span>
-                      {tL(lang, "Recursos que se desbloquean con energía", "Resources unlocked with energy")}
-                    </span>
-                    <span className="text-white tabular-nums">
-                      {resources.filter((r) => Number(r.energy_required) > 0).length} / {resources.length}
-                    </span>
-                  </div>
-                  <div className="h-2 bg-black rounded-full overflow-hidden border border-white/5">
-                    <div
-                      className="h-full bg-blue-600 shadow-[0_0_15px_#9333ea]"
-                      style={{
-                        width: `${(resources.filter((r) => Number(r.energy_required) > 0).length / (resources.length || 1)) * 100}%`,
-                      }}
-                    />
-                  </div>
-                </div>
-                <div className="bg-white/5 border border-white/5 p-6 rounded-3xl text-center">
-                  <span className="text-[7px] font-black text-blue-500 uppercase tracking-widest">
-                    {tL(lang, "Energía que ganaste aquí (30 días)", "Energy you earned here (30 days)")}
-                  </span>
-                  <p className="text-3xl font-black italic text-white mt-2 tabular-nums">
-                    ⚡ {formatEnergy(creatorEarned30, lang)}
-                  </p>
-                </div>
-              </div>
-              <button
-                onClick={() => setIsOptimizationOpen(true)}
-                className="w-full mt-8 py-4 bg-white text-black rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-blue-600 hover:text-white transition-all shadow-xl"
-              >
-                {tL(lang, "Optimizar Frecuencia de Nodo", "Optimize Node Frequency")}
-              </button>
-            </section>
-            {/* PIEZA B: GENERADOR DE ENLACES DE AUTORIDAD */}
-            <section className="p-8 bg-black border border-blue-500/20 rounded-[40px] relative overflow-hidden group hover:border-blue-500/50 hover:shadow-[0_0_40px_rgba(147,51,234,0.15)] transition-all duration-500">
-              <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-                <div className="flex items-center gap-5">
-                  <div className="w-12 h-12 bg-blue-600/10 rounded-2xl flex items-center justify-center text-xl group-hover:rotate-12 transition-transform">
-                    🔗
+          <div className="mb-12">
+            {/* Invitar y ganar energía (para todos: inviter +100 ⚡, invitado +50 ⚡) */}
+            <section className="rounded-[28px] border border-white/10 bg-white/[0.02] p-6 md:p-8">
+              <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+                <div className="flex items-start gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-500/10 text-xl ring-1 ring-blue-400/20">
+                    ↗
                   </div>
                   <div>
-                    <h4 className="text-[10px] font-black uppercase tracking-widest text-blue-400 italic">
-                      {tL(lang, "Expansión de Red", "Network Expansion")}
-                    </h4>
-                    <h3 className="text-sm font-black uppercase text-white tracking-tighter">
-                      {tL(lang, "Generador de Enlace Ref", "Ref Link Generator")}
+                    <h3 className="font-display text-xl font-bold tracking-tight">
+                      {tL(lang, "Invita y gana energía", "Invite and earn energy")}
                     </h3>
+                    <p className="mt-1 max-w-md text-sm leading-relaxed text-gray-400">
+                      {tL(
+                        lang,
+                        "Comparte tu enlace. Ganas +100 ⚡ por cada persona que se suma y participa; ella gana +50 ⚡.",
+                        "Share your link. You earn +100 ⚡ for each person who joins and takes part; they earn +50 ⚡.",
+                      )}
+                    </p>
+                    {myReferrals && myReferrals.invited > 0 && (
+                      <p className="mt-2 text-[13px] text-gray-500">
+                        {tL(lang, "{n} se sumaron con tu enlace", "{n} joined with your link").replace("{n}", String(myReferrals.invited))}
+                        {myReferrals.active > 0
+                          ? ` · ${tL(lang, "{n} ya activas", "{n} already active").replace("{n}", String(myReferrals.active))}`
+                          : ""}
+                      </p>
+                    )}
                   </div>
                 </div>
-
-                {/* BOTÓN INTELIGENTE CON REACCIÓN TÉRMICA */}
                 <button
                   onClick={generateInviteLink}
-                  className={`px-10 py-4 rounded-2xl font-black text-[9px] uppercase tracking-widest transition-all shadow-lg ${
-                    copied
-                      ? "bg-emerald-500 text-white scale-95 shadow-[0_0_20px_rgba(16,185,129,0.4)]"
-                      : "bg-blue-600 text-white hover:bg-white hover:text-black"
+                  className={`shrink-0 rounded-2xl px-7 py-3.5 text-sm font-bold transition ${
+                    copied ? "bg-emerald-500 text-black" : "bg-blue-600 text-white hover:bg-blue-500"
                   }`}
                 >
-                  {copied
-                    ? tL(lang, "¡ENLACE COPIADO!", "LINK COPIED!")
-                    : tL(lang, "Copiar Enlace Único", "Copy Unique Link")}
+                  {copied ? tL(lang, "¡Enlace copiado!", "Link copied!") : tL(lang, "Copiar mi enlace", "Copy my link")}
                 </button>
               </div>
             </section>
@@ -2779,22 +2741,22 @@ async function handleDeleteCommunity() {
 
         {/* --- NAVEGACIÓN DE PESTAÑAS --- */}
        {/* --- NAVEGACIÓN DE PESTAÑAS BLINDADA --- */}
-        <nav className="flex flex-wrap justify-center items-center gap-2 mb-16 p-2 bg-white/[0.03] border border-white/10 rounded-[28px] shadow-2xl w-full">
+        <nav className="mb-12 flex flex-wrap items-center justify-center gap-1.5 rounded-[22px] border border-white/10 bg-white/[0.03] p-1.5 w-full">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex-auto min-w-[120px] flex items-center justify-center gap-3 px-4 py-4 rounded-2xl font-black uppercase text-[10px] tracking-[0.2em] transition-all duration-500 ${
+              className={`flex flex-auto items-center justify-center gap-2 rounded-2xl px-4 py-3 text-[14px] font-semibold transition ${
                 activeTab === tab.id
-                  ? "bg-blue-600 text-white shadow-[0_0_25px_rgba(147,51,234,0.4)] scale-[1.02] border border-blue-500/50"
-                  : "text-gray-500 hover:text-white hover:bg-white/5 border border-transparent"
+                  ? "bg-blue-600 text-white shadow-[0_8px_24px_-10px_rgba(147,51,234,0.7)]"
+                  : "text-gray-400 hover:bg-white/5 hover:text-white"
               }`}
             >
-              <span className="text-sm">{tab.icon}</span>
-              <span className="hidden sm:inline whitespace-nowrap">{tab.label}</span>
+              <span className="text-[15px]">{tab.icon}</span>
+              <span className="hidden whitespace-nowrap sm:inline">{tab.label}</span>
             </button>
           ))}
-          
+
           {/* 🏛️ NODO MAESTRO: CÁMARA DE SOMBRAS (SINCRONÍA AUTOMÁTICA) */}
           <div className="relative group flex-auto min-w-[160px]">
             <button

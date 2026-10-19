@@ -6888,5 +6888,95 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "Mitglieder",
     "ru": "Участники",
     "fr": "Membres"
+  },
+  "Comunidad": {
+    "pt": "Comunidade",
+    "de": "Community",
+    "ru": "Сообщество",
+    "fr": "Communauté"
+  },
+  "Entras como admin": {
+    "pt": "Você entra como admin",
+    "de": "Du bist als Admin hier",
+    "ru": "Вы вошли как админ",
+    "fr": "Tu entres en tant qu'admin"
+  },
+  "Editar comunidad": {
+    "pt": "Editar comunidade",
+    "de": "Community bearbeiten",
+    "ru": "Редактировать сообщество",
+    "fr": "Modifier la communauté"
+  },
+  "Desbloquear con energía": {
+    "pt": "Desbloquear com energia",
+    "de": "Mit Energie freischalten",
+    "ru": "Открыть за энергию",
+    "fr": "Débloquer avec de l'énergie"
+  },
+  "Cuesta": {
+    "pt": "Custa",
+    "de": "Kostet",
+    "ru": "Стоит",
+    "fr": "Coûte"
+  },
+  "Tienes": {
+    "pt": "Você tem",
+    "de": "Du hast",
+    "ru": "У вас",
+    "fr": "Tu as"
+  },
+  "Queda desbloqueado para siempre. La energía se la lleva quien creó el recurso.": {
+    "pt": "Fica desbloqueado para sempre. A energia vai para quem criou o recurso.",
+    "de": "Bleibt für immer freigeschaltet. Die Energie geht an die Person, die die Ressource erstellt hat.",
+    "ru": "Остаётся открытым навсегда. Энергию получает автор материала.",
+    "fr": "Reste débloqué pour toujours. L'énergie va à la personne qui a créé la ressource."
+  },
+  "Te falta energía. La ganas publicando, recibiendo likes, yendo a clases en vivo e invitando gente.": {
+    "pt": "Falta energia. Você a ganha publicando, recebendo curtidas, indo a aulas ao vivo e convidando pessoas.",
+    "de": "Dir fehlt Energie. Du verdienst sie durch Beiträge, erhaltene Likes, Live-Kurse und Einladungen.",
+    "ru": "Не хватает энергии. Её можно заработать публикациями, лайками, участием в живых занятиях и приглашениями.",
+    "fr": "Il te manque de l'énergie. Tu en gagnes en publiant, en recevant des likes, en allant aux cours en direct et en invitant des gens."
+  },
+  "Desbloquear": {
+    "pt": "Desbloquear",
+    "de": "Freischalten",
+    "ru": "Открыть",
+    "fr": "Débloquer"
+  },
+  "Invita y gana energía": {
+    "pt": "Convide e ganhe energia",
+    "de": "Lade ein und verdiene Energie",
+    "ru": "Приглашайте и зарабатывайте энергию",
+    "fr": "Invite et gagne de l'énergie"
+  },
+  "Comparte tu enlace. Ganas +100 ⚡ por cada persona que se suma y participa; ella gana +50 ⚡.": {
+    "pt": "Compartilhe seu link. Você ganha +100 ⚡ por cada pessoa que entra e participa; ela ganha +50 ⚡.",
+    "de": "Teile deinen Link. Du bekommst +100 ⚡ für jede Person, die beitritt und mitmacht; sie bekommt +50 ⚡.",
+    "ru": "Поделитесь ссылкой. Вы получаете +100 ⚡ за каждого, кто присоединится и поучаствует; он получает +50 ⚡.",
+    "fr": "Partage ton lien. Tu gagnes +100 ⚡ pour chaque personne qui rejoint et participe ; elle gagne +50 ⚡."
+  },
+  "{n} se sumaron con tu enlace": {
+    "pt": "{n} entraram com seu link",
+    "de": "{n} sind über deinen Link beigetreten",
+    "ru": "{n} присоединились по вашей ссылке",
+    "fr": "{n} ont rejoint avec ton lien"
+  },
+  "{n} ya activas": {
+    "pt": "{n} já ativas",
+    "de": "{n} schon aktiv",
+    "ru": "{n} уже активны",
+    "fr": "{n} déjà actives"
+  },
+  "¡Enlace copiado!": {
+    "pt": "Link copiado!",
+    "de": "Link kopiert!",
+    "ru": "Ссылка скопирована!",
+    "fr": "Lien copié !"
+  },
+  "Copiar mi enlace": {
+    "pt": "Copiar meu link",
+    "de": "Meinen Link kopieren",
+    "ru": "Скопировать ссылку",
+    "fr": "Copier mon lien"
   }
 };
