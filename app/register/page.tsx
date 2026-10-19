@@ -34,19 +34,17 @@ export default function RegisterPage() {
       });
       if (authError) throw authError;
       if (data.user) {
-        const { error: profileError } = await supabase.from("profiles").upsert(
-          [
-            {
-              id: data.user.id,
-              email,
-              role: selectedRole,
-              is_creator: selectedRole === "creator",
-            },
-          ],
-          { onConflict: "id" },
-        );
-        if (profileError) throw profileError;
-        router.push("/dashboard");
+        // El perfil lo crea la base de datos al registrarse (como miembro; se vuelve creador al
+        // fundar su comunidad). Lo primero es activar la verificación en dos pasos, como al
+        // iniciar sesión: sin ella no se pueden tocar pagos ni comunidades.
+        if (data.session) {
+          router.push("/verify-mfa");
+        } else {
+          alert(
+            tL(lang, "Te enviamos un correo para confirmar tu cuenta. Después inicia sesión.", "We sent you an email to confirm your account. Then sign in."),
+          );
+          router.push("/login");
+        }
       }
     } catch (err: any) {
       alert(err.message || "Error");

@@ -34,7 +34,9 @@ const nextConfig: NextConfig = {
           {
             key: "Permissions-Policy",
             value:
-              "camera=*, microphone=*, display-capture=*, speaker-selection=*",
+              // Solo esta web (la sala en vivo) puede pedir cámara, micrófono y pantalla; ningún
+              // sitio embebido de afuera.
+              "camera=(self), microphone=(self), display-capture=(self), speaker-selection=(self)",
           },
         ],
       },
