@@ -29,6 +29,12 @@ module.exports = {
         indigo: varScale("brand"),
         emerald: varScale("accent"),
       },
+      // ✍️ Tipografía: Archivo para todo (limpia, técnica, legible) y Bricolage Grotesque
+      // para los títulos grandes (font-display). Se cargan en el <head> del layout.
+      fontFamily: {
+        sans: ["Archivo", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+        display: ["'Bricolage Grotesque'", "Archivo", "ui-sans-serif", "system-ui", "sans-serif"],
+      },
     },
   },
   plugins: [],

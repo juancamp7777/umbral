@@ -55,6 +55,13 @@ html, body {
 body {
   background-color: #050505 !important;
   color: #ffffff !important;
+  font-family: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Títulos con carácter (Bricolage Grotesque). Usar la clase font-display en encabezados. */
+.font-display {
+  font-family: "Bricolage Grotesque", "Archivo", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.02em;
 }
 
 /* --- ⚡ INICIO DEL CÓDIGO MADRE UMBRAL (INTACTO) --- */

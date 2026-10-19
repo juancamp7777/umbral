@@ -896,7 +896,7 @@ export default function CommunityPage() {
   const tabs = [
     {
       id: "feed",
-      label: tL(lang, "Transmisiones", "Transmissions"),
+      label: tL(lang, "Publicaciones", "Posts"),
       icon: "⚡",
     },
     {
@@ -918,17 +918,17 @@ export default function CommunityPage() {
     },
     {
       id: "eventos",
-      label: tL(lang, "Convergencias", "Convergences"),
+      label: tL(lang, "Clases", "Classes"),
       icon: "🗓️",
     },
     {
       id: "recursos",
-      label: tL(lang, "Bóveda", "Vault"),
+      label: tL(lang, "Recursos", "Resources"),
       icon: "📂",
     },
     {
       id: "miembros",
-      label: tL(lang, "Nodos", "Nodes"),
+      label: tL(lang, "Miembros", "Members"),
       icon: "👥",
     },
   ];

@@ -6864,5 +6864,29 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "Singularität",
     "ru": "Сингулярность",
     "fr": "Singularité"
+  },
+  "Publicaciones": {
+    "pt": "Publicações",
+    "de": "Beiträge",
+    "ru": "Публикации",
+    "fr": "Publications"
+  },
+  "Clases": {
+    "pt": "Aulas",
+    "de": "Kurse",
+    "ru": "Занятия",
+    "fr": "Cours"
+  },
+  "Recursos": {
+    "pt": "Recursos",
+    "de": "Ressourcen",
+    "ru": "Материалы",
+    "fr": "Ressources"
+  },
+  "Miembros": {
+    "pt": "Membros",
+    "de": "Mitglieder",
+    "ru": "Участники",
+    "fr": "Membres"
   }
 };
