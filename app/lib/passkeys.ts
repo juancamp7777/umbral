@@ -127,14 +127,55 @@ export function passkeyErrorMessage(
       );
 }
 
-/** Registra una passkey en este dispositivo y le pone un nombre legible ("iPhone", "Mac"...). */
+/*
+ * Entrar SIN código con huella / Face ID, sin abrir un atajo para saltarse el 2FA
+ * (migración passkeys_trusted_sessions en Supabase):
+ *  - trust_my_passkey: una passkey solo queda "confiable" si se activa desde una sesión
+ *    con contraseña + código (aal2). Quien robe una contraseña puede registrar su propia
+ *    passkey, pero nunca será confiable: al entrar con ella se le pedirá el código.
+ *  - bind_passkey_session: justo después de entrar con passkey, ata la sesión a la passkey
+ *    usada; responde true si es confiable (la sesión equivale a 2FA).
+ *  - session_is_mfa_equivalent: aal2, o sesión abierta con una passkey confiable.
+ * Ante cualquier error, la respuesta es false y se pide el código como siempre.
+ */
+async function trustPasskey(passkeyId: string): Promise<boolean> {
+  try {
+    const { data, error } = await supabase.rpc("trust_my_passkey", { p_passkey_id: passkeyId });
+    return !error && data === true;
+  } catch {
+    return false;
+  }
+}
+
+export async function bindPasskeySession(): Promise<boolean> {
+  try {
+    const { data, error } = await supabase.rpc("bind_passkey_session");
+    return !error && data === true;
+  } catch {
+    return false;
+  }
+}
+
+export async function sessionIsMfaEquivalent(): Promise<boolean> {
+  try {
+    const { data, error } = await supabase.rpc("session_is_mfa_equivalent");
+    return !error && data === true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Registra una passkey en este dispositivo, le pone un nombre legible ("iPhone", "Mac"...)
+ * y la marca como confiable (solo funciona si la sesión ya pasó el código de 6 dígitos).
+ */
 export async function registerThisDevice(
   lang: string,
-): Promise<{ ok: boolean; message: string }> {
+): Promise<{ ok: boolean; trusted: boolean; message: string }> {
   try {
     const { data, error } = await supabase.auth.registerPasskey();
     if (error || !data) {
-      return { ok: false, message: passkeyErrorMessage(error, lang, "register") };
+      return { ok: false, trusted: false, message: passkeyErrorMessage(error, lang, "register") };
     }
     const label = deviceLabel();
     if (label && !data.friendly_name && data.id) {
@@ -142,16 +183,24 @@ export async function registerThisDevice(
         await supabase.auth.passkey.update({ passkeyId: data.id, friendlyName: label });
       } catch {}
     }
+    const trusted = data.id ? await trustPasskey(data.id) : false;
     return {
       ok: true,
-      message: tL(
-        lang,
-        "Listo. La próxima vez toca «Entrar con huella o Face ID».",
-        "Done. Next time, tap “Sign in with fingerprint or Face ID”.",
-      ),
+      trusted,
+      message: trusted
+        ? tL(
+            lang,
+            "Listo. La próxima vez toca «Entrar con huella o Face ID» y entrarás sin código.",
+            "Done. Next time, tap “Sign in with fingerprint or Face ID” and you'll get in without a code.",
+          )
+        : tL(
+            lang,
+            "Activada, pero este dispositivo te seguirá pidiendo el código. Quítalo y actívalo de nuevo después de validar tu código de 6 dígitos.",
+            "Turned on, but this device will keep asking for the code. Remove it and turn it on again after verifying your 6-digit code.",
+          ),
     };
   } catch (e) {
-    return { ok: false, message: passkeyErrorMessage(e, lang, "register") };
+    return { ok: false, trusted: false, message: passkeyErrorMessage(e, lang, "register") };
   }
 }
 

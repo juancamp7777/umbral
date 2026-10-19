@@ -4,7 +4,8 @@
  * Si el usuario ya tiene la sesión abierta, /login y /register NO vuelven a mostrar
  * el formulario: muestran "Ya iniciaste sesión" (o el paso que le falta).
  *
- *  - full        -> sesión completa (2FA hecho): ir a mi panel + huella/Face ID + cerrar sesión
+ *  - full        -> sesión completa (2FA hecho o huella/Face ID confiable): ir a mi panel +
+ *                   huella/Face ID + cerrar sesión
  *  - needs-mfa   -> contraseña OK pero falta el código 2FA de esta sesión
  *  - needs-setup -> sesión abierta sin 2FA configurado todavía
  *  - anon        -> no hay sesión: la página muestra su formulario normal
@@ -16,6 +17,7 @@ import { supabase } from "@/lib/supabaseClient";
 import { tL } from "@/lib/languages";
 import { useLang } from "@/context/LanguageContext";
 import PasskeyManager from "./PasskeyManager";
+import { sessionIsMfaEquivalent } from "@/lib/passkeys";
 
 export type ExistingSessionStatus = "checking" | "anon" | "full" | "needs-mfa" | "needs-setup";
 
@@ -60,11 +62,15 @@ export function useExistingSession() {
           return;
         }
         const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+        let next: ExistingSessionStatus;
+        if (aal?.currentLevel === "aal2") next = "full";
+        else if (aal?.nextLevel === "aal2")
+          // Entró con huella / Face ID confiable: eso ya equivale al código.
+          next = (await sessionIsMfaEquivalent()) ? "full" : "needs-mfa";
+        else next = "needs-setup";
         if (!alive) return;
         setEmail(user.email || "");
-        if (aal?.currentLevel === "aal2") setStatus("full");
-        else if (aal?.nextLevel === "aal2") setStatus("needs-mfa");
-        else setStatus("needs-setup");
+        setStatus(next);
       } catch {
         if (alive) setStatus("anon");
       }

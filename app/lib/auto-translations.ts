@@ -4506,5 +4506,77 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "Keine Schlüssel? 48-Stunden-Wiederherstellung starten",
     "ru": "Нет ключей? Начать восстановление (48 ч)",
     "fr": "Pas de clés ? Lancer la récupération de 48 h"
+  },
+  "Listo. La próxima vez toca «Entrar con huella o Face ID» y entrarás sin código.": {
+    "pt": "Pronto. Na próxima vez, toque em “Entrar com impressão digital ou Face ID” e você entrará sem código.",
+    "de": "Fertig. Tippe beim nächsten Mal auf „Mit Fingerabdruck oder Face ID anmelden“ und du kommst ohne Code rein.",
+    "ru": "Готово. В следующий раз нажмите «Войти по отпечатку пальца или Face ID», и вы войдёте без кода.",
+    "fr": "C'est fait. La prochaine fois, touchez « Se connecter avec l'empreinte digitale ou Face ID » et vous entrerez sans code."
+  },
+  "Activada, pero este dispositivo te seguirá pidiendo el código. Quítalo y actívalo de nuevo después de validar tu código de 6 dígitos.": {
+    "pt": "Ativada, mas este dispositivo continuará pedindo o código. Remova-o e ative de novo depois de validar seu código de 6 dígitos.",
+    "de": "Aktiviert, aber dieses Gerät fragt weiterhin nach dem Code. Entferne es und aktiviere es erneut, nachdem du deinen 6-stelligen Code bestätigt hast.",
+    "ru": "Включено, но это устройство по-прежнему будет запрашивать код. Удалите его и включите снова после подтверждения 6-значного кода.",
+    "fr": "Activée, mais cet appareil continuera de demander le code. Supprimez-le et réactivez-le après avoir validé votre code à 6 chiffres."
+  },
+  "Código correcto. Ahora toca «Activar en este dispositivo».": {
+    "pt": "Código correto. Agora toque em “Ativar neste dispositivo”.",
+    "de": "Code bestätigt. Tippe jetzt auf „Auf diesem Gerät aktivieren“.",
+    "ru": "Код верный. Теперь нажмите «Включить на этом устройстве».",
+    "fr": "Code correct. Touchez maintenant « Activer sur cet appareil »."
+  },
+  "Código incorrecto o vencido. Inténtalo otra vez.": {
+    "pt": "Código incorreto ou expirado. Tente novamente.",
+    "de": "Falscher oder abgelaufener Code. Versuch es noch einmal.",
+    "ru": "Неверный или просроченный код. Попробуйте ещё раз.",
+    "fr": "Code incorrect ou expiré. Veuillez réessayer."
+  },
+  "Entra con un toque, sin contraseña y sin código. Sirve tu huella, Face ID, patrón o PIN.": {
+    "pt": "Entre com um toque, sem senha e sem código. Funciona com impressão digital, Face ID, padrão ou PIN.",
+    "de": "Melde dich mit einem Tippen an – ohne Passwort und ohne Code. Funktioniert mit Fingerabdruck, Face ID, Muster oder PIN.",
+    "ru": "Входите одним касанием — без пароля и без кода. Подойдёт отпечаток пальца, Face ID, графический ключ или PIN-код.",
+    "fr": "Connectez-vous d'un simple geste, sans mot de passe ni code. Fonctionne avec l'empreinte digitale, Face ID, un schéma ou un code PIN."
+  },
+  "pide código al entrar": {
+    "pt": "pede código ao entrar",
+    "de": "fragt beim Anmelden nach dem Code",
+    "ru": "запрашивает код при входе",
+    "fr": "demande le code à la connexion"
+  },
+  "Para activar un dispositivo nuevo, confirma una vez con el código de 6 dígitos de tu app de autenticación.": {
+    "pt": "Para ativar um novo dispositivo, confirme uma vez com o código de 6 dígitos do seu app autenticador.",
+    "de": "Um ein neues Gerät zu aktivieren, bestätige einmal mit dem 6-stelligen Code aus deiner Authenticator-App.",
+    "ru": "Чтобы включить новое устройство, один раз подтвердите 6-значным кодом из приложения-аутентификатора.",
+    "fr": "Pour activer un nouvel appareil, confirmez une fois avec le code à 6 chiffres de votre application d'authentification."
+  },
+  "Confirmar": {
+    "pt": "Confirmar",
+    "de": "Bestätigen",
+    "ru": "Подтвердить",
+    "fr": "Confirmer"
+  },
+  "¿Sin código la próxima vez?": {
+    "pt": "Sem código na próxima vez?",
+    "de": "Nächstes Mal ohne Code?",
+    "ru": "В следующий раз без кода?",
+    "fr": "Sans code la prochaine fois ?"
+  },
+  "Activa tu huella, Face ID, patrón o PIN y la próxima vez entrarás con un toque: sin contraseña y sin código.": {
+    "pt": "Ative sua impressão digital, Face ID, padrão ou PIN e, na próxima vez, você entrará com um toque: sem senha e sem código.",
+    "de": "Aktiviere Fingerabdruck, Face ID, Muster oder PIN und melde dich beim nächsten Mal mit einem Tippen an: ohne Passwort und ohne Code.",
+    "ru": "Включите отпечаток пальца, Face ID, графический ключ или PIN-код — в следующий раз вы войдёте одним касанием: без пароля и без кода.",
+    "fr": "Activez l'empreinte digitale, Face ID, un schéma ou un code PIN : la prochaine fois, vous vous connecterez d'un simple geste, sans mot de passe ni code."
+  },
+  "¿No quieres escribir el código cada vez?": {
+    "pt": "Não quer digitar o código toda vez?",
+    "de": "Keine Lust, jedes Mal den Code einzugeben?",
+    "ru": "Не хотите каждый раз вводить код?",
+    "fr": "Vous ne voulez plus saisir le code à chaque fois ?"
+  },
+  "Valida este código y activa tu huella, Face ID, patrón o PIN: la próxima vez entrarás sin código.": {
+    "pt": "Valide este código e ative sua impressão digital, Face ID, padrão ou PIN: na próxima vez, você entrará sem código.",
+    "de": "Bestätige diesen Code und aktiviere Fingerabdruck, Face ID, Muster oder PIN: Beim nächsten Mal kommst du ohne Code rein.",
+    "ru": "Подтвердите этот код и включите отпечаток пальца, Face ID, графический ключ или PIN-код: в следующий раз вы войдёте без кода.",
+    "fr": "Validez ce code et activez l'empreinte digitale, Face ID, un schéma ou un code PIN : la prochaine fois, vous entrerez sans code."
   }
 };

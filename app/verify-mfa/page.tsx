@@ -10,6 +10,7 @@ import { useLang } from "@/context/LanguageContext";
 import TwoFactorGuide, { TotpManualEntry } from "@/components/TwoFactorGuide";
 import { PasskeyOffer } from "@/components/PasskeyManager";
 import { shouldOfferPasskey } from "@/lib/passkeys";
+import { Fingerprint } from "lucide-react";
 
 export default function MfaVerificationPage() {
   const [loading, setLoading] = useState(false);
@@ -20,7 +21,8 @@ export default function MfaVerificationPage() {
   const [statusKnown, setStatusKnown] = useState(false); // ya sabemos si es configuración o ingreso
   const [totpSecret, setTotpSecret] = useState<string | null>(null); // clave para escribir a mano
   const [totpUri, setTotpUri] = useState<string | null>(null); // abre la app desde el celular
-  const [offerPasskey, setOfferPasskey] = useState(false); // "Entra más rápido" (huella / Face ID)
+  const [offerPasskey, setOfferPasskey] = useState(false); // "¿Sin código la próxima vez?" (huella / Face ID)
+  const [passkeyHint, setPasskeyHint] = useState(false); // aviso arriba del código
 
   // 1. Estados para la Bóveda de Rescate
   const [recoveryCodes, setRecoveryCodes] = useState<string[]>([]);
@@ -64,6 +66,15 @@ export default function MfaVerificationPage() {
       }
     };
     checkPendingRequest();
+
+    // Aviso de huella / Face ID: solo si está disponible y aún no tiene ninguna activada.
+    let alive = true;
+    shouldOfferPasskey().then((ok) => {
+      if (alive && ok) setPasskeyHint(true);
+    });
+    return () => {
+      alive = false;
+    };
   }, []);
 
   // --- 🛰️ FUNCIÓN: VERIFICADOR DE ESTADO MFA ---
@@ -388,6 +399,22 @@ export default function MfaVerificationPage() {
                         "Enter the 6-digit code shown in your authenticator app.",
                       )}
             </p>
+          )}
+          {/* 👆 Aviso: con huella / Face ID / patrón ya no hace falta el código */}
+          {passkeyHint && statusKnown && !isSetup && !requestPending && !isRecoveryMode && (
+            <div className="mt-6 flex items-start gap-3 text-left rounded-2xl border border-blue-500/25 bg-blue-600/[0.07] p-4">
+              <Fingerprint className="h-5 w-5 text-blue-400 shrink-0 mt-0.5" aria-hidden />
+              <p className="text-[13px] leading-relaxed text-gray-300">
+                <span className="font-bold text-white">
+                  {tL(lang, "¿No quieres escribir el código cada vez?", "Tired of typing the code every time?")}
+                </span>{" "}
+                {tL(
+                  lang,
+                  "Valida este código y activa tu huella, Face ID, patrón o PIN: la próxima vez entrarás sin código.",
+                  "Verify this code and turn on fingerprint, Face ID, pattern or PIN: next time you'll get in without a code.",
+                )}
+              </p>
+            </div>
           )}
         </div>
 

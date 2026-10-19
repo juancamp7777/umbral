@@ -8,7 +8,7 @@ import { useLang } from "@/context/LanguageContext";
 import { sanitizeInput } from "@/lib/security-sanitizer";
 import dynamic from "next/dynamic";
 import { Fingerprint } from "lucide-react";
-import { passkeyErrorMessage, passkeysAvailable } from "@/lib/passkeys";
+import { bindPasskeySession, passkeyErrorMessage, passkeysAvailable } from "@/lib/passkeys";
 import { ExistingSessionScreen, useExistingSession } from "@/components/ExistingSession";
 
 // 🚀 IMPORTACIÓN DINÁMICA (SSR False para evitar conflictos en Vercel)
@@ -149,8 +149,9 @@ export default function LoginPage() {
     }
   };
 
-  // 👆 ENTRAR CON HUELLA / FACE ID (passkey). Reemplaza correo + contraseña;
-  // la verificación en dos pasos se sigue pidiendo igual que con contraseña.
+  // 👆 ENTRAR CON HUELLA / FACE ID (passkey). Reemplaza correo + contraseña.
+  // Si la passkey es confiable (activada después de validar el código), entra directo,
+  // sin código. Si no lo es, se pide el código igual que con contraseña.
   const handlePasskeyLogin = async () => {
     setPasskeyError("");
     setPasskeyBusy(true);
@@ -158,6 +159,11 @@ export default function LoginPage() {
       const { data, error } = await supabase.auth.signInWithPasskey();
       if (error || !data?.session) {
         setPasskeyError(passkeyErrorMessage(error, lang, "signin"));
+        return;
+      }
+
+      if (await bindPasskeySession()) {
+        processSuccessfulLogin(data);
         return;
       }
 

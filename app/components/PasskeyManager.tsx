@@ -62,13 +62,23 @@ function NoticeLine({ notice }: { notice: Notice }) {
 export default function PasskeyManager({ lang }: { lang: string }) {
   const [ready, setReady] = useState(false);
   const [items, setItems] = useState<PasskeyItem[]>([]);
+  const [trustedIds, setTrustedIds] = useState<Set<string>>(new Set());
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<Notice>(null);
   const [confirmId, setConfirmId] = useState<string | null>(null);
+  // Para agregar un dispositivo desde una sesión abierta con huella se confirma el código una vez.
+  const [stepUp, setStepUp] = useState(false);
+  const [code, setCode] = useState("");
 
   const load = useCallback(async () => {
     const { data, error } = await supabase.auth.passkey.list();
     if (!error && Array.isArray(data)) setItems(data as PasskeyItem[]);
+    try {
+      const { data: trusted } = await supabase.from("trusted_passkeys").select("passkey_id");
+      if (Array.isArray(trusted)) {
+        setTrustedIds(new Set(trusted.map((t: { passkey_id: string }) => t.passkey_id)));
+      }
+    } catch {}
   }, []);
 
   useEffect(() => {
@@ -86,12 +96,49 @@ export default function PasskeyManager({ lang }: { lang: string }) {
   if (!ready) return null;
 
   const activate = async () => {
-    setBusy(true);
     setNotice(null);
+    // Solo una sesión con el código validado (aal2) puede dejar la huella como confiable.
+    const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (aal?.currentLevel !== "aal2") {
+      setStepUp(true);
+      return;
+    }
+    setBusy(true);
     const result = await registerThisDevice(lang);
-    setNotice({ tone: result.ok ? "ok" : "warn", text: result.message });
+    setNotice({ tone: result.ok && result.trusted ? "ok" : "warn", text: result.message });
     if (result.ok) await load();
     setBusy(false);
+  };
+
+  const confirmCode = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setNotice(null);
+    try {
+      const { data: factors } = await supabase.auth.mfa.listFactors();
+      const factor = factors?.totp?.[0];
+      if (!factor) throw new Error("sin 2FA");
+      const { error } = await supabase.auth.mfa.challengeAndVerify({ factorId: factor.id, code });
+      if (error) throw error;
+      setStepUp(false);
+      setCode("");
+      // El navegador solo abre la huella con un toque del usuario: se pide tocar de nuevo.
+      setNotice({
+        tone: "ok",
+        text: tL(
+          lang,
+          "Código correcto. Ahora toca «Activar en este dispositivo».",
+          "Code verified. Now tap “Turn on for this device”.",
+        ),
+      });
+    } catch {
+      setNotice({
+        tone: "warn",
+        text: tL(lang, "Código incorrecto o vencido. Inténtalo otra vez.", "Wrong or expired code. Please try again."),
+      });
+    } finally {
+      setBusy(false);
+    }
   };
 
   const remove = async (passkeyId: string) => {
@@ -127,8 +174,8 @@ export default function PasskeyManager({ lang }: { lang: string }) {
           <p className="text-gray-400 text-[13px] leading-relaxed mt-1">
             {tL(
               lang,
-              "Entra con un toque, sin escribir tu correo ni tu contraseña.",
-              "Sign in with one touch, without typing your email or password.",
+              "Entra con un toque, sin contraseña y sin código. Sirve tu huella, Face ID, patrón o PIN.",
+              "Sign in with one touch, no password and no code. Works with fingerprint, Face ID, pattern or PIN.",
             )}
           </p>
         </div>
@@ -147,6 +194,12 @@ export default function PasskeyManager({ lang }: { lang: string }) {
                 </p>
                 <p className="text-gray-500 text-[11px]">
                   {tL(lang, "Activada el", "Added on")} {formatDate(pk.created_at, lang)}
+                  {!trustedIds.has(pk.id) && (
+                    <span className="text-amber-300/90">
+                      {" · "}
+                      {tL(lang, "pide código al entrar", "asks for the code at sign-in")}
+                    </span>
+                  )}
                 </p>
               </div>
               {confirmId === pk.id ? (
@@ -182,19 +235,62 @@ export default function PasskeyManager({ lang }: { lang: string }) {
         </ul>
       )}
 
-      <button
-        type="button"
-        onClick={activate}
-        disabled={busy}
-        className="mt-5 w-full flex items-center justify-center gap-3 border border-blue-500/30 bg-blue-600/10 hover:bg-blue-600/20 text-blue-200 font-black py-4 rounded-2xl uppercase text-[10px] tracking-[0.3em] transition-all disabled:opacity-40"
-      >
-        <Fingerprint className="h-4 w-4" aria-hidden />
-        {busy
-          ? "..."
-          : items.length > 0
-            ? tL(lang, "Agregar este dispositivo", "Add this device")
-            : tL(lang, "Activar en este dispositivo", "Turn on for this device")}
-      </button>
+      {stepUp ? (
+        <form onSubmit={confirmCode} className="mt-5 space-y-3">
+          <p className="text-gray-300 text-[13px] leading-relaxed">
+            {tL(
+              lang,
+              "Para activar un dispositivo nuevo, confirma una vez con el código de 6 dígitos de tu app de autenticación.",
+              "To turn on a new device, confirm once with the 6-digit code from your authenticator app.",
+            )}
+          </p>
+          <input
+            type="text"
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            maxLength={6}
+            required
+            value={code}
+            onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
+            aria-label={tL(lang, "Código de 6 dígitos", "6-digit code")}
+            placeholder="000000"
+            className="w-full bg-black border border-white/10 p-4 rounded-2xl outline-none focus:border-blue-500/60 text-white text-center text-2xl tracking-[0.3em] font-mono placeholder:text-gray-800"
+          />
+          <div className="flex items-center gap-3">
+            <button
+              type="submit"
+              disabled={busy || code.length !== 6}
+              className="flex-1 bg-blue-600 text-white font-black py-4 rounded-2xl hover:bg-blue-500 transition-all disabled:opacity-40 uppercase text-[10px] tracking-[0.3em]"
+            >
+              {busy ? "..." : tL(lang, "Confirmar", "Confirm")}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setStepUp(false);
+                setCode("");
+              }}
+              className="px-4 py-4 text-[12px] text-gray-500 hover:text-white"
+            >
+              {tL(lang, "Cancelar", "Cancel")}
+            </button>
+          </div>
+        </form>
+      ) : (
+        <button
+          type="button"
+          onClick={activate}
+          disabled={busy}
+          className="mt-5 w-full flex items-center justify-center gap-3 border border-blue-500/30 bg-blue-600/10 hover:bg-blue-600/20 text-blue-200 font-black py-4 rounded-2xl uppercase text-[10px] tracking-[0.3em] transition-all disabled:opacity-40"
+        >
+          <Fingerprint className="h-4 w-4" aria-hidden />
+          {busy
+            ? "..."
+            : items.length > 0
+              ? tL(lang, "Agregar este dispositivo", "Add this device")
+              : tL(lang, "Activar en este dispositivo", "Turn on for this device")}
+        </button>
+      )}
       <NoticeLine notice={notice} />
     </section>
   );
@@ -214,10 +310,10 @@ export function PasskeyOffer({ lang, onDone }: { lang: string; onDone: () => voi
     setNotice(null);
     const result = await registerThisDevice(lang);
     setBusy(false);
-    setNotice({ tone: result.ok ? "ok" : "warn", text: result.message });
+    setNotice({ tone: result.ok && result.trusted ? "ok" : "warn", text: result.message });
     if (result.ok) {
       setDone(true);
-      setTimeout(onDone, 1800);
+      setTimeout(onDone, result.trusted ? 1800 : 4000);
     }
   };
 
@@ -233,13 +329,13 @@ export function PasskeyOffer({ lang, onDone }: { lang: string; onDone: () => voi
           <Fingerprint className="h-8 w-8 text-blue-400" aria-hidden />
         </div>
         <h2 className="text-2xl font-black text-white uppercase italic tracking-tighter">
-          {tL(lang, "Entra más rápido", "Sign in faster")}
+          {tL(lang, "¿Sin código la próxima vez?", "No code next time?")}
         </h2>
         <p className="text-gray-400 text-[13px] leading-relaxed mt-4">
           {tL(
             lang,
-            "Activa tu huella o Face ID y la próxima vez entrarás con un toque, sin escribir tu correo ni tu contraseña.",
-            "Turn on fingerprint or Face ID and next time you'll sign in with one touch, without typing your email or password.",
+            "Activa tu huella, Face ID, patrón o PIN y la próxima vez entrarás con un toque: sin contraseña y sin código.",
+            "Turn on fingerprint, Face ID, pattern or PIN and next time you'll sign in with one touch: no password and no code.",
           )}
         </p>
         <button
