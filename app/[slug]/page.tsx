@@ -1,5 +1,6 @@
 "use client";
 import { tL } from "@/lib/languages";
+import { authJsonHeaders } from "@/lib/auth-fetch";
 
 export const dynamic = "force-dynamic";
 
@@ -458,7 +459,7 @@ function TacticalArbitrage({
     try {
       const response = await fetch("/api/chat", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: await authJsonHeaders(),
         body: JSON.stringify({
           prompt:
             "Analyze my vault supplies. Compare the intellectual value of my PDFs/links with consulting prices in the USA. Give me a Market Gap (%) and a Value Projection ($). Respond in a cold, tactical, short way.",
@@ -792,7 +793,7 @@ export default function CommunityPage() {
     try {
       const response = await fetch("/api/chat", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: await authJsonHeaders(),
         body: JSON.stringify({
           prompt: protocolInput,
           // 🧠 CONTEXTO UNIFICADO (Sin duplicados)
@@ -850,12 +851,12 @@ export default function CommunityPage() {
   const executeSystemDiagnostic = async () => {
     setIsScanning(true);
     try {
-      const logResponse = await fetch("/api/system-logs/audit");
+      const logResponse = await fetch("/api/system-logs/audit", { headers: await authJsonHeaders() });
       const logs = await logResponse.json();
 
       const res = await fetch("/api/chat", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: await authJsonHeaders(),
         body: JSON.stringify({
           prompt:
             "EJECUTAR REPORTE_PENTÁGONO: Analiza estos 50 eventos recientes. Busca anomalías, patrones de ataque o errores de flujo. Dame un diagnóstico de integridad del 0 al 100%.",

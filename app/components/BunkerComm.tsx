@@ -854,15 +854,37 @@ export default function BunkerComm({
     };
   }, [roomName, lang]); // Añadimos lang como dependencia
 
+  // 🎟️ Pase de entrada: lo da el servidor solo con sesión y acceso a la comunidad.
+  const [serverUrl, setServerUrl] = useState("");
+  const [tokenError, setTokenError] = useState("");
   useEffect(() => {
     (async () => {
-      const resp = await fetch(
-        `/api/get-participant-token?room=${roomName}&username=${userIdentity}`,
-      );
-      const d = await resp.json();
+      const { data: { session } } = await supabase.auth.getSession();
+      const resp = await fetch("/api/live/token", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${session?.access_token || ""}` },
+        body: JSON.stringify({ room: roomName }),
+      });
+      const d = await resp.json().catch(() => ({}));
+      if (!resp.ok || !d.token) {
+        setTokenError(d.error || "ERROR");
+        return;
+      }
+      setServerUrl(d.serverUrl);
       setToken(d.token);
     })();
-  }, [roomName, userIdentity]);
+  }, [roomName]);
+
+  if (tokenError)
+    return (
+      <div className="h-[750px] bg-black flex items-center justify-center text-gray-400 text-sm px-8 text-center">
+        {tokenError === "NO_AUTORIZADO"
+          ? tL(lang, "Inicia sesión para entrar a la sala en vivo.", "Log in to join the live room.")
+          : tokenError === "NO_ACCESS"
+            ? tL(lang, "Necesitas ser miembro de esta comunidad para entrar a la sala en vivo.", "You need to be a member of this community to join the live room.")
+            : tL(lang, "No pudimos abrir la sala en vivo. Recarga la página e inténtalo de nuevo.", "We couldn't open the live room. Reload the page and try again.")}
+      </div>
+    );
 
   if (!token)
     return (
@@ -875,7 +897,7 @@ export default function BunkerComm({
     <div className="flex w-full h-[750px] bg-black relative font-mono text-white overflow-hidden rounded-[40px] border border-white/10 shadow-2xl">
       <LiveKitRoom
         token={token}
-        serverUrl="wss://umbralbunker-11jz7oy0.livekit.cloud"
+        serverUrl={serverUrl}
         connect={true}
         options={ROOM_OPTIONS}
       >

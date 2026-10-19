@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
+import { authJsonHeaders } from "@/lib/auth-fetch";
 import {
   Play,
   Pause,
@@ -80,7 +81,7 @@ const BunkerPlayer: React.FC<BunkerPlayerProps> = ({
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: await authJsonHeaders(),
         body: JSON.stringify({ prompt: content, mode: "BABEL", lang: lang }),
       });
       const d = await res.json();

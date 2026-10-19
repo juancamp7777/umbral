@@ -95,7 +95,9 @@ export async function findCreatorSale(
     .select("owner_id, paypal_email")
     .eq("id", communityId)
     .maybeSingle();
-  const ownerId = resProd.data?.creator_id || comm?.owner_id || null;
+  // El vendedor es el dueño de la comunidad (a su PayPal va la plata). creator_id del producto
+  // solo se usa si la comunidad no tiene dueño registrado.
+  const ownerId = comm?.owner_id || resProd.data?.creator_id || null;
   if (!ownerId) return null;
   const email = typeof comm?.paypal_email === "string" ? comm.paypal_email.trim() : "";
   const price = Math.round(Number(resProd.data?.price || 0) * 100) / 100;

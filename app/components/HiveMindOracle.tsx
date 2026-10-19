@@ -1,5 +1,6 @@
 "use client";
 import { tL } from "@/lib/languages";
+import { authJsonHeaders } from "@/lib/auth-fetch";
 import { useState } from "react";
 import { PaywallModal } from "./PaywallModal";
 
@@ -41,7 +42,7 @@ export default function HiveMindOracle({
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: await authJsonHeaders(),
         body: JSON.stringify({
           // 📡 ENLACE TOTAL: Enviamos contexto de red + contexto personal
           prompt: `HIVE_MIND_ANALYSIS: Analiza la red. Ecos actuales: ${contextText}. 

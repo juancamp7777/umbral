@@ -1,5 +1,6 @@
 "use client";
 import { tL } from "@/lib/languages";
+import { authJsonHeaders } from "@/lib/auth-fetch";
 import { useState, useEffect } from "react";
 import { supabase } from "@/lib/supabaseClient";
 
@@ -31,7 +32,7 @@ export default function BunkerBrain({ creatorId, lang }: any) {
       // 1. Llamada a tu nueva API de Ingesta de Enlaces
       const response = await fetch("/api/ingest-link", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: await authJsonHeaders(),
         body: JSON.stringify({
           url: linkInput,
           creator_id: creatorId,
