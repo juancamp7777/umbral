@@ -1,7 +1,7 @@
 "use client";
 
 import { useAuth } from "@/context/AuthContext";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 export default function CreatorLayout({
@@ -11,17 +11,21 @@ export default function CreatorLayout({
 }) {
   const { role, isLoading, isAuthenticated } = useAuth();
   const router = useRouter();
+  const pathname = usePathname();
+  // Fundar una comunidad es gratis para cualquier usuario con sesión: al crearla queda como creador.
+  const isFoundingPage = pathname === "/creator/new-community";
+  const allowed = role === "creator" || role === "admin" || isFoundingPage;
 
   useEffect(() => {
     // Solo actuamos cuando el AuthContext ha terminado de verificar
     if (!isLoading) {
       if (!isAuthenticated) {
         router.push("/login");
-      } else if (role !== "creator" && role !== "admin") {
+      } else if (!allowed) {
         router.push("/");
       }
     }
-  }, [role, isLoading, isAuthenticated, router]);
+  }, [role, isLoading, isAuthenticated, router, allowed]);
 
   // 1. Pantalla de carga limpia y minimalista
   if (isLoading) {
@@ -38,7 +42,7 @@ export default function CreatorLayout({
   }
 
   // 2. Si no cumple los requisitos, no renderizamos nada para evitar el "parpadeo" de contenido prohibido
-  if (!isAuthenticated || (role !== "creator" && role !== "admin")) {
+  if (!isAuthenticated || !allowed) {
     return null;
   }
 

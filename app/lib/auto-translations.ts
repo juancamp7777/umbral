@@ -4668,5 +4668,131 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "Das ist die Provision von Umbral für deine über PayPal bezahlten Verkäufe. Sobald du sie bezahlst, bestätigt das System das mit PayPal und deine Schuld steht auf null.",
     "ru": "Это комиссия Umbral с ваших продаж, оплаченных через PayPal. Когда вы её оплатите, система подтвердит платёж в PayPal, и ваш долг обнулится.",
     "fr": "C'est la commission d'Umbral sur vos ventes payées via PayPal. Une fois réglée, le système la confirme auprès de PayPal et votre dette revient à zéro."
+  },
+  "La oferta negociada ya no está vigente. Vuelve a negociar o paga el precio normal.": {
+    "pt": "A oferta negociada não está mais válida. Negocie de novo ou pague o preço normal.",
+    "de": "Das ausgehandelte Angebot gilt nicht mehr. Verhandle erneut oder zahle den normalen Preis.",
+    "ru": "Согласованное предложение больше не действует. Договоритесь заново или оплатите обычную цену.",
+    "fr": "L'offre négociée n'est plus valable. Négociez à nouveau ou payez le prix normal."
+  },
+  "¡Pago recibido! Estamos creando tu comunidad…": {
+    "pt": "Pagamento recebido! Estamos criando sua comunidade…",
+    "de": "Zahlung erhalten! Wir erstellen gerade deine Community…",
+    "ru": "Платёж получен! Создаём ваше сообщество…",
+    "fr": "Paiement reçu ! Nous créons votre communauté…"
+  },
+  "¡Suscripción activa! Ya tienes acceso.": {
+    "pt": "Assinatura ativa! Você já tem acesso.",
+    "de": "Abo aktiv! Du hast jetzt Zugriff.",
+    "ru": "Подписка активна! Доступ открыт.",
+    "fr": "Abonnement actif ! Vous avez maintenant accès."
+  },
+  "Suscripción recibida. La estamos confirmando con PayPal; tu acceso se activa en unos segundos.": {
+    "pt": "Assinatura recebida. Estamos confirmando com o PayPal; seu acesso será ativado em alguns segundos.",
+    "de": "Abo erhalten. Wir bestätigen es gerade mit PayPal; dein Zugriff wird in ein paar Sekunden aktiviert.",
+    "ru": "Подписка получена. Мы подтверждаем её в PayPal; доступ откроется через несколько секунд.",
+    "fr": "Abonnement reçu. Nous le confirmons auprès de PayPal ; votre accès sera activé dans quelques secondes."
+  },
+  "Inicia sesión para fundar tu comunidad.": {
+    "pt": "Faça login para fundar sua comunidade.",
+    "de": "Melde dich an, um deine Community zu gründen.",
+    "ru": "Войдите, чтобы создать своё сообщество.",
+    "fr": "Connectez-vous pour fonder votre communauté."
+  },
+  "El nombre debe tener al menos 3 letras.": {
+    "pt": "O nome deve ter pelo menos 3 letras.",
+    "de": "Der Name muss mindestens 3 Buchstaben haben.",
+    "ru": "Название должно содержать не меньше 3 букв.",
+    "fr": "Le nom doit comporter au moins 3 lettres."
+  },
+  "Usa letras o números en el nombre.": {
+    "pt": "Use letras ou números no nome.",
+    "de": "Verwende Buchstaben oder Zahlen im Namen.",
+    "ru": "Используйте в названии буквы или цифры.",
+    "fr": "Utilisez des lettres ou des chiffres dans le nom."
+  },
+  "Escribe de qué trata tu comunidad.": {
+    "pt": "Escreva sobre o que é a sua comunidade.",
+    "de": "Beschreibe, worum es in deiner Community geht.",
+    "ru": "Опишите, о чём ваше сообщество.",
+    "fr": "Décrivez le sujet de votre communauté."
+  },
+  "Pon un precio mensual entre $1 y $9.999.": {
+    "pt": "Defina um preço mensal entre US$ 1 e US$ 9.999.",
+    "de": "Lege einen Monatspreis zwischen 1 $ und 9.999 $ fest.",
+    "ru": "Укажите ежемесячную цену от $1 до $9 999.",
+    "fr": "Indiquez un prix mensuel entre 1 $ et 9 999 $."
+  },
+  "No pudimos crear la comunidad. Inténtalo de nuevo.": {
+    "pt": "Não conseguimos criar a comunidade. Tente novamente.",
+    "de": "Wir konnten die Community nicht erstellen. Versuche es noch einmal.",
+    "ru": "Не удалось создать сообщество. Попробуйте ещё раз.",
+    "fr": "Nous n'avons pas pu créer la communauté. Réessayez."
+  },
+  "Comunidad creada. El cobro mensual se activará en unos minutos.": {
+    "pt": "Comunidade criada. A cobrança mensal será ativada em alguns minutos.",
+    "de": "Community erstellt. Die monatliche Abrechnung ist in ein paar Minuten bereit.",
+    "ru": "Сообщество создано. Ежемесячная оплата заработает через несколько минут.",
+    "fr": "Communauté créée. La facturation mensuelle sera prête dans quelques minutes."
+  },
+  "CONTINUAR AL PAGO ($10)": {
+    "pt": "CONTINUAR PARA O PAGAMENTO (US$ 10)",
+    "de": "WEITER ZUR ZAHLUNG (10 $)",
+    "ru": "ПЕРЕЙТИ К ОПЛАТЕ ($10)",
+    "fr": "CONTINUER VERS LE PAIEMENT (10 $)"
+  },
+  "Tu frecuencia ({n}⚡) aún no alcanza para el Consejo. Aporta valor hasta llegar a 5.000⚡.": {
+    "pt": "Sua frequência ({n}⚡) ainda não é suficiente para o Conselho. Contribua até chegar a 5.000⚡.",
+    "de": "Deine Frequenz ({n}⚡) reicht noch nicht für den Rat. Trage etwas bei, bis du 5.000⚡ erreichst.",
+    "ru": "Вашей частоты ({n}⚡) пока не хватает для Совета. Вносите вклад, пока не наберёте 5 000⚡.",
+    "fr": "Votre fréquence ({n}⚡) ne suffit pas encore pour le Conseil. Contribuez jusqu'à atteindre 5 000⚡."
+  },
+  "Requisito: 5.000⚡ de actividad": {
+    "pt": "Requisito: 5.000⚡ de atividade",
+    "de": "Voraussetzung: 5.000⚡ Aktivität",
+    "ru": "Требование: 5 000⚡ активности",
+    "fr": "Condition : 5 000⚡ d'activité"
+  },
+  "UNIRSE A LA COMUNIDAD": {
+    "pt": "ENTRAR NA COMUNIDADE",
+    "de": "DER COMMUNITY BEITRETEN",
+    "ru": "ВСТУПИТЬ В СООБЩЕСТВО",
+    "fr": "REJOINDRE LA COMMUNAUTÉ"
+  },
+  "mes": {
+    "pt": "mês",
+    "de": "Monat",
+    "ru": "мес.",
+    "fr": "mois"
+  },
+  "INICIAR SESIÓN PARA ENTRAR": {
+    "pt": "FAÇA LOGIN PARA ENTRAR",
+    "de": "ZUM BETRETEN ANMELDEN",
+    "ru": "ВОЙДИТЕ, ЧТОБЫ ВОЙТИ",
+    "fr": "CONNECTEZ-VOUS POUR ENTRER"
+  },
+  "Conexión cifrada.": {
+    "pt": "Conexão criptografada.",
+    "de": "Verschlüsselte Verbindung.",
+    "ru": "Зашифрованное соединение.",
+    "fr": "Connexion chiffrée."
+  },
+  "Inicia sesión para entrar a la sala en vivo.": {
+    "pt": "Faça login para entrar na sala ao vivo.",
+    "de": "Melde dich an, um den Live-Raum zu betreten.",
+    "ru": "Войдите, чтобы попасть в комнату трансляции.",
+    "fr": "Connectez-vous pour rejoindre la salle en direct."
+  },
+  "Necesitas ser miembro de esta comunidad para entrar a la sala en vivo.": {
+    "pt": "Você precisa ser membro desta comunidade para entrar na sala ao vivo.",
+    "de": "Du musst Mitglied dieser Community sein, um den Live-Raum zu betreten.",
+    "ru": "Чтобы войти в комнату трансляции, нужно быть участником этого сообщества.",
+    "fr": "Vous devez être membre de cette communauté pour rejoindre la salle en direct."
+  },
+  "No pudimos abrir la sala en vivo. Recarga la página e inténtalo de nuevo.": {
+    "pt": "Não conseguimos abrir a sala ao vivo. Recarregue a página e tente novamente.",
+    "de": "Wir konnten den Live-Raum nicht öffnen. Lade die Seite neu und versuche es noch einmal.",
+    "ru": "Не удалось открыть комнату трансляции. Обновите страницу и попробуйте снова.",
+    "fr": "Nous n'avons pas pu ouvrir la salle en direct. Rechargez la page et réessayez."
   }
 };

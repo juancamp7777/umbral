@@ -247,14 +247,13 @@ export default function Header() {
             
             {user ? (
               <>
-                {isCreator && (
-                  <Link
-                    href={isAdmin ? "/creator/new-community" : "/membership?price=29.00&type=founding"}
-                    className="bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-black px-4 py-2 rounded-full transition-all shadow-lg uppercase tracking-widest whitespace-nowrap shrink-0"
-                  >
-                    {isAdmin ? "MASTER" : (tL(lang, "FUNDAR", "FOUND"))}
-                  </Link>
-                )}
+                {/* Fundar es gratis para cualquier usuario con sesión */}
+                <Link
+                  href="/creator/new-community"
+                  className="bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-black px-4 py-2 rounded-full transition-all shadow-lg uppercase tracking-widest whitespace-nowrap shrink-0"
+                >
+                  {isAdmin ? "MASTER" : (tL(lang, "FUNDAR", "FOUND"))}
+                </Link>
 
                 {isAdmin && (
                   <Link

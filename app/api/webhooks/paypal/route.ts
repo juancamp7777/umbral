@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { Resend } from "resend";
 import { recordCommissionPayment, settleCreatorSale } from "@/lib/commission-server";
+import { verifyPayPalEvent } from "@/lib/paypal-verify";
+import { ensureCommunityPlan } from "@/lib/paypal-plan";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 // Cliente con Service Role para operaciones de balance
@@ -90,11 +92,24 @@ export async function POST(req: NextRequest) {
     }
 
     const eventType = body.event_type;
-    const resource = body.resource;
+    const resource = body.resource || {};
+
+    // Solo estos eventos mueven plata o accesos; el resto se ignora.
+    const EVENTOS_USADOS = ["PAYMENT.CAPTURE.COMPLETED", "BILLING.SUBSCRIPTION.ACTIVATED", "PAYMENT.SALE.COMPLETED"];
+    if (!EVENTOS_USADOS.includes(eventType)) return NextResponse.json({ received: true });
+
+    // 🛡️ CÁMARA 0: SE CONFIRMA CON LA API DE PAYPAL. Monto, custom_id y estado salen de PayPal,
+    // no del cuerpo del webhook: un webhook falsificado no puede dar accesos ni plata.
+    const verified = await verifyPayPalEvent(eventType, resource);
+    if (!verified.ok) {
+      console.warn(`⛔ Webhook PayPal ignorado (${eventType}): ${verified.reason}`);
+      if (verified.retry) return NextResponse.json({ error: verified.reason }, { status: 503 }); // PayPal reintenta
+      return NextResponse.json({ received: true, ignored: verified.reason });
+    }
 
     // 🛡️ CÁMARA 1: SEGURO DE IDEMPOTENCIA (Anti-Duplicación de Capital y Energía)
     // Usamos el ID único de la transacción de PayPal para evitar que un lag de red te haga entregar doble saldo.
-    const txRef = resource.id; 
+    const txRef = verified.txRef;
     if (txRef) {
       const { data: yaProcesado } = await supabase
         .from("platform_earnings")
@@ -108,14 +123,14 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // 1. SEGURIDAD Y CUSTOM_ID (TU LÓGICA INTACTA)
-    let customId = resource.custom_id || resource.custom;
+    // 1. CUSTOM_ID (verificado con PayPal)
+    let customId = verified.customId;
 
-    if (!customId && resource.billing_agreement_id) {
+    if (!customId && verified.subscriptionId) {
       const { data: subData } = await supabase
         .from("purchases")
         .select("user_id, community_id")
-        .eq("subscription_id", resource.billing_agreement_id)
+        .eq("subscription_id", verified.subscriptionId)
         .maybeSingle();
       if (subData) customId = `${subData.community_id}|${subData.user_id}`;
     }
@@ -123,9 +138,7 @@ export async function POST(req: NextRequest) {
     if (!customId) return NextResponse.json({ received: true });
 
     const [productId, userId] = customId.split("|");
-    const amount = Number(
-      resource.amount?.value || resource.total_amount?.value || 0,
-    );
+    const amount = verified.amount;
 
     // 🚀 [ NASA_MISSION_CRITICAL ]: EXTRACCIÓN DEL BÚNKER (NODO EXTRA)
     if (productId === "EXTRA_NODE" && eventType === "PAYMENT.CAPTURE.COMPLETED") {
@@ -135,13 +148,24 @@ export async function POST(req: NextRequest) {
       
       const { data: pendingData } = await supabase.from("pending_communities").select("*").eq("id", pendingId).single();
 
+      if (pendingData && amount < 9.99) {
+        console.warn(`⚠️ Pago de NODO EXTRA insuficiente ($${amount}) para ${pendingId}. No se crea.`);
+        return NextResponse.json({ received: true });
+      }
+
       if (pendingData) {
-        const { error: insertError } = await supabase.from("communities").insert({
+        const { data: newComm, error: insertError } = await supabase.from("communities").insert({
           title: pendingData.title, slug: pendingData.slug, description: pendingData.description,
-          category: pendingData.category, is_premium: pendingData.is_premium, owner_id: pendingData.user_id 
-        });
+          category: pendingData.category, is_premium: pendingData.is_premium, owner_id: pendingData.user_id,
+          price: pendingData.is_premium ? Number(pendingData.price || 0) : 0, status: "active",
+        }).select("id").single();
 
         if (!insertError) {
+          // Comunidad premium: su plan mensual de PayPal con el precio guardado.
+          if (pendingData.is_premium && newComm?.id) {
+            const plan = await ensureCommunityPlan(supabase, newComm.id);
+            if (!plan.ok) console.error("⚠️ Nodo extra creado pero el plan de PayPal falló:", plan.error);
+          }
           await supabase.from("pending_communities").delete().eq("id", pendingId);
           await supabase.from("platform_earnings").insert({
             amount: amount, source: "extra_node_fee", details: `PAYPAL_TX: ${txRef} | Nodo Extra: ${pendingData.title}`
@@ -159,10 +183,15 @@ export async function POST(req: NextRequest) {
     if (eventType === "PAYMENT.CAPTURE.COMPLETED") {
       const { data: orderExists } = await supabase
         .from("void_market_orders")
-        .select("id")
+        .select("id, price_usd")
         .eq("id", productId)
         .eq("status", "OPEN")
         .maybeSingle();
+
+      if (orderExists && amount + 0.01 < Number(orderExists.price_usd || 0)) {
+        console.warn(`⚠️ Pago P2P insuficiente ($${amount} de $${orderExists.price_usd}) orden ${productId}. No se liquida.`);
+        return NextResponse.json({ received: true });
+      }
 
       if (orderExists) {
         console.log("⚡ [SISTEMA]: DETECTADA TRANSACCIÓN DE ARBITRAJE P2P. INICIANDO LIQUIDACIÓN...");
@@ -269,7 +298,7 @@ export async function POST(req: NextRequest) {
 
     // 💸 PAGO DE COMISIÓN de un creador a Umbral: se verifica con la API de PayPal antes de anotarlo.
     if (productId === "COMMISSION" && eventType === "PAYMENT.CAPTURE.COMPLETED") {
-      const orderId = resource?.supplementary_data?.related_ids?.order_id;
+      const orderId = verified.orderId;
       if (orderId) {
         const result = await recordCommissionPayment(supabase, orderId);
         if (result.ok && !result.already) {
@@ -288,55 +317,68 @@ export async function POST(req: NextRequest) {
         buyerId: userId,
         amount,
         captureId: txRef || null,
-        orderId: resource?.supplementary_data?.related_ids?.order_id || null,
+        orderId: verified.orderId || null,
         // La plata fue DIRECTO al PayPal del creador (create-order marcó "|D").
         direct: customId.split("|")[2] === "D",
+        offerId: customId.split("|")[3] || null,
       });
     }
 
     // --- CASO 2: MEMBRESÍAS (SUSCRIPCIONES) ---
+    // ACTIVATED da el acceso; SALE.COMPLETED (cada cobro mensual) da el acceso y reparte la plata.
+    // Antes la plata se contaba en los dos eventos (el primer pago quedaba doble).
     if (eventType === "BILLING.SUBSCRIPTION.ACTIVATED" || eventType === "PAYMENT.SALE.COMPLETED") {
       const expiresAt = new Date();
       expiresAt.setDate(expiresAt.getDate() + 30);
 
       let miComision = 0;
 
-      const { data: comm } = await supabase.from("communities").select("owner_id, id").eq("id", productId).maybeSingle();
-      const { data: ownerProfile } = await supabase.from("profiles").select("role").eq("id", comm?.owner_id).maybeSingle();
+      const { data: comm } = await supabase.from("communities").select("owner_id, id, price, paypal_plan_id").eq("id", productId).maybeSingle();
+      if (!comm) return NextResponse.json({ received: true });
 
-      const esPagoAlAmo = ownerProfile?.role === "admin" && ((amount >= 9 && amount <= 11) || (amount >= 28 && amount <= 30));
-
-      if (esPagoAlAmo) {
-        await supabase.from("platform_earnings").insert({
-          community_id: productId, amount: amount, source: amount > 20 ? "admin_subscription" : "extra_community_fee", details: `PAYPAL_TX: ${txRef}`
-        });
-
-        await resend.emails.send({
-          from: "Umbral <noreply@umbral.network>", to: "juancampos77774444@gmail.com",
-          subject: `👑 ¡Tributo de $${amount} Recibido!`, html: `<p>Amo, el usuario <strong>${userId}</strong> ha pagado.</p>`,
-        });
-
-        await sendTelegram(`👑 *TRIBUTO RECIBIDO*\nMonto: $${amount}\nTipo: ${amount > 20 ? "Suscripción" : "Fee"}`);
-      } else if (comm?.owner_id) {
-        const { data: activeCommSub } = await supabase.rpc("get_active_commission", { target_community_id: comm.id });
-        const { data: volRateSub } = await supabase.rpc("get_creator_rate", { p_creator: comm.owner_id });
-        const tasaSub = Math.min(Number(activeCommSub || 0.05), Number(volRateSub || 0.05));
-        miComision = amount * tasaSub;
-        const pagoCreadorSub = amount - miComision;
-
-        await supabase.rpc("increment_creator_balance", { creator_id_input: comm.owner_id, amount_input: pagoCreadorSub });
-
-        await supabase.from("platform_earnings").insert({
-          community_id: comm.id, amount: miComision, source: "subscription_fee", details: `PAYPAL_TX: ${txRef}`
-        });
-
-        await sendTelegram(`📈 *COMISIÓN (${(tasaSub * 100).toFixed(0)}%)*\nGanancia: $${miComision.toFixed(2)}\nVenta: $${amount}`);
+      // El plan tiene que ser el de la comunidad, o el monto cubrir su precio.
+      const planOk = !!verified.planId && verified.planId === comm.paypal_plan_id;
+      const precioOk = amount > 0 && amount + 0.01 >= Number(comm.price || 0);
+      if (!planOk && !precioOk) {
+        console.warn(`⚠️ Suscripción que no corresponde a la comunidad ${productId} (plan ${verified.planId}, $${amount}). Ignorada.`);
+        return NextResponse.json({ received: true });
       }
 
-      const subscriptionId = resource.billing_agreement_id || resource.id;
+      if (eventType === "PAYMENT.SALE.COMPLETED") {
+        const { data: ownerProfile } = await supabase.from("profiles").select("role").eq("id", comm.owner_id).maybeSingle();
+        const esPagoAlAmo = ownerProfile?.role === "admin" && ((amount >= 9 && amount <= 11) || (amount >= 28 && amount <= 30));
+
+        if (esPagoAlAmo) {
+          await supabase.from("platform_earnings").insert({
+            community_id: productId, amount: amount, source: amount > 20 ? "admin_subscription" : "extra_community_fee", details: `PAYPAL_TX: ${txRef}`
+          });
+
+          await resend.emails.send({
+            from: "Umbral <noreply@umbral.network>", to: "juancampos77774444@gmail.com",
+            subject: `👑 ¡Tributo de $${amount} Recibido!`, html: `<p>Amo, el usuario <strong>${userId}</strong> ha pagado.</p>`,
+          });
+
+          await sendTelegram(`👑 *TRIBUTO RECIBIDO*\nMonto: $${amount}\nTipo: ${amount > 20 ? "Suscripción" : "Fee"}`);
+        } else if (comm.owner_id) {
+          const { data: activeCommSub } = await supabase.rpc("get_active_commission", { target_community_id: comm.id });
+          const { data: volRateSub } = await supabase.rpc("get_creator_rate", { p_creator: comm.owner_id });
+          const tasaSub = Math.min(Number(activeCommSub || 0.05), Number(volRateSub || 0.05));
+          miComision = amount * tasaSub;
+          const pagoCreadorSub = amount - miComision;
+
+          await supabase.rpc("increment_creator_balance", { creator_id_input: comm.owner_id, amount_input: pagoCreadorSub });
+
+          await supabase.from("platform_earnings").insert({
+            community_id: comm.id, amount: miComision, source: "subscription_fee", details: `PAYPAL_TX: ${txRef}`
+          });
+
+          await sendTelegram(`📈 *COMISIÓN (${(tasaSub * 100).toFixed(0)}%)*\nGanancia: $${miComision.toFixed(2)}\nVenta: $${amount}`);
+        }
+      }
+
       await supabase.from("purchases").upsert({
-        user_id: userId, community_id: productId, status: "active", price: amount,
-        commission_amount: miComision, expires_at: expiresAt.toISOString(), subscription_id: subscriptionId,
+        user_id: userId, community_id: productId, status: "active", price: amount || Number(comm.price || 0),
+        commission_amount: miComision, expires_at: expiresAt.toISOString(), subscription_id: verified.subscriptionId || null,
       }, { onConflict: "user_id,community_id" });
     }
 

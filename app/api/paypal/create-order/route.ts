@@ -4,12 +4,13 @@ import { MASTER_PAYPAL_EMAIL, findCreatorSale, getCommissionStatus } from "@/lib
 
 // Órdenes propias de Umbral (no son ventas de un creador): su lógica va aparte.
 const PLATFORM_ORDER_PREFIXES = ["PREDATOR|", "IA_ENERGY|", "WHITELABEL|", "COMMISSION|", "EXTRA_NODE|"];
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     // ⚡ ATRAPAMOS EL CORREO DIRECTO DESDE EL FRONTEND
-    const { productId, userId, amount, custom_id, creatorEmail } = body;
+    const { productId, userId, amount, custom_id, creatorEmail, offer_id } = body;
 
     // 1. VALIDACIÓN DE IDENTIDAD SOBERANA
     const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!);
@@ -22,6 +23,9 @@ export async function POST(req: NextRequest) {
 
     if (!creatorEmail) {
       return NextResponse.json({ error: "FALTA_CORREO_RECEPTOR" }, { status: 400 });
+    }
+    if (typeof custom_id !== "string" || !custom_id.includes("|")) {
+      return NextResponse.json({ error: "TIPO_DE_PAGO_DESCONOCIDO" }, { status: 400 });
     }
 
     // 2. CONEXIÓN CON PAYPAL
@@ -50,6 +54,10 @@ export async function POST(req: NextRequest) {
     // 🏷️ Precio fijo server-side para el white-label.
     if (typeof custom_id === "string" && custom_id.startsWith("WHITELABEL|")) {
       finalAmountNum = 49;
+    }
+    // 🧱 Nodo extra (comunidad número 6 en adelante): $10 fijos, a la cuenta de Umbral.
+    if (typeof custom_id === "string" && custom_id.startsWith("EXTRA_NODE|")) {
+      finalAmountNum = 10;
     }
 
     let payeeEmail: string = creatorEmail;
@@ -86,6 +94,22 @@ export async function POST(req: NextRequest) {
       // Precio real del producto: nadie puede pagar menos editando la página.
       if (creatorSale.price > 0) finalAmountNum = creatorSale.price;
 
+      // 🤝 Descuento negociado con energía: solo si la oferta guardada es de este usuario, de este
+      // producto, sigue abierta y aún tiene la energía. La energía se descuenta al confirmar el pago.
+      if (typeof offer_id === "string" && UUID_RE.test(offer_id) && creatorSale.isProduct) {
+        const [{ data: offer }, { data: vault }] = await Promise.all([
+          supabase.from("negotiated_offers").select("id, user_id, product_id, price, energy, status, expires_at").eq("id", offer_id).maybeSingle(),
+          supabase.from("vault").select("energy").eq("user_id", user.id).maybeSingle(),
+        ]);
+        const valid =
+          offer && offer.user_id === user.id && offer.product_id === saleId && offer.status === "open" &&
+          Date.parse(offer.expires_at) > Date.now() && Number(vault?.energy || 0) >= Number(offer.energy) &&
+          Number(offer.price) > 0;
+        if (!valid) return NextResponse.json({ error: "OFERTA_VENCIDA" }, { status: 400 });
+        finalAmountNum = Number(offer.price);
+        finalCustomId = `${saleId}|${user.id}|${directToCreator ? "D" : ""}|${offer.id}`;
+      }
+
       if (directToCreator) {
         const status = await getCommissionStatus(supabase, creatorSale.ownerId);
         if (status?.blocked) {
@@ -93,8 +117,22 @@ export async function POST(req: NextRequest) {
         }
       }
     } else if (typeof custom_id === "string" && !isPlatformOrder) {
-      // Solo el servidor puede marcar una venta como "pagada directo al creador" (3er campo).
-      finalCustomId = custom_id.split("|").slice(0, 2).join("|");
+      // ⚡ Compra P2P de energía: precio de la orden y destino Umbral (lo dice la base de datos).
+      const { data: p2pOrder } = UUID_RE.test(saleId)
+        ? await supabase.from("void_market_orders").select("id, price_usd").eq("id", saleId).eq("status", "OPEN").maybeSingle()
+        : { data: null };
+      if (!p2pOrder || !(Number(p2pOrder.price_usd) > 0)) {
+        // Ningún otro tipo de pago se cobra por aquí: así nadie paga por algo que no se entrega.
+        return NextResponse.json({ error: "TIPO_DE_PAGO_DESCONOCIDO" }, { status: 400 });
+      }
+      finalAmountNum = Number(p2pOrder.price_usd);
+      payeeEmail = MASTER_PAYPAL_EMAIL;
+      finalCustomId = `${saleId}|${user.id}`;
+    }
+
+    if (isPlatformOrder) payeeEmail = MASTER_PAYPAL_EMAIL;
+    if (!(finalAmountNum > 0) || !Number.isFinite(finalAmountNum)) {
+      return NextResponse.json({ error: "MONTO_INVALIDO" }, { status: 400 });
     }
 
     const finalAmount = finalAmountNum.toFixed(2);

@@ -9,7 +9,9 @@ const supabaseAdmin = createClient(
 
 export async function POST(req: Request) {
   try {
-    const { userId, productId, energyToBurn } = await req.json();
+    const body = await req.json();
+    const { userId, productId } = body;
+    const energyToBurn = Math.max(0, Math.floor(Number(body?.energyToBurn || 0)));
 
     // 🛡️ 1. VALIDACIÓN DE IDENTIDAD SOBERANA
     const authHeader = req.headers.get("Authorization");
@@ -74,13 +76,36 @@ export async function POST(req: Request) {
     }
 
     // 💰 6. CÁLCULO DE PEAJE (UMBRAL FEE 5%)
+    negotiatedPrice = Math.round(negotiatedPrice * 100) / 100;
     const umbralFee = negotiatedPrice * 0.05;
+
+    // 🤝 7. OFERTA GUARDADA (30 min): el servidor cobra este precio en PayPal y la energía se
+    // descuenta solo cuando el pago se confirma. Sin oferta guardada, el descuento no existía.
+    let offerId: string | null = null;
+    const energyUsed = Math.floor(finalEnergyToBurn);
+    if (energyUsed > 0 && negotiatedPrice > 0 && negotiatedPrice < basePrice) {
+      const { data: offer } = await supabaseAdmin
+        .from("negotiated_offers")
+        .insert({
+          user_id: user.id,
+          product_id: productId,
+          base_price: basePrice,
+          price: negotiatedPrice,
+          energy: energyUsed,
+          expires_at: new Date(Date.now() + 30 * 60 * 1000).toISOString(),
+        })
+        .select("id")
+        .single();
+      offerId = offer?.id || null;
+    }
 
     return NextResponse.json({
       success: true,
       summary: {
         basePrice,
         negotiatedPrice: Number(negotiatedPrice.toFixed(2)),
+        total: Number(negotiatedPrice.toFixed(2)),
+        offerId,
         energyRequired: Math.floor(finalEnergyToBurn),
         aiDirective: aiMessage,
         feeExfil: umbralFee.toFixed(2) // El 5% que se queda la plataforma

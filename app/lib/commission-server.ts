@@ -137,6 +137,7 @@ export async function settleCreatorSale(
     captureId: string | null;
     orderId?: string | null;
     direct: boolean; // la plata fue directo al PayPal del creador (create-order marcó "|D")
+    offerId?: string | null; // 🤝 oferta negociada con energía (se descuenta la energía al pagar)
   },
 ): Promise<{ ok: boolean; already?: boolean; reason?: string }> {
   const item = await findCreatorSale(supabase, sale.saleId);
@@ -166,7 +167,20 @@ export async function settleCreatorSale(
   if (purchaseError?.code === "23505") return { ok: true, already: true };
   if (purchaseError) console.error("❌ Venta: no se pudo registrar la compra:", purchaseError.message);
 
-  await supabase.rpc("increment_creator_balance", { creator_id_input: ownerId, amount_input: pagoCreador });
+  // 🤝 Descuento negociado: ahora sí se descuenta la energía ofrecida (una sola vez).
+  if (sale.offerId && UUID_RE.test(sale.offerId)) {
+    const { error: offerError } = await supabase.rpc("consume_negotiated_offer", {
+      p_offer: sale.offerId,
+      p_user: sale.buyerId,
+    });
+    if (offerError) console.error("⚠️ Oferta negociada:", offerError.message);
+  }
+
+  // Saldo interno = lo que Umbral le debe al creador. Si la plata le llegó DIRECTO a su PayPal,
+  // Umbral no la tiene: no se suma (antes se sumaba igual).
+  if (!sale.direct) {
+    await supabase.rpc("increment_creator_balance", { creator_id_input: ownerId, amount_input: pagoCreador });
+  }
 
   await supabase.from("platform_earnings").insert({
     community_id: communityId,
@@ -234,7 +248,7 @@ export async function confirmCreatorSale(
   const order = await res.json();
 
   const pu = order?.purchase_units?.[0];
-  const [saleId, orderBuyer, flag] = String(pu?.custom_id || "").split("|");
+  const [saleId, orderBuyer, flag, offerId] = String(pu?.custom_id || "").split("|");
   if (orderBuyer !== buyerId) return { ok: false, reason: "WRONG_BUYER" };
 
   const capture = (pu?.payments?.captures || []).find((c: any) => c?.status === "COMPLETED");
@@ -254,6 +268,7 @@ export async function confirmCreatorSale(
     captureId: capture.id,
     orderId,
     direct: flag === "D",
+    offerId: offerId || null,
   });
 }
 

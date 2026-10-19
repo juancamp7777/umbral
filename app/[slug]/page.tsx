@@ -377,33 +377,9 @@ const ResourcePriceConsole = ({
               if (resError) throw resError;
               console.log("✅ ENERGÍA GUARDADA EN tableName:", tableName);
 
-              // 3. SINCRONIZAR PAYPAL (Solo si NO es gratis)
-              if (finalPrice > 0) {
-                console.log(
-                  "🛰️ PROTOCOLO PAYPAL: Generando nuevo contrato de $" +
-                    finalPrice,
-                );
-                const paypalRes = await fetch("/api/paypal/sync-community", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({
-                    communityId: community.id,
-                    price: finalPrice,
-                    title: title, // Esto asegura que el recibo de PayPal diga el nombre nuevo
-                  }),
-                });
-
-                if (!paypalRes.ok) {
-                  throw new Error(
-                    "El motor de PayPal no respondió. Revisa tus credenciales.",
-                  );
-                }
-                console.log(
-                  "✅ PAYPAL SINCRONIZADO: Contrato de $" +
-                    finalPrice +
-                    " activo.",
-                );
-              }
+              // 3. El precio de este recurso/evento se cobra como pago único (create-order lee el
+              // precio de community_products). Antes aquí se rehacía el PLAN MENSUAL de la comunidad
+              // con el precio del recurso: ponerle $5 a un PDF cambiaba la membresía a $5.
 
               // ✅ FEEDBACK DIFERENCIADO
               if (finalPrice === 0) {
@@ -2635,11 +2611,10 @@ async function handleDeleteCommunity() {
                           "/api/paypal/sync-community",
                           {
                             method: "POST",
-                            headers: { "Content-Type": "application/json" },
+                            headers: await authJsonHeaders(),
                             body: JSON.stringify({
                               communityId: community.id,
-                              price: community.price,
-                              title: community.title,
+                              force: true, // precio nuevo -> plan nuevo (solo dueño/admin)
                             }),
                           },
                         );
@@ -2804,30 +2779,26 @@ async function handleDeleteCommunity() {
                     ? vaultEnergy
                     : (stats?.totalLikes || 0) * 10 + spentEnergy;
                 const hasEnergyAccess = userEnergy >= 5000;
-                const hasPaidAccess = user?.subscription_status === "active";
 
-                // 🔓 REGLA DE APERTURA: Admin o (Pago + Actividad)
-                if (isAdmin || (hasPaidAccess && hasEnergyAccess)) {
+                // 🔓 REGLA DE APERTURA: Admin o actividad (5.000⚡). Antes también pedía el pago de
+                // "fundar" ($29), que ya no existe: fundar comunidades es gratis.
+                if (isAdmin || hasEnergyAccess) {
                   setActiveTab("council");
-                } else if (!hasPaidAccess) {
-                  // Si no ha pagado, cebo de venta
-                  window.location.href =
-                    "/membership?price=29.00&type=founding";
                 } else {
-                  // Si ya pagó pero es un nodo "débil" en energía
-                  alert(
-                    lang === "es"
-                      ? `Suscripción validada, pero tu frecuencia (${userEnergy}⚡) es insuficiente para el Consejo. Aporta valor hasta llegar a 5,000⚡.`
-                      : `Subscription validated, but your frequency (${userEnergy}⚡) is insufficient for the Council. Contribute value until you reach 5,000⚡.`,
+                  toast.info(
+                    tL(
+                      lang,
+                      "Tu frecuencia ({n}⚡) aún no alcanza para el Consejo. Aporta valor hasta llegar a 5.000⚡.",
+                      "Your frequency ({n}⚡) isn't enough for the Council yet. Contribute value until you reach 5,000⚡.",
+                    ).replace("{n}", String(userEnergy)),
                   );
                 }
               }}
               className={`w-full px-6 flex items-center justify-center gap-3 py-4 rounded-2xl font-black uppercase text-[10px] tracking-[0.2em] transition-all duration-500 border relative overflow-hidden ${
                 // ✨ MUTACIÓN AUTOMÁTICA: Si tiene los 5,000⚡ y Pago, se vuelve Morado/Fucsia
                 isAdmin ||
-                (user?.subscription_status === "active" &&
-                  (vaultEnergy >= 5000 ||
-                    (stats?.totalLikes || 0) * 10 + spentEnergy >= 5000))
+                vaultEnergy >= 5000 ||
+                (stats?.totalLikes || 0) * 10 + spentEnergy >= 5000
                   ? "bg-fuchsia-600/10 border-fuchsia-500/50 text-fuchsia-500 shadow-[0_0_25px_rgba(217,70,239,0.3)] animate-[pulse_4s_infinite]"
                   : "bg-black border-white/5 text-gray-700 hover:border-purple-500/50 hover:text-white"
               }`}
@@ -2837,9 +2808,8 @@ async function handleDeleteCommunity() {
                 className={`relative z-30 flex items-center gap-2 transition-opacity duration-300 ${
                   !(
                     isAdmin ||
-                    (user?.subscription_status === "active" &&
-                      (vaultEnergy >= 5000 ||
-                        (stats?.totalLikes || 0) * 10 + spentEnergy >= 5000))
+                    vaultEnergy >= 5000 ||
+                    (stats?.totalLikes || 0) * 10 + spentEnergy >= 5000
                   )
                     ? "group-hover:opacity-0"
                     : ""
@@ -2851,8 +2821,8 @@ async function handleDeleteCommunity() {
               {/* 🔒 PROTOCOLO DE ADVERTENCIA: Solo aparece si NO tiene la doble llave */}
               {!(
                 isAdmin ||
-                (user?.subscription_status === "active" &&
-                  (stats?.totalLikes || 0) * 10 + spentEnergy >= 5000)
+                vaultEnergy >= 5000 ||
+                (stats?.totalLikes || 0) * 10 + spentEnergy >= 5000
               ) && (
                 <>
                   <div className="absolute inset-0 z-40 flex flex-col items-center justify-center bg-black/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-[2px]">
@@ -2860,7 +2830,7 @@ async function handleDeleteCommunity() {
                       {tL(lang, "Jerarquía Bloqueada", "Hierarchy Locked")}
                     </span>
                     <span className="text-[7px] font-[1000] text-emerald-400 tracking-tighter animate-pulse px-2 text-center leading-none mt-1 uppercase">
-                      {tL(lang, "Requisito: Pago + 5,000⚡", "Requirement: Paid + 5,000⚡")}
+                      {tL(lang, "Requisito: 5.000⚡ de actividad", "Requirement: 5,000⚡ of activity")}
                     </span>
                   </div>
 
@@ -2987,18 +2957,23 @@ async function handleDeleteCommunity() {
                       <div className="pt-6">
                         <button
                           onClick={() => {
-                            // 🛰️ Disparamos el protocolo 'founding' que acabas de probar y funciona
+                            // Sin sesión: a iniciar sesión. Con sesión: la membresía de ESTA comunidad
+                            // (antes mandaba al pago de "fundar" $29, que no daba acceso a nada).
                             router.push(
-                              `/membership?price=29.00&type=founding&slug=${slug}&commId=${community.id}`,
+                              user
+                                ? `/membership?price=${community.price}&commId=${community.id}&slug=${slug}`
+                                : "/login",
                             );
                           }}
                           className="bg-cyan-600 hover:bg-white hover:text-black text-white px-10 py-4 rounded-2xl font-black text-[10px] uppercase tracking-[0.4em] transition-all shadow-[0_0_30px_rgba(8,145,178,0.3)]"
                         >
-                          ADQUIRIR AUTORIDAD ($29.00/mes)
+                          {user
+                            ? `${tL(lang, "UNIRSE A LA COMUNIDAD", "JOIN THE COMMUNITY")} ($${Number(community.price || 0).toFixed(2)}/${tL(lang, "mes", "mo")})`
+                            : tL(lang, "INICIAR SESIÓN PARA ENTRAR", "LOG IN TO ENTER")}
                         </button>
                       </div>
                       <p className="text-[7px] text-gray-600 uppercase font-bold italic">
-                        Sincronía de video cifrada de extremo a extremo.
+                        {tL(lang, "Conexión cifrada.", "Encrypted connection.")}
                       </p>
                     </div>
                   )}

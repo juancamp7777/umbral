@@ -88,8 +88,10 @@ export default function NegotiationTerminal({
   const handlePaymentRedirect = () => {
     if (!negotiatedData) return;
     // Redirigimos a tu página de membresía con el precio YA NEGOCIADO
+    // El precio negociado lo respeta el servidor solo con la oferta guardada (offer).
+    const offer = negotiatedData.offerId ? `&offer=${negotiatedData.offerId}` : "";
     router.push(
-      `/membership?type=PRODUCT&id=${productId}&price=${negotiatedData.total}&commId=${communityId}`,
+      `/membership?type=PRODUCT&id=${productId}&price=${negotiatedData.negotiatedPrice ?? negotiatedData.total}&commId=${communityId}${offer}`,
     );
   };
 

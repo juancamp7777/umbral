@@ -1,5 +1,6 @@
 "use client";
 import { tL } from "@/lib/languages";
+import { authJsonHeaders } from "@/lib/auth-fetch";
 
 import { useEffect, Suspense, useRef, useCallback, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
@@ -50,6 +51,11 @@ function MembershipContent() {
   const isOneTimePayment = isProduct || isP2P || isFounding || isExtraNode || isPredator || isCredits || isWhiteLabel || isCommission;
   const intent = isOneTimePayment ? "capture" : "subscription";
 
+  // 🏗️ Fundar una comunidad ahora es GRATIS (decisión de Juan): el pago de "founding" ya no existe.
+  useEffect(() => {
+    if (isFounding) router.replace("/creator/new-community");
+  }, [isFounding, router]);
+
   useEffect(() => {
     const { initializePaddle } = require("@paddle/paddle-js");
     initializePaddle({
@@ -94,12 +100,8 @@ function MembershipContent() {
           console.log("⚠️ Discordancia: Generando nuevo contrato en PayPal...");
           const syncRes = await fetch("/api/paypal/sync-community", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              communityId: communityId,
-              price: price,
-              title: data.title,
-            }),
+            headers: await authJsonHeaders(),
+            body: JSON.stringify({ communityId: communityId }),
           });
           const syncData = await syncRes.json();
           setDbPlanId(syncData.planId);
@@ -169,7 +171,8 @@ function MembershipContent() {
                   productId: finalProductId,
                   userId: uid,
                   creatorEmail: targetEmail, // <--- Enviamos el email directo desde memoria
-                  custom_id: customId
+                  custom_id: customId,
+                  offer_id: isProduct ? searchParams.get("offer") : null, // 🤝 descuento negociado con energía
                 })
               });
               const orderData = await res.json();
@@ -185,6 +188,8 @@ function MembershipContent() {
                     "This creator has a pending payment with Umbral and can't receive PayPal payments right now. Please try again later.",
                   ),
                 );
+              } else if (err.message === "OFERTA_VENCIDA") {
+                toast.error(tL(lang, "La oferta negociada ya no está vigente. Vuelve a negociar o paga el precio normal.", "The negotiated offer is no longer valid. Negotiate again or pay the regular price."));
               } else if (err.message === "SIN_COMISION_PENDIENTE") {
                 toast.success(tL(lang, "No tienes comisión pendiente. ¡Estás al día!", "You have no pending commission. You're all set!"));
               } else {
@@ -295,28 +300,32 @@ function MembershipContent() {
             return;
           }
 
-          try {
-            toast.loading("Sincronizando Capital...", { id: toastId });
-            const finalPrice = Number(price.toFixed(2));
-            const commission = (isFounding || isExtraNode) ? 0 : Number((price * 0.05).toFixed(2));
-            const table = isProduct ? "purchases_products" : "purchases";
-
-            const { error } = await supabase.from(table).insert({
-              [isProduct ? "product_id" : "community_id"]: isProduct ? searchParams.get("id") : communityId,
-              user_id: user?.id,
-              price: finalPrice,
-              commission_amount: commission,
-              status: "active",
-              ...(isProduct ? { community_id: communityId } : { type: isFounding ? "founding" : "membership" }),
-            });
-
-            if (error) throw error;
-            toast.success("Autoridad Confirmada", { id: toastId });
-            router.push(`/payment-success?slug=${searchParams.get("slug")}`);
-          } catch (err) {
-            toast.error("Fallo de registro en Bóveda", { id: toastId });
-            console.error("❌ ERROR CRÍTICO DE INSERCIÓN:", err);
+          if (isExtraNode) {
+            // La comunidad nueva la crea el WEBHOOK al confirmar el pago con PayPal.
+            toast.success(tL(lang, "¡Pago recibido! Estamos creando tu comunidad…", "Payment received! We're creating your community…"), { id: toastId });
+            setTimeout(() => router.push("/creator/dashboard"), 3000);
+            return;
           }
+
+          // 🔁 Suscripción a una comunidad: el servidor la verifica con PayPal y da el acceso.
+          // (Antes el navegador intentaba guardarla, la base de datos lo bloqueaba y salía
+          // "Fallo de registro" aunque el pago sí entraba.)
+          try {
+            const res = await fetch("/api/subscriptions/confirm", {
+              method: "POST",
+              headers: await authJsonHeaders(),
+              body: JSON.stringify({ subscriptionId: data.subscriptionID }),
+            });
+            const result = await res.json().catch(() => ({}));
+            if (!res.ok || !result.ok) throw new Error(result.error || "PENDIENTE");
+            toast.success(tL(lang, "¡Suscripción activa! Ya tienes acceso.", "Subscription active! You now have access."), { id: toastId });
+          } catch {
+            toast.success(
+              tL(lang, "Suscripción recibida. La estamos confirmando con PayPal; tu acceso se activa en unos segundos.", "Subscription received. We're confirming it with PayPal; your access will be active in a few seconds."),
+              { id: toastId },
+            );
+          }
+          router.push(`/payment-success?slug=${searchParams.get("slug")}`);
         },
         onError: (err: any) => console.error("PayPal Error:", err),
       });
