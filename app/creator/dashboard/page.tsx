@@ -5,6 +5,7 @@ import { useAuth } from "@/context/AuthContext";
 import { supabase } from "@/lib/supabaseClient";
 import BunkerUpgradeConsole from "../../components/BunkerUpgradeConsole";
 import BunkerBrain from "../../components/BunkerBrain";
+import CommissionCard from "../../components/CommissionCard";
 import { useEffect, useState, useMemo } from "react";
 import {
   LineChart,
@@ -182,6 +183,9 @@ export default function CreatorDashboard() {
             </p>
           </div>
         </header>
+
+        {/* 💸 COMISIÓN CON UMBRAL (ventas cobradas por PayPal directo al creador) */}
+        <CommissionCard lang={lang} />
 
         {/* TARJETAS DE ESTADO */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">

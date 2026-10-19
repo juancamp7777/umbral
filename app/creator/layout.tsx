@@ -43,5 +43,6 @@ export default function CreatorLayout({
   }
 
   // 3. Renderizamos el ecosistema limpio
-  return <div className="min-h-screen bg-[#fafafa]">{children}</div>;
+  // Fondo transparente: las páginas del creador son oscuras (texto blanco) y usan el fondo general.
+  return <div className="min-h-screen bg-transparent">{children}</div>;
 }

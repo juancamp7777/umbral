@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { Resend } from "resend";
+import { recordCommissionPayment, settleCreatorSale } from "@/lib/commission-server";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 // Cliente con Service Role para operaciones de balance
@@ -266,73 +267,31 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ received: true });
     }
 
-    // --- CASO 1: PRODUCTOS, RECURSOS O EVENTOS (PAGO ÚNICO) ---
-    if (eventType === "PAYMENT.CAPTURE.COMPLETED") {
-      let finalOwnerId = null;
-      let finalCommunityId = null;
-
-      // 🛡️ CÁMARA 3: RADAR DE TRIPLE FRECUENCIA (Búsqueda en paralelo ultrarrápida)
-      const [resProd, resRes, resEv] = await Promise.all([
-        supabase.from("community_products").select("community_id, creator_id").eq("id", productId).maybeSingle(),
-        supabase.from("community_resources").select("community_id").eq("id", productId).maybeSingle(),
-        supabase.from("community_events").select("community_id").eq("id", productId).maybeSingle()
-      ]);
-
-      // 🔗 RE-CONEXIÓN DE TU VARIABLE 'item'
-      const item = resProd.data; 
-
-      if (item) {
-        finalCommunityId = item.community_id;
-        finalOwnerId = item.creator_id;
-      }
-
-      // 2. Si no es producto, usar datos de Recursos
-      if (!finalCommunityId) {
-        if (resRes.data) finalCommunityId = resRes.data.community_id;
-      }
-
-      // 3. Si no es ni producto ni PDF, usar datos de Eventos
-      if (!finalCommunityId) {
-        if (resEv.data) finalCommunityId = resEv.data.community_id;
-      }
-
-      // 4. Recuperar dueño si vino de Recursos/Eventos
-      if (finalCommunityId && !finalOwnerId) {
-        const { data: comm } = await supabase.from("communities").select("owner_id").eq("id", finalCommunityId).single();
-        finalOwnerId = comm?.owner_id;
-      }
-
-      // ⚡ EJECUCIÓN DE LIQUIDACIÓN Y PEAJE
-      if (finalCommunityId && finalOwnerId) {
-        const { data: activeCommission } = await supabase.rpc("get_active_commission", { target_community_id: finalCommunityId });
-        const { data: volRate } = await supabase.rpc("get_creator_rate", { p_creator: finalOwnerId });
-        // 🎁 El creador siempre paga la MENOR tarifa (override o por volumen): nunca más que antes.
-        const tasaComision = Math.min(Number(activeCommission || 0.05), Number(volRate || 0.05));
-        const miComision = amount * tasaComision;
-        const pagoCreador = amount - miComision;
-
-        await supabase.rpc("increment_creator_balance", { creator_id_input: finalOwnerId, amount_input: pagoCreador });
-
-        await supabase.from("purchases_products").insert({
-          product_id: productId, community_id: finalCommunityId, user_id: userId, price: amount, commission_amount: miComision, status: "active",
-        });
-
-        await supabase.from("platform_earnings").insert({
-          community_id: finalCommunityId, amount: miComision, source: "product_sale", details: `PAYPAL_TX: ${txRef} | Com. ${tasaComision * 100}% - Activo: ${productId}`,
-        });
-
-        // 🎁 Regalo de bienvenida: 50 créditos de energía IA en la PRIMERA venta real del creador.
-        // Cuesta ~centavos (tokens), vale mucho, y solo tras generar ingresos reales → gana-gana.
-        const { data: giftDone } = await supabase.from("creator_gifts").select("id").eq("creator_id", finalOwnerId).eq("gift_type", "welcome_credits").maybeSingle();
-        if (!giftDone) {
-          await supabase.rpc("increment_credits", { user_id: finalOwnerId, amount_to_add: 50 });
-          await supabase.from("creator_gifts").insert({ creator_id: finalOwnerId, gift_type: "welcome_credits", detail: "50 creditos por primera venta real" });
-          await sendTelegram(`🎁 *REGALO DE BIENVENIDA*\n50 creditos de energia a ${finalOwnerId} (primera venta real).`);
+    // 💸 PAGO DE COMISIÓN de un creador a Umbral: se verifica con la API de PayPal antes de anotarlo.
+    if (productId === "COMMISSION" && eventType === "PAYMENT.CAPTURE.COMPLETED") {
+      const orderId = resource?.supplementary_data?.related_ids?.order_id;
+      if (orderId) {
+        const result = await recordCommissionPayment(supabase, orderId);
+        if (result.ok && !result.already) {
+          await sendTelegram(`💸 *COMISIÓN PAGADA*\nCreador: ${result.creatorId}\nMonto: $${result.amount}`);
         }
-
-        await sendTelegram(`💰 *VENTA DE ACTIVO DETECTADA*\nMonto: $${amount}\nTu Comisión: $${miComision.toFixed(2)}\nComunidad: ${finalCommunityId}\nActivo ID: ${productId}`);
-        console.log("✅ [SISTEMA]: Activo liquidado con éxito.");
       }
+      return NextResponse.json({ received: true });
+    }
+
+    // --- CASO 1: PRODUCTOS, RECURSOS O EVENTOS (PAGO ÚNICO) ---
+    // La liquidación vive en settleCreatorSale (la misma que usa /api/sales/confirm cuando el
+    // comprador vuelve de PayPal). La compra se registra una sola vez por cobro de PayPal.
+    if (eventType === "PAYMENT.CAPTURE.COMPLETED") {
+      await settleCreatorSale(supabase, {
+        saleId: productId,
+        buyerId: userId,
+        amount,
+        captureId: txRef || null,
+        orderId: resource?.supplementary_data?.related_ids?.order_id || null,
+        // La plata fue DIRECTO al PayPal del creador (create-order marcó "|D").
+        direct: customId.split("|")[2] === "D",
+      });
     }
 
     // --- CASO 2: MEMBRESÍAS (SUSCRIPCIONES) ---

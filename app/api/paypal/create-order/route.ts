@@ -1,5 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { MASTER_PAYPAL_EMAIL, findCreatorSale, getCommissionStatus } from "@/lib/commission-server";
+
+// Órdenes propias de Umbral (no son ventas de un creador): su lógica va aparte.
+const PLATFORM_ORDER_PREFIXES = ["PREDATOR|", "IA_ENERGY|", "WHITELABEL|", "COMMISSION|", "EXTRA_NODE|"];
 
 export async function POST(req: NextRequest) {
   try {
@@ -47,16 +51,62 @@ export async function POST(req: NextRequest) {
     if (typeof custom_id === "string" && custom_id.startsWith("WHITELABEL|")) {
       finalAmountNum = 49;
     }
-    const finalAmount = finalAmountNum.toFixed(2);
-    const isAdminDest = creatorEmail === "juancampos77774444@gmail.com";
 
-    // 3. ORDEN LIMPIA (SHADOW TOLL MODEL): El 100% va al creador.
-    // Supabase ya está registrando su deuda de 5% en la tabla purchases_products.
+    let payeeEmail: string = creatorEmail;
+    let finalCustomId = custom_id;
+    let referenceId = productId;
+    const isPlatformOrder =
+      typeof custom_id === "string" && PLATFORM_ORDER_PREFIXES.some((p) => custom_id.startsWith(p));
+
+    // 💸 PAGO DE COMISIÓN de un creador a Umbral: monto, destino y custom_id los pone el servidor.
+    if (typeof custom_id === "string" && custom_id.startsWith("COMMISSION|")) {
+      const status = await getCommissionStatus(supabase, user.id);
+      const pending = Number(status?.pending || 0);
+      if (!(pending > 0)) {
+        return NextResponse.json({ error: "SIN_COMISION_PENDIENTE" }, { status: 400 });
+      }
+      finalAmountNum = pending;
+      payeeEmail = MASTER_PAYPAL_EMAIL;
+      finalCustomId = `COMMISSION|${user.id}`;
+    }
+
+    // 🛒 VENTA DE UN CREADOR (producto, recurso o evento). El webhook entrega el acceso según el
+    // PRIMER campo del custom_id, así que la venta se identifica por ese campo. Destino, precio y
+    // custom_id los pone el servidor con datos de la base de datos, no del navegador. Si la plata
+    // va directo al creador, se marca la orden ("|D") para que el webhook anote la comisión que le
+    // debe a Umbral, y se aplica la regla de bloqueo.
+    const saleId = typeof custom_id === "string" ? custom_id.split("|")[0] : "";
+    const creatorSale = isPlatformOrder ? null : await findCreatorSale(supabase, saleId);
+    if (creatorSale) {
+      const directToCreator =
+        !!creatorSale.paypalEmail && creatorSale.paypalEmail.toLowerCase() !== MASTER_PAYPAL_EMAIL;
+      payeeEmail = directToCreator ? (creatorSale.paypalEmail as string) : MASTER_PAYPAL_EMAIL;
+      finalCustomId = `${saleId}|${user.id}${directToCreator ? "|D" : ""}`;
+      referenceId = saleId;
+      // Precio real del producto: nadie puede pagar menos editando la página.
+      if (creatorSale.price > 0) finalAmountNum = creatorSale.price;
+
+      if (directToCreator) {
+        const status = await getCommissionStatus(supabase, creatorSale.ownerId);
+        if (status?.blocked) {
+          return NextResponse.json({ error: "CREADOR_CON_COMISION_PENDIENTE" }, { status: 403 });
+        }
+      }
+    } else if (typeof custom_id === "string" && !isPlatformOrder) {
+      // Solo el servidor puede marcar una venta como "pagada directo al creador" (3er campo).
+      finalCustomId = custom_id.split("|").slice(0, 2).join("|");
+    }
+
+    const finalAmount = finalAmountNum.toFixed(2);
+    const isAdminDest = payeeEmail === MASTER_PAYPAL_EMAIL;
+
+    // 3. ORDEN: en ventas de creadores el 100% va a su PayPal y su comisión queda anotada como
+    // deuda (creator_commission_ledger); la paga desde su panel y el sistema lo verifica con PayPal.
     const orderPayload: any = {
       intent: "CAPTURE",
       purchase_units: [{
-        reference_id: productId,
-        custom_id: custom_id,
+        reference_id: referenceId,
+        custom_id: finalCustomId,
         amount: { currency_code: "USD", value: finalAmount },
       }],
       payment_source: {
@@ -66,7 +116,7 @@ export async function POST(req: NextRequest) {
 
     // ⚖️ Enrutamos el dinero al creador si no es un pago a la cuenta maestra
     if (!isAdminDest) {
-      orderPayload.purchase_units[0].payee = { email_address: creatorEmail };
+      orderPayload.purchase_units[0].payee = { email_address: payeeEmail };
     }
 
     // 4. DISPARO

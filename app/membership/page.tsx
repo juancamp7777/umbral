@@ -38,11 +38,16 @@ function MembershipContent() {
   const isPredator = type === "predator";
   const isCredits = type === "credits"; // ⚡ Recarga de energía IA (producto IA_ENERGY)
   const isWhiteLabel = type === "whitelabel"; // 🏷️ White-label del creador (producto WHITELABEL)
+  const isCommission = type === "commission"; // 💸 El creador paga su comisión a Umbral (COMMISSION)
+  // Monto real de la comisión (el servidor lo vuelve a calcular al crear la orden).
+  const [commissionPending, setCommissionPending] = useState<number | null>(null);
 
-  const price = parseFloat(searchParams.get("price") || "0");
+  const price = isCommission && commissionPending !== null
+    ? commissionPending
+    : parseFloat(searchParams.get("price") || "0");
   const orderId = searchParams.get("orderId") || searchParams.get("orderid");
 
-  const isOneTimePayment = isProduct || isP2P || isFounding || isExtraNode || isPredator || isCredits || isWhiteLabel;
+  const isOneTimePayment = isProduct || isP2P || isFounding || isExtraNode || isPredator || isCredits || isWhiteLabel || isCommission;
   const intent = isOneTimePayment ? "capture" : "subscription";
 
   useEffect(() => {
@@ -65,6 +70,10 @@ function MembershipContent() {
         if (isProduct && communityId) {
             const { data } = await supabase.from("communities").select("paypal_email").eq("id", communityId).maybeSingle();
             if (data?.paypal_email) setCreatorPaypalEmail(data.paypal_email);
+        }
+        if (isCommission) {
+          const { data } = await supabase.rpc("my_commission_status");
+          setCommissionPending(Number(data?.pending || 0));
         }
         setIsDataReady(true);
         return;
@@ -129,24 +138,27 @@ function MembershipContent() {
               toast.error("SESIÓN EXPIRADA. REINGRESA.");
               return;
             }
+            // El id sale de la sesión actual: los botones pueden haberse armado antes de cargar el usuario.
+            const uid = session.user?.id || user?.id;
 
             // 1. Determinar el email receptor real (INSTANTÁNEO)
             let targetEmail = "juancampos77774444@gmail.com";
             
             // Si es un producto del Creador, usamos el estado ya cargado en memoria
-            if (!isFounding && !isExtraNode && !isP2P && !isCredits && !isWhiteLabel && creatorPaypalEmail) {
+            if (!isFounding && !isExtraNode && !isP2P && !isCredits && !isWhiteLabel && !isCommission && creatorPaypalEmail) {
               targetEmail = creatorPaypalEmail;
             }
 
             // 2. ADN del Pago
-            const finalProductId = isPredator ? "PREDATOR" : isCredits ? "IA_ENERGY" : isWhiteLabel ? "WHITELABEL" : isProduct ? searchParams.get("id") : communityId;
+            const finalProductId = isPredator ? "PREDATOR" : isCredits ? "IA_ENERGY" : isWhiteLabel ? "WHITELABEL" : isCommission ? "COMMISSION" : isProduct ? searchParams.get("id") : communityId;
             const customId = isExtraNode
               ? `EXTRA_NODE|${searchParams.get("pending_id")}`
-              : isP2P ? `${orderId}|${user?.id}`
-              : isPredator ? `PREDATOR|${user?.id}`
-              : isCredits ? `IA_ENERGY|${user?.id}`
-              : isWhiteLabel ? `WHITELABEL|${searchParams.get("tenant") || user?.id}`
-              : `${finalProductId}|${user?.id}`;
+              : isP2P ? `${orderId}|${uid}`
+              : isPredator ? `PREDATOR|${uid}`
+              : isCredits ? `IA_ENERGY|${uid}`
+              : isWhiteLabel ? `WHITELABEL|${searchParams.get("tenant") || uid}`
+              : isCommission ? `COMMISSION|${uid}`
+              : `${finalProductId}|${uid}`;
 
             try {
               const res = await fetch("/api/paypal/create-order", {
@@ -155,7 +167,7 @@ function MembershipContent() {
                 body: JSON.stringify({
                   amount: price.toString(),
                   productId: finalProductId,
-                  userId: user?.id,
+                  userId: uid,
                   creatorEmail: targetEmail, // <--- Enviamos el email directo desde memoria
                   custom_id: customId
                 })
@@ -165,7 +177,19 @@ function MembershipContent() {
               return orderData.id;
             } catch (err: any) {
               console.error("🔥 ERROR_DISPARO:", err.message);
-              toast.error("Transacción abortada: Sincronía fallida.");
+              if (err.message === "CREADOR_CON_COMISION_PENDIENTE") {
+                toast.error(
+                  tL(
+                    lang,
+                    "Este creador tiene un pago pendiente con Umbral y por ahora no puede recibir pagos por PayPal. Inténtalo más tarde.",
+                    "This creator has a pending payment with Umbral and can't receive PayPal payments right now. Please try again later.",
+                  ),
+                );
+              } else if (err.message === "SIN_COMISION_PENDIENTE") {
+                toast.success(tL(lang, "No tienes comisión pendiente. ¡Estás al día!", "You have no pending commission. You're all set!"));
+              } else {
+                toast.error("Transacción abortada: Sincronía fallida.");
+              }
               throw err;
             }
           }
@@ -222,6 +246,55 @@ function MembershipContent() {
             return;
           }
 
+          if (isCommission) {
+            // El servidor verifica con PayPal que el pago llegó a Umbral y descuenta la deuda.
+            try {
+              const { data: { session } } = await supabase.auth.getSession();
+              const res = await fetch("/api/commission/confirm", {
+                method: "POST",
+                headers: { "Content-Type": "application/json", Authorization: `Bearer ${session?.access_token || ""}` },
+                body: JSON.stringify({ orderId: data.orderID }),
+              });
+              const result = await res.json();
+              if (!res.ok || !result.ok) throw new Error(result.error || "NO_VERIFICADO");
+              toast.success(
+                tL(lang, "¡Comisión pagada! Ya puedes seguir cobrando por PayPal.", "Commission paid! You can keep getting paid through PayPal."),
+                { id: toastId },
+              );
+            } catch {
+              // El webhook de PayPal lo confirma igual en unos segundos.
+              toast.success(
+                tL(lang, "Pago recibido. Lo estamos confirmando con PayPal; se reflejará en unos segundos.", "Payment received. We're confirming it with PayPal; it will show up in a few seconds."),
+                { id: toastId },
+              );
+            }
+            setTimeout(() => router.push("/creator/dashboard"), 2500);
+            return;
+          }
+
+          if (isProduct) {
+            // La venta la registra el SERVIDOR tras verificar el pago con PayPal: acceso, comisión
+            // de Umbral y, si la plata fue directo al creador, su deuda (el webhook es el respaldo).
+            try {
+              const { data: { session } } = await supabase.auth.getSession();
+              const res = await fetch("/api/sales/confirm", {
+                method: "POST",
+                headers: { "Content-Type": "application/json", Authorization: `Bearer ${session?.access_token || ""}` },
+                body: JSON.stringify({ orderId: data.orderID }),
+              });
+              const result = await res.json();
+              if (!res.ok || !result.ok) throw new Error(result.error || "NO_VERIFICADO");
+              toast.success(tL(lang, "¡Pago confirmado! Ya tienes acceso.", "Payment confirmed! You now have access."), { id: toastId });
+            } catch {
+              toast.success(
+                tL(lang, "Pago recibido. Lo estamos confirmando con PayPal; tu acceso se activa en unos segundos.", "Payment received. We're confirming it with PayPal; your access will be active in a few seconds."),
+                { id: toastId },
+              );
+            }
+            router.push(`/payment-success?slug=${searchParams.get("slug")}`);
+            return;
+          }
+
           try {
             toast.loading("Sincronizando Capital...", { id: toastId });
             const finalPrice = Number(price.toFixed(2));
@@ -257,6 +330,13 @@ function MembershipContent() {
     } catch (e) { console.warn("Fallo preventivo:", e); }
   }, [dbPlanId, isProduct, isFounding, isExtraNode, isP2P, isOneTimePayment, price, router, searchParams, user, communityId, isDataReady]);
 
+  // Los botones de PayPal se arman SIEMPRE con la versión más reciente (usuario, precio...): si el
+  // SDK termina de cargar tarde, no puede pisar los botones buenos con unos armados antes de tiempo.
+  const initPaypalRef = useRef(initPaypal);
+  useEffect(() => {
+    initPaypalRef.current = initPaypal;
+  }, [initPaypal]);
+
   // --- 🦊 METAMASK Y WEB3 ---
   const handleMetaMaskPayment = async () => {
     let helioUrl = "";
@@ -286,7 +366,7 @@ function MembershipContent() {
     const existingScript = document.querySelector(`script[src="${scriptSrc}"]`);
 
     if (existingScript && window.paypal) {
-      setTimeout(initPaypal, 100);
+      setTimeout(() => initPaypalRef.current(), 100);
     } else {
       // Si la configuración cambió (ej. de suscripción a pago único), limpiamos y cargamos de nuevo.
       document.querySelectorAll('script[src*="paypal.com/sdk/js"]').forEach((s) => s.remove());
@@ -296,7 +376,7 @@ function MembershipContent() {
       script.src = scriptSrc;
       script.async = true;
       script.onload = () => {
-        if (isMounted.current) setTimeout(initPaypal, 100);
+        if (isMounted.current) setTimeout(() => initPaypalRef.current(), 100);
       };
       document.body.appendChild(script);
     }
@@ -306,12 +386,21 @@ function MembershipContent() {
     <div className="relative bg-[#0a0a0a] border border-white/10 p-10 rounded-[40px] max-w-md mx-auto text-center shadow-2xl">
       <Toaster theme="dark" richColors />
       <h2 className="text-2xl font-black text-white italic uppercase mb-2">
-        {isP2P ? "ENERGY_ARBITRAGE" : isPredator ? "MARKETPREDATOR" : isCredits ? (tL(lang, "RECARGA DE ENERGÍA", "ENERGY RECHARGE")) : isWhiteLabel ? "WHITE-LABEL" : isProduct ? "UNLOCK_PROTOCOL" : "JOIN_NETWORK"}
+        {isP2P ? "ENERGY_ARBITRAGE" : isPredator ? "MARKETPREDATOR" : isCredits ? (tL(lang, "RECARGA DE ENERGÍA", "ENERGY RECHARGE")) : isWhiteLabel ? "WHITE-LABEL" : isCommission ? tL(lang, "PAGAR COMISIÓN", "PAY COMMISSION") : isProduct ? "UNLOCK_PROTOCOL" : "JOIN_NETWORK"}
       </h2>
-      <p className="text-5xl font-black text-blue-500 italic mb-10">${price.toFixed(2)}</p>
+      <p className={`text-5xl font-black text-blue-500 italic ${isCommission ? "mb-4" : "mb-10"}`}>${price.toFixed(2)}</p>
+      {isCommission && (
+        <p className="text-gray-400 text-[13px] leading-relaxed mb-8">
+          {tL(
+            lang,
+            "Es la comisión de Umbral por tus ventas cobradas por PayPal. Al pagarla, el sistema lo confirma con PayPal y tu deuda queda en cero.",
+            "This is Umbral's commission on your sales paid through PayPal. Once you pay it, the system confirms it with PayPal and what you owe goes back to zero.",
+          )}
+        </p>
+      )}
 
-      {/* PADDLE BOTÓN (oculto para MarketPredator, recarga de energía y white-label en v1: solo PayPal) */}
-      {!isPredator && !isCredits && !isWhiteLabel && (
+      {/* PADDLE BOTÓN (oculto para MarketPredator, recarga de energía, white-label y comisión: solo PayPal) */}
+      {!isPredator && !isCredits && !isWhiteLabel && !isCommission && (
       <button
         onClick={async () => {
           const pInstance = paddle || (window as any).Paddle;

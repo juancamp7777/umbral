@@ -4578,5 +4578,95 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "Bestätige diesen Code und aktiviere Fingerabdruck, Face ID, Muster oder PIN: Beim nächsten Mal kommst du ohne Code rein.",
     "ru": "Подтвердите этот код и включите отпечаток пальца, Face ID, графический ключ или PIN-код: в следующий раз вы войдёте без кода.",
     "fr": "Validez ce code et activez l'empreinte digitale, Face ID, un schéma ou un code PIN : la prochaine fois, vous entrerez sans code."
+  },
+  "Comisión con Umbral": {
+    "pt": "Comissão da Umbral",
+    "de": "Provision an Umbral",
+    "ru": "Комиссия Umbral",
+    "fr": "Commission d'Umbral"
+  },
+  "Estás al día. No debes nada.": {
+    "pt": "Você está em dia. Não deve nada.",
+    "de": "Alles erledigt. Du schuldest nichts.",
+    "ru": "Всё оплачено. Вы ничего не должны.",
+    "fr": "Vous êtes à jour. Vous ne devez rien."
+  },
+  "Tus cobros por PayPal están pausados. Paga tu comisión y se reactivan al instante.": {
+    "pt": "Seus recebimentos pelo PayPal estão pausados. Pague sua comissão e eles voltam na hora.",
+    "de": "Deine Zahlungen über PayPal sind pausiert. Bezahle deine Provision und sie sind sofort wieder aktiv.",
+    "ru": "Приём оплат через PayPal приостановлен. Оплатите комиссию, и он сразу возобновится.",
+    "fr": "Vos paiements PayPal sont en pause. Payez votre commission et ils reprennent immédiatement."
+  },
+  "Págala antes de que llegue a $50 o antes del {fecha} para seguir cobrando por PayPal.": {
+    "pt": "Pague a comissão antes que chegue a US$ 50 ou até {fecha} para continuar recebendo pelo PayPal.",
+    "de": "Bezahle die Provision, bevor sie 50 $ erreicht, spätestens aber bis zum {fecha}, damit du weiter Zahlungen über PayPal bekommst.",
+    "ru": "Оплатите комиссию до того, как она достигнет $50, или до {fecha}, чтобы продолжать получать оплату через PayPal.",
+    "fr": "Payez-la avant qu'elle n'atteigne 50 $ ou avant le {fecha} pour continuer à recevoir des paiements via PayPal."
+  },
+  "Tus ventas por PayPal te llegan completas; esta es la parte de Umbral.": {
+    "pt": "Suas vendas pelo PayPal chegam completas para você; esta é a parte da Umbral.",
+    "de": "Deine Verkäufe über PayPal kommen vollständig bei dir an; das hier ist der Anteil von Umbral.",
+    "ru": "Деньги от продаж через PayPal приходят вам полностью; это доля Umbral.",
+    "fr": "Vos ventes PayPal vous arrivent en totalité ; ceci est la part d'Umbral."
+  },
+  "Total pagado:": {
+    "pt": "Total pago:",
+    "de": "Insgesamt bezahlt:",
+    "ru": "Всего оплачено:",
+    "fr": "Total payé :"
+  },
+  "Pagar comisión": {
+    "pt": "Pagar comissão",
+    "de": "Provision bezahlen",
+    "ru": "Оплатить комиссию",
+    "fr": "Payer la commission"
+  },
+  "Este creador tiene un pago pendiente con Umbral y por ahora no puede recibir pagos por PayPal. Inténtalo más tarde.": {
+    "pt": "Este criador tem um pagamento pendente com a Umbral e, por enquanto, não pode receber pagamentos pelo PayPal. Tente novamente mais tarde.",
+    "de": "Dieser Creator hat eine offene Zahlung bei Umbral und kann gerade keine Zahlungen über PayPal empfangen. Versuche es später noch einmal.",
+    "ru": "У этого автора есть неоплаченная задолженность перед Umbral, поэтому сейчас он не может принимать оплату через PayPal. Попробуйте позже.",
+    "fr": "Ce créateur a un paiement en attente auprès d'Umbral et ne peut pas recevoir de paiements PayPal pour le moment. Réessayez plus tard."
+  },
+  "No tienes comisión pendiente. ¡Estás al día!": {
+    "pt": "Você não tem comissão pendente. Está em dia!",
+    "de": "Du hast keine offene Provision. Alles erledigt!",
+    "ru": "У вас нет неоплаченной комиссии. Всё в порядке!",
+    "fr": "Vous n'avez aucune commission en attente. Vous êtes à jour !"
+  },
+  "¡Comisión pagada! Ya puedes seguir cobrando por PayPal.": {
+    "pt": "Comissão paga! Você já pode continuar recebendo pelo PayPal.",
+    "de": "Provision bezahlt! Du kannst jetzt wieder Zahlungen über PayPal empfangen.",
+    "ru": "Комиссия оплачена! Вы снова можете получать оплату через PayPal.",
+    "fr": "Commission payée ! Vous pouvez de nouveau recevoir des paiements via PayPal."
+  },
+  "Pago recibido. Lo estamos confirmando con PayPal; se reflejará en unos segundos.": {
+    "pt": "Pagamento recebido. Estamos confirmando com o PayPal; vai aparecer em alguns segundos.",
+    "de": "Zahlung erhalten. Wir bestätigen sie gerade mit PayPal; in ein paar Sekunden ist sie sichtbar.",
+    "ru": "Платёж получен. Мы подтверждаем его в PayPal; он отобразится через несколько секунд.",
+    "fr": "Paiement reçu. Nous le confirmons auprès de PayPal ; il apparaîtra dans quelques secondes."
+  },
+  "¡Pago confirmado! Ya tienes acceso.": {
+    "pt": "Pagamento confirmado! Você já tem acesso.",
+    "de": "Zahlung bestätigt! Du hast jetzt Zugriff.",
+    "ru": "Платёж подтверждён! Доступ открыт.",
+    "fr": "Paiement confirmé ! Vous avez maintenant accès."
+  },
+  "Pago recibido. Lo estamos confirmando con PayPal; tu acceso se activa en unos segundos.": {
+    "pt": "Pagamento recebido. Estamos confirmando com o PayPal; seu acesso será ativado em alguns segundos.",
+    "de": "Zahlung erhalten. Wir bestätigen sie gerade mit PayPal; dein Zugriff wird in ein paar Sekunden aktiviert.",
+    "ru": "Платёж получен. Мы подтверждаем его в PayPal; доступ откроется через несколько секунд.",
+    "fr": "Paiement reçu. Nous le confirmons auprès de PayPal ; votre accès sera activé dans quelques secondes."
+  },
+  "PAGAR COMISIÓN": {
+    "pt": "PAGAR COMISSÃO",
+    "de": "PROVISION BEZAHLEN",
+    "ru": "ОПЛАТИТЬ КОМИССИЮ",
+    "fr": "PAYER LA COMMISSION"
+  },
+  "Es la comisión de Umbral por tus ventas cobradas por PayPal. Al pagarla, el sistema lo confirma con PayPal y tu deuda queda en cero.": {
+    "pt": "É a comissão da Umbral pelas suas vendas recebidas pelo PayPal. Quando você paga, o sistema confirma com o PayPal e sua dívida fica zerada.",
+    "de": "Das ist die Provision von Umbral für deine über PayPal bezahlten Verkäufe. Sobald du sie bezahlst, bestätigt das System das mit PayPal und deine Schuld steht auf null.",
+    "ru": "Это комиссия Umbral с ваших продаж, оплаченных через PayPal. Когда вы её оплатите, система подтвердит платёж в PayPal, и ваш долг обнулится.",
+    "fr": "C'est la commission d'Umbral sur vos ventes payées via PayPal. Une fois réglée, le système la confirme auprès de PayPal et votre dette revient à zéro."
   }
 };
