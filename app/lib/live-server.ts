@@ -14,8 +14,13 @@ import { createClient, type SupabaseClient, type User } from "@supabase/supabase
 import { AccessToken, RoomServiceClient, TrackSource } from "livekit-server-sdk";
 import { FREEMIUM_COMMUNITIES } from "@/lib/config";
 
-export const LIVEKIT_WS_URL =
-  process.env.NEXT_PUBLIC_LIVEKIT_URL || "wss://umbralbunker-11jz7oy0.livekit.cloud";
+// Servidor de LiveKit que ya usaba la sala (el mismo proyecto de LIVEKIT_API_KEY/SECRET).
+// UMBRAL_LIVEKIT_URL permite cambiarlo sin tocar código si algún día se cambia de proyecto.
+export const LIVEKIT_WS_URL = (
+  process.env.UMBRAL_LIVEKIT_URL || "wss://umbralbunker-11jz7oy0.livekit.cloud"
+)
+  .replace(/^https:/, "wss:")
+  .replace(/^http:/, "ws:");
 export const LIVEKIT_HTTP_URL = LIVEKIT_WS_URL.replace(/^wss:/, "https:").replace(/^ws:/, "http:");
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
