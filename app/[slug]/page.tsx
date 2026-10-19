@@ -2381,314 +2381,97 @@ async function handleDeleteCommunity() {
         </header>
 
         {(isAdmin || user?.id === community?.owner_id) && (
-          <section className="mb-16 p-1 bg-gradient-to-b from-white/10 to-transparent rounded-[50px]">
-            <div className="bg-[#080808] p-10 md:p-16 rounded-[49px] backdrop-blur-3xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/5 blur-[100px] -z-10" />
-
-              <header className="flex flex-col md:flex-row justify-between items-end gap-6 mb-12 border-b border-white/5 pb-10">
-                <div className="space-y-2">
-                  <h3 className="text-[12px] font-black uppercase text-blue-500 italic tracking-[0.5em]">
-                    {isAdmin
-                      ? tL(lang, "Estatus: Autoridad Global", "Status: Global Authority")
-                      : tL(lang, "Estatus: Creador del Umbral", "Status: Threshold Creator")}
-                  </h3>
-                  <div className="flex items-center gap-4 text-[10px] text-gray-500 font-bold uppercase tracking-widest">
-                    <span className="flex items-center gap-2">
-                      <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />{" "}
-                      {tL(lang, "Nodo Activo", "Active Node")}
-                    </span>
-                    <span>
-                      ⚡ {formatEnergy(effectiveEnergy, lang)}{" "}
-                      {tL(lang, "Energía", "Energy")}
-                    </span>
-                  </div>
+          <section className="mb-14 rounded-[28px] border border-white/10 bg-white/[0.02] p-6 md:p-8">
+            <header className="mb-8 flex flex-col gap-4 border-b border-white/5 pb-6 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h3 className="font-display text-xl font-bold tracking-tight">
+                  {tL(lang, "Panel del creador", "Creator panel")}
+                </h3>
+                <div className="mt-1.5 flex items-center gap-3 text-sm text-gray-400">
+                  <span className="flex items-center gap-1.5">
+                    <span className="h-2 w-2 rounded-full bg-emerald-500" /> {tL(lang, "Activa", "Active")}
+                  </span>
+                  <span className="text-gray-600">·</span>
+                  <span className="tabular-nums">⚡ {formatEnergy(effectiveEnergy, lang)}</span>
                 </div>
-                <div className="flex gap-4">
-                  <Link
-                    href="/creator/products"
-                    className="bg-white text-black px-10 py-4 rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-blue-600 hover:text-white transition-all active:scale-95 shadow-2xl"
-                  >
-                    {tL(lang, "💎 Gestionar", "💎 Manage")}
-                  </Link>
-                  <button
-                    onClick={handleDeleteCommunity}
-                    className="group px-6 py-4 rounded-2xl border border-red-500/20 text-red-500 hover:bg-red-500 hover:text-white transition-all duration-500"
-                  >
-                    <span className="text-[10px] font-black uppercase tracking-widest group-hover:hidden">
-                      {tL(lang, "Purgar", "Purge")}
-                    </span>
-                    <span className="text-[10px] font-black uppercase tracking-widest hidden group-hover:block">
-                      {tL(lang, "¿Confirmar?", "Confirm?")}
-                    </span>
-                  </button>
-                </div>
-              </header>
-
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
-                {/* --- NODO FIAT: PAYPAL CON ALARMA DE BRECHA --- */}
-                <div
-                  className={`p-[1px] rounded-[40px] transition-all duration-1000 ${
-                    !paypalEmail
-                      ? "bg-red-500 animate-[pulse_2s_infinite] shadow-[0_0_40px_rgba(239,68,68,0.3)]"
-                      : "bg-emerald-500/10 group-hover:border-emerald-500/30"
-                  }`}
+              </div>
+              <div className="flex gap-3">
+                <Link
+                  href="/creator/products"
+                  className="rounded-2xl bg-white px-5 py-3 text-sm font-bold text-black transition hover:bg-blue-600 hover:text-white"
                 >
-                  <div className="bg-[#080808] border border-white/5 p-10 rounded-[39px] flex flex-col justify-between h-full relative overflow-hidden group/fiat">
-                    {/* Señal de Advertencia de Sistema */}
-                    {!paypalEmail && (
-                      <div className="absolute top-4 right-6 animate-bounce">
-                        <span className="text-[10px] font-black text-red-500 italic uppercase tracking-tighter">
-                          ⚠️ Brecha Detectada
-                        </span>
-                      </div>
-                    )}
+                  {tL(lang, "Gestionar productos", "Manage products")}
+                </Link>
+                <button
+                  onClick={handleDeleteCommunity}
+                  className="rounded-2xl border border-red-500/30 px-4 py-3 text-sm font-semibold text-red-400 transition hover:bg-red-500 hover:text-white"
+                >
+                  {tL(lang, "Eliminar", "Delete")}
+                </button>
+              </div>
+            </header>
 
-                    <div className="space-y-6 text-left relative z-10">
-                      <div className="flex items-center gap-4">
-                        <div
-                          className={`w-14 h-14 rounded-2xl flex items-center justify-center text-2xl transition-all ${
-                            !paypalEmail
-                              ? "bg-red-500/20 text-red-500"
-                              : "bg-emerald-500/10 text-emerald-500"
-                          }`}
-                        >
-                          💰
-                        </div>
-                        <div>
-                          <h4
-                            className={`text-[11px] font-black uppercase tracking-[0.3em] ${!paypalEmail ? "text-red-500" : "text-emerald-500"}`}
-                          >
-                            {tL(lang, "Nodo de Recolección Fiat", "Fiat Collection Node")}
-                          </h4>
-                          <p className="text-[9px] text-gray-600 font-bold uppercase tracking-widest italic">
-                            PayPal Business Protocol
-                          </p>
-                        </div>
-                      </div>
+            <div className="grid gap-5 md:grid-cols-2">
+              {/* Recibir pagos */}
+              <div className="rounded-3xl border border-white/5 bg-white/[0.02] p-6">
+                <div className="mb-1.5 flex items-center gap-2 text-sm font-semibold text-emerald-300">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-400">$</span>
+                  {tL(lang, "Recibir pagos", "Get paid")}
+                </div>
+                <p className="mb-4 text-sm leading-relaxed text-gray-400">
+                  {tL(lang, "Lo que vendas te llega directo. Umbral cobra su comisión (5%, baja con el volumen).", "What you sell goes straight to you. Umbral takes its fee (5%, drops with volume).")}
+                </p>
+                <label className="mb-1.5 block text-xs font-semibold text-gray-400">
+                  {tL(lang, "Correo de PayPal", "PayPal email")}
+                </label>
+                <input
+                  type="email"
+                  placeholder="correo@ejemplo.com"
+                  className="w-full rounded-xl border border-white/10 bg-black/40 p-3.5 text-sm text-white outline-none transition focus:border-emerald-500/60"
+                  value={paypalEmail}
+                  onChange={(e) => setPaypalEmail(e.target.value)}
+                />
+                <button
+                  onClick={async () => {
+                    const { error } = await supabase
+                      .from("communities")
+                      .update({ paypal_email: paypalEmail })
+                      .eq("id", community.id);
+                    if (error) {
+                      toast.error(tL(lang, "No se pudo guardar. ¿Tienes la verificación en dos pasos activa?", "Couldn't save. Do you have two-step verification on?"));
+                    } else {
+                      setCommunity({ ...community, paypal_email: paypalEmail });
+                      toast.success(tL(lang, "Correo de PayPal guardado.", "PayPal email saved."));
+                    }
+                  }}
+                  className="mt-3 w-full rounded-xl bg-emerald-600 py-3 text-sm font-bold text-white transition hover:bg-emerald-500"
+                >
+                  {tL(lang, "Guardar correo de PayPal", "Save PayPal email")}
+                </button>
+                <p className="mt-4 flex items-center gap-2 text-[13px] text-gray-500">
+                  <span>🪙</span> {tL(lang, "Cripto (USDT/USDC): lo estamos conectando.", "Crypto (USDT/USDC): we're connecting it.")}
+                </p>
+              </div>
 
-                      <input
-                        type="email"
-                        placeholder={
-                          tL(lang, "correo@paypal-business.com", "email@paypal-business.com")
-                        }
-                        className={`w-full bg-black border p-5 rounded-2xl text-xs text-white outline-none transition-all italic shadow-inner ${
-                          !paypalEmail
-                            ? "border-red-500/50 focus:border-red-500"
-                            : "border-white/5 focus:border-emerald-500"
-                        }`}
-                        value={paypalEmail}
-                        onChange={(e) => setPaypalEmail(e.target.value)}
-                      />
-
-                      <button
-                        onClick={async () => {
-                          try {
-                            const { error } = await supabase
-                              .from("communities")
-                              .update({ paypal_email: paypalEmail })
-                              .eq("id", community.id);
-                            if (error) throw error;
-                            alert(
-                              tL(lang, "✅ NODO FIAT SINCRONIZADO", "✅ FIAT NODE SYNCED"),
-                            );
-                            // Forzamos recarga para apagar la alarma
-                            window.location.reload();
-                          } catch (err: any) {
-                            alert("❌ ERROR: " + err.message);
-                          }
-                        }}
-                        className={`w-full py-5 rounded-2xl font-black text-[9px] uppercase tracking-[0.4em] transition-all duration-500 ${
-                          !paypalEmail
-                            ? "bg-red-600 text-white hover:bg-white hover:text-black"
-                            : "bg-emerald-600/10 text-emerald-500 hover:bg-emerald-600 hover:text-white border border-emerald-500/20"
-                        }`}
-                      >
-                        {tL(lang, "Sincronizar PayPal", "Sync PayPal")}
-                      </button>
-                    </div>
+              {/* Tu comunidad */}
+              <div className="rounded-3xl border border-white/5 bg-white/[0.02] p-6">
+                <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-gray-300">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/5">📊</span>
+                  {tL(lang, "Tu comunidad", "Your community")}
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="rounded-2xl border border-white/5 bg-black/30 p-4">
+                    <p className="font-display text-2xl font-bold tabular-nums">{stats.totalPosts}</p>
+                    <p className="mt-0.5 text-xs text-gray-500">{tL(lang, "Publicaciones", "Posts")}</p>
+                  </div>
+                  <div className="rounded-2xl border border-white/5 bg-black/30 p-4">
+                    <p className="font-display text-2xl font-bold text-blue-300 tabular-nums">⚡ {formatEnergy(creatorEarned30, lang)}</p>
+                    <p className="mt-0.5 text-xs text-gray-500">{tL(lang, "Energía ganada aquí (30 días)", "Energy earned here (30 days)")}</p>
                   </div>
                 </div>
-
-                {/* --- NODO WEB3: HELIO --- */}
-                <div className="bg-orange-500/[0.02] border border-orange-500/10 p-10 rounded-[40px] flex flex-col justify-between group hover:border-orange-500/30 transition-all duration-700">
-                  <div className="space-y-6 text-left">
-                    <div className="flex items-center gap-4">
-                      <div className="w-14 h-14 bg-orange-500/10 rounded-2xl flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
-                        🦊
-                      </div>
-                      <div>
-                        <h4 className="text-[11px] font-black text-orange-500 uppercase tracking-[0.3em]">
-                          {tL(lang, "Soberanía Web3", "Web3 Sovereignty")}
-                        </h4>
-                        <p className="text-[9px] text-gray-600 font-bold uppercase tracking-widest italic">
-                          {tL(lang, "Enlace Helio (MetaMask)", "Helio Link (MetaMask)")}
-                        </p>
-                      </div>
-                    </div>
-
-                    <input
-                      type="text"
-                      placeholder="https://helio.xyz/pay/65f2b..."
-                      className="w-full bg-black border border-white/5 p-5 rounded-2xl text-[10px] text-white outline-none focus:border-orange-500 transition-all italic shadow-inner"
-                      value={helioLink}
-                      onChange={(e) => setHelioLink(e.target.value)}
-                    />
-
-                    <div className="bg-orange-600/5 border border-orange-500/20 p-5 rounded-3xl space-y-3">
-                      <p className="text-[7px] text-orange-600 font-black uppercase tracking-widest italic leading-relaxed">
-                        *{" "}
-                        {tL(lang, "OBLIGATORIO: Split del 5% a wallet:", "REQUIRED: 5% Split to wallet:")}
-                      </p>
-                      <code className="text-[9px] text-white font-mono break-all bg-black/60 p-3 rounded-xl block border border-white/10 select-all">
-                        0x8e6a6b308fe0C76145166d75f4DD029BF5315841
-                      </code>
-                    </div>
-
-                    <button
-                      onClick={async () => {
-                        try {
-                          const { error } = await supabase
-                            .from("communities")
-                            .update({ helio_link: helioLink })
-                            .eq("id", community.id);
-                          if (error) throw error;
-                          alert("✅ NODO WEB3 SINCRONIZADO");
-                        } catch (err: any) {
-                          alert("❌ ERROR: " + err.message);
-                        }
-                      }}
-                      className="w-full py-5 bg-orange-600/10 hover:bg-orange-600 text-orange-500 hover:text-white border border-orange-500/20 rounded-2xl font-black text-[9px] uppercase tracking-[0.4em] transition-all duration-500"
-                    >
-                      {tL(lang, "Sincronizar MetaMask", "Sync MetaMask")}
-                    </button>
-                  </div>
-                </div>
-
-                <div className="bg-blue-600/[0.02] border border-blue-600/10 p-10 rounded-[40px] flex flex-col justify-between group hover:border-blue-600/30 transition-all duration-700">
-                  <div className="space-y-6">
-                    <div className="flex items-center gap-4">
-                      <div className="w-14 h-14 bg-blue-600/10 rounded-2xl flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
-                        💎
-                      </div>
-                      <div>
-                        <h4 className="text-[11px] font-black text-blue-500 uppercase tracking-[0.3em]">
-                          {tL(lang, "Valor de Ingreso", "Entry Value")}
-                        </h4>
-                        <p className="text-[9px] text-gray-600 font-bold uppercase tracking-widest italic">
-                          {tL(lang, "Configuración de Peaje del Umbral", "Threshold Toll Configuration")}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-4 bg-black p-4 rounded-2xl border border-white/5">
-                      <span className="text-2xl font-black text-white/20 ml-2">
-                        {" "}
-                        ${" "}
-                      </span>
-                      <input
-                        type="number"
-                        min="1" // <--- AÑADE ESTO
-                        className="bg-transparent text-3xl font-black text-white outline-none w-full"
-                        value={community?.price || 0}
-                        onChange={(e) => {
-                          const val = Number(e.target.value);
-                          setCommunity({
-                            ...community,
-                            price: val < 1 ? 1 : val, // <--- AÑADE ESTO (Seguro de vida)
-                          });
-                        }}
-                      />
-                      <span className="text-[10px] font-black text-gray-700 pr-4">
-                        {" "}
-                        USD{" "}
-                      </span>
-                    </div>
-                    {/* 📢 AVISO DE PROTOCOLO ALPHA (El Blindaje de Transparencia) */}
-                    <div className="mt-3 px-2">
-                      <p
-                        className={`text-[8px] font-black uppercase tracking-widest italic flex items-center gap-2 ${
-                          (community?.price || 0) >= 30
-                            ? "text-emerald-500 opacity-100"
-                            : "text-amber-500 opacity-60 animate-pulse"
-                        }`}
-                      >
-                        <span>
-                          {(community?.price || 0) >= 30 ? "✅" : "⚡"}
-                        </span>
-                        {tL(lang, "Protocolo Alpha: Membresías ≥ $30.00 califican para el bono de $100/100 miembros.", "Alpha Protocol: Memberships ≥ $30.00 qualify for the $100/100 members bonus.")}
-                      </p>
-
-                      {/* Micro-aviso si está por debajo del umbral */}
-                      {(community?.price || 0) < 30 && (
-                        <p className="text-[6px] text-gray-600 uppercase mt-1 ml-6 font-bold">
-                          {tL(lang, "Actualmente este nodo no acumula para el fondo de recompensa líquido.", "Currently this node does not accumulate for the liquid reward fund.")}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                  {/* --- BUSCA ESTE BOTÓN (Aprox. Línea 560) --- */}
-                  <button
-                    onClick={async () => {
-                      // 1. REGISTRO INICIAL EN SUPABASE
-                      const { error } = await supabase
-                        .from("communities")
-                        .update({ price: community.price })
-                        .eq("id", community.id);
-
-                      if (error) {
-                        return alert("❌ FALLO DE AUTORIDAD: " + error.message);
-                      }
-
-                      // ⚡ DISPARADOR DE SINCRONÍA PAYPAL (EL GATILLO CORRECTO)
-                      console.log(
-                        ">>> [SISTEMA]: Sincronizando Membresía con PayPal...",
-                      );
-
-                      try {
-                        const syncPayPal = await fetch(
-                          "/api/paypal/sync-community",
-                          {
-                            method: "POST",
-                            headers: await authJsonHeaders(),
-                            body: JSON.stringify({
-                              communityId: community.id,
-                              force: true, // precio nuevo -> plan nuevo (solo dueño/admin)
-                            }),
-                          },
-                        );
-
-                        if (syncPayPal.ok) {
-                          const result = await syncPayPal.json();
-                          console.log(
-                            "✅ [ÉXITO]: Plan generado:",
-                            result.planId,
-                          );
-                          alert(
-                            tL(lang, "⚡ VALOR Y PASARELA ACTUALIZADOS", "⚡ VALUE AND GATEWAY UPDATED"),
-                          );
-                          window.location.reload();
-                        } else {
-                          const errorData = await syncPayPal.json();
-                          console.error(
-                            "❌ [FALLO]: PayPal rechazó el Plan:",
-                            errorData,
-                          );
-                          alert(
-                            "⚠️ PRECIO GUARDADO, PERO PAYPAL FALLÓ. REVISA CONSOLA.",
-                          );
-                        }
-                      } catch (err) {
-                        console.error(
-                          "❌ [CRÍTICO]: Error de conexión con el motor:",
-                          err,
-                        );
-                      }
-                    }}
-                    className="mt-8 w-full py-5 bg-blue-600 text-white rounded-2xl font-black text-[9px] uppercase tracking-[0.4em] hover:bg-white hover:text-blue-600 transition-all shadow-xl shadow-blue-900/20"
-                  >
-                    {tL(lang, "Actualizar Valor de Acceso", "Update Access Value")}
-                  </button>
-                </div>
+                <Link href="/creator/dashboard" className="mt-4 inline-block text-sm font-semibold text-blue-300 transition hover:text-blue-200">
+                  {tL(lang, "Ver panel completo", "See full dashboard")} →
+                </Link>
               </div>
             </div>
           </section>

@@ -62,27 +62,15 @@ export default function FeedModule({
               }`}
             >
               <div className="bg-[#0a0a0a] p-10 rounded-[45px] group focus-within:border-blue-500/30 transition-all">
-                <div className="flex items-center gap-3 mb-4">
-                  <span
-                    className={`text-[8px] font-black uppercase tracking-[0.5em] ${
-                      stats.totalLikes * 10 >= 500
-                        ? "text-purple-400"
-                        : "text-blue-500"
-                    }`}
-                  >
-                    {stats.totalLikes * 10 >= 500
-                      ? tL(lang, "✦ Consola de Maestro ✦", "✦ Master Console ✦")
-                      : tL(lang, "Transmisión de Nodo", "Node Transmission")}
+                <div className="mb-3 flex items-center gap-2">
+                  <span className="text-sm font-semibold text-blue-300">
+                    {tL(lang, "Comparte con la comunidad", "Share with the community")}
                   </span>
                 </div>
 
                 <textarea
-                  className="w-full bg-transparent text-white outline-none italic text-2xl font-medium placeholder:text-gray-800 resize-none"
-                  placeholder={
-                    stats.totalLikes * 10 >= 500
-                      ? tL(lang, "Dicta tu sabiduría al umbral...", "Dictate your wisdom to the threshold...")
-                      : tL(lang, "Iniciando transmisión...", "Initiating transmission...")
-                  }
+                  className="w-full resize-none bg-transparent text-[17px] leading-relaxed text-white outline-none placeholder:text-gray-600"
+                  placeholder={tL(lang, "Escribe algo…", "Write something…")}
                   rows={3}
                   value={newPost}
                   onChange={(e) => setNewPost(e.target.value)}

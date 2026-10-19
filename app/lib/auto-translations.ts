@@ -6978,5 +6978,101 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "Meinen Link kopieren",
     "ru": "Скопировать ссылку",
     "fr": "Copier mon lien"
+  },
+  "Panel del creador": {
+    "pt": "Painel do criador",
+    "de": "Creator-Bereich",
+    "ru": "Панель автора",
+    "fr": "Panneau du créateur"
+  },
+  "Activa": {
+    "pt": "Ativa",
+    "de": "Aktiv",
+    "ru": "Активно",
+    "fr": "Active"
+  },
+  "Gestionar productos": {
+    "pt": "Gerenciar produtos",
+    "de": "Produkte verwalten",
+    "ru": "Управлять продуктами",
+    "fr": "Gérer les produits"
+  },
+  "Eliminar": {
+    "pt": "Excluir",
+    "de": "Löschen",
+    "ru": "Удалить",
+    "fr": "Supprimer"
+  },
+  "Recibir pagos": {
+    "pt": "Receber pagamentos",
+    "de": "Zahlungen erhalten",
+    "ru": "Приём оплат",
+    "fr": "Recevoir des paiements"
+  },
+  "Lo que vendas te llega directo. Umbral cobra su comisión (5%, baja con el volumen).": {
+    "pt": "O que você vender chega direto para você. A Umbral cobra sua comissão (5%, baixa com o volume).",
+    "de": "Was du verkaufst, geht direkt an dich. Umbral nimmt seine Provision (5%, sinkt mit dem Volumen).",
+    "ru": "Всё, что вы продаёте, приходит вам напрямую. Umbral берёт комиссию (5%, снижается с объёмом).",
+    "fr": "Ce que tu vends t'arrive directement. Umbral prend sa commission (5%, baisse avec le volume)."
+  },
+  "Correo de PayPal": {
+    "pt": "E-mail do PayPal",
+    "de": "PayPal-E-Mail",
+    "ru": "Почта PayPal",
+    "fr": "E-mail PayPal"
+  },
+  "No se pudo guardar. ¿Tienes la verificación en dos pasos activa?": {
+    "pt": "Não foi possível salvar. Você tem a verificação em duas etapas ativa?",
+    "de": "Speichern fehlgeschlagen. Hast du die Zwei-Faktor-Verifizierung aktiv?",
+    "ru": "Не удалось сохранить. У вас включена двухэтапная проверка?",
+    "fr": "Enregistrement impossible. As-tu la vérification en deux étapes activée ?"
+  },
+  "Correo de PayPal guardado.": {
+    "pt": "E-mail do PayPal salvo.",
+    "de": "PayPal-E-Mail gespeichert.",
+    "ru": "Почта PayPal сохранена.",
+    "fr": "E-mail PayPal enregistré."
+  },
+  "Guardar correo de PayPal": {
+    "pt": "Salvar e-mail do PayPal",
+    "de": "PayPal-E-Mail speichern",
+    "ru": "Сохранить почту PayPal",
+    "fr": "Enregistrer l'e-mail PayPal"
+  },
+  "Cripto (USDT/USDC): lo estamos conectando.": {
+    "pt": "Cripto (USDT/USDC): estamos conectando.",
+    "de": "Krypto (USDT/USDC): wir verbinden es gerade.",
+    "ru": "Крипта (USDT/USDC): подключаем.",
+    "fr": "Crypto (USDT/USDC) : on est en train de la connecter."
+  },
+  "Tu comunidad": {
+    "pt": "Sua comunidade",
+    "de": "Deine Community",
+    "ru": "Ваше сообщество",
+    "fr": "Ta communauté"
+  },
+  "Energía ganada aquí (30 días)": {
+    "pt": "Energia ganha aqui (30 dias)",
+    "de": "Hier verdiente Energie (30 Tage)",
+    "ru": "Энергия, заработанная здесь (30 дней)",
+    "fr": "Énergie gagnée ici (30 jours)"
+  },
+  "Ver panel completo": {
+    "pt": "Ver painel completo",
+    "de": "Vollständiges Dashboard ansehen",
+    "ru": "Открыть полную панель",
+    "fr": "Voir le tableau de bord complet"
+  },
+  "Comparte con la comunidad": {
+    "pt": "Compartilhe com a comunidade",
+    "de": "Teile mit der Community",
+    "ru": "Поделитесь с сообществом",
+    "fr": "Partage avec la communauté"
+  },
+  "Escribe algo…": {
+    "pt": "Escreva algo…",
+    "de": "Schreib etwas…",
+    "ru": "Напишите что-нибудь…",
+    "fr": "Écris quelque chose…"
   }
 };
