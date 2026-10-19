@@ -2,12 +2,9 @@
 
 import { usePathname } from "next/navigation";
 import FilamentCore from "./FilamentCore";
-import UmbralCodex from "./UmbralCodex";
 import ExecutionPulse from "./ExecutionPulse";
 import LockdownOverlay from "./LockdownOverlay";
 import Header from "./Header";
-import AscensionTicker from "./AscensionTicker";
-import { useLang } from "../context/LanguageContext";
 
 /**
  * Cromo global del sitio: ticker, header fantasma y overlays.
@@ -16,7 +13,6 @@ import { useLang } from "../context/LanguageContext";
  */
 export default function SiteChrome() {
   const pathname = usePathname();
-  const { lang } = useLang(); // idioma global (antes el ticker estaba quemado en "es")
   if (pathname === "/") return null;
 
   return (
@@ -28,26 +24,20 @@ export default function SiteChrome() {
         <FilamentCore coreGlow={0.2} />
       </div>
 
-      {/* 🛰️ EL CODEX */}
-      <UmbralCodex />
       <ExecutionPulse />
       <LockdownOverlay />
 
-      {/* 🏛️ ESTRUCTURA DE AUTORIDAD UNIFICADA */}
+      {/* 🏛️ Barra superior: el menú aparece al llevar el mouse arriba (sin ticker de relleno) */}
       <div className="fixed top-0 left-0 w-full z-[7000] group/global-header">
-        {/* CAPA 1: EL ALGORITMO */}
-        <div className="relative z-[7001] bg-[#050505] border-b border-white/5 h-7">
-          <AscensionTicker lang={lang} />
-        </div>
+        {/* Franja fina siempre visible que invita a abrir el menú */}
+        <div className="h-1.5 bg-gradient-to-r from-transparent via-blue-500/30 to-transparent" />
 
-        {/* CAPA 2: EL HEADER FANTASMA */}
-        <div className="transition-all duration-500 ease-out transform -translate-y-full opacity-0 group-hover/global-header:translate-y-0 group-hover/global-header:opacity-100 group-hover/global-header:scale-100 bg-transparent group-hover/global-header:bg-[#050505]/95 group-hover/global-header:backdrop-blur-3xl group-hover/global-header:shadow-[0_40px_100px_rgba(0,0,0,1)]">
+        <div className="transition-all duration-300 ease-out transform -translate-y-full opacity-0 group-hover/global-header:translate-y-0 group-hover/global-header:opacity-100 bg-[#050505]/95 backdrop-blur-3xl shadow-[0_30px_80px_rgba(0,0,0,0.9)]">
           <Header />
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-32 h-[1px] bg-blue-500/20 opacity-0 group-hover/global-header:opacity-100 transition-opacity" />
         </div>
 
-        {/* 🛰️ SENSOR DE ACTIVACIÓN INVISIBLE */}
-        <div className="absolute top-0 left-0 w-full h-14 -z-10 bg-transparent" />
+        {/* Sensor invisible para abrir el menú */}
+        <div className="absolute top-0 left-0 w-full h-12 -z-10 bg-transparent" />
       </div>
     </>
   );

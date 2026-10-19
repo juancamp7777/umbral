@@ -7074,5 +7074,35 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "Schreib etwas…",
     "ru": "Напишите что-нибудь…",
     "fr": "Écris quelque chose…"
+  },
+  "Fundar": {
+    "pt": "Fundar",
+    "de": "Gründen",
+    "ru": "Создать",
+    "fr": "Fonder"
+  },
+  "Mi panel": {
+    "pt": "Meu painel",
+    "de": "Mein Bereich",
+    "ru": "Моя панель",
+    "fr": "Mon panneau"
+  },
+  "Mi nivel": {
+    "pt": "Meu nível",
+    "de": "Mein Level",
+    "ru": "Мой уровень",
+    "fr": "Mon niveau"
+  },
+  "Reglas": {
+    "pt": "Regras",
+    "de": "Regeln",
+    "ru": "Правила",
+    "fr": "Règles"
+  },
+  "Crear": {
+    "pt": "Criar",
+    "de": "Erstellen",
+    "ru": "Создать",
+    "fr": "Créer"
   }
 };

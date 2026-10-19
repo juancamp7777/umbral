@@ -123,20 +123,6 @@ export default function Header() {
                 {t.navYourOwn}
               </Link>
 
-              {/* 🚀 INYECCIÓN: ACCESO AL MARKETPLACE P2P */}
-              <Link
-                href="/market"
-                className="flex items-center gap-2 group px-3 py-1 rounded-full border border-blue-500/20 bg-blue-500/5 hover:border-blue-500/50 transition-all shrink-0"
-              >
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-blue-500"></span>
-                </span>
-                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-blue-400 group-hover:text-blue-300 transition-colors">
-                  {tL(lang, "TERMINAL_VOID", "VOID_TERMINAL")}
-                </span>
-              </Link>
-              
               {/* BOTÓN INTELIGENTE: CENTRO DE MANDO */}
               <Link
                 href="/dashboard"
@@ -148,10 +134,10 @@ export default function Header() {
                 </span>
                 <span className="text-[10px] font-black uppercase tracking-[0.2em] text-blue-400 group-hover:text-white transition-colors">
                   {!user
-                    ? t.navFound
+                    ? tL(lang, "Fundar", "Found")
                     : isAdmin || role === "creator"
-                      ? t.navCommandCenter
-                      : t.navMyLevel}
+                      ? tL(lang, "Mi panel", "My dashboard")
+                      : tL(lang, "Mi nivel", "My level")}
                 </span>
               </Link>
 
@@ -215,7 +201,7 @@ export default function Header() {
               >
                 <div className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-pulse shadow-[0_0_10px_rgba(168,85,247,0.8)]" />
                 <span className="text-[10px] font-black uppercase tracking-[0.4em] text-blue-500/80 group-hover:text-blue-400 transition-colors">
-                  {t.navAuthority}
+                  {tL(lang, "Reglas", "Rules")}
                 </span>
               </button>
 
@@ -252,7 +238,7 @@ export default function Header() {
                   href="/creator/new-community"
                   className="bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-black px-4 py-2 rounded-full transition-all shadow-lg uppercase tracking-widest whitespace-nowrap shrink-0"
                 >
-                  {isAdmin ? "MASTER" : (tL(lang, "FUNDAR", "FOUND"))}
+                  {isAdmin ? tL(lang, "Crear", "Create") : tL(lang, "Fundar", "Found")}
                 </Link>
 
                 {isAdmin && (
