@@ -885,7 +885,7 @@ export default function CommunityPage() {
     },
     {
       id: "comms",
-      label: tL(lang, "Comunicaciones", "Comms"),
+      label: tL(lang, "Sala en vivo", "Live room"),
       // 🔒 Si no tiene acceso, le ponemos un candado al icono
       icon:
         isAdmin || isOwner || accessStatus?.status === "ACTIVE" || (FREEMIUM_COMMUNITIES && !!user) ? "📡" : "🔒",
@@ -916,6 +916,22 @@ export default function CommunityPage() {
       icon: "👥",
     },
   ];
+
+  // 🔗 Enlace directo a una pestaña (ej. la invitación a la sala en vivo: /slug?tab=comms)
+  const [linkedTab, setLinkedTab] = useState<string | null>(null);
+  useEffect(() => {
+    try {
+      setLinkedTab(new URLSearchParams(window.location.search).get("tab"));
+    } catch {
+      /* nada */
+    }
+  }, []);
+  useEffect(() => {
+    if (linkedTab && tabs.some((t) => t.id === linkedTab)) {
+      setActiveTab(linkedTab);
+      setLinkedTab(null);
+    }
+  }, [linkedTab, tabs]);
 
   // --- FUNCIONES DE CARGA ---
   const loadLikes = async (postsData: any[]) => {
@@ -1577,11 +1593,14 @@ async function handleDeleteCommunity() {
     setIsCreatingEvent(true);
 
     // Enviamos los datos a la tabla que creamos en Supabase
+    // La fecha del formulario es hora LOCAL del creador: se guarda en UTC para que cada
+    // persona la vea en su propia hora (antes quedaba corrida 5 horas en Colombia).
+    const when = new Date(eventDate);
     const { error } = await supabase.from("community_events").insert({
       community_id: community.id,
       title: eventTitle,
       description: eventDesc,
-      event_date: eventDate,
+      event_date: isNaN(when.getTime()) ? eventDate : when.toISOString(),
       meeting_link: eventLink,
       energy_required: eventEnergy,
       status: "scheduled",
@@ -1598,10 +1617,14 @@ async function handleDeleteCommunity() {
 
       // Cargamos la lista de nuevo para que veas tu evento al instante
       loadEvents(community.id);
-      alert("Convergencia sincronizada con éxito, Jefe.");
+      toast.success(
+        eventLink === "umbral-live"
+          ? tL(lang, "Clase programada. El día de la clase, entra desde aquí a la sala en vivo.", "Class scheduled. On the day, join the live room from here.")
+          : tL(lang, "Evento publicado.", "Event published."),
+      );
     } else {
       console.error("Error en el despliegue:", error);
-      alert("Hubo un fallo en la señal: " + error.message);
+      toast.error(tL(lang, "No se pudo publicar el evento. Inténtalo de nuevo.", "The event couldn't be published. Try again."));
     }
     setIsCreatingEvent(false);
   }
@@ -1806,6 +1829,8 @@ async function handleDeleteCommunity() {
         `,
       }}
     >
+      {/* Avisos (toasts) de la página: antes se importaba Toaster pero nunca se mostraba */}
+      <Toaster theme="dark" richColors position="top-center" />
       {/* ⚡ PEGA ESTO AQUÍ (JUSTO DEBAJO DEL CIERRE DEL MAIN) ⚡ */}
       {isScanning && <div className="scanner-line" />}
       {/* CAPA DE PULSO ATMOSFÉRICO */}
@@ -2921,60 +2946,44 @@ async function handleDeleteCommunity() {
               </ErrorSignal>
             )}
             {activeTab === "comms" && (
-              <div className="animate-in fade-in zoom-in duration-500 min-h-[600px] flex items-center justify-center relative">
-                <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10 pointer-events-none" />
-
-                <div
-                  id="bunker-container"
-                  className="w-full max-w-5xl h-[750px] bg-black/40 border border-white/5 rounded-[50px] overflow-hidden backdrop-blur-3xl shadow-[0_0_100px_rgba(147,51,234,0.1)]"
-                >
-                  {/* 🛡️ VERIFICACIÓN DE AUTORIDAD EN TIEMPO REAL */}
+              // A todo el ancho de la pantalla (la columna de la comunidad es angosta para una sala de video).
+              // Sin transform/blur en los contenedores: así el modo pantalla completa de la sala funciona.
+              <div id="bunker-container" className="relative" style={{ width: "100vw", marginLeft: "calc(50% - 50vw)" }}>
+                <div className="mx-auto h-[min(860px,calc(100dvh-170px))] min-h-[600px] max-w-[1480px] px-3 md:px-6">
                   {isAdmin || isOwner || accessStatus?.status === "ACTIVE" || (FREEMIUM_COMMUNITIES && !!user) ? (
                     <BunkerComm
-                      userIdentity={
-                        user?.user_metadata?.display_name ||
-                        user?.email?.split("@")[0] ||
-                        "OPERADOR"
-                      }
                       roomName={community.id}
+                      lang={lang}
+                      inviteUrl={typeof window !== "undefined" ? `${window.location.origin}/${slug}?tab=comms` : undefined}
                     />
                   ) : (
-                    /* 🚫 PANTALLA DE BLOQUEO (Venta de Membresía) */
-                    <div className="text-center p-10 space-y-6 animate-pulse">
-                      <div className="text-6xl mb-4">📡</div>
-                      <h3 className="text-2xl font-black uppercase italic text-cyan-500 tracking-tighter">
-                        [ ENLACE RESTRINGIDO ]
-                      </h3>
-                      <p className="text-gray-400 text-[10px] uppercase tracking-[0.3em] max-w-xs mx-auto leading-relaxed">
-                        El canal de comunicaciones Alpha es de uso exclusivo
-                        para
-                        <span className="text-white">
-                          {" "}
-                          Creadores y Miembros con Membresía Activa
-                        </span>
-                        .
-                      </p>
-                      <div className="pt-6">
+                    /* 🚫 Sin acceso: iniciar sesión (o unirse, si algún día las comunidades vuelven a cobrar) */
+                    <div className="flex h-full items-center justify-center rounded-[28px] bg-[#060609] px-6 ring-1 ring-white/[0.06]">
+                      <div className="max-w-md text-center">
+                        <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-500/15 text-2xl ring-1 ring-blue-400/30">📡</div>
+                        <h3 className="text-[22px] font-semibold tracking-tight text-white">
+                          {user
+                            ? tL(lang, "La sala en vivo es para miembros", "The live room is for members")
+                            : tL(lang, "Inicia sesión para entrar a la sala en vivo", "Log in to join the live room")}
+                        </h3>
+                        <p className="mt-2 text-[14px] leading-relaxed text-white/50">
+                          {tL(lang, "Clases en vivo con subtítulos y voz traducidos con IA a tu idioma.", "Live classes with AI-translated captions and voice in your language.")}
+                        </p>
                         <button
                           onClick={() => {
-                            // Sin sesión: a iniciar sesión. Con sesión: la membresía de ESTA comunidad
-                            // (antes mandaba al pago de "fundar" $29, que no daba acceso a nada).
                             router.push(
                               user
                                 ? `/membership?price=${community.price}&commId=${community.id}&slug=${slug}`
                                 : "/login",
                             );
                           }}
-                          className="bg-cyan-600 hover:bg-white hover:text-black text-white px-10 py-4 rounded-2xl font-black text-[10px] uppercase tracking-[0.4em] transition-all shadow-[0_0_30px_rgba(8,145,178,0.3)]"
+                          className="mt-6 rounded-2xl bg-emerald-500 px-6 py-3.5 text-[14px] font-semibold text-black transition hover:bg-emerald-400"
                         >
                           {user
-                            ? `${tL(lang, "UNIRSE A LA COMUNIDAD", "JOIN THE COMMUNITY")} ($${Number(community.price || 0).toFixed(2)}/${tL(lang, "mes", "mo")})`
-                            : tL(lang, "INICIAR SESIÓN PARA ENTRAR", "LOG IN TO ENTER")}
+                            ? `${tL(lang, "Unirme a la comunidad", "Join the community")} ($${Number(community.price || 0).toFixed(2)}/${tL(lang, "mes", "mo")})`
+                            : tL(lang, "Iniciar sesión", "Log in")}
                         </button>
                       </div>
-                      <p className="text-[7px] text-gray-600 uppercase font-bold italic">
-                        {tL(lang, "Conexión cifrada.", "Encrypted connection.")}
-                      </p>
                     </div>
                   )}
                 </div>

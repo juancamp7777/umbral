@@ -8,6 +8,7 @@ import {
   serviceSupabase,
   userFromRequest,
 } from "@/lib/live-server";
+import { cleanLang } from "@/lib/live-translate";
 
 export const dynamic = "force-dynamic";
 
@@ -33,16 +34,34 @@ export async function POST(req: Request) {
     }
 
     const state = await getRoomState(room);
+    // Idiomas elegidos en la entrada: "quiero escuchar en" (lang) y "hablo en" (speak).
+    const lang = cleanLang(body?.lang) || "es";
+    const speak = cleanLang(body?.speak) || lang;
     const token = await createJoinToken({
       roomName: room,
       identity: user.id,
       name: access.name,
       role: access.role,
       classroom: state.classroom,
+      lang,
+      speak,
     });
 
     return NextResponse.json(
-      { token, serverUrl: LIVEKIT_WS_URL, role: access.role, name: access.name, ownerId: access.community.owner_id, classroom: state.classroom },
+      {
+        token,
+        serverUrl: LIVEKIT_WS_URL,
+        role: access.role,
+        name: access.name,
+        identity: user.id,
+        ownerId: access.community.owner_id,
+        kind: access.kind,
+        title: access.title,
+        communityId: access.communityId,
+        eventId: access.eventId,
+        classroom: state.classroom,
+        recordingId: state.recordingId,
+      },
       { headers: { "Cache-Control": "no-store" } },
     );
   } catch (error: any) {

@@ -4794,5 +4794,1493 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "Wir konnten den Live-Raum nicht öffnen. Lade die Seite neu und versuche es noch einmal.",
     "ru": "Не удалось открыть комнату трансляции. Обновите страницу и попробуйте снова.",
     "fr": "Nous n'avons pas pu ouvrir la salle en direct. Rechargez la page et réessayez."
+  },
+  "Esta clase es para miembros o para quienes compraron la entrada.": {
+    "pt": "Esta aula é para membros ou para quem comprou o ingresso.",
+    "de": "Diese Stunde ist für Mitglieder oder Ticketinhaber.",
+    "ru": "Этот урок для участников сообщества или тех, кто купил билет.",
+    "fr": "Ce cours est réservé aux membres ou aux personnes qui ont acheté un billet."
+  },
+  "La sala en vivo no está disponible en este momento.": {
+    "pt": "A sala ao vivo não está disponível agora.",
+    "de": "Der Live-Raum ist gerade nicht verfügbar.",
+    "ru": "Онлайн-комната сейчас недоступна.",
+    "fr": "La salle en direct n'est pas disponible pour le moment."
+  },
+  "Esta sala ya no existe.": {
+    "pt": "Esta sala não existe mais.",
+    "de": "Diesen Raum gibt es nicht mehr.",
+    "ru": "Этой комнаты больше нет.",
+    "fr": "Cette salle n'existe plus."
+  },
+  "No pudimos abrir la sala. Revisa tu conexión e inténtalo de nuevo.": {
+    "pt": "Não conseguimos abrir a sala. Verifique sua conexão e tente novamente.",
+    "de": "Wir konnten den Raum nicht öffnen. Prüfe deine Verbindung und versuche es erneut.",
+    "ru": "Не удалось открыть комнату. Проверьте подключение и попробуйте ещё раз.",
+    "fr": "Nous n'avons pas pu ouvrir la salle. Vérifiez votre connexion et réessayez."
+  },
+  "No hay otros dispositivos.": {
+    "pt": "Não há outros dispositivos.",
+    "de": "Keine weiteren Geräte.",
+    "ru": "Других устройств нет.",
+    "fr": "Aucun autre appareil."
+  },
+  "Una parte de la grabación no se pudo subir.": {
+    "pt": "Uma parte da gravação não pôde ser enviada.",
+    "de": "Ein Teil der Aufnahme konnte nicht hochgeladen werden.",
+    "ru": "Часть записи не удалось загрузить.",
+    "fr": "Une partie de l'enregistrement n'a pas pu être envoyée."
+  },
+  "No se pudo grabar en este navegador. Prueba con Chrome o Edge.": {
+    "pt": "Não foi possível gravar neste navegador. Tente com Chrome ou Edge.",
+    "de": "In diesem Browser kann nicht aufgenommen werden. Versuche es mit Chrome oder Edge.",
+    "ru": "В этом браузере запись невозможна. Попробуйте Chrome или Edge.",
+    "fr": "Impossible d'enregistrer dans ce navigateur. Essayez avec Chrome ou Edge."
+  },
+  "No se pudo levantar la mano. Inténtalo de nuevo.": {
+    "pt": "Não foi possível levantar a mão. Tente novamente.",
+    "de": "Hand heben hat nicht geklappt. Versuche es erneut.",
+    "ru": "Не удалось поднять руку. Попробуйте ещё раз.",
+    "fr": "Impossible de lever la main. Réessayez."
+  },
+  "El profe te dio la palabra.": {
+    "pt": "O professor te deu a palavra.",
+    "de": "Die Lehrkraft hat dir das Wort erteilt.",
+    "ru": "Преподаватель дал вам слово.",
+    "fr": "Le professeur vous a donné la parole."
+  },
+  "Prender micrófono": {
+    "pt": "Ligar microfone",
+    "de": "Mikrofon einschalten",
+    "ru": "Включить микрофон",
+    "fr": "Activer le micro"
+  },
+  "Modo clase: levanta la mano para hablar.": {
+    "pt": "Modo aula: levante a mão para falar.",
+    "de": "Unterrichtsmodus: Heb die Hand, um zu sprechen.",
+    "ru": "Режим урока: поднимите руку, чтобы говорить.",
+    "fr": "Mode cours : levez la main pour parler."
+  },
+  "La clase se está grabando.": {
+    "pt": "A aula está sendo gravada.",
+    "de": "Die Stunde wird aufgezeichnet.",
+    "ru": "Урок записывается.",
+    "fr": "Le cours est en cours d'enregistrement."
+  },
+  "{n} levantó la mano": {
+    "pt": "{n} levantou a mão",
+    "de": "{n} hat die Hand gehoben",
+    "ru": "{n} поднимает руку",
+    "fr": "{n} a levé la main"
+  },
+  "Dar la palabra": {
+    "pt": "Dar a palavra",
+    "de": "Wort erteilen",
+    "ru": "Дать слово",
+    "fr": "Donner la parole"
+  },
+  "Ver": {
+    "pt": "Ver",
+    "de": "Ansehen",
+    "ru": "Посмотреть",
+    "fr": "Voir"
+  },
+  "¿Sacar a {n} de la sala?": {
+    "pt": "Remover {n} da sala?",
+    "de": "{n} aus dem Raum entfernen?",
+    "ru": "Удалить {n} из комнаты?",
+    "fr": "Retirer {n} de la salle ?"
+  },
+  "Primero detén la grabación.": {
+    "pt": "Primeiro pare a gravação.",
+    "de": "Beende zuerst die Aufnahme.",
+    "ru": "Сначала остановите запись.",
+    "fr": "Arrêtez d'abord l'enregistrement."
+  },
+  "No se pudo hacer. Inténtalo de nuevo.": {
+    "pt": "Não foi possível. Tente novamente.",
+    "de": "Das hat nicht geklappt. Versuche es erneut.",
+    "ru": "Не получилось. Попробуйте ещё раз.",
+    "fr": "Cela n'a pas fonctionné. Réessayez."
+  },
+  "Modo clase activado.": {
+    "pt": "Modo aula ativado.",
+    "de": "Unterrichtsmodus aktiviert.",
+    "ru": "Режим урока включён.",
+    "fr": "Mode cours activé."
+  },
+  "Modo clase desactivado.": {
+    "pt": "Modo aula desativado.",
+    "de": "Unterrichtsmodus deaktiviert.",
+    "ru": "Режим урока выключен.",
+    "fr": "Mode cours désactivé."
+  },
+  "Silenciaste a todos.": {
+    "pt": "Você silenciou todos.",
+    "de": "Du hast alle stummgeschaltet.",
+    "ru": "Вы отключили микрофоны у всех.",
+    "fr": "Vous avez coupé le micro de tout le monde."
+  },
+  "¿Terminar la clase para todos?": {
+    "pt": "Encerrar a aula para todos?",
+    "de": "Die Stunde für alle beenden?",
+    "ru": "Завершить урок для всех?",
+    "fr": "Terminer le cours pour tout le monde ?"
+  },
+  "Guardando la grabación…": {
+    "pt": "Salvando a gravação…",
+    "de": "Aufnahme wird gespeichert…",
+    "ru": "Сохраняем запись…",
+    "fr": "Enregistrement en cours de sauvegarde…"
+  },
+  "Estás grabando. Si sales, la grabación se detiene y se publica. ¿Salir?": {
+    "pt": "Você está gravando. Se sair, a gravação para e é publicada. Sair?",
+    "de": "Du nimmst gerade auf. Wenn du gehst, wird die Aufnahme beendet und veröffentlicht. Verlassen?",
+    "ru": "Идёт запись. Если вы выйдете, запись остановится и будет опубликована. Выйти?",
+    "fr": "Vous enregistrez. Si vous partez, l'enregistrement s'arrête et est publié. Quitter ?"
+  },
+  "Modo clase: levanta la mano y el profe te da la palabra.": {
+    "pt": "Modo aula: levante a mão e o professor te dará a palavra.",
+    "de": "Unterrichtsmodus: Heb die Hand, und die Lehrkraft erteilt dir das Wort.",
+    "ru": "Режим урока: поднимите руку, и преподаватель даст вам слово.",
+    "fr": "Mode cours : levez la main et le professeur vous donnera la parole."
+  },
+  "No se pudo usar el micrófono. Revisa los permisos del navegador.": {
+    "pt": "Não foi possível usar o microfone. Verifique as permissões do navegador.",
+    "de": "Das Mikrofon konnte nicht verwendet werden. Prüfe die Browser-Berechtigungen.",
+    "ru": "Не удалось использовать микрофон. Проверьте разрешения браузера.",
+    "fr": "Impossible d'utiliser le micro. Vérifiez les autorisations du navigateur."
+  },
+  "Modo clase: solo el profe y quien tenga la palabra prenden cámara.": {
+    "pt": "Modo aula: só o professor e quem tem a palavra ligam a câmera.",
+    "de": "Unterrichtsmodus: Nur die Lehrkraft und wer das Wort hat, können die Kamera einschalten.",
+    "ru": "Режим урока: камеру включают только преподаватель и тот, у кого слово.",
+    "fr": "Mode cours : seuls le professeur et la personne qui a la parole activent la caméra."
+  },
+  "No se pudo usar la cámara. Revisa los permisos del navegador.": {
+    "pt": "Não foi possível usar a câmera. Verifique as permissões do navegador.",
+    "de": "Die Kamera konnte nicht verwendet werden. Prüfe die Browser-Berechtigungen.",
+    "ru": "Не удалось использовать камеру. Проверьте разрешения браузера.",
+    "fr": "Impossible d'utiliser la caméra. Vérifiez les autorisations du navigateur."
+  },
+  "No se pudo compartir la pantalla.": {
+    "pt": "Não foi possível compartilhar a tela.",
+    "de": "Der Bildschirm konnte nicht geteilt werden.",
+    "ru": "Не удалось показать экран.",
+    "fr": "Impossible de partager l'écran."
+  },
+  "Usa audífonos para que tu micrófono no repita la voz traducida.": {
+    "pt": "Use fones de ouvido para que seu microfone não repita a voz traduzida.",
+    "de": "Nutze Kopfhörer, damit dein Mikrofon die übersetzte Stimme nicht mit aufnimmt.",
+    "ru": "Используйте наушники, чтобы микрофон не повторял переведённый голос.",
+    "fr": "Utilisez des écouteurs pour que votre micro ne reprenne pas la voix traduite."
+  },
+  "Listo: la grabación queda en Eventos con subtítulos.": {
+    "pt": "Pronto: a gravação fica em Eventos com legendas.",
+    "de": "Fertig: Die Aufnahme ist mit Untertiteln unter Events verfügbar.",
+    "ru": "Готово: запись с субтитрами появится в разделе «События».",
+    "fr": "C'est fait : l'enregistrement est dans Événements avec sous-titres."
+  },
+  "Este navegador no puede grabar. Prueba con Chrome o Edge en computador.": {
+    "pt": "Este navegador não pode gravar. Tente com Chrome ou Edge no computador.",
+    "de": "Dieser Browser kann nicht aufnehmen. Versuche es mit Chrome oder Edge am Computer.",
+    "ru": "Этот браузер не умеет записывать. Попробуйте Chrome или Edge на компьютере.",
+    "fr": "Ce navigateur ne peut pas enregistrer. Essayez Chrome ou Edge sur ordinateur."
+  },
+  "Grabando. Todos ven el aviso de grabación.": {
+    "pt": "Gravando. Todos veem o aviso de gravação.",
+    "de": "Aufnahme läuft. Alle sehen den Aufnahmehinweis.",
+    "ru": "Идёт запись. Все видят уведомление о записи.",
+    "fr": "Enregistrement en cours. Tout le monde voit l'avis d'enregistrement."
+  },
+  "Enlace copiado. Quien lo abra entra directo a esta sala.": {
+    "pt": "Link copiado. Quem abrir entra direto nesta sala.",
+    "de": "Link kopiert. Wer ihn öffnet, kommt direkt in diesen Raum.",
+    "ru": "Ссылка скопирована. Кто её откроет, попадёт прямо в эту комнату.",
+    "fr": "Lien copié. Quiconque l'ouvre arrive directement dans cette salle."
+  },
+  "No hay video para ver en ventana flotante.": {
+    "pt": "Não há vídeo para ver em janela flutuante.",
+    "de": "Kein Video für Bild-im-Bild vorhanden.",
+    "ru": "Нет видео для режима «картинка в картинке».",
+    "fr": "Aucune vidéo à afficher en fenêtre flottante."
+  },
+  "Sigue en la sala": {
+    "pt": "Ainda na sala",
+    "de": "Noch im Raum",
+    "ru": "Ещё в комнате",
+    "fr": "Toujours dans la salle"
+  },
+  "Nombre": {
+    "pt": "Nome",
+    "de": "Name",
+    "ru": "Имя",
+    "fr": "Nom"
+  },
+  "Entró": {
+    "pt": "Entrou",
+    "de": "Beigetreten",
+    "ru": "Вошёл",
+    "fr": "Arrivée"
+  },
+  "Salió": {
+    "pt": "Saiu",
+    "de": "Verlassen",
+    "ru": "Вышел",
+    "fr": "Départ"
+  },
+  "Minutos en clase": {
+    "pt": "Minutos na aula",
+    "de": "Minuten in der Stunde",
+    "ru": "Минут на уроке",
+    "fr": "Minutes en cours"
+  },
+  "Tu navegador no genera subtítulos de tu voz. Usa Chrome o Edge para que te entiendan en otros idiomas.": {
+    "pt": "Seu navegador não gera legendas da sua voz. Use Chrome ou Edge para que te entendam em outros idiomas.",
+    "de": "Dein Browser kann deine Stimme nicht untertiteln. Nutze Chrome oder Edge, damit man dich in anderen Sprachen versteht.",
+    "ru": "Ваш браузер не создаёт субтитры для вашего голоса. Используйте Chrome или Edge, чтобы вас понимали на других языках.",
+    "fr": "Votre navigateur ne sous-titre pas votre voix. Utilisez Chrome ou Edge pour être compris dans d'autres langues."
+  },
+  "El navegador bloqueó el reconocimiento de voz: tus palabras no se están traduciendo.": {
+    "pt": "O navegador bloqueou o reconhecimento de voz: suas palavras não estão sendo traduzidas.",
+    "de": "Der Browser hat die Spracherkennung blockiert: Deine Worte werden nicht übersetzt.",
+    "ru": "Браузер заблокировал распознавание речи: ваши слова не переводятся.",
+    "fr": "Le navigateur a bloqué la reconnaissance vocale : vos paroles ne sont pas traduites."
+  },
+  "Chat": {
+    "pt": "Chat",
+    "de": "Chat",
+    "ru": "Чат",
+    "fr": "Chat"
+  },
+  "Personas": {
+    "pt": "Pessoas",
+    "de": "Personen",
+    "ru": "Участники",
+    "fr": "Participants"
+  },
+  "IA": {
+    "pt": "IA",
+    "de": "KI",
+    "ru": "ИИ",
+    "fr": "IA"
+  },
+  "Encuesta": {
+    "pt": "Enquete",
+    "de": "Umfrage",
+    "ru": "Опрос",
+    "fr": "Sondage"
+  },
+  "Sala en vivo": {
+    "pt": "Sala ao vivo",
+    "de": "Live-Raum",
+    "ru": "Онлайн-комната",
+    "fr": "Salle en direct"
+  },
+  "En vivo": {
+    "pt": "Ao vivo",
+    "de": "Live",
+    "ru": "В эфире",
+    "fr": "En direct"
+  },
+  "Modo clase": {
+    "pt": "Modo aula",
+    "de": "Unterrichtsmodus",
+    "ru": "Режим урока",
+    "fr": "Mode cours"
+  },
+  "Copiar enlace de invitación": {
+    "pt": "Copiar link de convite",
+    "de": "Einladungslink kopieren",
+    "ru": "Скопировать ссылку-приглашение",
+    "fr": "Copier le lien d'invitation"
+  },
+  "Salir de pantalla completa": {
+    "pt": "Sair da tela cheia",
+    "de": "Vollbild beenden",
+    "ru": "Выйти из полноэкранного режима",
+    "fr": "Quitter le plein écran"
+  },
+  "Pantalla completa": {
+    "pt": "Tela cheia",
+    "de": "Vollbild",
+    "ru": "Во весь экран",
+    "fr": "Plein écran"
+  },
+  "Reconectando…": {
+    "pt": "Reconectando…",
+    "de": "Verbindung wird wiederhergestellt…",
+    "ru": "Переподключение…",
+    "fr": "Reconnexion…"
+  },
+  "Toca para escuchar la clase": {
+    "pt": "Toque para ouvir a aula",
+    "de": "Tippe, um die Stunde zu hören",
+    "ru": "Нажмите, чтобы слышать урок",
+    "fr": "Touchez pour écouter le cours"
+  },
+  "Cerrar panel": {
+    "pt": "Fechar painel",
+    "de": "Bereich schließen",
+    "ru": "Закрыть панель",
+    "fr": "Fermer le panneau"
+  },
+  "Silenciar": {
+    "pt": "Silenciar",
+    "de": "Stummschalten",
+    "ru": "Выключить звук",
+    "fr": "Couper le micro"
+  },
+  "Activar micrófono": {
+    "pt": "Ativar microfone",
+    "de": "Mikrofon aktivieren",
+    "ru": "Включить микрофон",
+    "fr": "Activer le micro"
+  },
+  "Elegir micrófono": {
+    "pt": "Escolher microfone",
+    "de": "Mikrofon wählen",
+    "ru": "Выбрать микрофон",
+    "fr": "Choisir le micro"
+  },
+  "Micrófono": {
+    "pt": "Microfone",
+    "de": "Mikrofon",
+    "ru": "Микрофон",
+    "fr": "Micro"
+  },
+  "Parlante": {
+    "pt": "Alto-falante",
+    "de": "Lautsprecher",
+    "ru": "Динамик",
+    "fr": "Haut-parleur"
+  },
+  "Apagar cámara": {
+    "pt": "Desligar câmera",
+    "de": "Kamera ausschalten",
+    "ru": "Выключить камеру",
+    "fr": "Désactiver la caméra"
+  },
+  "Prender cámara": {
+    "pt": "Ligar câmera",
+    "de": "Kamera einschalten",
+    "ru": "Включить камеру",
+    "fr": "Activer la caméra"
+  },
+  "Cámara y fondo": {
+    "pt": "Câmera e fundo",
+    "de": "Kamera und Hintergrund",
+    "ru": "Камера и фон",
+    "fr": "Caméra et arrière-plan"
+  },
+  "Cámara": {
+    "pt": "Câmera",
+    "de": "Kamera",
+    "ru": "Камера",
+    "fr": "Caméra"
+  },
+  "Fondo": {
+    "pt": "Fundo",
+    "de": "Hintergrund",
+    "ru": "Фон",
+    "fr": "Arrière-plan"
+  },
+  "Sin efecto": {
+    "pt": "Sem efeito",
+    "de": "Kein Effekt",
+    "ru": "Без эффекта",
+    "fr": "Aucun effet"
+  },
+  "Desenfocar": {
+    "pt": "Desfocar",
+    "de": "Weichzeichnen",
+    "ru": "Размыть",
+    "fr": "Flouter"
+  },
+  "Desenfoque fuerte": {
+    "pt": "Desfoque forte",
+    "de": "Starke Unschärfe",
+    "ru": "Сильное размытие",
+    "fr": "Flou intense"
+  },
+  "Fondo Umbral": {
+    "pt": "Fundo Umbral",
+    "de": "Umbral-Hintergrund",
+    "ru": "Фон Umbral",
+    "fr": "Arrière-plan Umbral"
+  },
+  "Tu navegador no permite efectos de fondo.": {
+    "pt": "Seu navegador não permite efeitos de fundo.",
+    "de": "Dein Browser unterstützt keine Hintergrundeffekte.",
+    "ru": "Ваш браузер не поддерживает эффекты фона.",
+    "fr": "Votre navigateur ne prend pas en charge les effets d'arrière-plan."
+  },
+  "Dejar de compartir": {
+    "pt": "Parar de compartilhar",
+    "de": "Teilen beenden",
+    "ru": "Остановить показ",
+    "fr": "Arrêter le partage"
+  },
+  "Compartir pantalla": {
+    "pt": "Compartilhar tela",
+    "de": "Bildschirm teilen",
+    "ru": "Показать экран",
+    "fr": "Partager l'écran"
+  },
+  "Bajar la mano": {
+    "pt": "Abaixar a mão",
+    "de": "Hand senken",
+    "ru": "Опустить руку",
+    "fr": "Baisser la main"
+  },
+  "Levantar la mano": {
+    "pt": "Levantar a mão",
+    "de": "Hand heben",
+    "ru": "Поднять руку",
+    "fr": "Lever la main"
+  },
+  "Reaccionar": {
+    "pt": "Reagir",
+    "de": "Reagieren",
+    "ru": "Реакция",
+    "fr": "Réagir"
+  },
+  "Ocultar subtítulos": {
+    "pt": "Ocultar legendas",
+    "de": "Untertitel ausblenden",
+    "ru": "Скрыть субтитры",
+    "fr": "Masquer les sous-titres"
+  },
+  "Mostrar subtítulos": {
+    "pt": "Mostrar legendas",
+    "de": "Untertitel anzeigen",
+    "ru": "Показать субтитры",
+    "fr": "Afficher les sous-titres"
+  },
+  "Apagar voz traducida": {
+    "pt": "Desligar voz traduzida",
+    "de": "Übersetzte Stimme ausschalten",
+    "ru": "Выключить переведённый голос",
+    "fr": "Désactiver la voix traduite"
+  },
+  "Prender voz traducida": {
+    "pt": "Ligar voz traduzida",
+    "de": "Übersetzte Stimme einschalten",
+    "ru": "Включить переведённый голос",
+    "fr": "Activer la voix traduite"
+  },
+  "Idiomas": {
+    "pt": "Idiomas",
+    "de": "Sprachen",
+    "ru": "Языки",
+    "fr": "Langues"
+  },
+  "Quiero escuchar en": {
+    "pt": "Quero ouvir em",
+    "de": "Ich möchte hören auf",
+    "ru": "Хочу слышать на",
+    "fr": "Je veux entendre en"
+  },
+  "Hablo en": {
+    "pt": "Eu falo",
+    "de": "Ich spreche",
+    "ru": "Я говорю на",
+    "fr": "Je parle"
+  },
+  "Asistente IA": {
+    "pt": "Assistente de IA",
+    "de": "KI-Assistent",
+    "ru": "ИИ-помощник",
+    "fr": "Assistant IA"
+  },
+  "Encuestas": {
+    "pt": "Enquetes",
+    "de": "Umfragen",
+    "ru": "Опросы",
+    "fr": "Sondages"
+  },
+  "Más opciones": {
+    "pt": "Mais opções",
+    "de": "Weitere Optionen",
+    "ru": "Другие настройки",
+    "fr": "Plus d'options"
+  },
+  "Asistente IA y transcripción": {
+    "pt": "Assistente de IA e transcrição",
+    "de": "KI-Assistent und Transkript",
+    "ru": "ИИ-помощник и расшифровка",
+    "fr": "Assistant IA et transcription"
+  },
+  "Encuestas y pausa": {
+    "pt": "Enquetes e pausa",
+    "de": "Umfragen und Pause",
+    "ru": "Опросы и перерыв",
+    "fr": "Sondages et pause"
+  },
+  "Enfocar a quien habla": {
+    "pt": "Focar em quem fala",
+    "de": "Sprecher in den Fokus",
+    "ru": "Показывать говорящего крупно",
+    "fr": "Mettre en avant qui parle"
+  },
+  "Mostrar el texto original": {
+    "pt": "Mostrar o texto original",
+    "de": "Originaltext anzeigen",
+    "ru": "Показывать оригинал",
+    "fr": "Afficher le texte original"
+  },
+  "Tamaño de subtítulos": {
+    "pt": "Tamanho das legendas",
+    "de": "Untertitelgröße",
+    "ru": "Размер субтитров",
+    "fr": "Taille des sous-titres"
+  },
+  "Traducir lo que yo digo": {
+    "pt": "Traduzir o que eu digo",
+    "de": "Übersetzen, was ich sage",
+    "ru": "Переводить мою речь",
+    "fr": "Traduire ce que je dis"
+  },
+  "Efecto de video": {
+    "pt": "Efeito de vídeo",
+    "de": "Videoeffekt",
+    "ru": "Видеоэффект",
+    "fr": "Effet vidéo"
+  },
+  "Normal": {
+    "pt": "Normal",
+    "de": "Normal",
+    "ru": "Обычный",
+    "fr": "Normal"
+  },
+  "Noche": {
+    "pt": "Noite",
+    "de": "Nacht",
+    "ru": "Ночь",
+    "fr": "Nuit"
+  },
+  "Térmico": {
+    "pt": "Térmico",
+    "de": "Wärmebild",
+    "ru": "Тепловизор",
+    "fr": "Thermique"
+  },
+  "Ventana flotante": {
+    "pt": "Janela flutuante",
+    "de": "Bild-im-Bild",
+    "ru": "Картинка в картинке",
+    "fr": "Fenêtre flottante"
+  },
+  "Detener grabación": {
+    "pt": "Parar gravação",
+    "de": "Aufnahme beenden",
+    "ru": "Остановить запись",
+    "fr": "Arrêter l'enregistrement"
+  },
+  "Grabar la clase": {
+    "pt": "Gravar a aula",
+    "de": "Stunde aufnehmen",
+    "ru": "Записать урок",
+    "fr": "Enregistrer le cours"
+  },
+  "Salir o terminar": {
+    "pt": "Sair ou encerrar",
+    "de": "Verlassen oder beenden",
+    "ru": "Выйти или завершить",
+    "fr": "Quitter ou terminer"
+  },
+  "Salir de la sala": {
+    "pt": "Sair da sala",
+    "de": "Raum verlassen",
+    "ru": "Выйти из комнаты",
+    "fr": "Quitter la salle"
+  },
+  "Salir (la clase sigue)": {
+    "pt": "Sair (a aula continua)",
+    "de": "Verlassen (die Stunde läuft weiter)",
+    "ru": "Выйти (урок продолжится)",
+    "fr": "Quitter (le cours continue)"
+  },
+  "Terminar la clase para todos": {
+    "pt": "Encerrar a aula para todos",
+    "de": "Stunde für alle beenden",
+    "ru": "Завершить урок для всех",
+    "fr": "Terminer le cours pour tout le monde"
+  },
+  "No se pudo abrir la cámara o el micrófono.": {
+    "pt": "Não foi possível abrir a câmera ou o microfone.",
+    "de": "Kamera oder Mikrofon konnten nicht geöffnet werden.",
+    "ru": "Не удалось включить камеру или микрофон.",
+    "fr": "Impossible d'ouvrir la caméra ou le micro."
+  },
+  "Preparando la sala…": {
+    "pt": "Preparando a sala…",
+    "de": "Raum wird vorbereitet…",
+    "ru": "Готовим комнату…",
+    "fr": "Préparation de la salle…"
+  },
+  "Intentar de nuevo": {
+    "pt": "Tentar novamente",
+    "de": "Erneut versuchen",
+    "ru": "Попробовать снова",
+    "fr": "Réessayer"
+  },
+  "Clase en vivo": {
+    "pt": "Aula ao vivo",
+    "de": "Live-Stunde",
+    "ru": "Урок в прямом эфире",
+    "fr": "Cours en direct"
+  },
+  "Sala de la comunidad": {
+    "pt": "Sala da comunidade",
+    "de": "Community-Raum",
+    "ru": "Комната сообщества",
+    "fr": "Salle de la communauté"
+  },
+  "La clase terminó": {
+    "pt": "A aula terminou",
+    "de": "Die Stunde ist beendet",
+    "ru": "Урок закончился",
+    "fr": "Le cours est terminé"
+  },
+  "El profe te sacó de la sala": {
+    "pt": "O professor te removeu da sala",
+    "de": "Die Lehrkraft hat dich aus dem Raum entfernt",
+    "ru": "Преподаватель удалил вас из комнаты",
+    "fr": "Le professeur vous a retiré de la salle"
+  },
+  "Entraste desde otra pestaña o dispositivo": {
+    "pt": "Você entrou por outra aba ou dispositivo",
+    "de": "Du bist über einen anderen Tab oder ein anderes Gerät beigetreten",
+    "ru": "Вы вошли с другой вкладки или устройства",
+    "fr": "Vous avez rejoint depuis un autre onglet ou appareil"
+  },
+  "Se perdió la conexión": {
+    "pt": "A conexão caiu",
+    "de": "Die Verbindung wurde unterbrochen",
+    "ru": "Соединение потеряно",
+    "fr": "La connexion a été perdue"
+  },
+  "Saliste de la sala": {
+    "pt": "Você saiu da sala",
+    "de": "Du hast den Raum verlassen",
+    "ru": "Вы вышли из комнаты",
+    "fr": "Vous avez quitté la salle"
+  },
+  "Si se grabó, la encuentras en Eventos con subtítulos en tu idioma.": {
+    "pt": "Se foi gravada, você a encontra em Eventos com legendas no seu idioma.",
+    "de": "Wenn sie aufgenommen wurde, findest du sie unter Events mit Untertiteln in deiner Sprache.",
+    "ru": "Если урок записывался, запись с субтитрами на вашем языке будет в разделе «События».",
+    "fr": "S'il a été enregistré, vous le trouverez dans Événements avec des sous-titres dans votre langue."
+  },
+  "Puedes volver a entrar cuando quieras.": {
+    "pt": "Você pode voltar a entrar quando quiser.",
+    "de": "Du kannst jederzeit wieder beitreten.",
+    "ru": "Вы можете вернуться в любой момент.",
+    "fr": "Vous pouvez revenir quand vous voulez."
+  },
+  "Volver a entrar": {
+    "pt": "Entrar de novo",
+    "de": "Erneut beitreten",
+    "ru": "Войти снова",
+    "fr": "Rejoindre à nouveau"
+  },
+  "Tú hablas en tu idioma; cada persona te lee y te escucha en el suyo.": {
+    "pt": "Você fala no seu idioma; cada pessoa te lê e te ouve no dela.",
+    "de": "Du sprichst deine Sprache; alle lesen und hören dich in ihrer.",
+    "ru": "Вы говорите на своём языке, а каждый читает и слышит вас на своём.",
+    "fr": "Vous parlez votre langue ; chacun vous lit et vous entend dans la sienne."
+  },
+  "Cámara apagada": {
+    "pt": "Câmera desligada",
+    "de": "Kamera aus",
+    "ru": "Камера выключена",
+    "fr": "Caméra désactivée"
+  },
+  "Apagar micrófono": {
+    "pt": "Desligar microfone",
+    "de": "Mikrofon ausschalten",
+    "ru": "Выключить микрофон",
+    "fr": "Désactiver le micro"
+  },
+  "Nivel del micrófono": {
+    "pt": "Nível do microfone",
+    "de": "Mikrofonpegel",
+    "ru": "Уровень микрофона",
+    "fr": "Niveau du micro"
+  },
+  "Fondo de la cámara": {
+    "pt": "Fundo da câmera",
+    "de": "Kamerahintergrund",
+    "ru": "Фон камеры",
+    "fr": "Arrière-plan de la caméra"
+  },
+  "El navegador bloqueó la cámara o el micrófono. Tócale al candado de la barra de direcciones, permite el acceso y recarga.": {
+    "pt": "O navegador bloqueou a câmera ou o microfone. Toque no cadeado da barra de endereços, permita o acesso e recarregue.",
+    "de": "Der Browser hat Kamera oder Mikrofon blockiert. Tippe auf das Schloss in der Adressleiste, erlaube den Zugriff und lade neu.",
+    "ru": "Браузер заблокировал камеру или микрофон. Нажмите на замок в адресной строке, разрешите доступ и перезагрузите страницу.",
+    "fr": "Le navigateur a bloqué la caméra ou le micro. Touchez le cadenas de la barre d'adresse, autorisez l'accès et rechargez."
+  },
+  "No encontramos cámara o micrófono. Puedes entrar igual a escuchar y escribir.": {
+    "pt": "Não encontramos câmera ou microfone. Você pode entrar mesmo assim para ouvir e escrever.",
+    "de": "Keine Kamera oder kein Mikrofon gefunden. Du kannst trotzdem beitreten, um zuzuhören und zu schreiben.",
+    "ru": "Камера или микрофон не найдены. Вы всё равно можете войти, чтобы слушать и писать.",
+    "fr": "Aucune caméra ni micro trouvés. Vous pouvez quand même entrer pour écouter et écrire."
+  },
+  "Entras como profe": {
+    "pt": "Você entra como professor",
+    "de": "Du trittst als Lehrkraft bei",
+    "ru": "Вы входите как преподаватель",
+    "fr": "Vous entrez en tant que professeur"
+  },
+  "Con {n}": {
+    "pt": "Com {n}",
+    "de": "Mit {n}",
+    "ru": "Ведёт {n}",
+    "fr": "Avec {n}"
+  },
+  "Esta clase se está grabando": {
+    "pt": "Esta aula está sendo gravada",
+    "de": "Diese Stunde wird aufgezeichnet",
+    "ru": "Этот урок записывается",
+    "fr": "Ce cours est enregistré"
+  },
+  "Subtítulos traducidos": {
+    "pt": "Legendas traduzidas",
+    "de": "Übersetzte Untertitel",
+    "ru": "Переведённые субтитры",
+    "fr": "Sous-titres traduits"
+  },
+  "Lo que dice cada persona, escrito en tu idioma.": {
+    "pt": "O que cada pessoa diz, escrito no seu idioma.",
+    "de": "Was alle sagen, in deiner Sprache geschrieben.",
+    "ru": "То, что говорит каждый, — текстом на вашем языке.",
+    "fr": "Ce que dit chacun, écrit dans votre langue."
+  },
+  "Voz traducida con IA": {
+    "pt": "Voz traduzida com IA",
+    "de": "KI-übersetzte Stimme",
+    "ru": "Голосовой перевод с ИИ",
+    "fr": "Voix traduite par IA"
+  },
+  "Un intérprete te lee en voz alta lo que dicen en otro idioma.": {
+    "pt": "Um intérprete lê em voz alta o que dizem em outro idioma.",
+    "de": "Ein Dolmetscher liest dir laut vor, was in anderen Sprachen gesagt wird.",
+    "ru": "Переводчик зачитывает вслух то, что говорят на другом языке.",
+    "fr": "Un interprète vous lit à voix haute ce qui est dit dans une autre langue."
+  },
+  "Abrir la clase": {
+    "pt": "Abrir a aula",
+    "de": "Stunde starten",
+    "ru": "Начать урок",
+    "fr": "Lancer le cours"
+  },
+  "Entrar a la clase": {
+    "pt": "Entrar na aula",
+    "de": "Der Stunde beitreten",
+    "ru": "Войти на урок",
+    "fr": "Rejoindre le cours"
+  },
+  "Con audífonos se oye mejor y la voz traducida no se cuela en tu micrófono.": {
+    "pt": "Com fones de ouvido o som fica melhor e a voz traduzida não vaza para o seu microfone.",
+    "de": "Mit Kopfhörern klingt es besser, und die übersetzte Stimme gelangt nicht in dein Mikrofon.",
+    "ru": "В наушниках слышно лучше, и переведённый голос не попадает в ваш микрофон.",
+    "fr": "Avec des écouteurs, le son est meilleur et la voix traduite ne passe pas dans votre micro."
+  },
+  "Invitado": {
+    "pt": "Convidado",
+    "de": "Gast",
+    "ru": "Гость",
+    "fr": "Invité"
+  },
+  "Profe": {
+    "pt": "Professor",
+    "de": "Lehrkraft",
+    "ru": "Преподаватель",
+    "fr": "Prof"
+  },
+  "Pantalla de {n}": {
+    "pt": "Tela de {n}",
+    "de": "Bildschirm von {n}",
+    "ru": "Экран: {n}",
+    "fr": "Écran de {n}"
+  },
+  "Dejar de fijar": {
+    "pt": "Desafixar",
+    "de": "Lösen",
+    "ru": "Открепить",
+    "fr": "Désépingler"
+  },
+  "Fijar en grande": {
+    "pt": "Fixar em destaque",
+    "de": "Groß anheften",
+    "ru": "Закрепить крупно",
+    "fr": "Épingler en grand"
+  },
+  "tú": {
+    "pt": "você",
+    "de": "du",
+    "ru": "вы",
+    "fr": "vous"
+  },
+  "Habla en {l}": {
+    "pt": "Fala {l}",
+    "de": "Spricht {l}",
+    "ru": "Говорит: {l}",
+    "fr": "Parle {l}"
+  },
+  "Ver en grande": {
+    "pt": "Ver em destaque",
+    "de": "Groß anzeigen",
+    "ru": "Смотреть крупно",
+    "fr": "Voir en grand"
+  },
+  "Voz traducida: {n}": {
+    "pt": "Voz traduzida: {n}",
+    "de": "Übersetzte Stimme: {n}",
+    "ru": "Переведённый голос: {n}",
+    "fr": "Voix traduite : {n}"
+  },
+  "Tú": {
+    "pt": "Você",
+    "de": "Du",
+    "ru": "Вы",
+    "fr": "Vous"
+  },
+  "Descargar": {
+    "pt": "Baixar",
+    "de": "Herunterladen",
+    "ru": "Скачать",
+    "fr": "Télécharger"
+  },
+  "Ver traducción": {
+    "pt": "Ver tradução",
+    "de": "Übersetzung anzeigen",
+    "ru": "Показать перевод",
+    "fr": "Voir la traduction"
+  },
+  "Ver original": {
+    "pt": "Ver original",
+    "de": "Original anzeigen",
+    "ru": "Показать оригинал",
+    "fr": "Voir l'original"
+  },
+  "No se envió. Revisa tu conexión.": {
+    "pt": "Não foi enviado. Verifique sua conexão.",
+    "de": "Nicht gesendet. Prüfe deine Verbindung.",
+    "ru": "Не отправлено. Проверьте подключение.",
+    "fr": "Non envoyé. Vérifiez votre connexion."
+  },
+  "El archivo pesa más de 25 MB.": {
+    "pt": "O arquivo tem mais de 25 MB.",
+    "de": "Die Datei ist größer als 25 MB.",
+    "ru": "Файл больше 25 МБ.",
+    "fr": "Le fichier dépasse 25 Mo."
+  },
+  "No se pudo enviar el archivo.": {
+    "pt": "Não foi possível enviar o arquivo.",
+    "de": "Die Datei konnte nicht gesendet werden.",
+    "ru": "Не удалось отправить файл.",
+    "fr": "Impossible d'envoyer le fichier."
+  },
+  "Escribe en tu idioma": {
+    "pt": "Escreva no seu idioma",
+    "de": "Schreib in deiner Sprache",
+    "ru": "Пишите на своём языке",
+    "fr": "Écrivez dans votre langue"
+  },
+  "Cada persona lee tus mensajes traducidos al suyo. También puedes pasar enlaces, imágenes y archivos.": {
+    "pt": "Cada pessoa lê suas mensagens traduzidas para o idioma dela. Você também pode enviar links, imagens e arquivos.",
+    "de": "Alle lesen deine Nachrichten in ihrer Sprache. Du kannst auch Links, Bilder und Dateien teilen.",
+    "ru": "Каждый читает ваши сообщения в переводе на свой язык. Можно также делиться ссылками, изображениями и файлами.",
+    "fr": "Chacun lit vos messages traduits dans sa langue. Vous pouvez aussi partager des liens, des images et des fichiers."
+  },
+  "Enviar archivo o imagen": {
+    "pt": "Enviar arquivo ou imagem",
+    "de": "Datei oder Bild senden",
+    "ru": "Отправить файл или изображение",
+    "fr": "Envoyer un fichier ou une image"
+  },
+  "Mensaje para la sala…": {
+    "pt": "Mensagem para a sala…",
+    "de": "Nachricht an den Raum…",
+    "ru": "Сообщение для комнаты…",
+    "fr": "Message pour la salle…"
+  },
+  "Enviar": {
+    "pt": "Enviar",
+    "de": "Senden",
+    "ru": "Отправить",
+    "fr": "Envoyer"
+  },
+  "Habla {a}, escucha {b}": {
+    "pt": "Fala {a}, ouve {b}",
+    "de": "Spricht {a}, hört {b}",
+    "ru": "Говорит {a}, слушает {b}",
+    "fr": "Parle {a}, écoute {b}"
+  },
+  "tiene la palabra": {
+    "pt": "tem a palavra",
+    "de": "hat das Wort",
+    "ru": "имеет слово",
+    "fr": "a la parole"
+  },
+  "Opciones para {n}": {
+    "pt": "Opções para {n}",
+    "de": "Optionen für {n}",
+    "ru": "Действия для {n}",
+    "fr": "Options pour {n}"
+  },
+  "Quitar la palabra": {
+    "pt": "Retirar a palavra",
+    "de": "Wort entziehen",
+    "ru": "Забрать слово",
+    "fr": "Retirer la parole"
+  },
+  "Dejar de destacar": {
+    "pt": "Parar de destacar",
+    "de": "Hervorhebung beenden",
+    "ru": "Убрать из центра внимания",
+    "fr": "Ne plus mettre en avant"
+  },
+  "Destacar para todos": {
+    "pt": "Destacar para todos",
+    "de": "Für alle hervorheben",
+    "ru": "Показать крупно всем",
+    "fr": "Mettre en avant pour tous"
+  },
+  "Sacar de la sala": {
+    "pt": "Remover da sala",
+    "de": "Aus dem Raum entfernen",
+    "ru": "Удалить из комнаты",
+    "fr": "Retirer de la salle"
+  },
+  "Solo hablas tú y a quien le des la palabra.": {
+    "pt": "Só você fala, e quem você der a palavra.",
+    "de": "Nur du sprichst und wem du das Wort erteilst.",
+    "ru": "Говорите только вы и те, кому вы дадите слово.",
+    "fr": "Seuls vous et la personne à qui vous donnez la parole pouvez parler."
+  },
+  "Todos pueden prender micrófono y cámara.": {
+    "pt": "Todos podem ligar microfone e câmera.",
+    "de": "Alle können Mikrofon und Kamera einschalten.",
+    "ru": "Все могут включать микрофон и камеру.",
+    "fr": "Tout le monde peut activer micro et caméra."
+  },
+  "Silenciar a todos": {
+    "pt": "Silenciar todos",
+    "de": "Alle stummschalten",
+    "ru": "Выключить звук у всех",
+    "fr": "Couper le micro de tous"
+  },
+  "Asistencia": {
+    "pt": "Presença",
+    "de": "Anwesenheit",
+    "ru": "Посещаемость",
+    "fr": "Présences"
+  },
+  "Manos levantadas ({n})": {
+    "pt": "Mãos levantadas ({n})",
+    "de": "Gehobene Hände ({n})",
+    "ru": "Поднятые руки ({n})",
+    "fr": "Mains levées ({n})"
+  },
+  "En la sala ({n})": {
+    "pt": "Na sala ({n})",
+    "de": "Im Raum ({n})",
+    "ru": "В комнате ({n})",
+    "fr": "Dans la salle ({n})"
+  },
+  "Todavía no se ha dicho lo suficiente. Cuando haya subtítulos, la IA podrá resumir.": {
+    "pt": "Ainda não foi dito o suficiente. Quando houver legendas, a IA poderá resumir.",
+    "de": "Es wurde noch nicht genug gesagt. Sobald es Untertitel gibt, kann die KI zusammenfassen.",
+    "ru": "Сказано пока слишком мало. Когда появятся субтитры, ИИ сможет сделать краткий пересказ.",
+    "fr": "Pas encore assez de contenu. Dès qu'il y aura des sous-titres, l'IA pourra résumer."
+  },
+  "Espera unos minutos antes de pedir otro resumen.": {
+    "pt": "Espere alguns minutos antes de pedir outro resumo.",
+    "de": "Warte ein paar Minuten, bevor du eine weitere Zusammenfassung anforderst.",
+    "ru": "Подождите несколько минут, прежде чем просить новый пересказ.",
+    "fr": "Attendez quelques minutes avant de demander un autre résumé."
+  },
+  "La IA no respondió. Inténtalo de nuevo.": {
+    "pt": "A IA não respondeu. Tente novamente.",
+    "de": "Die KI hat nicht geantwortet. Versuche es erneut.",
+    "ru": "ИИ не ответил. Попробуйте ещё раз.",
+    "fr": "L'IA n'a pas répondu. Réessayez."
+  },
+  "Transcripción ({n})": {
+    "pt": "Transcrição ({n})",
+    "de": "Transkript ({n})",
+    "ru": "Расшифровка ({n})",
+    "fr": "Transcription ({n})"
+  },
+  "Ponerme al día": {
+    "pt": "Me atualizar",
+    "de": "Bring mich auf den Stand",
+    "ru": "Ввести меня в курс",
+    "fr": "Me mettre à jour"
+  },
+  "Resumen de lo que va de la clase, en tu idioma.": {
+    "pt": "Resumo do que já aconteceu na aula, no seu idioma.",
+    "de": "Zusammenfassung der bisherigen Stunde in deiner Sprache.",
+    "ru": "Краткий пересказ урока на вашем языке.",
+    "fr": "Résumé du cours jusqu'ici, dans votre langue."
+  },
+  "La IA solo usa lo que se dijo en esta sala. Puedes preguntarle, por ejemplo: «¿qué tarea dejó el profe?»": {
+    "pt": "A IA usa só o que foi dito nesta sala. Você pode perguntar, por exemplo: «qual tarefa o professor passou?»",
+    "de": "Die KI nutzt nur, was in diesem Raum gesagt wurde. Du kannst zum Beispiel fragen: „Welche Hausaufgabe hat die Lehrkraft gegeben?“",
+    "ru": "ИИ использует только то, что было сказано в этой комнате. Можно спросить, например: «какое задание дал преподаватель?»",
+    "fr": "L'IA n'utilise que ce qui a été dit dans cette salle. Vous pouvez demander, par exemple : « quel devoir le professeur a-t-il donné ? »"
+  },
+  "Pregúntale a la IA sobre la clase…": {
+    "pt": "Pergunte à IA sobre a aula…",
+    "de": "Frag die KI zur Stunde…",
+    "ru": "Спросите ИИ об уроке…",
+    "fr": "Posez une question à l'IA sur le cours…"
+  },
+  "Preguntar": {
+    "pt": "Perguntar",
+    "de": "Fragen",
+    "ru": "Спросить",
+    "fr": "Demander"
+  },
+  "Buscar en lo que se dijo": {
+    "pt": "Buscar no que foi dito",
+    "de": "Im Gesagten suchen",
+    "ru": "Поиск по сказанному",
+    "fr": "Rechercher dans ce qui a été dit"
+  },
+  "Descargar transcripción": {
+    "pt": "Baixar transcrição",
+    "de": "Transkript herunterladen",
+    "ru": "Скачать расшифровку",
+    "fr": "Télécharger la transcription"
+  },
+  "No hay coincidencias.": {
+    "pt": "Nenhum resultado.",
+    "de": "Keine Treffer.",
+    "ru": "Совпадений нет.",
+    "fr": "Aucun résultat."
+  },
+  "Aquí aparecerá todo lo que se diga, traducido a tu idioma.": {
+    "pt": "Aqui aparecerá tudo o que for dito, traduzido para o seu idioma.",
+    "de": "Hier erscheint alles Gesagte, übersetzt in deine Sprache.",
+    "ru": "Здесь появится всё сказанное в переводе на ваш язык.",
+    "fr": "Tout ce qui sera dit apparaîtra ici, traduit dans votre langue."
+  },
+  "1 voto": {
+    "pt": "1 voto",
+    "de": "1 Stimme",
+    "ru": "1 голос",
+    "fr": "1 vote"
+  },
+  "{n} votos": {
+    "pt": "{n} votos",
+    "de": "{n} Stimmen",
+    "ru": "Голосов: {n}",
+    "fr": "{n} votes"
+  },
+  "Encuesta abierta": {
+    "pt": "Enquete aberta",
+    "de": "Umfrage offen",
+    "ru": "Опрос открыт",
+    "fr": "Sondage ouvert"
+  },
+  "Encuesta cerrada": {
+    "pt": "Enquete encerrada",
+    "de": "Umfrage geschlossen",
+    "ru": "Опрос закрыт",
+    "fr": "Sondage fermé"
+  },
+  "Cerrar votación": {
+    "pt": "Encerrar votação",
+    "de": "Abstimmung beenden",
+    "ru": "Завершить голосование",
+    "fr": "Clore le vote"
+  },
+  "Quitar": {
+    "pt": "Remover",
+    "de": "Entfernen",
+    "ru": "Убрать",
+    "fr": "Retirer"
+  },
+  "Cuando el profe lance una encuesta, aparecerá aquí.": {
+    "pt": "Quando o professor lançar uma enquete, ela aparecerá aqui.",
+    "de": "Wenn die Lehrkraft eine Umfrage startet, erscheint sie hier.",
+    "ru": "Когда преподаватель запустит опрос, он появится здесь.",
+    "fr": "Quand le professeur lancera un sondage, il apparaîtra ici."
+  },
+  "Nueva encuesta": {
+    "pt": "Nova enquete",
+    "de": "Neue Umfrage",
+    "ru": "Новый опрос",
+    "fr": "Nouveau sondage"
+  },
+  "Se traduce sola al idioma de cada persona.": {
+    "pt": "É traduzida sozinha para o idioma de cada pessoa.",
+    "de": "Wird automatisch in die Sprache jeder Person übersetzt.",
+    "ru": "Автоматически переводится на язык каждого участника.",
+    "fr": "Traduit automatiquement dans la langue de chacun."
+  },
+  "Pregunta": {
+    "pt": "Pergunta",
+    "de": "Frage",
+    "ru": "Вопрос",
+    "fr": "Question"
+  },
+  "Opción {n}": {
+    "pt": "Opção {n}",
+    "de": "Option {n}",
+    "ru": "Вариант {n}",
+    "fr": "Option {n}"
+  },
+  "Quitar opción": {
+    "pt": "Remover opção",
+    "de": "Option entfernen",
+    "ru": "Удалить вариант",
+    "fr": "Retirer l'option"
+  },
+  "Agregar opción": {
+    "pt": "Adicionar opção",
+    "de": "Option hinzufügen",
+    "ru": "Добавить вариант",
+    "fr": "Ajouter une option"
+  },
+  "Lanzar encuesta": {
+    "pt": "Lançar enquete",
+    "de": "Umfrage starten",
+    "ru": "Запустить опрос",
+    "fr": "Lancer le sondage"
+  },
+  "Pausa con cuenta regresiva": {
+    "pt": "Pausa com contagem regressiva",
+    "de": "Pause mit Countdown",
+    "ru": "Перерыв с обратным отсчётом",
+    "fr": "Pause avec compte à rebours"
+  },
+  "Pausa": {
+    "pt": "Pausa",
+    "de": "Pause",
+    "ru": "Перерыв",
+    "fr": "Pause"
+  },
+  "Inicia sesión para ver la repetición.": {
+    "pt": "Faça login para ver a reprise.",
+    "de": "Melde dich an, um die Aufzeichnung zu sehen.",
+    "ru": "Войдите, чтобы посмотреть запись.",
+    "fr": "Connectez-vous pour voir le replay."
+  },
+  "Esta repetición es para miembros o para quienes compraron la entrada.": {
+    "pt": "Esta reprise é para membros ou para quem comprou o ingresso.",
+    "de": "Diese Aufzeichnung ist für Mitglieder oder Ticketinhaber.",
+    "ru": "Эта запись для участников сообщества или тех, кто купил билет.",
+    "fr": "Ce replay est réservé aux membres ou aux personnes ayant acheté un billet."
+  },
+  "No pudimos cargar la repetición. Inténtalo de nuevo.": {
+    "pt": "Não conseguimos carregar a reprise. Tente novamente.",
+    "de": "Wir konnten die Aufzeichnung nicht laden. Versuche es erneut.",
+    "ru": "Не удалось загрузить запись. Попробуйте ещё раз.",
+    "fr": "Nous n'avons pas pu charger le replay. Réessayez."
+  },
+  "No se pudo reproducir esta parte del video.": {
+    "pt": "Não foi possível reproduzir esta parte do vídeo.",
+    "de": "Dieser Teil des Videos konnte nicht abgespielt werden.",
+    "ru": "Не удалось воспроизвести эту часть видео.",
+    "fr": "Impossible de lire cette partie de la vidéo."
+  },
+  "Repetición": {
+    "pt": "Reprise",
+    "de": "Aufzeichnung",
+    "ru": "Запись",
+    "fr": "Replay"
+  },
+  "Pausar": {
+    "pt": "Pausar",
+    "de": "Pausieren",
+    "ru": "Пауза",
+    "fr": "Pause"
+  },
+  "Reproducir": {
+    "pt": "Reproduzir",
+    "de": "Abspielen",
+    "ru": "Воспроизвести",
+    "fr": "Lire"
+  },
+  "Atrás 10 segundos": {
+    "pt": "Voltar 10 segundos",
+    "de": "10 Sekunden zurück",
+    "ru": "Назад на 10 секунд",
+    "fr": "Reculer de 10 secondes"
+  },
+  "Adelante 10 segundos": {
+    "pt": "Avançar 10 segundos",
+    "de": "10 Sekunden vor",
+    "ru": "Вперёд на 10 секунд",
+    "fr": "Avancer de 10 secondes"
+  },
+  "Activar sonido": {
+    "pt": "Ativar som",
+    "de": "Ton einschalten",
+    "ru": "Включить звук",
+    "fr": "Activer le son"
+  },
+  "Volumen": {
+    "pt": "Volume",
+    "de": "Lautstärke",
+    "ru": "Громкость",
+    "fr": "Volume"
+  },
+  "Subtítulos": {
+    "pt": "Legendas",
+    "de": "Untertitel",
+    "ru": "Субтитры",
+    "fr": "Sous-titres"
+  },
+  "Idioma de subtítulos": {
+    "pt": "Idioma das legendas",
+    "de": "Untertitelsprache",
+    "ru": "Язык субтитров",
+    "fr": "Langue des sous-titres"
+  },
+  "Voz traducida": {
+    "pt": "Voz traduzida",
+    "de": "Übersetzte Stimme",
+    "ru": "Переведённый голос",
+    "fr": "Voix traduite"
+  },
+  "Velocidad": {
+    "pt": "Velocidade",
+    "de": "Geschwindigkeit",
+    "ru": "Скорость",
+    "fr": "Vitesse"
+  },
+  "Transcripción": {
+    "pt": "Transcrição",
+    "de": "Transkript",
+    "ru": "Расшифровка",
+    "fr": "Transcription"
+  },
+  "Chat de la clase": {
+    "pt": "Chat da aula",
+    "de": "Chat der Stunde",
+    "ru": "Чат урока",
+    "fr": "Chat du cours"
+  },
+  "Buscar en la clase": {
+    "pt": "Buscar na aula",
+    "de": "In der Stunde suchen",
+    "ru": "Поиск по уроку",
+    "fr": "Rechercher dans le cours"
+  },
+  "Los mensajes aparecen a medida que avanza la clase.": {
+    "pt": "As mensagens aparecem conforme a aula avança.",
+    "de": "Die Nachrichten erscheinen im Verlauf der Stunde.",
+    "ru": "Сообщения появляются по ходу урока.",
+    "fr": "Les messages apparaissent au fil du cours."
+  },
+  "Ver la repetición": {
+    "pt": "Ver a reprise",
+    "de": "Aufzeichnung ansehen",
+    "ru": "Смотреть запись",
+    "fr": "Voir le replay"
+  },
+  "Repetición con subtítulos": {
+    "pt": "Reprise com legendas",
+    "de": "Aufzeichnung mit Untertiteln",
+    "ru": "Запись с субтитрами",
+    "fr": "Replay avec sous-titres"
+  },
+  "Video de la clase": {
+    "pt": "Vídeo da aula",
+    "de": "Video der Stunde",
+    "ru": "Видео урока",
+    "fr": "Vidéo du cours"
+  },
+  "PROGRAMAR UNA CLASE O EVENTO": {
+    "pt": "AGENDAR UMA AULA OU EVENTO",
+    "de": "STUNDE ODER EVENT PLANEN",
+    "ru": "ЗАПЛАНИРОВАТЬ УРОК ИЛИ СОБЫТИЕ",
+    "fr": "PROGRAMMER UN COURS OU UN ÉVÉNEMENT"
+  },
+  "¿Dónde será?": {
+    "pt": "Onde vai ser?",
+    "de": "Wo findet es statt?",
+    "ru": "Где это будет?",
+    "fr": "Où cela aura-t-il lieu ?"
+  },
+  "Sala en vivo de Umbral": {
+    "pt": "Sala ao vivo da Umbral",
+    "de": "Umbral-Live-Raum",
+    "ru": "Онлайн-комната Umbral",
+    "fr": "Salle en direct Umbral"
+  },
+  "Video, subtítulos y voz traducidos con IA, chat, encuestas y grabación con subtítulos.": {
+    "pt": "Vídeo, legendas e voz traduzidas com IA, chat, enquetes e gravação com legendas.",
+    "de": "Video, KI-übersetzte Untertitel und Stimme, Chat, Umfragen und Aufnahme mit Untertiteln.",
+    "ru": "Видео, субтитры и голос с переводом ИИ, чат, опросы и запись с субтитрами.",
+    "fr": "Vidéo, sous-titres et voix traduits par IA, chat, sondages et enregistrement sous-titré."
+  },
+  "Enlace externo": {
+    "pt": "Link externo",
+    "de": "Externer Link",
+    "ru": "Внешняя ссылка",
+    "fr": "Lien externe"
+  },
+  "Meet, Zoom, YouTube u otro.": {
+    "pt": "Meet, Zoom, YouTube ou outro.",
+    "de": "Meet, Zoom, YouTube oder andere.",
+    "ru": "Meet, Zoom, YouTube или другой сервис.",
+    "fr": "Meet, Zoom, YouTube ou autre."
+  },
+  "Título": {
+    "pt": "Título",
+    "de": "Titel",
+    "ru": "Название",
+    "fr": "Titre"
+  },
+  "Fecha y hora (tu hora local)": {
+    "pt": "Data e hora (seu horário local)",
+    "de": "Datum und Uhrzeit (deine Ortszeit)",
+    "ru": "Дата и время (ваше местное время)",
+    "fr": "Date et heure (votre heure locale)"
+  },
+  "Enlace (https://…)": {
+    "pt": "Link (https://…)",
+    "de": "Link (https://…)",
+    "ru": "Ссылка (https://…)",
+    "fr": "Lien (https://…)"
+  },
+  "Energía mínima para ver (⚡, opcional)": {
+    "pt": "Energia mínima para ver (⚡, opcional)",
+    "de": "Mindestenergie zum Ansehen (⚡, optional)",
+    "ru": "Минимум энергии для просмотра (⚡, необязательно)",
+    "fr": "Énergie minimale pour voir (⚡, facultatif)"
+  },
+  "Descripción": {
+    "pt": "Descrição",
+    "de": "Beschreibung",
+    "ru": "Описание",
+    "fr": "Description"
+  },
+  "Para cobrar la entrada, publica el evento y luego ponle precio con la consola de precio de la tarjeta.": {
+    "pt": "Para cobrar ingresso, publique o evento e depois defina o preço no console de preço do cartão.",
+    "de": "Um Tickets zu verkaufen, veröffentliche das Event und lege dann mit der Preiskonsole der Karte den Preis fest.",
+    "ru": "Чтобы продавать билеты, опубликуйте событие, а затем укажите цену в ценовой консоли карточки.",
+    "fr": "Pour faire payer l'entrée, publiez l'événement puis fixez le prix avec la console de prix de la carte."
+  },
+  "Publicando…": {
+    "pt": "Publicando…",
+    "de": "Wird veröffentlicht…",
+    "ru": "Публикуем…",
+    "fr": "Publication…"
+  },
+  "Publicar": {
+    "pt": "Publicar",
+    "de": "Veröffentlichen",
+    "ru": "Опубликовать",
+    "fr": "Publier"
+  },
+  "Clase en vivo en Umbral": {
+    "pt": "Aula ao vivo na Umbral",
+    "de": "Live-Stunde auf Umbral",
+    "ru": "Урок в прямом эфире на Umbral",
+    "fr": "Cours en direct sur Umbral"
+  },
+  "La sala ya está abierta": {
+    "pt": "A sala já está aberta",
+    "de": "Der Raum ist schon offen",
+    "ru": "Комната уже открыта",
+    "fr": "La salle est déjà ouverte"
+  },
+  "Grabación con subtítulos en tu idioma": {
+    "pt": "Gravação com legendas no seu idioma",
+    "de": "Aufnahme mit Untertiteln in deiner Sprache",
+    "ru": "Запись с субтитрами на вашем языке",
+    "fr": "Enregistrement sous-titré dans votre langue"
+  },
+  "Eleva tu energía o adquiere acceso para ver este evento.": {
+    "pt": "Aumente sua energia ou adquira acesso para ver este evento.",
+    "de": "Erhöhe deine Energie oder kaufe Zugang, um dieses Event zu sehen.",
+    "ru": "Повысьте энергию или получите доступ, чтобы увидеть это событие.",
+    "fr": "Augmentez votre énergie ou obtenez l'accès pour voir cet événement."
+  },
+  "Entrada": {
+    "pt": "Ingresso",
+    "de": "Ticket",
+    "ru": "Билет",
+    "fr": "Billet"
+  },
+  "Abrir la clase en vivo": {
+    "pt": "Abrir a aula ao vivo",
+    "de": "Live-Stunde öffnen",
+    "ru": "Открыть урок в прямом эфире",
+    "fr": "Ouvrir le cours en direct"
+  },
+  "Entrar a la clase en vivo": {
+    "pt": "Entrar na aula ao vivo",
+    "de": "Der Live-Stunde beitreten",
+    "ru": "Войти на урок в прямом эфире",
+    "fr": "Rejoindre le cours en direct"
+  },
+  "Abrir transmisión externa": {
+    "pt": "Abrir transmissão externa",
+    "de": "Externen Stream öffnen",
+    "ru": "Открыть внешнюю трансляцию",
+    "fr": "Ouvrir la diffusion externe"
+  },
+  "El enlace se publicará pronto.": {
+    "pt": "O link será publicado em breve.",
+    "de": "Der Link wird bald veröffentlicht.",
+    "ru": "Ссылка скоро появится.",
+    "fr": "Le lien sera bientôt publié."
+  },
+  "Comprar entrada": {
+    "pt": "Comprar ingresso",
+    "de": "Ticket kaufen",
+    "ru": "Купить билет",
+    "fr": "Acheter un billet"
+  },
+  "Clase programada. El día de la clase, entra desde aquí a la sala en vivo.": {
+    "pt": "Aula agendada. No dia da aula, entre na sala ao vivo por aqui.",
+    "de": "Stunde geplant. Am Tag der Stunde trittst du hier dem Live-Raum bei.",
+    "ru": "Урок запланирован. В день урока входите в онлайн-комнату отсюда.",
+    "fr": "Cours programmé. Le jour du cours, rejoignez la salle en direct d'ici."
+  },
+  "Evento publicado.": {
+    "pt": "Evento publicado.",
+    "de": "Event veröffentlicht.",
+    "ru": "Событие опубликовано.",
+    "fr": "Événement publié."
+  },
+  "No se pudo publicar el evento. Inténtalo de nuevo.": {
+    "pt": "Não foi possível publicar o evento. Tente novamente.",
+    "de": "Das Event konnte nicht veröffentlicht werden. Versuche es erneut.",
+    "ru": "Не удалось опубликовать событие. Попробуйте ещё раз.",
+    "fr": "Impossible de publier l'événement. Réessayez."
+  },
+  "La sala en vivo es para miembros": {
+    "pt": "A sala ao vivo é para membros",
+    "de": "Der Live-Raum ist für Mitglieder",
+    "ru": "Онлайн-комната только для участников",
+    "fr": "La salle en direct est réservée aux membres"
+  },
+  "Inicia sesión para entrar a la sala en vivo": {
+    "pt": "Faça login para entrar na sala ao vivo",
+    "de": "Melde dich an, um den Live-Raum zu betreten",
+    "ru": "Войдите, чтобы попасть в онлайн-комнату",
+    "fr": "Connectez-vous pour rejoindre la salle en direct"
+  },
+  "Clases en vivo con subtítulos y voz traducidos con IA a tu idioma.": {
+    "pt": "Aulas ao vivo com legendas e voz traduzidas por IA para o seu idioma.",
+    "de": "Live-Stunden mit KI-übersetzten Untertiteln und Stimme in deiner Sprache.",
+    "ru": "Уроки в прямом эфире с субтитрами и голосом, переведёнными ИИ на ваш язык.",
+    "fr": "Des cours en direct avec sous-titres et voix traduits par IA dans votre langue."
+  },
+  "Unirme a la comunidad": {
+    "pt": "Entrar na comunidade",
+    "de": "Der Community beitreten",
+    "ru": "Вступить в сообщество",
+    "fr": "Rejoindre la communauté"
   }
 };
