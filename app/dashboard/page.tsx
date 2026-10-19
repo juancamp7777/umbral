@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 import ExecutionScore from "@/components/ExecutionScore"; // Ajusta la ruta si es necesario
 import { useAuth } from "../context/AuthContext";
 import { useLang } from "../context/LanguageContext";
+import { useWallet } from "../context/WalletContext";
+import { levelFor } from "@/lib/levels";
 import { supabase } from "@/lib/supabaseClient";
 import Link from "next/link";
 
@@ -47,20 +49,8 @@ function StatCard({
 export default function DashboardPage() {
   const { user, isAdmin, isLoading } = useAuth();
   const { lang } = useLang();
-  const [stats, setStats] = useState<{ totalLikes: number } | null>(null);
-
-  useEffect(() => {
-    if (user) {
-      supabase
-        .from("profiles")
-        .select("total_likes")
-        .eq("id", user.id)
-        .single()
-        .then(({ data }: { data: any }) => {
-          // <--- AQUÍ agregamos el tipo          if (data) setStats({ totalLikes: data.total_likes || 0 });
-        });
-    }
-  }, [user]);
+  // ⚡ Energía y nivel: de la billetera única (antes se leía una columna que no existe)
+  const wallet = useWallet();
   // --- FIN DE LA INYECCIÓN ---
   // ESTADOS DE CONTROL DE INFRAESTRUCTURA
   const [hasAcceptedRitual, setHasAcceptedRitual] = useState(false);
@@ -307,7 +297,7 @@ export default function DashboardPage() {
         {/* --- PROTOCOLO DE ACCESO ÉLITE: SECCIÓN X (GREEN GLITCH) --- */}
         <section className="mt-24 mb-12 animate-in fade-in slide-in-from-bottom-10 duration-1000">
           {/* VALIDACIÓN: Admin o Nivel Maestro (500⚡) */}
-          {isAdmin || (stats?.totalLikes || 0) * 10 >= 500 ? (
+          {isAdmin || levelFor(wallet.xp, lang).level >= 3 ? (
             <div className="relative p-[1px] rounded-[40px] bg-green-500/20 shadow-[0_0_60px_rgba(34,197,94,0.15)]">
               <div className="bg-[#050505] rounded-[39px] p-12 text-center relative overflow-hidden border border-green-500/30">
                 {/* Luz ambiental en corto (Verde) */}

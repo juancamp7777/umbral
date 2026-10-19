@@ -2,6 +2,7 @@
 import { tL } from "@/lib/languages";
 import React from "react";
 import Link from "next/link";
+import { P2P_MARKET_ENABLED } from "@/lib/config";
 
 export default function ArsenalModule({
   lang,
@@ -47,7 +48,8 @@ export default function ArsenalModule({
           userHistory={userHistory}
           userEnergy={userEnergy}
         />
-        {/* ⚡ CARD DE ACCESO AL MARKETPLACE P2P */}
+        {/* ⚡ CARD DE ACCESO AL MARKETPLACE P2P (apagado hasta que sea seguro) */}
+        {P2P_MARKET_ENABLED && (
         <div className="md:col-span-2 bg-[#050505] border border-blue-500/30 p-8 rounded-[40px] relative overflow-hidden group hover:border-blue-500 transition-all duration-500 shadow-[0_0_30px_rgba(168,85,247,0.1)]">
           {/* Efecto de radar de fondo */}
           <div className="absolute -right-20 -bottom-20 w-64 h-64 bg-blue-600/10 blur-[80px] group-hover:bg-blue-600/20 transition-all" />
@@ -72,6 +74,7 @@ export default function ArsenalModule({
             </Link>
           </div>
         </div>
+        )}
 
         {/* ⚡ ESTA ES LA LÍNEA QUE DEBES PEGAR ⚡ */}
         <TacticalArbitrage

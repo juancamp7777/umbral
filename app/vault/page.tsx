@@ -7,6 +7,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useLang } from "@/context/LanguageContext";
 import { translations } from "../lib/languages";
 import Link from "next/link";
+import { openResource } from "@/lib/open-resource";
 
 export default function VaultPage() {
   const { user } = useAuth();
@@ -22,7 +23,7 @@ export default function VaultPage() {
         const { data, error } = await supabase
           .from("purchases_products")
           .select(
-            `id, product_id, community_resources:product_id (id, title, file_url, file_type)`,
+            `id, product_id, community_resources:product_id (id, title, file_type)`,
           )
           .eq("user_id", user.id)
           .eq("status", "active");
@@ -71,13 +72,13 @@ export default function VaultPage() {
             <h3 className="text-xl font-black uppercase italic mb-4">
               {asset.community_resources?.title}
             </h3>
-            <a
-              href={asset.community_resources?.file_url}
-              target="_blank"
+            <button
+              type="button"
+              onClick={() => asset.community_resources?.id && openResource(asset.community_resources.id, lang)}
               className="inline-block w-full bg-white text-black text-center py-4 rounded-2xl font-black text-[10px] uppercase tracking-widest"
             >
               {t?.finalVaultOpen || "OPEN"}
-            </a>
+            </button>
           </div>
         ))}
       </div>

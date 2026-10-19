@@ -1,6 +1,6 @@
 // Auto-generado. Traducciones pt/de/ru/fr de textos inline de la plataforma.
 // Clave = texto en espanol EXACTO. Regenerar desde scratchpad; no editar a mano.
-export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: string }> =  {
+export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: string }> = {
   "¿Purgar este eco?": {
     "pt": "Purgar este eco?",
     "de": "Dieses Echo löschen?",
@@ -6450,5 +6450,419 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "Häufige Fragen",
     "ru": "Частые вопросы",
     "fr": "Questions fréquentes"
+  },
+  "Nivel": {
+    "pt": "Nível",
+    "de": "Stufe",
+    "ru": "Уровень",
+    "fr": "Niveau"
+  },
+  "No se pudo registrar el like. Inténtalo de nuevo.": {
+    "pt": "Não foi possível registrar a curtida. Tente de novo.",
+    "de": "Das Like konnte nicht gespeichert werden. Versuch es noch einmal.",
+    "ru": "Не удалось поставить лайк. Попробуйте ещё раз.",
+    "fr": "Le like n'a pas pu être enregistré. Réessaie."
+  },
+  "Inicia sesión para usar el Modo Enfoque.": {
+    "pt": "Entre na sua conta para usar o Modo Foco.",
+    "de": "Melde dich an, um den Fokusmodus zu nutzen.",
+    "ru": "Войдите, чтобы использовать режим фокуса.",
+    "fr": "Connecte-toi pour utiliser le mode Focus."
+  },
+  "No se pudo iniciar el Modo Enfoque. Inténtalo de nuevo.": {
+    "pt": "Não foi possível iniciar o Modo Foco. Tente de novo.",
+    "de": "Der Fokusmodus konnte nicht starten. Versuch es noch einmal.",
+    "ru": "Не удалось запустить режим фокуса. Попробуйте ещё раз.",
+    "fr": "Le mode Focus n'a pas pu démarrer. Réessaie."
+  },
+  "No se pudo guardar la sesión de enfoque.": {
+    "pt": "Não foi possível salvar a sessão de foco.",
+    "de": "Die Fokus-Sitzung konnte nicht gespeichert werden.",
+    "ru": "Не удалось сохранить сессию фокуса.",
+    "fr": "La session de focus n'a pas pu être enregistrée."
+  },
+  "Sesión guardada: +{n} de energía.": {
+    "pt": "Sessão salva: +{n} de energia.",
+    "de": "Sitzung gespeichert: +{n} Energie.",
+    "ru": "Сессия сохранена: +{n} энергии.",
+    "fr": "Session enregistrée : +{n} d'énergie."
+  },
+  "Sesión guardada. Desde 1 minuto empieza a sumar energía.": {
+    "pt": "Sessão salva. A partir de 1 minuto começa a somar energia.",
+    "de": "Sitzung gespeichert. Ab 1 Minute sammelst du Energie.",
+    "ru": "Сессия сохранена. Энергия начисляется от 1 минуты.",
+    "fr": "Session enregistrée. L'énergie commence à s'accumuler dès 1 minute."
+  },
+  "Sesión guardada. Hoy ya llegaste al máximo de energía por enfoque (120).": {
+    "pt": "Sessão salva. Hoje você já chegou ao máximo de energia por foco (120).",
+    "de": "Sitzung gespeichert. Du hast heute das Maximum an Fokus-Energie erreicht (120).",
+    "ru": "Сессия сохранена. Сегодня вы уже получили максимум энергии за фокус (120).",
+    "fr": "Session enregistrée. Tu as atteint aujourd'hui le maximum d'énergie de focus (120)."
+  },
+  "Te faltan {n} de energía para desbloquearlo.": {
+    "pt": "Faltam {n} de energia para desbloquear.",
+    "de": "Dir fehlen {n} Energie, um es freizuschalten.",
+    "ru": "Не хватает {n} энергии, чтобы открыть.",
+    "fr": "Il te manque {n} d'énergie pour le débloquer."
+  },
+  "Desbloqueando…": {
+    "pt": "Desbloqueando…",
+    "de": "Wird freigeschaltet…",
+    "ru": "Открываем…",
+    "fr": "Déblocage…"
+  },
+  "No te alcanza la energía para desbloquearlo.": {
+    "pt": "Sua energia não é suficiente para desbloquear.",
+    "de": "Deine Energie reicht nicht, um es freizuschalten.",
+    "ru": "Не хватает энергии, чтобы открыть.",
+    "fr": "Tu n'as pas assez d'énergie pour le débloquer."
+  },
+  "No se pudo desbloquear. Inténtalo de nuevo.": {
+    "pt": "Não foi possível desbloquear. Tente de novo.",
+    "de": "Freischalten fehlgeschlagen. Versuch es noch einmal.",
+    "ru": "Не удалось открыть. Попробуйте ещё раз.",
+    "fr": "Impossible de débloquer. Réessaie."
+  },
+  "Ya lo tenías desbloqueado.": {
+    "pt": "Você já tinha desbloqueado.",
+    "de": "Du hattest es schon freigeschaltet.",
+    "ru": "У вас уже открыт доступ.",
+    "fr": "Tu l'avais déjà débloqué."
+  },
+  "Desbloqueado. Ya puedes abrirlo.": {
+    "pt": "Desbloqueado. Já pode abrir.",
+    "de": "Freigeschaltet. Du kannst es jetzt öffnen.",
+    "ru": "Открыто. Можно открыть.",
+    "fr": "Débloqué. Tu peux l'ouvrir."
+  },
+  "para desbloquear y mejorar": {
+    "pt": "para desbloquear e melhorar",
+    "de": "zum Freischalten und Verbessern",
+    "ru": "чтобы открывать и улучшать",
+    "fr": "pour débloquer et améliorer"
+  },
+  "Tus publicaciones": {
+    "pt": "Suas publicações",
+    "de": "Deine Beiträge",
+    "ru": "Ваши публикации",
+    "fr": "Tes publications"
+  },
+  "en esta comunidad": {
+    "pt": "nesta comunidade",
+    "de": "in dieser Community",
+    "ru": "в этом сообществе",
+    "fr": "dans cette communauté"
+  },
+  "Medallas": {
+    "pt": "Medalhas",
+    "de": "Abzeichen",
+    "ru": "Медали",
+    "fr": "Médailles"
+  },
+  "La XP sube con lo que haces: likes que recibes, publicar, clases en vivo, ventas e invitaciones.": {
+    "pt": "A XP sobe com o que você faz: curtidas recebidas, publicar, aulas ao vivo, vendas e convites.",
+    "de": "XP wächst mit dem, was du tust: erhaltene Likes, Beiträge, Live-Kurse, Verkäufe und Einladungen.",
+    "ru": "Опыт растёт от ваших действий: полученные лайки, публикации, живые занятия, продажи и приглашения.",
+    "fr": "L'XP augmente avec ce que tu fais : likes reçus, publications, cours en direct, ventes et invitations."
+  },
+  "Alcanzó el nivel Maestro con aportes reales a la red: {n} XP.": {
+    "pt": "Alcançou o nível Mestre com contribuições reais para a rede: {n} XP.",
+    "de": "Hat mit echten Beiträgen die Stufe Meister erreicht: {n} XP.",
+    "ru": "Достиг уровня «Мастер» реальным вкладом в сеть: {n} опыта.",
+    "fr": "A atteint le niveau Maître grâce à de vraies contributions : {n} XP."
+  },
+  "Editar perfil": {
+    "pt": "Editar perfil",
+    "de": "Profil bearbeiten",
+    "ru": "Редактировать профиль",
+    "fr": "Modifier le profil"
+  },
+  "Recursos que se desbloquean con energía": {
+    "pt": "Recursos que se desbloqueiam com energia",
+    "de": "Ressourcen, die mit Energie freigeschaltet werden",
+    "ru": "Материалы, которые открываются за энергию",
+    "fr": "Ressources débloquées avec de l'énergie"
+  },
+  "Energía que ganaste aquí (30 días)": {
+    "pt": "Energia que você ganhou aqui (30 dias)",
+    "de": "Hier verdiente Energie (30 Tage)",
+    "ru": "Энергия, заработанная здесь (30 дней)",
+    "fr": "Énergie gagnée ici (30 jours)"
+  },
+  "Me gusta": {
+    "pt": "Curtir",
+    "de": "Gefällt mir",
+    "ru": "Нравится",
+    "fr": "J'aime"
+  },
+  "Ranking de la comunidad": {
+    "pt": "Ranking da comunidade",
+    "de": "Community-Rangliste",
+    "ru": "Рейтинг сообщества",
+    "fr": "Classement de la communauté"
+  },
+  "Energía ganada aquí en los últimos 30 días": {
+    "pt": "Energia ganha aqui nos últimos 30 dias",
+    "de": "Hier verdiente Energie der letzten 30 Tage",
+    "ru": "Энергия, заработанная здесь за последние 30 дней",
+    "fr": "Énergie gagnée ici ces 30 derniers jours"
+  },
+  "Todavía nadie suma energía aquí. Publica o da likes para aparecer.": {
+    "pt": "Ainda ninguém somou energia aqui. Publique ou curta para aparecer.",
+    "de": "Hier hat noch niemand Energie gesammelt. Poste oder like, um aufzutauchen.",
+    "ru": "Здесь пока никто не заработал энергию. Публикуйте или ставьте лайки, чтобы попасть в рейтинг.",
+    "fr": "Personne n'a encore gagné d'énergie ici. Publie ou like pour apparaître."
+  },
+  "Bóveda de recursos": {
+    "pt": "Cofre de recursos",
+    "de": "Ressourcen-Tresor",
+    "ru": "Хранилище материалов",
+    "fr": "Coffre de ressources"
+  },
+  "Energía para desbloquear (⚡, 0 = gratis)": {
+    "pt": "Energia para desbloquear (⚡, 0 = grátis)",
+    "de": "Energie zum Freischalten (⚡, 0 = kostenlos)",
+    "ru": "Энергия для открытия (⚡, 0 = бесплатно)",
+    "fr": "Énergie pour débloquer (⚡, 0 = gratuit)"
+  },
+  "Guardar recurso": {
+    "pt": "Salvar recurso",
+    "de": "Ressource speichern",
+    "ru": "Сохранить материал",
+    "fr": "Enregistrer la ressource"
+  },
+  "Disponible para ti": {
+    "pt": "Disponível para você",
+    "de": "Für dich verfügbar",
+    "ru": "Доступно вам",
+    "fr": "Disponible pour toi"
+  },
+  "Te faltan {n} de energía": {
+    "pt": "Faltam {n} de energia",
+    "de": "Dir fehlen {n} Energie",
+    "ru": "Не хватает {n} энергии",
+    "fr": "Il te manque {n} d'énergie"
+  },
+  "Bloqueado": {
+    "pt": "Bloqueado",
+    "de": "Gesperrt",
+    "ru": "Закрыто",
+    "fr": "Verrouillé"
+  },
+  "Abrir": {
+    "pt": "Abrir",
+    "de": "Öffnen",
+    "ru": "Открыть",
+    "fr": "Ouvrir"
+  },
+  "Desbloquear · ${p} o ⚡{e}": {
+    "pt": "Desbloquear · ${p} ou ⚡{e}",
+    "de": "Freischalten · ${p} oder ⚡{e}",
+    "ru": "Открыть · ${p} или ⚡{e}",
+    "fr": "Débloquer · ${p} ou ⚡{e}"
+  },
+  "Comprar acceso · ${p}": {
+    "pt": "Comprar acesso · ${p}",
+    "de": "Zugang kaufen · ${p}",
+    "ru": "Купить доступ · ${p}",
+    "fr": "Acheter l'accès · ${p}"
+  },
+  "Desbloquear con ⚡{e}": {
+    "pt": "Desbloquear com ⚡{e}",
+    "de": "Mit ⚡{e} freischalten",
+    "ru": "Открыть за ⚡{e}",
+    "fr": "Débloquer avec ⚡{e}"
+  },
+  "Eliminar recurso": {
+    "pt": "Excluir recurso",
+    "de": "Ressource löschen",
+    "ru": "Удалить материал",
+    "fr": "Supprimer la ressource"
+  },
+  "Te faltan {n} de energía para esta mejora.": {
+    "pt": "Faltam {n} de energia para esta melhoria.",
+    "de": "Dir fehlen {n} Energie für dieses Upgrade.",
+    "ru": "Не хватает {n} энергии для этого улучшения.",
+    "fr": "Il te manque {n} d'énergie pour cette amélioration."
+  },
+  "No te alcanza la energía para esta mejora.": {
+    "pt": "Sua energia não é suficiente para esta melhoria.",
+    "de": "Deine Energie reicht nicht für dieses Upgrade.",
+    "ru": "Не хватает энергии для этого улучшения.",
+    "fr": "Tu n'as pas assez d'énergie pour cette amélioration."
+  },
+  "Las mejoras son para quienes tienen una comunidad.": {
+    "pt": "As melhorias são para quem tem uma comunidade.",
+    "de": "Upgrades sind für Community-Inhaber.",
+    "ru": "Улучшения доступны владельцам сообществ.",
+    "fr": "Les améliorations sont réservées aux propriétaires de communauté."
+  },
+  "No se pudo activar la mejora. Inténtalo de nuevo.": {
+    "pt": "Não foi possível ativar a melhoria. Tente de novo.",
+    "de": "Das Upgrade konnte nicht aktiviert werden. Versuch es noch einmal.",
+    "ru": "Не удалось включить улучшение. Попробуйте ещё раз.",
+    "fr": "L'amélioration n'a pas pu être activée. Réessaie."
+  },
+  "Esa mejora ya está activa.": {
+    "pt": "Essa melhoria já está ativa.",
+    "de": "Dieses Upgrade ist schon aktiv.",
+    "ru": "Это улучшение уже включено.",
+    "fr": "Cette amélioration est déjà active."
+  },
+  "Mejora activada.": {
+    "pt": "Melhoria ativada.",
+    "de": "Upgrade aktiviert.",
+    "ru": "Улучшение включено.",
+    "fr": "Amélioration activée."
+  },
+  "Créditos de IA: cada consulta usa 1": {
+    "pt": "Créditos de IA: cada consulta usa 1",
+    "de": "KI-Guthaben: jede Anfrage kostet 1",
+    "ru": "Кредиты ИИ: каждый запрос расходует 1",
+    "fr": "Crédits IA : chaque requête en utilise 1"
+  },
+  "créditos IA": {
+    "pt": "créditos de IA",
+    "de": "KI-Guthaben",
+    "ru": "кредитов ИИ",
+    "fr": "crédits IA"
+  },
+  "Recursos desbloqueados": {
+    "pt": "Recursos desbloqueados",
+    "de": "Freigeschaltete Ressourcen",
+    "ru": "Открытые материалы",
+    "fr": "Ressources débloquées"
+  },
+  "Mis comunidades": {
+    "pt": "Minhas comunidades",
+    "de": "Meine Communities",
+    "ru": "Мои сообщества",
+    "fr": "Mes communautés"
+  },
+  "Todavía no participas en ninguna comunidad": {
+    "pt": "Você ainda não participa de nenhuma comunidade",
+    "de": "Du bist noch in keiner Community",
+    "ru": "Вы пока не участвуете ни в одном сообществе",
+    "fr": "Tu ne participes encore à aucune communauté"
+  },
+  "Mercado de energía en pausa": {
+    "pt": "Mercado de energia em pausa",
+    "de": "Energiemarkt pausiert",
+    "ru": "Рынок энергии на паузе",
+    "fr": "Marché de l'énergie en pause"
+  },
+  "Lo estamos rehaciendo para que cada compra entregue la energía al instante y con garantía. Mientras tanto, la energía se gana participando en tus comunidades.": {
+    "pt": "Estamos refazendo para que cada compra entregue a energia na hora e com garantia. Enquanto isso, a energia se ganha participando das suas comunidades.",
+    "de": "Wir bauen ihn neu, damit jeder Kauf die Energie sofort und sicher liefert. Bis dahin verdienst du Energie, indem du in deinen Communities mitmachst.",
+    "ru": "Мы переделываем его, чтобы каждая покупка сразу и надёжно приносила энергию. А пока энергию можно заработать, участвуя в своих сообществах.",
+    "fr": "Nous le refaisons pour que chaque achat livre l'énergie instantanément et en toute sécurité. En attendant, l'énergie se gagne en participant à tes communautés."
+  },
+  "Inicia sesión para abrir este evento.": {
+    "pt": "Entre na sua conta para abrir este evento.",
+    "de": "Melde dich an, um dieses Event zu öffnen.",
+    "ru": "Войдите, чтобы открыть это событие.",
+    "fr": "Connecte-toi pour ouvrir cet événement."
+  },
+  "Todavía no tienes acceso a este evento.": {
+    "pt": "Você ainda não tem acesso a este evento.",
+    "de": "Du hast noch keinen Zugang zu diesem Event.",
+    "ru": "У вас пока нет доступа к этому событию.",
+    "fr": "Tu n'as pas encore accès à cet événement."
+  },
+  "No se pudo abrir el evento. Inténtalo de nuevo.": {
+    "pt": "Não foi possível abrir o evento. Tente de novo.",
+    "de": "Das Event konnte nicht geöffnet werden. Versuch es noch einmal.",
+    "ru": "Не удалось открыть событие. Попробуйте ещё раз.",
+    "fr": "L'événement n'a pas pu être ouvert. Réessaie."
+  },
+  "Cargando…": {
+    "pt": "Carregando…",
+    "de": "Lädt…",
+    "ru": "Загрузка…",
+    "fr": "Chargement…"
+  },
+  "Ver el video": {
+    "pt": "Ver o vídeo",
+    "de": "Video ansehen",
+    "ru": "Смотреть видео",
+    "fr": "Voir la vidéo"
+  },
+  "Inicia sesión para abrir este recurso.": {
+    "pt": "Entre na sua conta para abrir este recurso.",
+    "de": "Melde dich an, um diese Ressource zu öffnen.",
+    "ru": "Войдите, чтобы открыть этот материал.",
+    "fr": "Connecte-toi pour ouvrir cette ressource."
+  },
+  "Todavía no tienes acceso a este recurso.": {
+    "pt": "Você ainda não tem acesso a este recurso.",
+    "de": "Du hast noch keinen Zugang zu dieser Ressource.",
+    "ru": "У вас пока нет доступа к этому материалу.",
+    "fr": "Tu n'as pas encore accès à cette ressource."
+  },
+  "No se pudo abrir el recurso. Inténtalo de nuevo.": {
+    "pt": "Não foi possível abrir o recurso. Tente de novo.",
+    "de": "Die Ressource konnte nicht geöffnet werden. Versuch es noch einmal.",
+    "ru": "Не удалось открыть материал. Попробуйте ещё раз.",
+    "fr": "La ressource n'a pas pu être ouverte. Réessaie."
+  },
+  "Asistencia registrada: +50 de energía.": {
+    "pt": "Presença registrada: +50 de energia.",
+    "de": "Teilnahme erfasst: +50 Energie.",
+    "ru": "Посещение засчитано: +50 энергии.",
+    "fr": "Présence enregistrée : +50 d'énergie."
+  },
+  "Precio guardado.": {
+    "pt": "Preço salvo.",
+    "de": "Preis gespeichert.",
+    "ru": "Цена сохранена.",
+    "fr": "Prix enregistré."
+  },
+  "Iniciado": {
+    "pt": "Iniciado",
+    "de": "Eingeweihter",
+    "ru": "Посвящённый",
+    "fr": "Initié"
+  },
+  "Guardián": {
+    "pt": "Guardião",
+    "de": "Wächter",
+    "ru": "Страж",
+    "fr": "Gardien"
+  },
+  "Maestro": {
+    "pt": "Mestre",
+    "de": "Meister",
+    "ru": "Мастер",
+    "fr": "Maître"
+  },
+  "Soberano": {
+    "pt": "Soberano",
+    "de": "Souverän",
+    "ru": "Суверен",
+    "fr": "Souverain"
+  },
+  "Arquitecto": {
+    "pt": "Arquiteto",
+    "de": "Architekt",
+    "ru": "Архитектор",
+    "fr": "Architecte"
+  },
+  "Leviatán": {
+    "pt": "Leviatã",
+    "de": "Leviathan",
+    "ru": "Левиафан",
+    "fr": "Léviathan"
+  },
+  "Oráculo": {
+    "pt": "Oráculo",
+    "de": "Orakel",
+    "ru": "Оракул",
+    "fr": "Oracle"
+  },
+  "Singularidad": {
+    "pt": "Singularidade",
+    "de": "Singularität",
+    "ru": "Сингулярность",
+    "fr": "Singularité"
   }
 };

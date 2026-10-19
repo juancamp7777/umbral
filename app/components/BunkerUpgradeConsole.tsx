@@ -4,6 +4,7 @@ import { tL } from "@/lib/languages";
 import { useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
 import { toast } from "sonner";
+import { useWallet } from "@/context/WalletContext";
 
 export default function BunkerUpgradeConsole({
   creatorId,
@@ -11,6 +12,9 @@ export default function BunkerUpgradeConsole({
   lang,
 }: any) {
   const [loading, setLoading] = useState<string | null>(null);
+  const wallet = useWallet();
+  // La energía real es la de la billetera única (no la que mande la pantalla que lo usa)
+  const energyNow = wallet.loaded ? wallet.energy : Number(currentEnergy || 0);
 
   const upgrades = [
     {
@@ -44,27 +48,33 @@ export default function BunkerUpgradeConsole({
   ];
 
   const handleBurn = async (upgrade: any) => {
-    if (currentEnergy < upgrade.cost) {
+    if (energyNow < upgrade.cost) {
       return toast.error(
-        tL(lang, "FRECUENCIA INSUFICIENTE", "INSUFFICIENT FREQUENCY"),
+        tL(lang, "Te faltan {n} de energía para esta mejora.", "You need {n} more energy for this upgrade.").replace(
+          "{n}",
+          String(upgrade.cost - energyNow),
+        ),
       );
     }
 
     setLoading(upgrade.id);
-    const { data, error } = await supabase.rpc("protocol_burn_energy", {
-      target_user_id: creatorId,
-      burn_amount: upgrade.cost,
-      burn_reason: upgrade.id,
-      upgrade_type: upgrade.type,
-    });
+    // El servidor pone el precio, revisa que seas creador y descuenta en un solo paso
+    const { data, error } = await supabase.rpc("buy_bunker_upgrade", { p_code: upgrade.id });
 
     if (error) {
-      toast.error(error.message);
-    } else {
-      toast.success(
-        tL(lang, "PROTOCOLO ACTIVADO", "PROTOCOL ACTIVATED"),
+      const msg = String(error.message || "");
+      toast.error(
+        msg.includes("ENERGIA_INSUFICIENTE")
+          ? tL(lang, "No te alcanza la energía para esta mejora.", "You don't have enough energy for this upgrade.")
+          : msg.includes("SOLO_CREADORES")
+            ? tL(lang, "Las mejoras son para quienes tienen una comunidad.", "Upgrades are for community owners.")
+            : tL(lang, "No se pudo activar la mejora. Inténtalo de nuevo.", "The upgrade couldn't be activated. Try again."),
       );
-      window.location.reload();
+    } else if ((data as any)?.status === "YA_ACTIVA") {
+      toast.info(tL(lang, "Esa mejora ya está activa.", "That upgrade is already active."));
+    } else {
+      toast.success(tL(lang, "Mejora activada.", "Upgrade activated."));
+      wallet.refresh();
     }
     setLoading(null);
   };
@@ -98,7 +108,7 @@ export default function BunkerUpgradeConsole({
               onClick={() => handleBurn(u)}
               disabled={loading === u.id}
               className={`w-full py-3 rounded-xl font-black text-[9px] uppercase tracking-widest transition-all ${
-                currentEnergy >= u.cost
+                energyNow >= u.cost
                   ? "bg-fuchsia-600 text-white hover:bg-white hover:text-black shadow-lg"
                   : "bg-white/5 text-gray-700 cursor-not-allowed"
               }`}

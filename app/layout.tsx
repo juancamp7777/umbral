@@ -1,6 +1,7 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import { AuthProvider } from "./context/AuthContext";
+import { WalletProvider } from "./context/WalletContext";
 import { LanguageProvider } from "./context/LanguageContext";
 import "@livekit/components-styles"; // Estilos base de LiveKit
 import "@livekit/components-styles/prefabs"; // ✅ ESTE ES VITAL para que el botón de "Chat" y "Mic" se vean pro
@@ -104,16 +105,14 @@ export default async function RootLayout({
         <TenantProvider tenant={tenant}>
         <LanguageProvider>
           <AuthProvider>
-            {/* 🏛️ CROMO GLOBAL — ticker + header + overlays. Se auto-oculta en la portada "/". */}
-            <SiteChrome />
+            {/* ⚡ Una sola billetera de energía para toda la plataforma (se actualiza en vivo) */}
+            <WalletProvider>
+              {/* 🏛️ CROMO GLOBAL — ticker + header + overlays. Se auto-oculta en la portada "/". */}
+              <SiteChrome />
 
-            {/* 5. CONTENIDO PRINCIPAL (sin pt-8 en la portada para que el núcleo ocupe todo) */}
-            <MainContainer>{children}</MainContainer>
-
-            {/* 📜 NOTA: El Modal debe ser invocado aquí si quieres que no se mueva.
-                Si lo mantienes en el Header.tsx, asegúrate de que el Header.tsx
-                NO tenga transformaciones propias.
-            */}
+              {/* 5. CONTENIDO PRINCIPAL (sin pt-8 en la portada para que el núcleo ocupe todo) */}
+              <MainContainer>{children}</MainContainer>
+            </WalletProvider>
           </AuthProvider>
         </LanguageProvider>
         </TenantProvider>

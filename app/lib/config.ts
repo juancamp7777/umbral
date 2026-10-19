@@ -17,3 +17,9 @@ export const FREEMIUM_COMMUNITIES = true;
 //   propios), el theming por tenant y el scoping por tenant.
 // Se deja en false hasta que todas las fases estén probadas. (Reversible al instante.)
 export const WHITE_LABEL = true;
+
+// ⚡ MERCADO P2P DE ENERGÍA
+// Apagado: el cobro llegaba pero la energía nunca se entregaba (la función fallaba después del
+// pago) y un vendedor podía publicar energía que no tenía. Se vuelve a prender cuando exista con
+// depósito en garantía y el historial único de energía.
+export const P2P_MARKET_ENABLED = false;

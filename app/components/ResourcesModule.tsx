@@ -33,6 +33,7 @@ export default function ResourcesModule({
   stats,
   spentEnergy,
   supabase,
+  onOpenResource,
 }: any) {
   return (
     <section className="animate-in fade-in slide-in-from-bottom-8 duration-1000 space-y-16">
@@ -44,7 +45,7 @@ export default function ResourcesModule({
           lang="es" // <--- Añade esto aquí también
           className="relative z-10 text-[12px] font-black uppercase tracking-[0.9em] text-blue-500 mb-2 drop-shadow-[0_0_15px_rgba(168,85,247,0.4)] italic"
         >
-          {t.vaultTitle}
+          {tL(lang, "Bóveda de recursos", "Resource vault")}
         </h3>
         <p className="text-gray-600 text-[9px] font-bold uppercase tracking-widest italic opacity-60">
           {tL(lang, "Protocolos de soberanía", "Sovereignty protocols")}
@@ -97,7 +98,7 @@ export default function ResourcesModule({
                   </div>
                   <div className="space-y-2">
                     <label className="text-[8px] font-black text-blue-500 uppercase tracking-widest ml-2">
-                      {tL(lang, "Frecuencia Requerida (⚡)", "Required Frequency (⚡)")}
+                      {tL(lang, "Energía para desbloquear (⚡, 0 = gratis)", "Energy to unlock (⚡, 0 = free)")}
                     </label>
                     <input
                       type="number"
@@ -137,7 +138,7 @@ export default function ResourcesModule({
                     type="submit"
                     className="flex-1 bg-blue-600 text-white py-5 rounded-2xl font-black text-[11px] uppercase tracking-[0.3em] hover:bg-white hover:text-black transition-all"
                   >
-                    {tL(lang, "ENCRIPTAR Y GUARDAR", "ENCRYPT AND SAVE")}
+                    {tL(lang, "Guardar recurso", "Save resource")}
                   </button>
                   <button
                     type="button"
@@ -157,19 +158,16 @@ export default function ResourcesModule({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {resources.map((res: any) => {
           const linkedProduct = products.find((p: any) => p.id === res.id);
-          const currentPrice = linkedProduct ? linkedProduct.price : 0;
+          const currentPrice = Number(linkedProduct ? linkedProduct.price : 0) || 0;
           const isBoughtWithEnergy = unlockedResources.includes(res.id);
-
-          // 🛡️ EL CANDADO ORIGINAL (Volvemos a la base madre)
-          const isForbidden =
-            res.energy_required > userEnergy &&
-            !isAdmin &&
-            user?.id !== community?.owner_id &&
-            !isBoughtWithEnergy;
 
           // 2. IDENTIFICACIÓN DE AUTORIDAD SOBRE EL PRODUCTO
           const isOwnerOrAdmin = isAdmin || user?.id === community?.owner_id;
           const hasBought = userOwnedProducts.includes(res.id);
+          const isFreeResource = !(res.energy_required > 0) && !(currentPrice > 0);
+
+          // 🔒 Bloqueado = todavía no es tuyo y cuesta energía o dinero (el título siempre se ve).
+          const isForbidden = !isOwnerOrAdmin && !hasBought && !isBoughtWithEnergy && !isFreeResource;
 
           return (
             <div
@@ -233,9 +231,7 @@ export default function ResourcesModule({
                         isForbidden ? "text-gray-600" : "text-white"
                       }`}
                     >
-                      {isForbidden
-                        ? tL(lang, "Frecuencia Bloqueada", "Frequency Blocked")
-                        : res.title}
+                      {res.title}
                     </h4>
 
                     {/* LÍNEA 1: BARRA DE ENERGÍA */}
@@ -260,14 +256,17 @@ export default function ResourcesModule({
                     <p className="text-[9px] font-black uppercase italic tracking-widest">
                       {!isForbidden ? (
                         <span className="text-emerald-500">
-                          ⚡{" "}
-                          {tL(lang, "FRECUENCIA SINCRONIZADA", "FREQUENCY_SYNCHRONIZED")}
+                          ✓ {tL(lang, "Disponible para ti", "Available to you")}
+                        </span>
+                      ) : res.energy_required > 0 && userEnergy < res.energy_required ? (
+                        <span className="text-red-500/60">
+                          {tL(lang, "Te faltan {n} de energía", "You need {n} more energy").replace(
+                            "{n}",
+                            String(Math.max(0, Number(res.energy_required) - Number(userEnergy || 0))),
+                          )}
                         </span>
                       ) : (
-                        <span className="text-red-500/60">
-                          ⚠️{" "}
-                          {`${tL(lang, "FRECUENCIA INSUFICIENTE (TIENES", "INSUFFICIENT FREQUENCY (YOU HAVE")} ${userEnergy}⚡)`}
-                        </span>
+                        <span className="text-amber-400/80">🔒 {tL(lang, "Bloqueado", "Locked")}</span>
                       )}
                     </p>
 
@@ -293,19 +292,31 @@ export default function ResourcesModule({
                 {/* --- BOTONES DE ACCIÓN --- */}
                 <div className="mt-4 relative z-10">
                   {/* 🛡️ FILTRO 1: SOBERANÍA TOTAL (Dueño, Admin o Compra confirmada) */}
-                  {hasBought || isOwnerOrAdmin || isBoughtWithEnergy ? (
-                    <a
-                      href={res.file_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full py-4 bg-emerald-600 text-white rounded-2xl text-[9px] font-black uppercase tracking-[0.3em] flex items-center justify-center gap-2 hover:bg-white hover:text-black transition-all shadow-xl shadow-emerald-900/20"
-                    >
-                      {tL(lang, "ACCEDER AL PROTOCOLO ↓", "ACCESS PROTOCOL ↓")}
-                    </a>
-                  ) : res.energy_required > 0 ||
-                    (currentPrice !== undefined && currentPrice > 0) ? (
-                    /* 💰 FILTRO 2: EL PEAJE (Si detectamos costo real) */
+                  {!isForbidden ? (
+                    /* ✅ Es tuyo (o es gratis): el servidor entrega el enlace al abrir */
                     <button
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        if (!user) {
+                          window.location.href = "/login";
+                          return;
+                        }
+                        onOpenResource?.(res);
+                      }}
+                      className={`w-full py-4 rounded-2xl text-[10px] font-black uppercase tracking-[0.25em] flex items-center justify-center gap-2 transition-all shadow-xl ${
+                        isFreeResource && !isOwnerOrAdmin
+                          ? "bg-white text-black hover:bg-blue-600 hover:text-white"
+                          : "bg-emerald-600 text-white hover:bg-white hover:text-black shadow-emerald-900/20"
+                      }`}
+                    >
+                      {tL(lang, "Abrir", "Open")} ↗
+                    </button>
+                  ) : (
+                    /* 🔒 Comprar con dinero y/o desbloquear con energía */
+                    <button
+                      type="button"
                       onClick={(e) => {
                         e.preventDefault();
                         e.stopPropagation();
@@ -315,21 +326,16 @@ export default function ResourcesModule({
                         });
                         setShowPaymentGateway(true);
                       }}
-                      className="w-full py-4 bg-white/5 hover:bg-white hover:text-black text-white rounded-2xl text-[9px] font-black uppercase tracking-[0.3em] transition-all border border-white/10"
+                      className="w-full py-4 bg-white/5 hover:bg-white hover:text-black text-white rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] transition-all border border-white/10"
                     >
-                      {tL(lang, "ADQUIRIR ACCESO", "BUY ACCESS")} ($
-                      {currentPrice} USD)
+                      {currentPrice > 0 && res.energy_required > 0
+                        ? tL(lang, "Desbloquear · ${p} o ⚡{e}", "Unlock · ${p} or ⚡{e}")
+                            .replace("{p}", String(currentPrice))
+                            .replace("{e}", String(res.energy_required))
+                        : currentPrice > 0
+                          ? tL(lang, "Comprar acceso · ${p}", "Buy access · ${p}").replace("{p}", String(currentPrice))
+                          : tL(lang, "Desbloquear con ⚡{e}", "Unlock with ⚡{e}").replace("{e}", String(res.energy_required))}
                     </button>
-                  ) : (
-                    /* 🍃 FILTRO 3: PROTOCOLO LIBRE (Solo si es 0 absoluto) */
-                    <a
-                      href={res.file_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full py-4 bg-white text-black rounded-2xl text-[9px] font-black uppercase tracking-[0.3em] flex items-center justify-center gap-2 hover:bg-blue-600 hover:text-white transition-all shadow-xl"
-                    >
-                      {tL(lang, "ACCEDER ↓", "ACCESS ↓")}
-                    </a>
                   )}
 
                   {/* 🛡️ BOTÓN DE PURGA INDIVIDUAL */}
@@ -338,7 +344,7 @@ export default function ResourcesModule({
                       onClick={() => handlePurgeResource(res.id)}
                       className="w-full mt-3 py-2 bg-transparent border border-red-500/20 text-red-500/40 rounded-xl text-[8px] font-black uppercase tracking-widest hover:bg-red-600 hover:text-white hover:border-transparent transition-all duration-300"
                     >
-                      {tL(lang, "PURGAR SUMINISTRO 💀", "PURGE SUPPLY 💀")}
+                      {tL(lang, "Eliminar recurso", "Delete resource")}
                     </button>
                   )}
                 </div>

@@ -19,6 +19,7 @@ import {
   Area,
 } from "recharts";
 import { useLang } from "@/context/LanguageContext";
+import { useWallet } from "@/context/WalletContext";
 // --- TARJETA ESTILO UMBRAL ---
 function StatCard({ title, value, detail, color = "blue" }: any) {
   const colors: any = {
@@ -55,7 +56,9 @@ export default function CreatorDashboard() {
   const [loadingData, setLoadingData] = useState(true);
   const [timeRange, setTimeRange] = useState<"day" | "week" | "month">("week");
   const { lang } = useLang(); // <--- INYECTAR ESTO
-  const [availableEnergy, setAvailableEnergy] = useState(0);
+  // ⚡ La energía es la de la billetera única (la misma en toda la plataforma)
+  const wallet = useWallet();
+  const availableEnergy = wallet.energy;
   const [isPriority, setIsPriority] = useState(false);
   useEffect(() => {
     // 2. REEMPLAZA TU FUNCIÓN ACTUAL POR ESTA VERSIÓN RECALIBRADA:
@@ -63,28 +66,6 @@ export default function CreatorDashboard() {
       if (!user) return;
       try {
         setLoadingData(true); // Iniciamos escaneo
-
-        // --- BLOQUE NUEVO: CÁLCULO DE ENERGÍA NETA ---
-        // A. Obtener total de likes que ha recibido el creador (cada uno vale 10⚡)
-        const { count: likesCount } = await supabase
-          .from("post_likes")
-          .select("id", { count: "exact", head: true })
-          .eq("author_id", user.id);
-
-        // B. Obtener total de energía quemada en upgrades
-        const { data: burnedData } = await supabase
-          .from("energy_burn_logs")
-          .select("amount")
-          .eq("user_id", user.id);
-
-        const totalBurned =
-          burnedData?.reduce((acc: number, log: any) => acc + log.amount, 0) ||
-          0;
-
-        // C. Sincronización de Energía Neta
-        const netEnergy = Number(likesCount || 0) * 10 + totalBurned;
-        setAvailableEnergy(netEnergy);
-        // ---------------------------------------------
 
         // 1. Balance Real (Tu lógica original)
         const { data: balanceData } = await supabase

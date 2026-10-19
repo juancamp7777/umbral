@@ -4,6 +4,8 @@ import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import BunkerPlayer from "./BunkerPlayer";
 import BunkerComm from "./BunkerComm";
+import { toast } from "sonner";
+import { authJsonHeaders } from "@/lib/auth-fetch";
 
 // Tipos de "enlace" de un evento:
 //  - "umbral-live"               → clase en la sala en vivo de Umbral (con traducción con IA)
@@ -14,7 +16,37 @@ const LIVE_LINK = "umbral-live";
 const REC_PREFIX = "umbral-recording:";
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-function eventKind(link: string | null | undefined): "live" | "recording" | "video" | "external" | "none" {
+type EventKind = "live" | "recording" | "video" | "external" | "none";
+
+/** Tipo de evento sin necesitar el enlace real (la base de datos lo calcula en link_kind). */
+function kindOf(ev: any): EventKind {
+  const k = String(ev?.link_kind || "");
+  if (k === "live" || k === "recording" || k === "video" || k === "external" || k === "none") return k;
+  return eventKind(ev?.meeting_link);
+}
+
+function recordingIdOf(ev: any): string | null {
+  if (ev?.recording_id && UUID_RE.test(ev.recording_id)) return ev.recording_id;
+  const l = String(ev?.meeting_link || "");
+  return l.startsWith(REC_PREFIX) && UUID_RE.test(l.slice(REC_PREFIX.length)) ? l.slice(REC_PREFIX.length) : null;
+}
+
+/** Pide al servidor el enlace de un evento externo o un video (revisa acceso antes de darlo). */
+async function fetchEventLink(eventId: string): Promise<{ url?: string; status: number }> {
+  try {
+    const res = await fetch("/api/events/link", {
+      method: "POST",
+      headers: await authJsonHeaders(),
+      body: JSON.stringify({ eventId }),
+    });
+    const data = await res.json().catch(() => ({}));
+    return { url: typeof data?.url === "string" ? data.url : undefined, status: res.status };
+  } catch {
+    return { status: 0 };
+  }
+}
+
+function eventKind(link: string | null | undefined): EventKind {
   const l = String(link || "").trim();
   if (!l) return "none";
   if (l === LIVE_LINK) return "live";
@@ -58,6 +90,38 @@ export default function EventsModule({
   supabase,
 }: any) {
   const [liveEvent, setLiveEvent] = useState<any | null>(null);
+  const [videoUrls, setVideoUrls] = useState<Record<string, string>>({});
+  const [loadingLink, setLoadingLink] = useState<string | null>(null);
+
+  const linkError = (status: number) => {
+    if (status === 401) toast.error(tL(lang, "Inicia sesión para abrir este evento.", "Sign in to open this event."));
+    else if (status === 403) toast.error(tL(lang, "Todavía no tienes acceso a este evento.", "You don't have access to this event yet."));
+    else toast.error(tL(lang, "No se pudo abrir el evento. Inténtalo de nuevo.", "The event couldn't be opened. Try again."));
+  };
+
+  const openExternal = async (ev: any) => {
+    const win = window.open("about:blank", "_blank");
+    setLoadingLink(ev.id);
+    const { url, status } = await fetchEventLink(ev.id);
+    setLoadingLink(null);
+    if (url) {
+      if (win) {
+        win.opener = null;
+        win.location.href = url;
+      } else window.location.href = url;
+    } else {
+      win?.close();
+      linkError(status);
+    }
+  };
+
+  const loadVideo = async (ev: any) => {
+    setLoadingLink(ev.id);
+    const { url, status } = await fetchEventLink(ev.id);
+    setLoadingLink(null);
+    if (url) setVideoUrls((prev) => ({ ...prev, [ev.id]: url }));
+    else linkError(status);
+  };
   const [mounted, setMounted] = useState(false);
   const isOwnerOrAdmin = isAdmin || user?.id === community?.owner_id;
   const where = eventLink === LIVE_LINK ? "live" : "external";
@@ -69,7 +133,7 @@ export default function EventsModule({
     if (!events?.length || liveEvent) return;
     try {
       const id = new URLSearchParams(window.location.search).get("live");
-      const ev = id && events.find((e: any) => e.id === id && eventKind(e.meeting_link) === "live");
+      const ev = id && events.find((e: any) => e.id === id && kindOf(e) === "live");
       if (ev) setLiveEvent(ev);
     } catch {
       /* nada */
@@ -212,7 +276,7 @@ export default function EventsModule({
       {/* --- LISTA DE EVENTOS --- */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {events.map((event: any) => {
-          const kind = eventKind(event.meeting_link);
+          const kind = kindOf(event);
           const isBoughtWithEnergy = unlockedResources?.includes(event.id);
           const alreadyOwned = userOwnedProducts?.includes(event.id);
           const price = Number(event.price || 0);
@@ -305,14 +369,26 @@ export default function EventsModule({
                           {isOwnerOrAdmin ? tL(lang, "Abrir la clase en vivo", "Open the live class") : tL(lang, "Entrar a la clase en vivo", "Join the live class")}
                         </button>
                       )}
-                      {kind === "recording" && (
-                        <BunkerPlayer recordingId={event.meeting_link.slice(REC_PREFIX.length)} lang={lang} title={event.title} />
+                      {kind === "recording" && recordingIdOf(event) && (
+                        <BunkerPlayer recordingId={recordingIdOf(event)!} lang={lang} title={event.title} />
                       )}
-                      {kind === "video" && <BunkerPlayer videoUrl={event.meeting_link} lang={lang} title={event.title} />}
+                      {kind === "video" &&
+                        (videoUrls[event.id] ? (
+                          <BunkerPlayer videoUrl={videoUrls[event.id]} lang={lang} title={event.title} />
+                        ) : (
+                          <button
+                            onClick={() => loadVideo(event)}
+                            disabled={loadingLink === event.id}
+                            className="w-full py-4 bg-white text-black rounded-2xl text-[13px] font-semibold hover:bg-emerald-500 hover:text-white transition-all disabled:opacity-60"
+                          >
+                            {loadingLink === event.id ? tL(lang, "Cargando…", "Loading…") : tL(lang, "Ver el video", "Watch the video")}
+                          </button>
+                        ))}
                       {kind === "external" && (
                         <button
-                          onClick={() => window.open(event.meeting_link, "_blank", "noopener,noreferrer")}
-                          className="w-full py-4 bg-white text-black rounded-2xl text-[13px] font-semibold hover:bg-emerald-500 hover:text-white transition-all"
+                          onClick={() => openExternal(event)}
+                          disabled={loadingLink === event.id}
+                          className="w-full py-4 bg-white text-black rounded-2xl text-[13px] font-semibold hover:bg-emerald-500 hover:text-white transition-all disabled:opacity-60"
                         >
                           {tL(lang, "Abrir transmisión externa", "Open external stream")}
                         </button>

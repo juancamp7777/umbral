@@ -27,7 +27,7 @@ export default function CreatorProductsPage() {
         return;
       }
 
-      let query = supabase.from("communities").select("*");
+      let query = supabase.from("communities").select("id, title, slug, owner_id");
       if (!isAdmin) query = query.eq("owner_id", user?.id);
 
       const { data } = await query;
@@ -45,7 +45,7 @@ export default function CreatorProductsPage() {
 
       const { data } = await supabase
         .from("community_resources")
-        .select("*")
+        .select("id, community_id, title, file_type, energy_required, created_at")
         .eq("community_id", selectedComm);
 
       setResources(data || []);
@@ -63,18 +63,26 @@ export default function CreatorProductsPage() {
 
     setLoading(true);
 
-    // 🛡️ REPARACIÓN ALPHA: Sincronizamos con los nombres reales de tus columnas
-    const { error } = await supabase.from("community_products").insert({
-      community_id: selectedComm, // Columna existente
-      name: selectedResource, // Usamos el ID del recurso como nombre por ahora
-      price: parseFloat(price), // Columna existente
-      billing_type: "one_time", // Valor obligatorio para tu esquema
-      creator_id: user?.id, // Columna existente
-    });
+    // El precio de un recurso vive en el producto con su MISMO id (así lo leen la Bóveda y el
+    // cobro). Antes se creaba con otro id y el precio nunca se aplicaba.
+    const resource = resources.find((r: any) => r.id === selectedResource);
+    const amount = Math.max(0, Math.round(parseFloat(price) * 100) / 100);
+    const { error } = await supabase.from("community_products").upsert(
+      {
+        id: selectedResource,
+        community_id: selectedComm,
+        name: resource?.title || "Recurso",
+        price: amount,
+        billing_type: "one_time",
+        creator_id: user?.id,
+      },
+      { onConflict: "id" },
+    );
 
     if (!error) {
-      alert(tL(lang, "¡Suministro Monetizado!", "Supply Monetized!"));
-      router.push("/explore");
+      alert(tL(lang, "Precio guardado.", "Price saved."));
+      const comm = myCommunities.find((c: any) => c.id === selectedComm);
+      router.push(comm?.slug ? `/${comm.slug}` : "/explore");
     } else {
       console.error(error);
       alert("Error de Sincronía: " + error.message);

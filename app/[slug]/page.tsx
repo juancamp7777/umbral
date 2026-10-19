@@ -31,6 +31,10 @@ import SkillTreeModule from "../components/SkillTreeModule";
 import { initializePaddle } from "@paddle/paddle-js";
 import NegotiationTerminal from "../components/NegotiationTerminal";
 import BunkerComm from "../components/BunkerComm";
+import { useWallet } from "@/context/WalletContext";
+import { levelFor, formatEnergy } from "@/lib/levels";
+import { openResource } from "@/lib/open-resource";
+import { REFERRAL_KEY } from "@/context/AuthContext";
 
 // --- COMPONENTE HIJO: COMENTARIOS (Restaurado con borrado y profundidad) ---
 // --- COMPONENTE HIJO: COMENTARIOS (Versión Optimizada) ---
@@ -353,7 +357,8 @@ const ResourcePriceConsole = ({
               console.log("✅ PRECIO GUARDADO EN DB:", prodData);
 
               // 2. RECALIBRAR FRECUENCIA Y TÍTULO (Energía ⚡) - ESTO YA TE FUNCIONA
-              const isEvent = res.meeting_link !== undefined;
+              // Los eventos traen fecha; los recursos no (el enlace de los eventos ya no viaja al navegador).
+              const isEvent = res.event_date !== undefined;
               const tableName = isEvent
                 ? "community_events"
                 : "community_resources";
@@ -549,7 +554,9 @@ export default function CommunityPage() {
   // --- ESTADOS (Biblia de 580 líneas) ---
   const [community, setCommunity] = useState<any>(null);
   const [posts, setPosts] = useState<any[]>([]);
-  const [vaultEnergy, setVaultEnergy] = useState(0);
+  // ⚡ Energía: UNA billetera para toda la plataforma (se actualiza sola en vivo)
+  const wallet = useWallet();
+  const vaultEnergy = wallet.energy;
   const [hasTaxBreak, setHasTaxBreak] = useState(false);
   // --- ESTADOS PARA GESTIÓN DE EVENTOS (CONVERGENCIAS) ---
   const [isEventModalOpen, setIsEventModalOpen] = useState(false);
@@ -657,37 +664,45 @@ export default function CommunityPage() {
   const [userOwnedProducts, setUserOwnedProducts] = useState<string[]>([]);
   // ⚡ LA LLAVE DE LA BÓVEDA: Guarda los recursos comprados con energía
   const [unlockedResources, setUnlockedResources] = useState<string[]>([]);
-  // 🔥 NUEVO: Aquí guardamos cuánta energía hemos gastado en total
-  const [spentEnergy, setSpentEnergy] = useState(0);
+  // (La energía gastada ya está descontada en la billetera)
+  const spentEnergy = 0;
+  // Likes que dio ESTA persona (para que el corazón sepa si poner o quitar el suyo)
+  const [myLikes, setMyLikes] = useState<Set<string>>(new Set());
+  const [leaderboard, setLeaderboard] = useState<any[]>([]);
+  const [myBadges, setMyBadges] = useState<any[]>([]);
+  const [focusSessionId, setFocusSessionId] = useState<string | null>(null);
   // --- 🛡️ SISTEMA DE BLOQUEO DE PETICIONES (ANTI-429) ---
   const requestLock = useRef(false);
   const { lang, t } = useLang();
   // --- PROTOCOLO DE DETECCIÓN DE REFERIDOS (ACTUALIZADO) ---
   // --- PROTOCOLO DE DETECCIÓN DE REFERIDOS (VERSIÓN BLINDADA V4) ---
   // --- PROTOCOLO DE DETECCIÓN DE REFERIDOS (VERSIÓN ALPHA - FUERZA BRUTA) ---
+  // 🤝 Enlace de invitación (?ref=): se guarda hasta que la persona tenga cuenta; el servidor
+  // decide si cuenta (cuenta nueva, no es uno mismo, una sola vez) y el premio llega cuando
+  // participa de verdad por primera vez. Ya no se regala energía desde el navegador.
+  const refHandled = useRef(false);
   useEffect(() => {
-    const urlParams = new URLSearchParams(window.location.search);
-    const refId = urlParams.get("ref");
-
-    if (refId) {
-      console.log(">>> [SISTEMA]: Rastro de referido detectado:", refId);
-
-      // Forzamos un delay un poco más largo para que React termine de pintar todo
-      const timer = setTimeout(() => {
-        // ELIMINAMOS la restricción de 'user' solo para probar el cartel
-        console.log(">>> [SISTEMA]: Disparando visualización de bienvenida...");
-        setShowReferralWelcome(true);
-
-        // La energía SÍ requiere usuario, la dejamos protegida
-        if (user && user.id !== refId && posts.length > 0) {
-          console.log(">>> [SISTEMA]: Inyectando energía al referente...");
-          awardReferralEnergy(refId);
-        }
-      }, 2000); // 2 segundos de espera
-
+    if (refHandled.current || !community?.id) return;
+    const refId = new URLSearchParams(window.location.search).get("ref");
+    if (!refId || !/^[0-9a-f-]{36}$/i.test(refId)) return;
+    refHandled.current = true;
+    if (user?.id === refId) return; // tu propio enlace
+    try {
+      localStorage.setItem(REFERRAL_KEY, JSON.stringify({ ref: refId, community: community.id, at: Date.now() }));
+    } catch {}
+    if (!user) {
+      // Bienvenida solo a quien llega de afuera
+      const timer = setTimeout(() => setShowReferralWelcome(true), 1200);
       return () => clearTimeout(timer);
     }
-  }, [slug, user, posts]); // Escucha todo
+    // Ya tiene sesión: se intenta registrar ahora (si la cuenta es vieja, el servidor lo ignora)
+    try {
+      localStorage.removeItem(REFERRAL_KEY);
+    } catch {}
+    supabase.rpc("claim_referral", { p_referrer: refId, p_community: community.id }).then(({ data }) => {
+      if ((data as any)?.status === "REGISTRADA") setShowReferralWelcome(true);
+    });
+  }, [community?.id, user?.id]);
 
   useEffect(() => {
     if (community?.paypal_email) {
@@ -726,7 +741,7 @@ export default function CommunityPage() {
 
     // --- 👁️ 2.1 INYECCIÓN DE TELEMETRÍA
     const bunkerSnapshot = {
-      userEnergy: (stats?.totalLikes || 0) * 10 + spentEnergy,
+      userEnergy: effectiveEnergy,
       currentRank: rank.title,
       vaultSupplies: resources.map((r) => ({
         title: r.title,
@@ -860,13 +875,14 @@ export default function CommunityPage() {
     return { title: "INICIADO", color: "text-gray-400" };
   };
 
-  // ⚡ ESTA ES LA FUENTE DE VERDAD ÚNICA PARA TODA LA PÁGINA
-  const effectiveEnergy = Math.max(
-    vaultEnergy,
-    (stats?.totalLikes || 0) * 10 + (spentEnergy || 0),
-  );
-
-  const rank = getRankInfo(effectiveEnergy);
+  // ⚡ LA FUENTE DE VERDAD ÚNICA: la billetera (la misma energía en todas las pantallas)
+  const effectiveEnergy = wallet.energy;
+  // 🏆 El nivel sale de la XP (energía ganada en la vida): gastar no lo baja
+  const levelInfo = levelFor(wallet.xp, lang);
+  const rank = {
+    title: `${tL(lang, "Nivel", "Level")} ${levelInfo.level} · ${levelInfo.name}`,
+    color: levelInfo.level >= 3 ? "text-purple-400" : levelInfo.level >= 2 ? "text-blue-400" : "text-gray-400",
+  };
   // 🌑 SENSOR DE AUTORIDAD: Detecta si el nodo es apto para el Shadow Council
   const isShadowCouncilMember = isAdmin || effectiveEnergy >= 5000;
   // --- ESTADOS DE RECURSOS ---
@@ -949,6 +965,18 @@ export default function CommunityPage() {
       setLikes(count);
       setStats({ totalLikes: data.length, totalPosts: postsData.length });
     }
+    // Cuáles de esas publicaciones ya tienen MI like
+    const { data: auth } = await supabase.auth.getUser();
+    if (auth?.user) {
+      const { data: mine } = await supabase
+        .from("post_likes")
+        .select("post_id")
+        .eq("user_id", auth.user.id)
+        .in("post_id", ids);
+      setMyLikes(new Set((mine || []).map((l: any) => l.post_id)));
+    } else {
+      setMyLikes(new Set());
+    }
   };
 
   const loadPosts = useCallback(async (communityId: string) => {
@@ -973,7 +1001,7 @@ export default function CommunityPage() {
       // 1. Traemos los Recursos (PDFs/Links)
       const { data: resData } = await supabase
         .from("community_resources")
-        .select("*")
+        .select("id, community_id, title, file_type, energy_required, created_at")
         .eq("community_id", communityId)
         .order("created_at", { ascending: false });
 
@@ -986,12 +1014,8 @@ export default function CommunityPage() {
       // 3. LA UNIÓN MAESTRA: Si el 37 existe en Supabase, AQUÍ se pega al recurso
       const finalResources = resData?.map((resource: any) => {
         // Buscamos el producto que coincida por ID o por Nombre
-        const product = prodData?.find(
-          (p: any) =>
-            p.id === resource.id ||
-            p.name?.trim().toLowerCase() ===
-              resource.title?.trim().toLowerCase(),
-        );
+        // El precio en dinero es el del producto con el MISMO id del recurso.
+        const product = prodData?.find((p: any) => p.id === resource.id);
 
         return {
           ...resource,
@@ -1014,9 +1038,11 @@ export default function CommunityPage() {
       setLoadingEvents(true);
 
       // 1. Traemos los eventos (La energía ya está aquí)
+      // Sin el enlace real (meeting_link): link_kind dice de qué tipo es y el enlace lo entrega
+      // el servidor a quien tiene acceso.
       const { data: eventsData } = await supabase
         .from("community_events")
-        .select("*")
+        .select("id, community_id, title, description, event_date, energy_required, is_premium, status, created_at, link_kind, recording_id")
         .eq("community_id", communityId)
         .order("event_date", { ascending: true });
 
@@ -1105,18 +1131,7 @@ export default function CommunityPage() {
         }
 
         if (user) {
-          // ⚡ SINCRONIZADOR DE BÓVEDA ATÓMICA (AÑADE ESTO)
-          const { data: vaultData } = await supabase
-            .from("vault")
-            .select("energy")
-            .eq("user_id", user.id)
-            .maybeSingle();
-
-          if (vaultData) {
-            setVaultEnergy(Number(vaultData.energy)); // Forzamos número para evitar errores de tipo
-          } else {
-            setVaultEnergy(0);
-          }
+          // ⚡ La energía viene de la billetera única (WalletContext): aquí ya no se calcula.
           // 1. Cargar Compras FIAT
           const { data: bought } = await supabase
             .from("purchases_products")
@@ -1134,40 +1149,7 @@ export default function CommunityPage() {
           if (energyKeys)
             setUnlockedResources(energyKeys.map((k: any) => k.resource_id));
 
-          // 3. Cargar Logs de Energía y Procesar Mantenimiento
-          const { data: logs } = await supabase
-            .from("energy_logs")
-            .select("amount")
-            .eq("user_id", user.id);
-
-          let totalSpent = 0;
-          if (logs) {
-            totalSpent = logs.reduce(
-              (acc: number, log: any) => acc + log.amount,
-              0,
-            );
-            setSpentEnergy(totalSpent);
-
-            // 🔥 PROTOCOLO DE MANTENIMIENTO (QUEMA)
-            const lastCheck = localStorage.getItem("last_energy_burn");
-            const today = new Date().toDateString();
-            const currentTotalEnergy = posts.length * 10 + totalSpent;
-
-            if (
-              lastCheck !== today &&
-              currentTotalEnergy > 0 &&
-              !isAdmin &&
-              !isOwner
-            ) {
-              await supabase.from("energy_logs").insert({
-                user_id: user.id,
-                amount: -1,
-                reason: "Mantenimiento de Nodo (Consumo Diario)",
-                community_id: comm.id,
-              });
-              localStorage.setItem("last_energy_burn", today);
-            }
-          }
+          // 3. (Ya no hay "mantenimiento" diario: la energía solo se mueve en el servidor)
 
           // 4. Cargar Productos de la Tienda
           const { data: prods } = await supabase
@@ -1404,17 +1386,20 @@ export default function CommunityPage() {
     };
 
     playZapSound(); // <--- Disparamos el sonido
-    const adminMultiplier = 10;
-    const isAdding = !(likes[postId] > 0);
+    // ¿Pongo o quito MI like? (antes se miraba el total de la publicación y nadie más podía dar like)
+    const isAdding = !myLikes.has(postId);
 
-    // --- 1. IMPACTO INMEDIATO (Fuerza Bruta) ---
-    // Actualizamos la pantalla ANTES que la base de datos para que el 10 aparezca sí o sí
+    // --- 1. IMPACTO INMEDIATO ---
     setLikes((prev) => ({
       ...prev,
-      [postId]: isAdding
-        ? (prev[postId] || 0) + (isAdmin ? adminMultiplier : 1)
-        : Math.max(0, (prev[postId] || 0) - (isAdmin ? adminMultiplier : 1)),
+      [postId]: isAdding ? (prev[postId] || 0) + 1 : Math.max(0, (prev[postId] || 0) - 1),
     }));
+    setMyLikes((prev) => {
+      const next = new Set(prev);
+      if (isAdding) next.add(postId);
+      else next.delete(postId);
+      return next;
+    });
 
     // --- 2. EFECTOS VISUALES (Explosión de Rayos) ---
     const createParticle = (x: number, y: number) => {
@@ -1466,30 +1451,27 @@ export default function CommunityPage() {
       setTimeout(() => flash.remove(), 200);
     }
 
-    // --- 4. COMUNICACIÓN CON BASE DE DATOS (En segundo plano) ---
-    try {
-      if (isAdding) {
-        await supabase
-          .from("post_likes")
-          .insert({ post_id: postId, user_id: user.id });
-
-        // Dentro de handleLike, tras el insert exitoso de post_likes:
-        await supabase.from("system_audit_logs").insert({
-          community_id: community.id,
-          user_id: user.id,
-          action_type: "ENERGY_GENERATION",
-          description: `Nodo generó energía mediante interacción en post ${postId}`,
-          metadata: { post_id: postId, multiplier: isAdmin ? 10 : 1 },
-        });
-      } else {
-        await supabase
-          .from("post_likes")
-          .delete()
-          .match({ post_id: postId, user_id: user.id });
-      }
-    } catch (e) {
-      console.error("Error en DB, pero el visual se mantiene:", e);
+    // --- 4. EL SERVIDOR DECIDE (un like por persona; el autor gana energía la primera vez) ---
+    const { data: total, error: likeError } = await supabase.rpc("toggle_post_like", {
+      target_post_id: postId,
+      target_user_id: user.id,
+    });
+    if (likeError) {
+      // Se deshace lo que se mostró
+      setLikes((prev) => ({
+        ...prev,
+        [postId]: isAdding ? Math.max(0, (prev[postId] || 0) - 1) : (prev[postId] || 0) + 1,
+      }));
+      setMyLikes((prev) => {
+        const next = new Set(prev);
+        if (isAdding) next.delete(postId);
+        else next.add(postId);
+        return next;
+      });
+      toast.error(tL(lang, "No se pudo registrar el like. Inténtalo de nuevo.", "The like couldn't be saved. Try again."));
+      return;
     }
+    if (typeof total === "number") setLikes((prev) => ({ ...prev, [postId]: total }));
   }
   async function handleDeletePost(postId: string) {
     if (!confirm("¿Purgar esta transmisión?")) return;
@@ -1636,25 +1618,49 @@ async function handleDeleteCommunity() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const awardReferralEnergy = async (referrerId: string) => {
-    const storageKey = `ref_given_${referrerId}_${user?.id}`;
-    if (localStorage.getItem(storageKey)) return;
-    if (!posts || posts.length === 0) return;
+  // 📈 Energía que ganó el creador en esta comunidad en los últimos 30 días (de su historial)
+  const [creatorEarned30, setCreatorEarned30] = useState(0);
+  useEffect(() => {
+    if (!user || !community?.id || !(isAdmin || user.id === community.owner_id)) return;
+    const since = new Date(Date.now() - 30 * 24 * 3600 * 1000).toISOString();
+    supabase
+      .from("energy_logs")
+      .select("amount")
+      .eq("user_id", user.id)
+      .eq("community_id", community.id)
+      .gt("amount", 0)
+      .gte("created_at", since)
+      .then(({ data }) => setCreatorEarned30((data || []).reduce((a: number, r: any) => a + Number(r.amount || 0), 0)));
+  }, [user?.id, community?.id, isAdmin, wallet.energy]);
 
-    console.log("Inyectando +20⚡ al nodo referente:", referrerId); // Ajustado de 50 a 20
-
-    const { error } = await supabase.from("energy_logs").insert({
-      user_id: referrerId,
-      amount: 20, // 👈 Grifo ajustado para control de inflación
-      reason: "Expansión de Red: Nuevo Nodo Sincronizado",
-      community_id: community.id,
+  // 🏆 Ranking real de la comunidad (últimos 30 días, por persona)
+  useEffect(() => {
+    if (!community?.id) return;
+    supabase.rpc("community_leaderboard", { p_community: community.id, p_days: 30 }).then(({ data }) => {
+      setLeaderboard(Array.isArray(data) ? data : []);
     });
+  }, [community?.id, wallet.xp]);
 
-    if (!error) {
-      localStorage.setItem(storageKey, "true");
-      console.log("Energía de expansión sincronizada.");
+  // 🏅 Medallas (al abrir el perfil): el servidor revisa el progreso y entrega las nuevas
+  useEffect(() => {
+    if (!user || !showProfile) return;
+    supabase.rpc("sync_my_badges").then(({ data }) => {
+      if (Array.isArray(data)) setMyBadges(data);
+      wallet.refresh();
+    });
+  }, [user?.id, showProfile]);
+
+  // 🤝 Cuántas personas se sumaron con mi enlace (para mostrarlo en el panel)
+  const [myReferrals, setMyReferrals] = useState<{ invited: number; active: number; energy: number } | null>(null);
+  useEffect(() => {
+    if (!user) {
+      setMyReferrals(null);
+      return;
     }
-  };
+    supabase.rpc("my_referrals").then(({ data }) => {
+      if (data) setMyReferrals(data as any);
+    });
+  }, [user?.id]);
 
   // --- 🛡️ MAPA DE TRADUCCIÓN TÁCTICA ---
   const labels: any = {
@@ -1696,38 +1702,46 @@ async function handleDeleteCommunity() {
     !isAdmin &&
     (!user || user.id !== community?.owner_id); // 👈 Aseguramos que el invitado no pase por aquí
 
-  // ⚡ INYECTA LA FUNCIÓN AQUÍ (Justo antes de este handleResourceClick)
+  // ⏱️ Modo Enfoque con la hora del SERVIDOR: al empezar se abre una sesión y al terminar el
+  // servidor mide el tiempo y paga 1 de energía por minuto (máximo 120 al día).
+  const setFocusActive = async (next: boolean) => {
+    if (!next) {
+      setIsDeepWorkActive(false);
+      return;
+    }
+    if (!user) {
+      toast.error(tL(lang, "Inicia sesión para usar el Modo Enfoque.", "Sign in to use Focus Mode."));
+      return;
+    }
+    const { data, error } = await supabase.rpc("start_focus");
+    if (error || !data) {
+      toast.error(tL(lang, "No se pudo iniciar el Modo Enfoque. Inténtalo de nuevo.", "Focus Mode couldn't start. Try again."));
+      return;
+    }
+    setFocusSessionId(String(data));
+    setDwTime(0);
+    setIsDeepWorkActive(true);
+  };
+
   const syncWorkTime = async () => {
-    if (!user || dwTime === 0) return;
-
-    // 1. Sincronía de Tiempo (Tu lógica original)
-    const { error } = await supabase.rpc("add_work_time", {
-      user_uuid: user.id,
-      seconds_to_add: dwTime,
-    });
-
-    if (!error) {
-      console.log(">>> [SISTEMA]: TIEMPO SINCRONIZADO.");
-
-      // 🚀 INYECCIÓN DE MINERÍA DE ENERGÍA (Proof of Deep Work)
-      // Calculamos energía: 1⚡ por cada minuto de trabajo.
-      // Si superan los 60 min, aplicamos multiplicador x1.5 por "Pureza de Enfoque".
-      const minutesWorked = dwTime / 60;
-      let minedEnergy = Math.floor(minutesWorked * 1);
-      if (minutesWorked >= 60) minedEnergy = Math.floor(minedEnergy * 1.5);
-
-      if (minedEnergy > 0) {
-        await supabase.from("energy_logs").insert({
-          user_id: user.id,
-          amount: minedEnergy,
-          reason: `Minería Deep Work: ${Math.floor(minutesWorked)} min sincronizados`,
-          community_id: community.id,
-        });
-
-        toast.success(`PROTOCOLO COMPLETADO: +${minedEnergy}⚡ MINADOS`);
-      }
-
-      setDwTime(0);
+    if (!user || !focusSessionId) return;
+    const sessionId = focusSessionId;
+    setFocusSessionId(null);
+    const { data, error } = await supabase.rpc("finish_focus", { p_session: sessionId });
+    setDwTime(0);
+    if (error) {
+      toast.error(tL(lang, "No se pudo guardar la sesión de enfoque.", "The focus session couldn't be saved."));
+      return;
+    }
+    const awarded = Number((data as any)?.awarded || 0);
+    const seconds = Number((data as any)?.seconds || 0);
+    wallet.refresh();
+    if (awarded > 0) {
+      toast.success(tL(lang, "Sesión guardada: +{n} de energía.", "Session saved: +{n} energy.").replace("{n}", String(awarded)));
+    } else if (seconds < 60) {
+      toast.info(tL(lang, "Sesión guardada. Desde 1 minuto empieza a sumar energía.", "Session saved. Energy starts adding up after 1 minute."));
+    } else {
+      toast.info(tL(lang, "Sesión guardada. Hoy ya llegaste al máximo de energía por enfoque (120).", "Session saved. You've reached today's focus energy limit (120)."));
     }
   };
   // --- PROTOCOLO DE DEDUCCIÓN DE ENERGÍA ---
@@ -1736,53 +1750,40 @@ async function handleDeleteCommunity() {
   const handleEnergyTransaction = async () => {
     if (!user || !activeResource) return;
 
-    const userEnergy = Math.max(
-      vaultEnergy,
-      (stats?.totalLikes || 0) * 10 + (spentEnergy || 0),
-    );
-    const resourceEnergyCost = activeResource.energy_required || 0;
-
-    if (userEnergy < resourceEnergyCost) {
-      alert("❌ FRECUENCIA INSUFICIENTE");
+    const resourceEnergyCost = Number(activeResource.energy_required || 0);
+    if (effectiveEnergy < resourceEnergyCost) {
+      toast.error(
+        tL(lang, "Te faltan {n} de energía para desbloquearlo.", "You need {n} more energy to unlock it.").replace(
+          "{n}",
+          String(resourceEnergyCost - effectiveEnergy),
+        ),
+      );
       return;
     }
 
-    const toastId = toast.loading("Sincronizando Bóveda Atómica...");
-
-    try {
-      // 🚀 DISPARO ÚNICO: Todo ocurre dentro del servidor en un microsegundo
-      const { error } = await supabase.rpc("process_energy_purchase", {
-        p_user_id: user.id,
-        p_seller_id: community.owner_id,
-        p_resource_id: activeResource.id,
-        p_community_id: community.id,
-        p_amount: resourceEnergyCost,
-        p_resource_title: activeResource.title,
-        p_user_email: user.email,
-      });
-
-      if (error) throw error;
-
-      // ⚡ PEGALO JUSTO AQUÍ (Sensor de Adquisición)
-      await supabase.from("system_audit_logs").insert({
-        community_id: community.id,
-        user_id: user.id,
-        action_type: "RESOURCE_ACQUISITION",
-        description: `Desbloqueo de suministro: ${activeResource.title}`,
-        metadata: { resource_id: activeResource.id, cost: resourceEnergyCost },
-      });
-
-      // ÉXITO TOTAL
-      toast.success("⚡ ENERGÍA SINCRONIZADA Y ACCESO CONCEDIDO", {
-        id: toastId,
-      });
-      window.location.reload();
-    } catch (error: any) {
-      console.error("❌ FALLO DE NÚCLEO:", error);
-      toast.error("❌ FALLO DE AUTORIDAD: Transacción abortada.", {
-        id: toastId,
-      });
+    const toastId = toast.loading(tL(lang, "Desbloqueando…", "Unlocking…"));
+    // 🚀 El servidor toma el precio y el dueño de la base de datos, descuenta y entrega el acceso
+    const { data, error } = await supabase.rpc("buy_with_energy", { p_resource: activeResource.id });
+    if (error) {
+      const msg = String(error.message || "");
+      toast.error(
+        msg.includes("ENERGIA_INSUFICIENTE")
+          ? tL(lang, "No te alcanza la energía para desbloquearlo.", "You don't have enough energy to unlock it.")
+          : tL(lang, "No se pudo desbloquear. Inténtalo de nuevo.", "It couldn't be unlocked. Try again."),
+        { id: toastId },
+      );
+      return;
     }
+    setUnlockedResources((prev) => (prev.includes(activeResource.id) ? prev : [...prev, activeResource.id]));
+    setShowPaymentGateway(false);
+    setActiveResource(null);
+    wallet.refresh();
+    toast.success(
+      (data as any)?.status === "YA_DESBLOQUEADO"
+        ? tL(lang, "Ya lo tenías desbloqueado.", "You had already unlocked it.")
+        : tL(lang, "Desbloqueado. Ya puedes abrirlo.", "Unlocked. You can open it now."),
+      { id: toastId },
+    );
   };
 
   const handleResourceClick = async (e: React.MouseEvent, res: any) => {
@@ -1798,12 +1799,6 @@ async function handleDeleteCommunity() {
       (res.energy_required === 0 || !res.energy_required) &&
       (res.price === 0 || !res.price);
     if (isFree) return; // ✅ Puerta abierta
-
-    // 3. ⚡ PROTOCOLO LÍQUIDO (ENERGÍA): Si el usuario ya tiene la energía acumulada.
-    const currentEnergy = effectiveEnergy;
-    if (res.energy_required > 0 && currentEnergy >= res.energy_required) {
-      return; // ✅ Acceso por mérito intelectual.
-    }
 
     // 4. 💳 FALLBACK DE PAGO: Si ya lo compró con dinero anteriormente.
     if (
@@ -2017,54 +2012,59 @@ async function handleDeleteCommunity() {
 
             <div className="grid grid-cols-2 gap-6 mb-12">
               <div className="bg-white/5 border border-white/5 p-6 rounded-[30px] text-center">
-                <p className="text-[8px] text-gray-500 font-black uppercase mb-2">
-                  {tL(lang, "Energía de Red", "Network Energy")}
+                <p className="text-[10px] text-gray-400 font-bold mb-2">
+                  {tL(lang, "Energía", "Energy")}
                 </p>
-                {/* ✅ AHORA CON SALDO NETO */}
-                <p className="text-3xl font-black italic text-blue-500">
-                  ⚡ {effectiveEnergy}
+                {/* La misma energía en todas las pantallas (billetera única) */}
+                <p className="text-3xl font-black italic text-blue-400 tabular-nums">
+                  ⚡ {formatEnergy(effectiveEnergy, lang)}
                 </p>
+                <p className="mt-1 text-[10px] text-gray-500">{tL(lang, "para desbloquear y mejorar", "to unlock and upgrade")}</p>
               </div>
               <div className="bg-white/5 border border-white/5 p-6 rounded-[30px] text-center">
-                <p className="text-[8px] text-gray-500 font-black uppercase mb-2">
-                  {tL(lang, "Aportaciones", "Contributions")}
+                <p className="text-[10px] text-gray-400 font-bold mb-2">
+                  {tL(lang, "Tus publicaciones", "Your posts")}
                 </p>
-                <p className="text-3xl font-black italic">
-                  📂 {stats.totalPosts}
+                <p className="text-3xl font-black italic tabular-nums">
+                  📂 {posts.filter((p: any) => p.author_id && p.author_id === user?.id).length}
                 </p>
+                <p className="mt-1 text-[10px] text-gray-500">{tL(lang, "en esta comunidad", "in this community")}</p>
               </div>
             </div>
 
             <div className="space-y-4">
-              <h4 className="text-[9px] font-black text-gray-400 uppercase tracking-widest text-center mb-4 italic">
-                — {tL(lang, "Medallas de Conexión", "Connection Badges")}{" "}
-                —
+              <h4 className="text-[11px] font-bold text-gray-300 text-center mb-4">
+                {tL(lang, "Medallas", "Badges")}{" "}
+                <span className="text-gray-500 font-normal">
+                  {myBadges.filter((b: any) => b.earned_at).length}/{myBadges.length || 7}
+                </span>
               </h4>
-              <div className="flex justify-center gap-4">
-                <div
-                  className="w-14 h-14 bg-white/[0.03] border border-white/10 rounded-2xl flex items-center justify-center text-xl grayscale hover:grayscale-0 transition-all cursor-help shadow-lg"
-                  title={
-                    tL(lang, "Iniciado: Has entrado al Umbral", "Initiate: You have entered the Threshold")
-                  }
-                >
-                  🌑
-                </div>
-                <div
-                  className="w-14 h-14 bg-white/[0.03] border border-white/10 rounded-2xl flex items-center justify-center text-xl grayscale hover:grayscale-0 transition-all cursor-help"
-                  title={
-                    tL(lang, "Voz: Primer mensaje enviado", "Voice: First message sent")
-                  }
-                >
-                  🗣️
-                </div>
-                <div
-                  className="w-14 h-14 bg-white/[0.03] border border-white/10 rounded-2xl flex items-center justify-center text-xl grayscale hover:grayscale-0 transition-all cursor-help"
-                  title={
-                    tL(lang, "Sincronía: Has dado 10 likes", "Synchrony: You have given 10 likes")
-                  }
-                >
-                  ⚡
-                </div>
+              <div className="flex flex-wrap justify-center gap-3">
+                {myBadges.map((b: any) => {
+                  const earned = !!b.earned_at;
+                  const name = lang === "es" ? b.name_es : b.name_en;
+                  const desc = lang === "es" ? b.desc_es : b.desc_en;
+                  const progress = Math.min(Number(b.progress || 0), Number(b.goal || 1));
+                  return (
+                    <div
+                      key={b.code}
+                      className={`relative w-14 h-14 border rounded-2xl flex items-center justify-center text-xl transition-all cursor-help ${
+                        earned
+                          ? "bg-blue-500/10 border-blue-400/40 shadow-[0_0_18px_rgba(168,85,247,0.25)]"
+                          : "bg-white/[0.03] border-white/10 grayscale opacity-60"
+                      }`}
+                      title={`${name}: ${desc}${earned ? "" : ` (${progress}/${b.goal})`}`}
+                      aria-label={`${name}: ${desc}${earned ? "" : ` (${progress}/${b.goal})`}`}
+                    >
+                      {b.icon}
+                      {!earned && Number(b.goal) > 1 && (
+                        <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 rounded-full bg-black px-1.5 text-[9px] font-bold text-gray-300 ring-1 ring-white/10 tabular-nums">
+                          {progress}/{b.goal}
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
@@ -2119,20 +2119,29 @@ async function handleDeleteCommunity() {
             <div className="mt-8 px-10">
               <div className="flex justify-between text-[7px] font-black text-gray-500 uppercase tracking-[0.2em] mb-2">
                 <span>
-                  {tL(lang, "Evolución de Autoridad", "Authority Evolution")}
+                  {tL(lang, "Nivel", "Level")} {levelInfo.level} · {levelInfo.name}
                 </span>
-                <span className="text-blue-500">
-                  {effectiveEnergy} / 10000 ⚡ ⚡
+                <span className="text-blue-400 tabular-nums">
+                  {levelInfo.next
+                    ? `${formatEnergy(wallet.xp, lang)} / ${formatEnergy(levelInfo.next, lang)} XP`
+                    : `${formatEnergy(wallet.xp, lang)} XP`}
                 </span>
               </div>
               <div className="h-1 bg-white/5 rounded-full overflow-hidden border border-white/5">
                 <div
                   className="h-full bg-blue-600 transition-all duration-1000 shadow-[0_0_10px_#9333ea]"
                   style={{
-                    width: `${Math.min(100, (effectiveEnergy / 10000) * 100)}%`,
+                    width: `${Math.round(levelInfo.progress * 100)}%`,
                   }}
                 />
               </div>
+              <p className="mt-2 text-[10px] text-gray-500 text-center">
+                {tL(
+                  lang,
+                  "La XP sube con lo que haces: likes que recibes, publicar, clases en vivo, ventas e invitaciones.",
+                  "XP grows with what you do: likes you receive, posting, live classes, sales and invites.",
+                )}
+              </p>
             </div>
             {isEditingIdentity && (
               <div className="mb-10 p-8 bg-[#0a0a0a] border-2 border-blue-500/30 rounded-[40px] animate-in zoom-in duration-300 shadow-[0_0_30px_rgba(168,85,247,0.1)]">
@@ -2284,7 +2293,7 @@ async function handleDeleteCommunity() {
               </div>
             )}
             {/* --- CERTIFICADO DE AUTORIDAD (SOLO PARA MAESTROS) --- */}
-            {stats.totalLikes * 10 >= 500 && (
+            {levelInfo.level >= 3 && (
               <div className="mt-8 animate-in slide-in-from-bottom-4 duration-1000">
                 <div className="group relative p-[1px] rounded-[30px] bg-gradient-to-br from-purple-500 via-blue-500 to-purple-600 shadow-[0_0_40px_rgba(168,85,247,0.3)]">
                   <div className="bg-[#050505] rounded-[29px] p-8 relative overflow-hidden">
@@ -2310,7 +2319,7 @@ async function handleDeleteCommunity() {
                       </div>
 
                       <p className="text-[8px] text-gray-500 font-bold uppercase tracking-widest leading-relaxed mb-6 px-4">
-                        {tL(lang, "Este nodo ha demostrado soberanía intelectual y ha generado un flujo de valor superior a 5,000⚡ dentro de la red.", "This node has demonstrated intellectual sovereignty and has generated a value flow exceeding 5,000⚡ within the network.")}
+                        {tL(lang, "Alcanzó el nivel Maestro con aportes reales a la red: {n} XP.", "Reached Master level with real contributions to the network: {n} XP.").replace("{n}", formatEnergy(wallet.xp, lang))}
                       </p>
                       <button
                         onClick={() => {
@@ -2342,7 +2351,7 @@ async function handleDeleteCommunity() {
             >
               {isEditingIdentity
                 ? tL(lang, "VOLVER AL PERFIL", "BACK TO PROFILE")
-                : tL(lang, "RECOODIFICAR ESENCIA_", "RECODE ESSENCE_")}
+                : tL(lang, "Editar perfil", "Edit profile")}
             </button>
           </div>
         </div>
@@ -2385,7 +2394,7 @@ async function handleDeleteCommunity() {
                       {tL(lang, "Nodo Activo", "Active Node")}
                     </span>
                     <span>
-                      ⚡ {(stats?.totalLikes || 0) * 10}{" "}
+                      ⚡ {formatEnergy(effectiveEnergy, lang)}{" "}
                       {tL(lang, "Energía", "Energy")}
                     </span>
                   </div>
@@ -2702,36 +2711,27 @@ async function handleDeleteCommunity() {
                 <div className="space-y-4">
                   <div className="flex justify-between text-[8px] font-black text-gray-500 uppercase">
                     <span>
-                      {tL(lang, "Activos Desbloqueados", "Unlocked Assets")}
+                      {tL(lang, "Recursos que se desbloquean con energía", "Resources unlocked with energy")}
                     </span>
-                    <span className="text-white">
-                      {
-                        resources.filter(
-                          (r) => stats.totalLikes * 10 >= r.energy_required,
-                        ).length
-                      }{" "}
-                      / {resources.length}
+                    <span className="text-white tabular-nums">
+                      {resources.filter((r) => Number(r.energy_required) > 0).length} / {resources.length}
                     </span>
                   </div>
                   <div className="h-2 bg-black rounded-full overflow-hidden border border-white/5">
                     <div
                       className="h-full bg-blue-600 shadow-[0_0_15px_#9333ea]"
                       style={{
-                        width: `${(resources.filter((r) => stats.totalLikes * 10 >= r.energy_required).length / (resources.length || 1)) * 100}%`,
+                        width: `${(resources.filter((r) => Number(r.energy_required) > 0).length / (resources.length || 1)) * 100}%`,
                       }}
                     />
                   </div>
                 </div>
                 <div className="bg-white/5 border border-white/5 p-6 rounded-3xl text-center">
                   <span className="text-[7px] font-black text-blue-500 uppercase tracking-widest">
-                    {tL(lang, "Valor Estimado de Identidad", "Estimated Identity Value")}
+                    {tL(lang, "Energía que ganaste aquí (30 días)", "Energy you earned here (30 days)")}
                   </span>
-                  <p className="text-3xl font-black italic text-white mt-2">
-                    ${" "}
-                    {(
-                      stats.totalLikes * 10 * 0.05 +
-                      (community.price || 0)
-                    ).toFixed(2)}
+                  <p className="text-3xl font-black italic text-white mt-2 tabular-nums">
+                    ⚡ {formatEnergy(creatorEarned30, lang)}
                   </p>
                 </div>
               </div>
@@ -2799,10 +2799,7 @@ async function handleDeleteCommunity() {
           <div className="relative group flex-auto min-w-[160px]">
             <button
               onClick={() => {
-                const userEnergy =
-                  vaultEnergy > 0
-                    ? vaultEnergy
-                    : (stats?.totalLikes || 0) * 10 + spentEnergy;
+                const userEnergy = effectiveEnergy;
                 const hasEnergyAccess = userEnergy >= 5000;
 
                 // 🔓 REGLA DE APERTURA: Admin o actividad (5.000⚡). Antes también pedía el pago de
@@ -2822,8 +2819,7 @@ async function handleDeleteCommunity() {
               className={`w-full px-6 flex items-center justify-center gap-3 py-4 rounded-2xl font-black uppercase text-[10px] tracking-[0.2em] transition-all duration-500 border relative overflow-hidden ${
                 // ✨ MUTACIÓN AUTOMÁTICA: Si tiene los 5,000⚡ y Pago, se vuelve Morado/Fucsia
                 isAdmin ||
-                vaultEnergy >= 5000 ||
-                (stats?.totalLikes || 0) * 10 + spentEnergy >= 5000
+                effectiveEnergy >= 5000
                   ? "bg-fuchsia-600/10 border-fuchsia-500/50 text-fuchsia-500 shadow-[0_0_25px_rgba(217,70,239,0.3)] animate-[pulse_4s_infinite]"
                   : "bg-black border-white/5 text-gray-700 hover:border-purple-500/50 hover:text-white"
               }`}
@@ -2833,8 +2829,7 @@ async function handleDeleteCommunity() {
                 className={`relative z-30 flex items-center gap-2 transition-opacity duration-300 ${
                   !(
                     isAdmin ||
-                    vaultEnergy >= 5000 ||
-                    (stats?.totalLikes || 0) * 10 + spentEnergy >= 5000
+                    effectiveEnergy >= 5000
                   )
                     ? "group-hover:opacity-0"
                     : ""
@@ -2846,8 +2841,7 @@ async function handleDeleteCommunity() {
               {/* 🔒 PROTOCOLO DE ADVERTENCIA: Solo aparece si NO tiene la doble llave */}
               {!(
                 isAdmin ||
-                vaultEnergy >= 5000 ||
-                (stats?.totalLikes || 0) * 10 + spentEnergy >= 5000
+                effectiveEnergy >= 5000
               ) && (
                 <>
                   <div className="absolute inset-0 z-40 flex flex-col items-center justify-center bg-black/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-[2px]">
@@ -2942,6 +2936,8 @@ async function handleDeleteCommunity() {
                   setPostCategory={setPostCategory}
                   isDeepWorkActive={isDeepWorkActive}
                   Comments={Comments}
+                  myLikes={myLikes}
+                  leaderboard={leaderboard}
                 />
               </ErrorSignal>
             )}
@@ -3001,7 +2997,7 @@ async function handleDeleteCommunity() {
                   // ⚡ INYECTAMOS LOS NUEVOS CABLES AQUÍ:
                   userHistory={executionData?.slice(0, 10) || []}
                   isDeepWorkActive={isDeepWorkActive}
-                  setIsDeepWorkActive={setIsDeepWorkActive}
+                  setIsDeepWorkActive={setFocusActive}
                   dwTime={dwTime}
                   syncWorkTime={syncWorkTime}
                   capital={capital}
@@ -3051,6 +3047,7 @@ async function handleDeleteCommunity() {
                   ResourcePriceConsole={ResourcePriceConsole}
                   setActiveResource={setActiveResource}
                   setShowPaymentGateway={setShowPaymentGateway}
+                  onOpenResource={(res: any) => openResource(res.id, lang)}
                 />
               </ErrorSignal>
             )}
@@ -3137,8 +3134,73 @@ async function handleDeleteCommunity() {
         )}
       </div>
 
-      {/* 🛡️ INTERCEPCIÓN DEL MERCADER: TERMINAL DE NEGOCIACIÓN INTELIGENTE */}
-      {showPaymentGateway && activeResource && (
+      {/* ⚡ DESBLOQUEO SOLO CON ENERGÍA (sin precio en dinero): confirmación simple */}
+      {showPaymentGateway && activeResource && !(Number(activeResource.price) > 0) && (() => {
+        const cost = Number(activeResource.energy_required || 0);
+        const enough = effectiveEnergy >= cost;
+        return (
+          <div
+            className="fixed inset-0 z-[1000] bg-black/90 backdrop-blur-xl flex items-center justify-center p-6 animate-in fade-in duration-300"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="unlock-title"
+            onKeyDown={(e) => {
+              if (e.key === "Escape") {
+                setShowPaymentGateway(false);
+                setActiveResource(null);
+              }
+            }}
+          >
+            <div className="w-full max-w-md rounded-[32px] border border-white/10 bg-[#0a0a0c] p-8 shadow-2xl">
+              <p className="text-[12px] font-semibold text-blue-300">{tL(lang, "Desbloquear con energía", "Unlock with energy")}</p>
+              <h2 id="unlock-title" className="mt-2 text-2xl font-black italic tracking-tight text-white">
+                {activeResource.title}
+              </h2>
+              <div className="mt-6 grid grid-cols-2 gap-3 text-center">
+                <div className="rounded-2xl bg-white/[0.04] p-4">
+                  <p className="text-[11px] text-gray-400">{tL(lang, "Cuesta", "Costs")}</p>
+                  <p className="mt-1 text-2xl font-black text-white tabular-nums">⚡ {formatEnergy(cost, lang)}</p>
+                </div>
+                <div className="rounded-2xl bg-white/[0.04] p-4">
+                  <p className="text-[11px] text-gray-400">{tL(lang, "Tienes", "You have")}</p>
+                  <p className={`mt-1 text-2xl font-black tabular-nums ${enough ? "text-emerald-400" : "text-red-400"}`}>
+                    ⚡ {formatEnergy(effectiveEnergy, lang)}
+                  </p>
+                </div>
+              </div>
+              <p className="mt-4 text-[13px] leading-relaxed text-gray-400">
+                {enough
+                  ? tL(lang, "Queda desbloqueado para siempre. La energía se la lleva quien creó el recurso.", "It stays unlocked forever. The energy goes to whoever created the resource.")
+                  : tL(lang, "Te falta energía. La ganas publicando, recibiendo likes, yendo a clases en vivo e invitando gente.", "You need more energy. Earn it by posting, getting likes, attending live classes and inviting people.")}
+              </p>
+              <div className="mt-6 flex gap-3">
+                <button
+                  type="button"
+                  autoFocus
+                  onClick={handleEnergyTransaction}
+                  disabled={!enough}
+                  className="flex-1 rounded-2xl bg-emerald-500 py-3.5 text-sm font-black text-black transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  {tL(lang, "Desbloquear", "Unlock")}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowPaymentGateway(false);
+                    setActiveResource(null);
+                  }}
+                  className="rounded-2xl border border-white/15 px-5 py-3.5 text-sm font-bold text-white transition hover:bg-white/5"
+                >
+                  {tL(lang, "Cancelar", "Cancel")}
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
+
+      {/* 🛡️ INTERCEPCIÓN DEL MERCADER: TERMINAL DE NEGOCIACIÓN INTELIGENTE (solo si tiene precio) */}
+      {showPaymentGateway && activeResource && Number(activeResource.price) > 0 && (
         <div className="fixed inset-0 z-[1000] bg-black/95 backdrop-blur-2xl flex items-center justify-center p-6 animate-in fade-in duration-500">
           <div className="relative w-full max-w-lg">
             {/* ✕ BOTÓN DE SALIDA SEGURA */}

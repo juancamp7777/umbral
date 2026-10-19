@@ -74,6 +74,7 @@ import { useHostTools } from "./useHostTools";
 import { useRecorder } from "./useRecorder";
 import { type BgMode, useBackground } from "./useBackground";
 import { DockButton, MenuItem, Popover, formatClock } from "./ui";
+import { useWallet } from "@/context/WalletContext";
 
 /**
  * 🎥 Sala en vivo de Umbral.
@@ -242,6 +243,41 @@ function RoomShell({
   }, []);
 
   const interpreter = useInterpreter({ room, enabled: voiceOn, listen, ttsUntilRef: ttsUntil });
+
+  // 🎧 Asistencia: a los 10 minutos dentro de la sala el servidor lo comprueba con LiveKit y suma
+  // energía (una vez por clase y día). Si hubo reconexión, se reintenta cada 5 minutos.
+  const wallet = useWallet();
+  const attendedRef = useRef(false);
+  useEffect(() => {
+    if (simulated || attendedRef.current || connection !== ConnectionState.Connected) return;
+    let tries = 0;
+    let interval: ReturnType<typeof setInterval> | null = null;
+    const attempt = async () => {
+      if (attendedRef.current || tries >= 6) {
+        if (interval) clearInterval(interval);
+        return;
+      }
+      tries++;
+      const res = await liveApi<{ ok?: boolean; first?: boolean }>("attend", { room: roomName });
+      if (res.ok && res.data?.ok) {
+        attendedRef.current = true;
+        if (interval) clearInterval(interval);
+        if (res.data.first) {
+          toast.success(tL(lang, "Asistencia registrada: +50 de energía.", "Attendance recorded: +50 energy."), { icon: "🎧" });
+          wallet.refresh();
+        }
+      }
+    };
+    const first = setTimeout(() => {
+      attempt();
+      interval = setInterval(attempt, 5 * 60_000);
+    }, 10.5 * 60_000);
+    return () => {
+      clearTimeout(first);
+      if (interval) clearInterval(interval);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [connection, roomName, simulated]);
   const captions = useCaptions({
     room, bus, roomName, me, speak, listen, generate: genCaptions, micOn: isMicrophoneEnabled, recordingId: meta.recordingId,
     ttsUntilRef: ttsUntil, onFinal: interpreter.onFinal, simulated,

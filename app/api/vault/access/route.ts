@@ -1,66 +1,65 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createClient } from "@supabase/supabase-js";
+import { isUuid, rateLimited, serviceSupabase, userFromRequest } from "@/lib/live-server";
 
-// 📡 Cliente con Service Role (Acceso total interno)
-const supabaseAdmin = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!
-);
+/**
+ * 🔐 Abrir un recurso de la Bóveda.
+ * El enlace real (file_url) ya no viaja al navegador con la lista: solo se entrega aquí, después
+ * de comprobar en el servidor que esta persona puede verlo:
+ *  - es la dueña de la comunidad o admin,
+ *  - el recurso es gratis (sin energía y sin precio),
+ *  - lo desbloqueó con energía, o
+ *  - lo compró con dinero.
+ * La sesión viaja en la cabecera Authorization (antes iba en la URL).
+ */
+const ADMIN_EMAIL = "juancampos77774444@gmail.com";
 
-export async function GET(req: NextRequest) {
-  // Capturamos las coordenadas del recurso y la llave del usuario
-  const resourceId = req.nextUrl.searchParams.get("resourceId");
-  const token = req.nextUrl.searchParams.get("t"); // El token temporal que nos enviará el frontend
-
-  if (!resourceId || !token) {
-    // Si no hay llave, lo devolvemos al hub
-    return NextResponse.redirect(new URL("/member/dashboard?error=Acceso_Denegado", req.url));
+export async function POST(req: NextRequest) {
+  const supabase = serviceSupabase();
+  const user = await userFromRequest(req, supabase);
+  if (!user) return NextResponse.json({ error: "SIN_SESION" }, { status: 401 });
+  if (rateLimited(`vault:${user.id}`, 30, 60_000)) {
+    return NextResponse.json({ error: "DEMASIADAS_SOLICITUDES" }, { status: 429 });
   }
 
+  let body: any = {};
   try {
-    // 🛡️ CÁMARA 1: VALIDACIÓN DE IDENTIDAD CRIPTOGRÁFICA
-    // Verificamos que el token de sesión sea real y no inventado
-    const supabaseAuth = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);
-    const { data: { user }, error: authError } = await supabaseAuth.auth.getUser(token);
+    body = await req.json();
+  } catch {}
+  const resourceId = body?.resourceId;
+  if (!isUuid(resourceId)) return NextResponse.json({ error: "RECURSO_INVALIDO" }, { status: 400 });
 
-    if (authError || !user) throw new Error("Firma de sesión inválida");
+  const { data: resource } = await supabase
+    .from("community_resources")
+    .select("id, community_id, file_url, energy_required")
+    .eq("id", resourceId)
+    .maybeSingle();
+  if (!resource?.file_url) return NextResponse.json({ error: "NO_EXISTE" }, { status: 404 });
 
-    // 🛡️ CÁMARA 2: VALIDACIÓN DE PROPIEDAD (¿Realmente pagó por esto?)
-    // Buscamos en 'unlocked_resources' si este usuario tiene este archivo desbloqueado
-    const { data: hasAccess } = await supabaseAdmin
-      .from("unlocked_resources")
-      .select("id")
-      .eq("user_id", user.id)
-      .eq("resource_id", resourceId)
-      .maybeSingle();
+  const [{ data: comm }, { data: prof }, { data: product }, { data: unlock }, { data: bought }, { data: legacy }] =
+    await Promise.all([
+      supabase.from("communities").select("owner_id").eq("id", resource.community_id).maybeSingle(),
+      supabase.from("profiles").select("role").eq("id", user.id).maybeSingle(),
+      supabase.from("community_products").select("price").eq("id", resource.id).maybeSingle(),
+      supabase.from("unlocked_resources").select("id").eq("user_id", user.id).eq("resource_id", resource.id).limit(1),
+      supabase.from("purchases_products").select("id").eq("user_id", user.id).eq("product_id", resource.id).eq("status", "active").limit(1),
+      supabase.from("purchases").select("id").eq("user_id", user.id).eq("product_id", resource.id).in("status", ["completed", "active"]).limit(1),
+    ]);
 
-    if (!hasAccess) {
-      // 🚨 Protocolo de Intrusión: Fichamos al usuario
-      console.warn(`🚨 [BRECHA EVITADA]: Usuario ${user.id} intentó acceder al recurso ${resourceId} sin pagar.`);
-      await supabaseAdmin.from("security_logs").insert({
-        type: "VAULT_ACCESS_DENIED",
-        user_id: user.id,
-        details: `Intento de acceso a recurso bloqueado: ${resourceId}`
-      });
-      return NextResponse.redirect(new URL("/member/dashboard?error=Brecha_De_Seguridad", req.url));
-    }
+  const isOwner = !!comm && comm.owner_id === user.id;
+  const isAdmin = prof?.role === "admin" || (user.email || "").toLowerCase() === ADMIN_EMAIL;
+  const isFree = Number(resource.energy_required || 0) <= 0 && Number(product?.price || 0) <= 0;
+  const hasUnlock = !!unlock?.length || !!bought?.length || !!legacy?.length;
 
-    // 🚀 EXTRACCIÓN DEL ACTIVO DIGITAL
-    const { data: resource } = await supabaseAdmin
-      .from("community_resources")
-      .select("file_url, file_type")
-      .eq("id", resourceId)
-      .single();
-
-    if (!resource) throw new Error("Recurso destruido o inexistente");
-
-    // 🚪 ABRIMOS LA PUERTA (Redirección 307 Temporal)
-    // El navegador es enviado al archivo real. Como es un 307, la URL final NUNCA se indexa en Google
-    // y el código fuente original de tu Bóveda nunca expone el link real de Supabase o Vimeo.
-    return NextResponse.redirect(resource.file_url, 307);
-
-  } catch (error: any) {
-    console.error("❌ [FALLO_EN_TUNEL]:", error.message);
-    return NextResponse.redirect(new URL("/member/dashboard?error=Error_Interno", req.url));
+  if (!(isOwner || isAdmin || isFree || hasUnlock)) {
+    return NextResponse.json({ error: "SIN_ACCESO" }, { status: 403 });
   }
+
+  const url = String(resource.file_url);
+  if (!/^https?:\/\//i.test(url)) return NextResponse.json({ error: "ENLACE_INVALIDO" }, { status: 422 });
+  return NextResponse.json({ url }, { headers: { "Cache-Control": "no-store" } });
+}
+
+/** El acceso viejo (con la sesión en la URL) ya no se usa: se manda a la Bóveda. */
+export async function GET(req: NextRequest) {
+  return NextResponse.redirect(new URL("/boveda-personal", req.url));
 }

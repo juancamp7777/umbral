@@ -3,6 +3,7 @@ import { tL } from "@/lib/languages";
 import { authJsonHeaders } from "@/lib/auth-fetch";
 import { useState } from "react";
 import { PaywallModal } from "./PaywallModal";
+import { useWallet } from "@/context/WalletContext";
 
 // 🧠 INYECCIÓN DE PROPS: Ahora aceptamos posts, lang, userHistory y userEnergy
 export default function HiveMindOracle({
@@ -17,6 +18,8 @@ export default function HiveMindOracle({
   userEnergy?: number;
 }) {
   const [analysis, setAnalysis] = useState<any>(null);
+  // El Oráculo cobra créditos de IA (no energía): se muestran esos, de la billetera única.
+  const wallet = useWallet();
   const [loading, setLoading] = useState(false);
 
   // 🟢 PEGAR AQUÍ:
@@ -58,6 +61,7 @@ export default function HiveMindOracle({
         setAnalysis(null); // Limpiamos cualquier texto viejo
       } else {
         setAnalysis(data.text); // Si hay energía, entregamos la sabiduría
+        wallet.refresh(); // se usó 1 crédito de IA
       }
       // --- 🟢 FIN DE LA CONEXIÓN ---
     } catch (err) {
@@ -89,9 +93,12 @@ export default function HiveMindOracle({
           </div>
 
           <div className="flex items-center gap-4">
-            {/* ⚡ INDICADOR DE ENERGÍA EN EL ORÁCULO */}
-            <div className="text-[9px] font-black text-emerald-500/50 bg-emerald-500/5 px-3 py-1 rounded-full border border-emerald-500/10 italic">
-              {userEnergy || 0}⚡
+            {/* 🧠 Créditos de IA (cada consulta usa 1) */}
+            <div
+              className="text-[10px] font-bold text-emerald-400/80 bg-emerald-500/5 px-3 py-1 rounded-full border border-emerald-500/10 tabular-nums"
+              title={tL(lang, "Créditos de IA: cada consulta usa 1", "AI credits: each query uses 1")}
+            >
+              {wallet.aiCredits} {tL(lang, "créditos IA", "AI credits")}
             </div>
 
             <button

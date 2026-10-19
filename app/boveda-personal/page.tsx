@@ -6,13 +6,14 @@ import { supabase } from "@/lib/supabaseClient";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useLang } from "@/context/LanguageContext";
+import { openResource } from "@/lib/open-resource";
 
 // 🛡️ TIPADO ESTRUCTURAL: Definimos qué es exactamente un Recurso para evitar bugs ocultos
 interface VaultResource {
   id: string;
   title: string;
   file_type: "PDF" | "VIDEO" | "LINK";
-  file_url: string;
+  file_url?: string;
 }
 
 export default function PersonalVault() {
@@ -31,7 +32,7 @@ export default function PersonalVault() {
         // 🛰️ Extracción desde la Bóveda de Supabase
         const { data, error } = await supabase
           .from("unlocked_resources")
-          .select("*, community_resources(*)")
+          .select("resource_id, community_resources(id, community_id, title, file_type, energy_required, created_at)")
           .eq("user_id", user.id);
 
         if (error) throw error;
@@ -52,23 +53,7 @@ export default function PersonalVault() {
     return () => { isMounted = false; }; // Limpieza de radar
   }, [user, isLoading]);
 
-  // 🛡️ FUNCIÓN DE ENCRIPTACIÓN DE ACCESO
-  // En lugar de dar el link crudo, generamos un acceso proxy
-  const [sessionToken, setSessionToken] = useState("");
-
-// Capturamos el token real apenas carga la bóveda
-useEffect(() => {
-  supabase.auth.getSession().then(({ data }) => {
-    if (data.session) setSessionToken(data.session.access_token);
-  });
-}, []);
-
-const getSecureAccessUrl = (resource: VaultResource) => {
-  if (resource.file_type === "LINK") return resource.file_url; 
-  // 🚀 Ahora inyectamos el token de seguridad 't' en la URL
-  return `/api/vault/access?resourceId=${resource.id}&t=${sessionToken}`;
-};
-
+  // 🛡️ El enlace real lo entrega el servidor al abrir (comprueba que sea tuyo).
   if (isLoading || loadingData)
     return (
       <div className="min-h-screen bg-transparent flex flex-col items-center justify-center">
@@ -140,12 +125,11 @@ const getSecureAccessUrl = (resource: VaultResource) => {
             {filteredResources.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {filteredResources.map((res) => (
-                  <a
+                  <button
+                    type="button"
                     key={res.id}
-                    href={getSecureAccessUrl(res)} // 🛡️ URL PROTEGIDA
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group relative block"
+                    onClick={() => openResource(res.id, lang)}
+                    className="group relative block w-full text-left"
                   >
                     <div className="absolute -inset-0.5 bg-fuchsia-600 rounded-[35px] blur opacity-0 group-hover:opacity-20 transition duration-500"></div>
 
@@ -167,7 +151,7 @@ const getSecureAccessUrl = (resource: VaultResource) => {
                         →
                       </span>
                     </div>
-                  </a>
+                  </button>
                 ))}
               </div>
             ) : (

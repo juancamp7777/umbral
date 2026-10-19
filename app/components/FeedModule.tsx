@@ -32,7 +32,15 @@ export default function FeedModule({
   setPostCategory,
   isDeepWorkActive,
   Comments,
+  myLikes,
+  leaderboard,
 }: any) {
+  // Tamaño del texto de las publicaciones: legible (antes "A+" era un text-3xl en cursiva).
+  const bodySize: Record<string, string> = {
+    "text-xl": "text-[16px] md:text-[17px]",
+    "text-3xl": "text-[18px] md:text-[19px]",
+    "text-5xl": "text-[21px] md:text-[23px]",
+  };
   return (
     <div
       className={`transition-all duration-1000 ${
@@ -343,9 +351,6 @@ export default function FeedModule({
                             </span>
                           </div>
 
-                          <div className="absolute -bottom-2 -right-2 bg-white text-black text-[7px] font-black px-1.5 py-0.5 rounded-md rotate-12 shadow-lg z-10">
-                            LVL {Math.floor(postLikes / 5) + 1}
-                          </div>
                         </div>
 
                         <div>
@@ -354,7 +359,7 @@ export default function FeedModule({
                           >
                             {post.author} {isLegendary && "✦"}
                           </h4>
-                          {user && user.id !== post.author && (
+                          {user && post.author_id !== user.id && (
                             <button
                               onClick={() => handleReportSignal(post.id)}
                               className="mt-1 text-yellow-500/20 hover:text-yellow-500 transition-all hover:scale-110 flex items-center gap-1 group/report"
@@ -377,7 +382,7 @@ export default function FeedModule({
                       {/* 🛡️ ARSENAL DE COMANDO: EDITAR Y BORRAR JUNTOS */}
                       <div className="flex gap-4 items-center">
                         {/* 1. BOTÓN DE EDITAR (Autor o Admin) */}
-                        {(isAdmin || user?.id === post.author) && (
+                        {(isAdmin || (post.author_id && user?.id === post.author_id)) && (
                           <button
                             onClick={() => handleEditPost(post)}
                             className="text-blue-500/40 hover:text-blue-500 transition-all hover:scale-110 uppercase text-[9px] font-black tracking-widest"
@@ -386,8 +391,8 @@ export default function FeedModule({
                           </button>
                         )}
 
-                        {/* 2. BOTÓN DE BORRAR (Admin) */}
-                        {isAdmin && (
+                        {/* 2. BOTÓN DE BORRAR (Admin o dueño de la comunidad) */}
+                        {(isAdmin || user?.id === community?.owner_id) && (
                           <button
                             onClick={() => handleDeletePost(post.id)}
                             className="text-red-500/40 hover:text-red-500 transition-all hover:scale-110 uppercase text-[9px] font-black"
@@ -400,17 +405,18 @@ export default function FeedModule({
                     </header>
 
                     <p
-                      lang="es"
-                      className={`italic leading-relaxed mb-12 font-medium tracking-tight relative z-10 transition-all duration-500 ${fontSize} ${
+                      className={`whitespace-pre-line break-words leading-relaxed mb-12 max-w-prose relative z-10 transition-all duration-300 ${bodySize[fontSize] || bodySize["text-3xl"]} ${
                         isLegendary
                           ? "text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.3)]"
-                          : "text-gray-300"
+                          : "text-gray-200"
                       }`}
                     >
-                      "{post.content}"
+                      {post.content}
                     </p>
                     <button
                       onClick={() => handleLike(post.id)}
+                      aria-pressed={!!myLikes?.has?.(post.id)}
+                      aria-label={tL(lang, "Me gusta", "Like")}
                       className={`px-8 py-3 rounded-2xl font-black text-xl transition-all active:scale-[0.8] border shadow-lg group/like flex items-center gap-3 ${
                         isLegendary
                           ? "bg-yellow-500/10 border-yellow-500/20 text-yellow-500 shadow-yellow-500/10"
@@ -419,10 +425,11 @@ export default function FeedModule({
                     >
                       <span
                         className={`transition-transform duration-300 inline-block ${
-                          (likes[post.id] || 0) > 0
+                          myLikes?.has?.(post.id)
                             ? "scale-125 rotate-12"
-                            : "group-hover/like:scale-110"
+                            : "grayscale opacity-60 group-hover/like:scale-110 group-hover/like:grayscale-0 group-hover/like:opacity-100"
                         }`}
+                        aria-hidden
                       >
                         ⚡
                       </span>
@@ -448,36 +455,34 @@ export default function FeedModule({
         <aside className="hidden lg:block w-80 sticky top-24">
           <div className="bg-[#080808] border border-white/10 rounded-[40px] p-8 shadow-2xl">
             <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-blue-500 italic mb-8">
-              {tL(lang, "> TOP_NODOS_", "> TOP_NODES_")}
+              {tL(lang, "Ranking de la comunidad", "Community ranking")}
             </h3>
-            <div className="space-y-4">
-              {Array.from(new Set(posts.map((p: any) => p.author)))
-                .slice(0, 5)
-                .map((name: any, i: number) => (
-                  <div
-                    key={name}
-                    className="flex items-center justify-between p-4 bg-white/[0.02] border border-white/5 rounded-2xl"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 bg-blue-600/20 text-blue-500 flex items-center justify-center text-[10px] font-black clip-path-hexagon">
-                        {i + 1}
-                      </div>
-                      <p className="text-[10px] font-black uppercase italic text-white">
-                        {name}
-                      </p>
-                    </div>
-                    <p className="text-[10px] font-black italic text-blue-500">
-                      {posts
-                        .filter((p: any) => p.author === name)
-                        .reduce(
-                          (acc: number, p: any) => acc + (likes[p.id] || 0),
-                          0,
-                        ) * 10}
-                      ⚡
-                    </p>
+            <p className="-mt-6 mb-6 text-[10px] text-gray-500">
+              {tL(lang, "Energía ganada aquí en los últimos 30 días", "Energy earned here in the last 30 days")}
+            </p>
+            <ol className="space-y-3">
+              {(leaderboard || []).length === 0 && (
+                <li className="rounded-2xl border border-dashed border-white/10 p-4 text-center text-[11px] leading-relaxed text-gray-500">
+                  {tL(lang, "Todavía nadie suma energía aquí. Publica o da likes para aparecer.", "No one has earned energy here yet. Post or like to show up.")}
+                </li>
+              )}
+              {(leaderboard || []).map((row: any) => (
+                <li
+                  key={row.user_id}
+                  className={`flex items-center gap-3 p-3 rounded-2xl border ${
+                    row.user_id === user?.id ? "bg-blue-500/10 border-blue-400/30" : "bg-white/[0.02] border-white/5"
+                  }`}
+                >
+                  <div className="w-8 h-8 shrink-0 bg-blue-600/20 text-blue-400 flex items-center justify-center text-[11px] font-black clip-path-hexagon tabular-nums">
+                    {row.pos}
                   </div>
-                ))}
-            </div>
+                  <p className="min-w-0 flex-1 truncate text-[12px] font-bold text-white" title={row.display_name}>
+                    {row.display_name}
+                  </p>
+                  <p className="shrink-0 text-[11px] font-black text-blue-400 tabular-nums">⚡ {row.earned}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </aside>
       </div>

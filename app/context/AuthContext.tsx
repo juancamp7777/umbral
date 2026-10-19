@@ -22,6 +22,32 @@ type AuthContextType = {
 
 const AuthContext = createContext<AuthContextType | null>(null);
 
+/** Clave donde se guarda la invitación (?ref=) hasta que la persona tenga cuenta. */
+export const REFERRAL_KEY = "umbral_ref";
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/**
+ * 🤝 Si la persona llegó con un enlace de invitación, se registra UNA vez en el servidor
+ * (claim_referral decide si aplica: cuenta nueva, no es uno mismo, no estaba invitada). El premio
+ * llega cuando participa de verdad por primera vez.
+ */
+async function claimStoredReferral(currentUser: any) {
+  if (typeof window === "undefined" || !currentUser?.id) return;
+  let stored: any = null;
+  try {
+    stored = JSON.parse(localStorage.getItem(REFERRAL_KEY) || "null");
+  } catch {
+    stored = null;
+  }
+  if (!stored?.ref || !UUID_RE.test(String(stored.ref))) return;
+  try {
+    localStorage.removeItem(REFERRAL_KEY);
+  } catch {}
+  if (stored.ref === currentUser.id) return;
+  const community = stored.community && UUID_RE.test(String(stored.community)) ? stored.community : null;
+  await supabase.rpc("claim_referral", { p_referrer: stored.ref, p_community: community });
+}
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<any>(null);
   const [role, setRole] = useState<UserRole | null>(null);
@@ -46,13 +72,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         return;
       }
 
-      const { data: profile } = await supabase
-        .from("profiles")
-        .select("role, is_creator, has_predator, predator_expires_at")
-        .eq("id", currentUser.id)
-        .maybeSingle();
+      // Rol y MarketPredator salen de get_my_account(): esas columnas del perfil ya no se pueden
+      // leer directo (antes la consulta fallaba y TODOS quedaban como "member", incluido el admin).
+      let profile: any = null;
+      const { data: account, error: accountError } = await supabase.rpc("get_my_account");
+      if (!accountError && account) {
+        profile = account;
+      } else {
+        const { data: basic } = await supabase
+          .from("profiles")
+          .select("role, is_creator")
+          .eq("id", currentUser.id)
+          .maybeSingle();
+        profile = basic;
+      }
 
       setUser(currentUser);
+      claimStoredReferral(currentUser);
       const userRole = (profile?.role as UserRole) || "member";
       setRole(userRole);
       setHasActiveSub(profile?.is_creator || false);
