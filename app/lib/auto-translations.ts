@@ -8562,5 +8562,47 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "Beides",
     "ru": "И то, и другое",
     "fr": "Les deux"
+  },
+  "Quitar {s}": {
+    "pt": "Remover {s}",
+    "de": "{s} entfernen",
+    "ru": "Убрать {s}",
+    "fr": "Retirer {s}"
+  },
+  "Escribe una dirección válida, por ejemplo foro.ejemplo.com": {
+    "pt": "Escreva um endereço válido, por exemplo forum.exemplo.com",
+    "de": "Gib eine gültige Adresse ein, z. B. forum.beispiel.de",
+    "ru": "Введите корректный адрес, например forum.example.com",
+    "fr": "Saisis une adresse valide, par exemple forum.exemple.com"
+  },
+  "Máximo 20 fuentes.": {
+    "pt": "Máximo 20 fontes.",
+    "de": "Höchstens 20 Quellen.",
+    "ru": "Не более 20 источников.",
+    "fr": "20 sources maximum."
+  },
+  "Fuente agregada. Recuerda guardar.": {
+    "pt": "Fonte adicionada. Lembre-se de salvar.",
+    "de": "Quelle hinzugefügt. Denk ans Speichern.",
+    "ru": "Источник добавлен. Не забудьте сохранить.",
+    "fr": "Source ajoutée. Pense à enregistrer."
+  },
+  "Cualquier foro o comunidad, ej: forocoches.com": {
+    "pt": "Qualquer fórum ou comunidade, ex: forum.exemplo.com",
+    "de": "Jedes Forum oder jede Community, z. B. forum.beispiel.de",
+    "ru": "Любой форум или сообщество, напр. habr.com",
+    "fr": "N'importe quel forum ou communauté, ex : forum.exemple.com"
+  },
+  "Agregar": {
+    "pt": "Adicionar",
+    "de": "Hinzufügen",
+    "ru": "Добавить",
+    "fr": "Ajouter"
+  },
+  "El radar buscará conversaciones públicas recientes en ese sitio. Si es un sitio cerrado o con inicio de sesión, no podrá entrar.": {
+    "pt": "O radar vai buscar conversas públicas recentes nesse site. Se for fechado ou exigir login, não conseguirá entrar.",
+    "de": "Der Radar sucht auf dieser Seite nach aktuellen öffentlichen Gesprächen. Ist sie privat oder braucht ein Login, kommt er nicht hinein.",
+    "ru": "Радар будет искать свежие публичные обсуждения на этом сайте. Если сайт закрыт или требует входа, радар туда не попадёт.",
+    "fr": "Le radar cherchera des conversations publiques récentes sur ce site. S'il est privé ou demande une connexion, il ne pourra pas y entrer."
   }
 };

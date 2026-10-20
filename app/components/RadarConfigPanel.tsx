@@ -7,7 +7,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useLang } from "@/context/LanguageContext";
 import { toast } from "sonner";
 import { Settings, Save } from "lucide-react";
-import { RADAR_LANGUAGES, DEFAULT_RADAR_PLATFORMS } from "@/lib/radar";
+import { RADAR_LANGUAGES, DEFAULT_RADAR_PLATFORMS, cleanDomain } from "@/lib/radar";
 
 const PLATFORM_OPTIONS = [
   { id: "reddit.com", label: "Reddit" },
@@ -29,6 +29,8 @@ export default function RadarConfigPanel() {
   const es = lang === "es";
   const [keywords, setKeywords] = useState("");
   const [offer, setOffer] = useState("");
+  const [showMore, setShowMore] = useState(false);
+  const [newSite, setNewSite] = useState("");
   const [mode, setMode] = useState<"need" | "competitor" | "both">("need");
   const [platforms, setPlatforms] = useState<string[]>(DEFAULT_RADAR_PLATFORMS);
   const [language, setLanguage] = useState("auto");
@@ -184,7 +186,58 @@ export default function RadarConfigPanel() {
               {p.label}
             </button>
           ))}
+          {platforms
+            .filter((d) => !PLATFORM_OPTIONS.some((o) => o.id === d))
+            .map((d) => (
+              <span key={d} className="flex items-center gap-1.5 rounded-full border border-blue-500 bg-blue-600 py-1.5 pl-3.5 pr-2 text-[13px] font-medium text-white">
+                {d}
+                <button
+                  type="button"
+                  onClick={() => togglePlatform(d)}
+                  aria-label={tL(lang, "Quitar {s}", "Remove {s}").replace("{s}", d)}
+                  className="flex h-5 w-5 items-center justify-center rounded-full text-white/70 hover:bg-white/20 hover:text-white"
+                >
+                  ×
+                </button>
+              </span>
+            ))}
+          <button type="button" onClick={() => setShowMore((v) => !v)} className="rounded-full border border-dashed border-white/20 px-3.5 py-1.5 text-[13px] font-medium text-gray-300 hover:border-white/40 hover:text-white">
+            + {tL(lang, "Más opciones", "More options")}
+          </button>
         </div>
+        {showMore && (
+          <form
+            className="mt-3 flex flex-wrap gap-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const d = cleanDomain(newSite);
+              if (!d) {
+                toast.error(tL(lang, "Escribe una dirección válida, por ejemplo foro.ejemplo.com", "Type a valid address, for example forum.example.com"));
+                return;
+              }
+              if (platforms.length >= 20) {
+                toast.error(tL(lang, "Máximo 20 fuentes.", "Up to 20 sources."));
+                return;
+              }
+              if (!platforms.includes(d)) setPlatforms((p) => [...p, d]);
+              setNewSite("");
+              toast.success(tL(lang, "Fuente agregada. Recuerda guardar.", "Source added. Remember to save."));
+            }}
+          >
+            <input
+              value={newSite}
+              onChange={(e) => setNewSite(e.target.value)}
+              placeholder={tL(lang, "Cualquier foro o comunidad, ej: forocoches.com", "Any forum or community, e.g. forum.example.com")}
+              className="min-w-0 flex-1 rounded-xl border border-white/10 bg-black/60 px-3 py-2.5 text-sm text-gray-100 outline-none focus:border-blue-500/50"
+            />
+            <button type="submit" className="rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-black hover:bg-gray-200">
+              {tL(lang, "Agregar", "Add")}
+            </button>
+            <p className="w-full text-[12px] text-gray-500">
+              {tL(lang, "El radar buscará conversaciones públicas recientes en ese sitio. Si es un sitio cerrado o con inicio de sesión, no podrá entrar.", "The radar will look for recent public conversations on that site. If it's private or needs a login, it can't get in.")}
+            </p>
+          </form>
+        )}
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">

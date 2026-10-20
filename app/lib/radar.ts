@@ -72,7 +72,31 @@ export function isConversationUrl(raw: string): boolean {
   if (host.endsWith("facebook.com")) return /\/(posts|permalink|groups\/[^/]+\/posts)\//.test(p);
   // Mastodon y otros foros: /@usuario/123456 o /t/tema/123 (Discourse)
   if (/\/@[^/]+\/\d+/.test(p) || /\/t\/[^/]+\/\d+/.test(p)) return true;
-  return false;
+  if (KNOWN_HOSTS.some((h) => host === h || host.endsWith("." + h))) return false;
+  // Sitios que agrega el usuario (foros, comunidades…): se acepta lo que parece un hilo o una
+  // publicación (un id numérico o una ruta con varios niveles) y se descartan portadas, etiquetas y
+  // búsquedas. La IA después descarta los artículos que se cuelen.
+  if (/\/(tag|tags|category|categories|search|buscar|login|signup|about|precios|pricing)(\/|$)/i.test(p)) return false;
+  const depth = p.split("/").filter(Boolean).length;
+  return /\d{4,}/.test(p + u.search) || depth >= 2;
+}
+
+const KNOWN_HOSTS = [
+  "reddit.com", "x.com", "twitter.com", "linkedin.com", "bsky.app", "news.ycombinator.com", "indiehackers.com",
+  "quora.com", "youtube.com", "tiktok.com", "facebook.com",
+];
+
+/** Convierte lo que escribe el usuario ("https://www.foro.com/x", "foro.com") en un dominio limpio, o null. */
+export function cleanDomain(input: string): string | null {
+  let v = String(input || "").trim().toLowerCase();
+  if (!v) return null;
+  if (!/^https?:\/\//.test(v)) v = "https://" + v;
+  try {
+    const host = new URL(v).hostname.replace(/^www\./, "");
+    return /^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(host) && host.length <= 80 ? host : null;
+  } catch {
+    return null;
+  }
 }
 
 export function platformOf(raw: string): string {
@@ -88,7 +112,11 @@ export function platformOf(raw: string): string {
   if (s.includes("tiktok.com")) return "TikTok";
   if (s.includes("facebook.com")) return "Facebook";
   if (/\/@[^/]+\/\d+/.test(s)) return "Mastodon";
-  return "Foro";
+  try {
+    return new URL(raw).hostname.replace(/^www\./, "");
+  } catch {
+    return "Foro";
+  }
 }
 
 // Centro aproximado de cada país (para el mapa). Solo se usa si la persona dijo su país.

@@ -87,7 +87,7 @@ async function loadConfig(admin: SupabaseClient, ownerId: string, cap: number): 
   const platforms = (cfg?.platforms && cfg.platforms.length > 0 ? cfg.platforms : DEFAULT_RADAR_PLATFORMS)
     .map((p: string) => String(p).trim().toLowerCase())
     .filter((p: string) => /^[a-z0-9.-]+\.[a-z]{2,}$/.test(p))
-    .slice(0, 12);
+    .slice(0, 20);
   return {
     offer,
     mode,
