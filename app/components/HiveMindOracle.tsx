@@ -26,7 +26,10 @@ export default function HiveMindOracle({
   const [isPaywallOpen, setIsPaywallOpen] = useState(false);
 
   const syncWithHiveMind = async () => {
-    if (posts.length === 0 && !userHistory) return;
+    if (!posts?.length && !userHistory?.length) {
+      setAnalysis(tL(lang, "Todavía no hay publicaciones para analizar. Publica algo primero.", "There are no posts to analyze yet. Post something first."));
+      return;
+    }
     setLoading(true);
 
     // 👁️ TELEMETRÍA: Extraemos contexto de la red y del usuario
@@ -48,8 +51,8 @@ export default function HiveMindOracle({
         headers: await authJsonHeaders(),
         body: JSON.stringify({
           // 📡 ENLACE TOTAL: Enviamos contexto de red + contexto personal
-          prompt: `HIVE_MIND_ANALYSIS: Analiza la red. Ecos actuales: ${contextText}. 
-                   FIRMA_OPERADOR: Energía: ${userSignature.energy}. Historial: ${userSignature.recentActions}`,
+          prompt: `Publicaciones recientes de la comunidad: ${contextText || "(todavía no hay)"}.
+Mi energía: ${userSignature.energy}. Lo último que hice: ${userSignature.recentActions}`,
           lang: lang,
           mode: "ORACLE", // 🟢 AGREGA ESTA LÍNEA AQUÍ
         }),
@@ -67,7 +70,7 @@ export default function HiveMindOracle({
     } catch (err) {
       console.error("Fallo en enlace neuronal:", err);
       setAnalysis(
-        tL(lang, ">>> ERROR DE SINCRONIZACIÓN: FRECUENCIA INESTABLE.", ">>> SYNC ERROR: UNSTABLE FREQUENCY."),
+        tL(lang, "No se pudo conectar. Inténtalo de nuevo.", "Couldn't connect. Try again."),
       );
     } finally {
       setLoading(false);
@@ -75,64 +78,42 @@ export default function HiveMindOracle({
   };
 
   return (
-    <div className="md:col-span-2 bg-black border border-emerald-500/20 p-8 rounded-[40px] shadow-[0_0_50px_rgba(16,185,129,0.05)] relative overflow-hidden group">
-      {/* Luz de fondo titilante */}
-      <div
-        className={`absolute -right-20 -top-20 w-64 h-64 bg-emerald-600/10 blur-[100px] transition-all duration-1000 ${loading ? "animate-pulse opacity-100" : "opacity-40"}`}
-      />
-
-      <div className="relative z-10">
-        <div className="flex justify-between items-start mb-6">
+    <div className="md:col-span-2 rounded-3xl border border-white/10 bg-[#0b0b0f] p-6 md:p-8">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="flex items-start gap-4">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-600/15 text-2xl">🧠</div>
           <div>
-            <h3 className="text-emerald-500 font-[1000] italic uppercase tracking-[0.3em] text-sm">
-              HIVE_MIND_ORACLE // v2.0
-            </h3>
-            <p className="text-[7px] text-gray-500 font-bold uppercase tracking-widest">
-              {tL(lang, "Conciencia Colectiva + Percepción de Operador", "Collective Consciousness + Operator Perception")}
+            <h3 className="font-display text-xl font-bold text-white">{tL(lang, "Asistente IA", "AI assistant")}</h3>
+            <p className="mt-1 text-sm text-gray-400">
+              {tL(lang, "Resume de qué se habla en la comunidad y te sugiere qué hacer hoy.", "Sums up what the community is talking about and suggests what to do today.")}
             </p>
-          </div>
-
-          <div className="flex items-center gap-4">
-            {/* 🧠 Créditos de IA (cada consulta usa 1) */}
-            <div
-              className="text-[10px] font-bold text-emerald-400/80 bg-emerald-500/5 px-3 py-1 rounded-full border border-emerald-500/10 tabular-nums"
-              title={tL(lang, "Créditos de IA: cada consulta usa 1", "AI credits: each query uses 1")}
-            >
-              {wallet.aiCredits} {tL(lang, "créditos IA", "AI credits")}
-            </div>
-
-            <button
-              onClick={syncWithHiveMind}
-              disabled={loading}
-              className={`px-4 py-1.5 rounded-full border text-[8px] font-black uppercase transition-all ${loading ? "border-emerald-500 text-emerald-500 animate-pulse" : "border-white/10 text-gray-500 hover:border-emerald-500 hover:text-white"}`}
-            >
-              {loading
-                ? tL(lang, "[ SINCRONIZANDO ]", "[ SYNCHRONIZING ]")
-                : tL(lang, "[ ESCANEAR_RED ]", "[ SCAN_NETWORK ]")}
-            </button>
           </div>
         </div>
-
-        {analysis ? (
-          <div className="space-y-4 animate-in fade-in slide-in-from-top-2">
-            <div className="p-4 bg-emerald-500/5 border border-emerald-500/10 rounded-2xl shadow-inner">
-              <p className="text-[7px] text-emerald-500 font-black uppercase mb-2 tracking-widest italic flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" />{" "}
-                {tL(lang, "RESPUESTA DEL NÚCLEO:", "CORE RESPONSE:")}
-              </p>
-              <p className="text-xs text-gray-300 font-mono leading-relaxed italic">
-                {analysis}
-              </p>
-            </div>
-          </div>
-        ) : (
-          <div className="py-10 text-center border border-dashed border-white/5 rounded-3xl opacity-30 group-hover:opacity-50 transition-opacity">
-            <p className="text-[9px] font-black uppercase tracking-[0.4em] italic text-gray-400">
-              {tL(lang, "Esperando escaneo de frecuencia...", "Awaiting frequency scan...")}
-            </p>
-          </div>
-        )}
+        <span
+          className="rounded-full bg-white/5 px-3 py-1 text-[12px] tabular-nums text-gray-300"
+          title={tL(lang, "Créditos de IA: cada consulta usa 1", "AI credits: each query uses 1")}
+        >
+          {wallet.aiCredits} {tL(lang, "créditos IA", "AI credits")}
+        </span>
       </div>
+
+      {analysis ? (
+        <div className="mt-5 rounded-2xl border border-blue-500/20 bg-blue-600/[0.05] p-5">
+          <p className="whitespace-pre-wrap text-[15px] leading-relaxed text-gray-200">{analysis}</p>
+        </div>
+      ) : null}
+
+      <button
+        onClick={syncWithHiveMind}
+        disabled={loading}
+        className="mt-5 w-full rounded-xl bg-blue-600 py-3 text-sm font-semibold text-white transition hover:bg-blue-500 disabled:opacity-60"
+      >
+        {loading
+          ? tL(lang, "Analizando…", "Analyzing…")
+          : analysis
+            ? tL(lang, "Analizar de nuevo · 1 crédito IA", "Analyze again · 1 AI credit")
+            : tL(lang, "Analizar la comunidad · 1 crédito IA", "Analyze the community · 1 AI credit")}
+      </button>
       {/* 🟢 PEGAR AQUÍ, JUSTO ANTES DEL CIERRE FINAL */}
       <PaywallModal
         isOpen={isPaywallOpen}

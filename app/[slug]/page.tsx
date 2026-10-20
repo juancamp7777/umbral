@@ -407,110 +407,80 @@ function TacticalArbitrage({
   resources: any[];
   community: any;
 }) {
+  // 💡 Asesor de precios: la IA revisa los recursos del creador y sugiere precios.
+  // Solo muestra lo que responde la IA (antes mostraba porcentajes inventados al azar).
   const [analyzing, setAnalyzing] = useState(false);
-  const [result, setResult] = useState<any>(null);
+  const [advice, setAdvice] = useState<string>("");
+  const wallet = useWallet();
 
   const executeAnalysis = async () => {
-    // Si no hay recursos, no analizamos para evitar error
     if (!resources || resources.length === 0) {
-      alert(
-        tL(lang, "Bóveda vacía. Sube suministros primero.", "Vault empty. Upload supplies first."),
-      );
+      toast.info(tL(lang, "Primero sube al menos un recurso en la pestaña Recursos.", "First upload at least one resource in the Resources tab."));
       return;
     }
-
     setAnalyzing(true);
+    setAdvice("");
     try {
       const response = await fetch("/api/chat", {
         method: "POST",
         headers: await authJsonHeaders(),
         body: JSON.stringify({
           prompt:
-            "Analyze my vault supplies. Compare the intellectual value of my PDFs/links with consulting prices in the USA. Give me a Market Gap (%) and a Value Projection ($). Respond in a cold, tactical, short way.",
-          context: JSON.stringify(
-            resources.map((r) => ({ title: r.title, type: r.file_type })),
-          ),
-          lang: lang,
+            lang === "es"
+              ? "Eres un asesor de precios para creadores. Revisa mis recursos (título y tipo) y sugiere un precio en dólares o en energía para cada uno, y 3 ideas concretas para venderlos mejor. Responde corto, claro y en español."
+              : "You are a pricing advisor for creators. Review my resources (title and type), suggest a price in dollars or energy for each, and 3 concrete ideas to sell them better. Answer short and clear.",
+          context: JSON.stringify({
+            community: community?.title || "",
+            resources: resources.map((r) => ({ title: r.title, type: r.file_type, energy: r.energy_required || 0 })),
+          }),
+          lang,
         }),
       });
-
-      const data = await response.json();
-
-      setResult({
-        gap: Math.floor(Math.random() * (60 - 30) + 30) + "%",
-        market_value: "$" + ((community?.price || 29) * 3.5).toFixed(2),
-        directive:
-          data.text ||
-          (tL(lang, "Aumentar frecuencia de cobro a 150⚡.", "Increase charging frequency to 150⚡.")),
-      });
-    } catch (error) {
-      console.error("Neural Link Failure:", error);
+      const data = await response.json().catch(() => ({}));
+      if (data?.needsRecharge) {
+        setAdvice(tL(lang, "Te quedaste sin créditos de IA. Recarga para seguir usando las herramientas.", "You're out of AI credits. Top up to keep using the tools."));
+      } else {
+        setAdvice(data?.text || tL(lang, "No llegó respuesta. Inténtalo de nuevo.", "No answer came back. Try again."));
+        wallet.refresh();
+      }
+    } catch {
+      setAdvice(tL(lang, "No se pudo conectar. Inténtalo de nuevo.", "Couldn't connect. Try again."));
     } finally {
       setAnalyzing(false);
     }
   };
 
   return (
-    <div
-      className={`md:col-span-2 bg-[#050505] border-2 p-8 rounded-[40px] relative overflow-hidden group mb-8 transition-all duration-1000 ${analyzing ? "border-red-500 animate-pulse shadow-[0_0_40px_rgba(239,68,68,0.2)]" : "border-emerald-500/30 shadow-[0_0_50px_rgba(16,185,129,0.1)]"}`}
-    >
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(16,185,129,0.05)_1px,transparent_1px)] bg-[size:100%_3px] pointer-events-none" />
-      <div className="relative z-10">
-        <div className="flex justify-between items-start mb-6">
-          <h3 className="text-xl font-black italic text-emerald-500 uppercase tracking-tighter">
-            Tactical Arbitrage AI
-          </h3>
-          <span className="text-[8px] font-mono text-emerald-500/50 animate-pulse">
-            [ ENGINE_V1.0_ACTIVE ]
-          </span>
-        </div>
-        {!result ? (
-          <button
-            onClick={executeAnalysis}
-            disabled={analyzing}
-            className="w-full py-4 bg-emerald-600/10 border border-emerald-500/40 rounded-2xl text-[10px] font-black uppercase tracking-[0.4em] text-emerald-400 hover:bg-emerald-600 hover:text-white transition-all italic"
-          >
-            {analyzing
-              ? tL(lang, "ESCANEANDO HUECOS...", "SCANNING GAPS...")
-              : tL(lang, "EJECUTAR AUDITORÍA DE VALOR", "EXECUTE VALUE AUDIT")}
-          </button>
-        ) : (
-          <div className="space-y-4 animate-in fade-in zoom-in duration-500">
-            <div className="grid grid-cols-2 gap-4">
-              <div className="bg-black/60 p-4 rounded-2xl border border-white/5">
-                <p className="text-[7px] text-gray-500 uppercase font-black tracking-widest">
-                  Market Gap
-                </p>
-                <p className="text-2xl font-black text-emerald-500 italic">
-                  {result.gap}
-                </p>
-              </div>
-              <div className="bg-black/60 p-4 rounded-2xl border border-white/5">
-                <p className="text-[7px] text-gray-500 uppercase font-black tracking-widest">
-                  Value Projection
-                </p>
-                <p className="text-2xl font-black text-white italic">
-                  {result.market_value}
-                </p>
-              </div>
-            </div>
-            <div className="p-4 bg-emerald-500/5 border border-emerald-500/20 rounded-2xl text-left">
-              <p className="text-[9px] text-emerald-400 font-bold uppercase italic leading-relaxed">
-                <span className="text-white mr-2">
-                  {tL(lang, "DIRECTIVA:", "DIRECTIVE:")}
-                </span>
-                {result.directive}
-              </p>
-            </div>
-            <button
-              onClick={() => setResult(null)}
-              className="text-[7px] text-gray-600 uppercase font-black tracking-widest hover:text-white transition-colors"
-            >
-              {tL(lang, "[ RECALIBRAR_SENSOR ]", "[ RECALIBRATE_SENSOR ]")}
-            </button>
+    <div className="md:col-span-2 rounded-3xl border border-white/10 bg-[#0b0b0f] p-6 md:p-8">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="flex items-start gap-4">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/10 text-2xl">💡</div>
+          <div>
+            <h3 className="font-display text-xl font-bold text-white">{tL(lang, "Asesor de precios", "Pricing advisor")}</h3>
+            <p className="mt-1 text-sm text-gray-400">
+              {tL(lang, "La IA revisa tus recursos y te sugiere cuánto cobrar y cómo venderlos mejor.", "The AI reviews your resources and suggests what to charge and how to sell them better.")}
+            </p>
           </div>
-        )}
+        </div>
+        <span className="rounded-full bg-white/5 px-3 py-1 text-[12px] text-gray-400">{tL(lang, "Solo tú lo ves", "Only you see this")}</span>
       </div>
+
+      {advice ? (
+        <div className="mt-5 rounded-2xl border border-emerald-500/20 bg-emerald-500/[0.04] p-5">
+          <p className="whitespace-pre-wrap text-[15px] leading-relaxed text-gray-200">{advice}</p>
+          <button onClick={() => setAdvice("")} className="mt-4 text-[13px] text-gray-400 hover:text-white">
+            {tL(lang, "Pedir otra sugerencia", "Ask again")}
+          </button>
+        </div>
+      ) : (
+        <button
+          onClick={executeAnalysis}
+          disabled={analyzing}
+          className="mt-5 w-full rounded-xl bg-emerald-600 py-3 text-sm font-semibold text-white transition hover:bg-emerald-500 disabled:opacity-60"
+        >
+          {analyzing ? tL(lang, "Analizando tus recursos…", "Analyzing your resources…") : tL(lang, "Analizar mis recursos · 1 crédito IA", "Analyze my resources · 1 AI credit")}
+        </button>
+      )}
     </div>
   );
 }
@@ -736,29 +706,7 @@ export default function CommunityPage() {
         : "Análisis pendiente",
     };
 
-    // --- SISTEMA DE INICIO BILINGÜE ---
-    const systemBoot =
-      lang === "es"
-        ? `>>> SISTEMA]: INICIANDO ESCANEO DE RETINA...
-[SISTEMA]: IDENTIDAD CONFIRMADA: OPERADOR NIVEL ALPHA.
-[SISTEMA]: CARGANDO NÚCLEO DE DATOS UMBRAL...
---------------------------------------------------\n\n`
-        : `>>> SYSTEM]: INITIATING RETINA SCAN...
-[SYSTEM]: IDENTITY CONFIRMED: ALPHA LEVEL OPERATOR.
-[SYSTEM]: LOADING UMBRAL DATA CORE...
---------------------------------------------------\n\n`;
-
-    // --- ⚡ MODO DIOS: MANUAL TOTAL (Se queda igual, lógica local) ---
-    if (protocolInput.includes("Ejecutar Protocolo de Inducción Total")) {
-      setTimeout(() => {
-        setIsScanning(false);
-        setRoadmapResult(`${systemBoot}**[SISTEMA]: MODO DIOS ACTIVADO - MANUAL DE OPERACIONES.**
-... (resto de tu texto de modo dios) ...`);
-        setIsGenerating(false);
-        requestLock.current = false;
-      }, 2000);
-      return;
-    }
+    const systemBoot = "";
 
     // 2. CONEXIÓN AL NÚCLEO SEGURO (LÓGICA CON GEMINI 2.5 FLASH VÍA BACKEND)
 
@@ -784,20 +732,21 @@ export default function CommunityPage() {
 
       // MANEJO ANTI-SATURACIÓN (429)
       if (response.status === 429) {
-        setRoadmapResult(
-          systemBoot + ">>> SISTEMA SATURADO. ESPERA 60 SEGUNDOS.",
-        );
+        setRoadmapResult(tL(lang, "Hay muchas consultas en este momento. Inténtalo de nuevo en un minuto.", "Too many requests right now. Try again in a minute."));
+        setIsScanning(false);
         return;
       }
 
       if (!response.ok) throw new Error("Fallo en la matriz neuronal");
 
       const data = await response.json();
-      const aiResponse = data.text || ">>> ERROR DE COMUNICACIÓN.";
+      const aiResponse = data.needsRecharge
+        ? tL(lang, "Te quedaste sin créditos de IA. Recarga para seguir usando las herramientas.", "You're out of AI credits. Top up to keep using the tools.")
+        : data.text || tL(lang, "No llegó respuesta. Inténtalo de nuevo.", "No answer came back. Try again.");
 
       setRoadmapResult(systemBoot);
-      await new Promise((resolve) => setTimeout(resolve, 2000));
       setIsScanning(false);
+      wallet.refresh();
       setRoadmapResult((prev) => prev + aiResponse);
 
       // ⚡ PEGALO JUSTO AQUÍ (Sensor de Inteligencia)
@@ -813,7 +762,7 @@ export default function CommunityPage() {
       });
     } catch (error) {
       console.error("Error en el núcleo:", error);
-      setRoadmapResult(">>> ERROR EN EL NÚCLEO: PROTOCOLO INTERRUMPIDO.");
+      setRoadmapResult(tL(lang, "No se pudo crear el plan. Revisa tu conexión e inténtalo de nuevo.", "The plan couldn't be created. Check your connection and try again."));
       setIsScanning(false);
     } finally {
       // 3. LIBERACIÓN TOTAL
@@ -2723,7 +2672,8 @@ async function handleDeleteCommunity() {
                   resources={resources}
                   HiveMindOracle={HiveMindOracle}
                   TacticalArbitrage={TacticalArbitrage}
-                  // ⚡ INYECTAMOS LOS NUEVOS CABLES AQUÍ:
+                  isOwner={isAdmin || user?.id === community?.owner_id}
+                  setGrowth={setGrowth}
                   userHistory={executionData?.slice(0, 10) || []}
                   isDeepWorkActive={isDeepWorkActive}
                   setIsDeepWorkActive={setFocusActive}

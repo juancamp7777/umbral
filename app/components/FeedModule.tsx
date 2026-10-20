@@ -2,6 +2,43 @@
 import { tL } from "@/lib/languages";
 import React from "react";
 
+// Tipos de publicación. El "id" es el valor que ya está guardado en la base de datos: no cambiarlo.
+const CATEGORIES = [
+  {
+    id: "CÓDIGO DE VALOR",
+    icon: "💡",
+    es: "Aporte",
+    en: "Insight",
+    plEs: "Aportes",
+    plEn: "Insights",
+    hintEs: "Comparte algo que sabes: un consejo, una estrategia o un recurso.",
+    hintEn: "Share something you know: a tip, a strategy or a resource.",
+    on: "border-blue-500/40 bg-blue-600/15 text-blue-200",
+  },
+  {
+    id: "PETICIÓN DE ENLACE",
+    icon: "🙋",
+    es: "Pregunta",
+    en: "Question",
+    plEs: "Preguntas",
+    plEn: "Questions",
+    hintEs: "Pide ayuda o una opinión a la comunidad.",
+    hintEn: "Ask the community for help or an opinion.",
+    on: "border-emerald-500/40 bg-emerald-500/10 text-emerald-200",
+  },
+  {
+    id: "HITO DE PODER",
+    icon: "🏆",
+    es: "Logro",
+    en: "Win",
+    plEs: "Logros",
+    plEn: "Wins",
+    hintEs: "Cuenta un resultado: una venta, una meta cumplida, un avance.",
+    hintEn: "Share a result: a sale, a goal reached, a step forward.",
+    on: "border-amber-500/40 bg-amber-500/10 text-amber-200",
+  },
+];
+
 export default function FeedModule({
   posts,
   likes,
@@ -52,193 +89,105 @@ export default function FeedModule({
       <div className="flex flex-col lg:flex-row gap-8 items-start animate-in fade-in duration-700">
         <section className="flex-1 space-y-12 w-full">
           {(isAdmin || user?.id === community?.owner_id || hasAccess) && (
-            <div
-              className={`relative p-[2px] rounded-[48px] transition-all duration-1000 ${
-                stats.totalLikes * 10 >= 500
-                  ? "bg-gradient-to-r from-purple-600 via-blue-500 to-purple-600 animate-pulse shadow-[0_0_40px_rgba(168,85,247,0.2)]"
-                  : stats.totalLikes * 10 >= 100
-                    ? "bg-gradient-to-r from-blue-600 to-blue-900 shadow-[0_0_20px_rgba(168,85,247,0.1)]"
-                    : "bg-white/10"
-              }`}
-            >
-              <div className="bg-[#0a0a0a] p-10 rounded-[45px] group focus-within:border-blue-500/30 transition-all">
-                <div className="mb-3 flex items-center gap-2">
-                  <span className="text-sm font-semibold text-blue-300">
-                    {tL(lang, "Comparte con la comunidad", "Share with the community")}
-                  </span>
-                </div>
+            <div className="rounded-3xl border border-white/10 bg-[#0b0b0f] p-6 md:p-8 transition focus-within:border-blue-500/40">
+              <p className="mb-3 text-sm font-semibold text-blue-300">
+                {tL(lang, "Comparte con la comunidad", "Share with the community")}
+              </p>
 
-                <textarea
-                  className="w-full resize-none bg-transparent text-[17px] leading-relaxed text-white outline-none placeholder:text-gray-600"
-                  placeholder={tL(lang, "Escribe algo…", "Write something…")}
-                  rows={3}
-                  value={newPost}
-                  onChange={(e) => setNewPost(e.target.value)}
-                />
-                <div
-                  className={`mt-4 p-4 rounded-2xl border transition-all ${hasBroadcaster ? "border-blue-500/30 bg-blue-500/5" : "border-white/5 bg-white/[0.02] opacity-50"}`}
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <span>{hasBroadcaster ? "📡" : "🔒"}</span>
-                      <p className="text-[10px] font-black uppercase tracking-widest text-white">
-                        {tL(lang, "Transmisión de Alta Frecuencia", "High Frequency Broadcast")}
-                      </p>
-                    </div>
-                    <input
-                      type="checkbox"
-                      disabled={!hasBroadcaster}
-                      checked={isPriority}
-                      onChange={(e) => setIsPriority(e.target.checked)}
-                      className="w-5 h-5 accent-blue-600 cursor-pointer disabled:cursor-not-allowed"
-                    />
-                  </div>
-                  {!hasBroadcaster && (
-                    <p className="text-[7px] text-blue-400/50 mt-2 italic uppercase">
-                      {tL(lang, "Requiere Protocolo Alpha I (Evolución de Búnker)", "Requires Alpha I Protocol (Bunker Evolution)")}
-                    </p>
-                  )}
-                </div>
-                {/* --- SELECTOR DE FRECUENCIA CON TOOLTIP DE SISTEMA --- */}
-                <div className="relative mt-8 mb-4">
-                  <div className="flex gap-3">
-                    {[
-                      {
-                        id: "CÓDIGO DE VALOR",
-                        label: tL(lang, "CÓDIGO DE VALOR", "VALUE CODE"),
-                        icon: "💠",
-                        info:
-                          tL(lang, "Inyecta sabiduría o estrategias técnicas para expandir la base de datos.", "Inject wisdom or technical strategies to expand the database."),
-                      },
-                      {
-                        id: "PETICIÓN DE ENLACE",
-                        label:
-                          tL(lang, "PETICIÓN DE ENLACE", "LINK REQUEST"),
-                        icon: "📡",
-                        info:
-                          tL(lang, "Solicita soporte o conexión con otros nodos para resolver fallos.", "Request support or connection with other nodes to resolve failures."),
-                      },
-                      {
-                        id: "HITO DE PODER",
-                        label:
-                          tL(lang, "HITO DE PODER", "POWER MILESTONE"),
-                        icon: "🏆",
-                        info:
-                          tL(lang, "Evidencia de dominio real: resultados, facturación o conquistas.", "Evidence of real dominance: results, billing, or conquests."),
-                      },
-                    ].map((cat) => (
+              <textarea
+                className="w-full resize-none bg-transparent text-[17px] leading-relaxed text-white outline-none placeholder:text-gray-600"
+                placeholder={tL(lang, "Escribe algo…", "Write something…")}
+                rows={3}
+                value={newPost}
+                onChange={(e) => setNewPost(e.target.value)}
+              />
+
+              {/* Tipo de publicación (los ids se guardan tal cual en la base de datos) */}
+              <div className="mt-5">
+                <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={tL(lang, "Tipo de publicación", "Post type")}>
+                  {CATEGORIES.map((cat) => {
+                    const on = postCategory === cat.id;
+                    return (
                       <button
                         key={cat.id}
-                        onMouseEnter={() =>
-                          setHoveredCategory(cat.info || null)
-                        }
-                        onMouseLeave={() => setHoveredCategory(null)}
-                        onClick={() => setPostCategory(cat.id || "")}
-                        /* 🎨 AJUSTE DE TAMAÑO: Reducimos padding y escala */
-                        className={`flex flex-col items-center gap-1.5 p-3 rounded-xl transition-all duration-500 group ${
-                          postCategory === cat.id
-                            ? "bg-white/10 scale-105"
-                            : "hover:bg-white/5 opacity-40 hover:opacity-100"
+                        type="button"
+                        role="radio"
+                        aria-checked={on}
+                        onClick={() => setPostCategory(cat.id)}
+                        className={`flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
+                          on ? cat.on : "border-white/10 text-gray-400 hover:border-white/20 hover:text-white"
                         }`}
                       >
-                        {/* Icono más pequeño (de 2xl a xl) */}
-                        <span className="text-xl">{cat.icon}</span>
-
-                        {/* Texto más compacto (de 10px a 8px) */}
-                        <span
-                          className={`text-[8px] font-black uppercase tracking-widest text-center leading-tight max-w-[60px] ${
-                            postCategory === cat.id
-                              ? "text-white"
-                              : "text-gray-500"
-                          }`}
-                        >
-                          {cat.label}
-                        </span>
-
-                        {postCategory === cat.id && (
-                          <div className="w-1 h-1 rounded-full bg-blue-500 animate-pulse mt-0.5" />
-                        )}
+                        <span>{cat.icon}</span>
+                        {tL(lang, cat.es, cat.en)}
                       </button>
-                    ))}
-                  </div>
-
-                  {/* VENTANA EMERGENTE DE PROTOCOLO (TOOLTIP) */}
-                  <div
-                    className={`absolute -top-16 left-0 right-0 p-4 bg-[#0a0a0a] border border-blue-500/30 rounded-2xl shadow-2xl transition-all duration-500 pointer-events-none z-50 ${
-                      hoveredCategory
-                        ? "opacity-100 translate-y-0"
-                        : "opacity-0 translate-y-2"
-                    }`}
-                  >
-                    <p className="text-[9px] text-blue-400 font-bold leading-relaxed italic uppercase tracking-tighter text-center">
-                      <span className="text-white mr-2">
-                        {"//"} {tL(lang, "PROTOCOLO_", "PROTOCOL_")}
-                      </span>
-                      {hoveredCategory}
-                    </p>
-                    <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-[#0a0a0a] border-r border-b border-blue-500/30 rotate-45"></div>
-                  </div>
+                    );
+                  })}
                 </div>
-                <div className="flex justify-between items-center mt-6">
-                  <div className="flex gap-2">
-                    <span className="text-[10px] text-gray-600 font-black italic">
-                      {tL(lang, "POTENCIA", "POWER")}:{" "}
-                      {stats.totalLikes * 10} ⚡
-                    </span>
-                  </div>
+                <p className="mt-2 text-[13px] text-gray-500">
+                  {(() => {
+                    const c = CATEGORIES.find((x) => x.id === postCategory) || CATEGORIES[0];
+                    return tL(lang, c.hintEs, c.hintEn);
+                  })()}
+                </p>
+              </div>
 
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-white/5 pt-5">
+                {/* Destacar: solo con la mejora Alpha I del Arsenal */}
+                <label
+                  className={`flex items-center gap-3 text-sm ${hasBroadcaster ? "cursor-pointer text-gray-300" : "cursor-not-allowed text-gray-600"}`}
+                  title={hasBroadcaster ? "" : tL(lang, "Se activa con la mejora Alpha I del Arsenal", "Unlocks with the Alpha I upgrade in the Arsenal")}
+                >
+                  <span className="relative inline-flex">
+                    <input
+                      type="checkbox"
+                      className="peer sr-only"
+                      disabled={!hasBroadcaster}
+                      checked={!!isPriority}
+                      onChange={(e) => setIsPriority(e.target.checked)}
+                    />
+                    <span className="h-6 w-11 rounded-full bg-white/10 transition peer-checked:bg-blue-600 peer-focus-visible:ring-2 peer-focus-visible:ring-blue-400" />
+                    <span className="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white transition peer-checked:translate-x-5" />
+                  </span>
+                  <span>
+                    {hasBroadcaster ? "📣 " : "🔒 "}
+                    {tL(lang, "Destacar publicación", "Highlight post")}
+                    {!hasBroadcaster && (
+                      <span className="block text-[12px] text-gray-600">
+                        {tL(lang, "Se activa con la mejora Alpha I del Arsenal", "Unlocks with the Alpha I upgrade in the Arsenal")}
+                      </span>
+                    )}
+                  </span>
+                </label>
+
+                <div className="flex items-center gap-4">
+                  <span className="hidden text-[13px] text-amber-300/80 sm:inline">+10⚡ {tL(lang, "por publicar", "for posting")}</span>
                   <button
                     onClick={handleCreatePost}
                     disabled={posting || !newPost.trim()}
-                    className={`px-12 py-4 rounded-full font-black text-[11px] uppercase transition-all active:scale-95 ${
-                      !newPost.trim()
-                        ? "bg-white/5 text-gray-700 cursor-not-allowed"
-                        : stats.totalLikes * 10 >= 500
-                          ? "bg-purple-600 text-white shadow-[0_0_30px_rgba(168,85,247,0.4)] hover:bg-white hover:text-purple-600 animate-[pulse_4s_infinite_ease-in-out]"
-                          : "bg-blue-600 text-white shadow-[0_0_30px_rgba(147,51,234,0.3)] hover:scale-105 animate-[pulse_4s_infinite_ease-in-out]"
-                    }`}
+                    className="rounded-xl bg-blue-600 px-8 py-3 text-sm font-semibold text-white transition hover:bg-blue-500 active:scale-95 disabled:cursor-not-allowed disabled:bg-white/5 disabled:text-gray-600"
                   >
-                    {posting
-                      ? tL(lang, "Sincronizando...", "Syncing...")
-                      : tL(lang, "PUBLICAR TRANSMISIÓN", "POST TRANSMISSION")}
+                    {posting ? tL(lang, "Publicando…", "Posting…") : tL(lang, "Publicar", "Post")}
                   </button>
                 </div>
               </div>
             </div>
           )}
-          {/* --- CONSOLA DE FILTRADO DE FRECUENCIAS --- */}
-          <div className="flex items-center gap-4 mb-10 pb-4 border-b border-white/5 overflow-x-auto scrollbar-hide">
-            <span className="text-[8px] font-black text-gray-600 uppercase tracking-[0.3em] italic mr-2 whitespace-nowrap">
-              {tL(lang, "Filtrar Señal:", "Filter Signal:")}
-            </span>
-            {[
-              {
-                id: "TODOS",
-                label: tL(lang, "RED COMPLETA", "FULL NETWORK"),
-              },
-              {
-                id: "CÓDIGO DE VALOR",
-                label: tL(lang, "VALOR", "VALUE"),
-              },
-              {
-                id: "PETICIÓN DE ENLACE",
-                label: tL(lang, "ENLACES", "LINKS"),
-              },
-              {
-                id: "HITO DE PODER",
-                label: tL(lang, "PODER", "POWER"),
-              },
-            ].map((filter) => (
+
+          {/* Filtros */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-hide" role="tablist" aria-label={tL(lang, "Filtrar publicaciones", "Filter posts")}>
+            {[{ id: "TODOS", icon: "", es: "Todo", en: "All" }, ...CATEGORIES.map((c) => ({ id: c.id, icon: c.icon, es: c.plEs, en: c.plEn }))].map((f) => (
               <button
-                key={filter.id}
-                onClick={() => setFilterCategory(filter.id)}
-                className={`px-4 py-2 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all whitespace-nowrap ${
-                  filterCategory === filter.id
-                    ? "bg-blue-600/10 text-blue-500 border border-blue-500/30 shadow-[0_0_15px_rgba(168,85,247,0.1)]"
-                    : "text-gray-600 hover:text-white"
+                key={f.id}
+                role="tab"
+                aria-selected={filterCategory === f.id}
+                onClick={() => setFilterCategory(f.id)}
+                className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition ${
+                  filterCategory === f.id ? "bg-white text-black" : "text-gray-400 hover:bg-white/5 hover:text-white"
                 }`}
               >
-                {filter.label}
+                {f.icon ? `${f.icon} ` : ""}
+                {tL(lang, f.es, f.en)}
               </button>
             ))}
           </div>
@@ -287,23 +236,14 @@ export default function FeedModule({
                       </button>
                     </div>
                     <div className="mb-6 flex justify-start">
-                      <span
-                        className={`text-[7px] font-black px-4 py-1.5 border rounded-full uppercase tracking-[0.4em] italic shadow-lg transition-all duration-500 ${
-                          post.category === "HITO DE PODER"
-                            ? "bg-amber-500/10 border-amber-500/30 text-amber-500 shadow-[0_0_15px_rgba(245,158,11,0.2)]"
-                            : post.category === "PETICIÓN DE ENLACE"
-                              ? "bg-purple-500/10 border-purple-500/30 text-purple-400 shadow-[0_0_15px_rgba(168,85,247,0.2)]"
-                              : "bg-blue-600/10 border-blue-500/20 text-blue-500 shadow-[0_0_15px_rgba(168,85,247,0.1)]"
-                        }`}
-                      >
-                        {lang === "es"
-                          ? post.category || "CÓDIGO DE VALOR"
-                          : post.category === "PETICIÓN DE ENLACE"
-                            ? "LINK REQUEST"
-                            : post.category === "HITO DE PODER"
-                              ? "POWER MILESTONE"
-                              : "VALUE CODE"}
-                      </span>
+                      {(() => {
+                        const c = CATEGORIES.find((x) => x.id === post.category) || CATEGORIES[0];
+                        return (
+                          <span className={`rounded-full border px-3 py-1 text-[12px] font-medium ${c.on}`}>
+                            {c.icon} {tL(lang, c.es, c.en)}
+                          </span>
+                        );
+                      })()}
                     </div>
                     {/* Efecto de Rayos de Fondo para Posts Legendarios */}
                     {isLegendary && (

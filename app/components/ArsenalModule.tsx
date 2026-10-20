@@ -4,6 +4,33 @@ import React from "react";
 import Link from "next/link";
 import { P2P_MARKET_ENABLED } from "@/lib/config";
 
+const TOPICS = [
+  {
+    id: "ventas",
+    icon: "💰",
+    es: "Vender más",
+    en: "Sell more",
+    exEs: "Quiero conseguir mis primeros 10 clientes para: ",
+    exEn: "I want to get my first 10 customers for: ",
+  },
+  {
+    id: "contenido",
+    icon: "📱",
+    es: "Crear contenido",
+    en: "Create content",
+    exEs: "Dame un plan de contenido de 2 semanas para: ",
+    exEn: "Give me a 2-week content plan for: ",
+  },
+  {
+    id: "mindset",
+    icon: "🧠",
+    es: "Enfoque y hábitos",
+    en: "Focus and habits",
+    exEs: "Me cuesta ser constante con: ",
+    exEn: "I struggle to stay consistent with: ",
+  },
+];
+
 export default function ArsenalModule({
   lang,
   community,
@@ -11,6 +38,7 @@ export default function ArsenalModule({
   resources,
   HiveMindOracle,
   TacticalArbitrage,
+  isOwner,
   isDeepWorkActive,
   setIsDeepWorkActive,
   dwTime,
@@ -18,307 +46,204 @@ export default function ArsenalModule({
   capital,
   setCapital,
   growth,
+  setGrowth,
   years,
-  userHistory, // ⚡ RECIBE EL CABLE
-  userEnergy, // ⚡ RECIBE EL CABLE
+  userHistory,
+  userEnergy,
   selectedProtocol,
   setSelectedProtocol,
   protocolInput,
   setProtocolInput,
   handleUnlockRoadmap,
   roadmapResult,
-  displayedText,
   isGenerating,
 }: any) {
+  const money = (n: number) =>
+    "US$" + Math.round(n).toLocaleString(lang === "en" ? "en-US" : "es-CO");
+  const yrs = Number(years) || 5;
+  const future = Number(capital || 0) * Math.pow(1 + Number(growth || 0) / 100, yrs);
+  const hh = Math.floor((dwTime || 0) / 3600);
+  const mm = Math.floor(((dwTime || 0) % 3600) / 60);
+  const ss = (dwTime || 0) % 60;
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const topic = TOPICS.find((t) => t.id === selectedProtocol);
+
   return (
-    <section className="animate-in fade-in duration-700 space-y-12 pb-20">
-      <header className="text-center mb-16">
-        <h3 className="text-[12px] font-black uppercase tracking-[0.9em] text-blue-500 mb-2 italic">
-          {tL(lang, "Arsenal de Operaciones", "Operations Arsenal")}
-        </h3>
-        <p className="text-gray-600 text-[9px] font-bold uppercase tracking-widest italic">
-          {tL(lang, "Herramientas de Ejecución para Nodos de Élite", "Execution Tools for Elite Nodes")}
+    <section className="animate-in fade-in duration-500 space-y-8 pb-20">
+      <header>
+        <h2 className="font-display text-3xl font-bold text-white">{tL(lang, "Arsenal", "Arsenal")}</h2>
+        <p className="mt-1 text-sm text-gray-400">
+          {tL(lang, "Herramientas para avanzar más rápido: IA, enfoque y números.", "Tools to move faster: AI, focus and numbers.")}
         </p>
       </header>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {/* Busca esta sección en ArsenalModule.tsx y reemplázala */}
-        <HiveMindOracle
-          lang={lang}
-          posts={posts}
-          userHistory={userHistory}
-          userEnergy={userEnergy}
-        />
-        {/* ⚡ CARD DE ACCESO AL MARKETPLACE P2P (apagado hasta que sea seguro) */}
-        {P2P_MARKET_ENABLED && (
-        <div className="md:col-span-2 bg-[#050505] border border-blue-500/30 p-8 rounded-[40px] relative overflow-hidden group hover:border-blue-500 transition-all duration-500 shadow-[0_0_30px_rgba(168,85,247,0.1)]">
-          {/* Efecto de radar de fondo */}
-          <div className="absolute -right-20 -bottom-20 w-64 h-64 bg-blue-600/10 blur-[80px] group-hover:bg-blue-600/20 transition-all" />
 
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6 relative z-10">
-            <div className="text-center md:text-left">
-              <h4 className="text-[10px] font-black text-blue-500 uppercase tracking-[0.4em] mb-2 italic">
-                Liquidity Protocol v2.0
-              </h4>
-              <h3 className="text-2xl font-black text-white italic uppercase tracking-tighter">
-                {tL(lang, "Terminal de Arbitraje P2P", "P2P Arbitrage Terminal")}
-              </h3>
-              <p className="text-gray-500 text-[10px] uppercase font-bold tracking-widest mt-2 max-w-md">
-                {tL(lang, "Compra y vende energía (⚡) directamente con otros nodos. Liquidez inmediata bajo protocolo de búnker.", "Buy and sell energy (⚡) directly with other nodes. Immediate liquidity under bunker protocol.")}
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <HiveMindOracle lang={lang} posts={posts} userHistory={userHistory} userEnergy={userEnergy} />
+
+        {isOwner && <TacticalArbitrage lang={lang} resources={resources} community={community} />}
+
+        {P2P_MARKET_ENABLED && (
+          <div className="md:col-span-2 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-white/10 bg-[#0b0b0f] p-6 md:p-8">
+            <div>
+              <h3 className="font-display text-xl font-bold text-white">{tL(lang, "Mercado de energía", "Energy market")}</h3>
+              <p className="mt-1 text-sm text-gray-400">
+                {tL(lang, "Compra y vende energía (⚡) con otras personas.", "Buy and sell energy (⚡) with other people.")}
               </p>
             </div>
-
-            <Link href="/market">
-              <button className="px-12 py-5 bg-white text-black font-[1000] text-[10px] uppercase tracking-[0.3em] italic rounded-2xl hover:bg-blue-600 hover:text-white transition-all shadow-[0_10px_40px_rgba(0,0,0,0.5)] active:scale-95">
-                {tL(lang, "ENTRAR_A_LA_RED", "ENTER_NETWORK")}
-              </button>
+            <Link href="/market" className="rounded-xl bg-white px-6 py-3 text-sm font-semibold text-black hover:bg-gray-200">
+              {tL(lang, "Ir al mercado", "Go to the market")}
             </Link>
           </div>
-        </div>
         )}
 
-        {/* ⚡ ESTA ES LA LÍNEA QUE DEBES PEGAR ⚡ */}
-        <TacticalArbitrage
-          lang={lang}
-          resources={resources}
-          community={community}
-        />
-        {/* --- HERRAMIENTA 1: DEEP WORK TRACKER --- */}
+        {/* ⏱️ Modo Enfoque */}
         <div
-          className={`p-10 rounded-[40px] border transition-all duration-1000 ${isDeepWorkActive ? "bg-blue-600/20 border-blue-500 shadow-[0_0_50px_rgba(168,85,247,0.2)]" : "bg-[#080808] border-white/5"}`}
+          className={`flex flex-col rounded-3xl border p-6 md:p-8 transition ${
+            isDeepWorkActive ? "border-blue-500/50 bg-blue-600/[0.07]" : "border-white/10 bg-[#0b0b0f]"
+          }`}
         >
-          <div className="flex justify-between items-start mb-8">
+          <div className="flex items-start gap-4">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/5 text-2xl">
+              {isDeepWorkActive ? "🌀" : "⏱️"}
+            </div>
             <div>
-              <h4 className="text-xl font-black italic uppercase tracking-tighter text-white">
-                {tL(lang, "Modo Enfoque", "Focus Mode")}
-              </h4>
-              <p className="text-[8px] font-black text-blue-500 uppercase tracking-widest mt-1">
-                {tL(lang, "Frecuencia de Trabajo Puro", "Pure Work Frequency")}
+              <h3 className="font-display text-xl font-bold text-white">{tL(lang, "Modo Enfoque", "Focus Mode")}</h3>
+              <p className="mt-1 text-sm text-gray-400">
+                {tL(lang, "Trabaja sin distracciones. +1⚡ por minuto, hasta 120 al día.", "Work without distractions. +1⚡ per minute, up to 120 a day.")}
               </p>
             </div>
-            <span className="text-2xl animate-pulse">
-              {isDeepWorkActive ? "🌀" : "⏱️"}
-            </span>
           </div>
-
-          <div className="text-center py-10">
-            <div className="text-6xl font-black italic tabular-nums text-white mb-4">
-              {new Date(dwTime * 1000).toISOString().substr(11, 8)}
-            </div>
-            <p className="text-[7px] text-gray-500 uppercase font-black tracking-[0.3em]">
-              {tL(lang, "Tiempo de Vida Invertido", "Invested Life Time")}
-            </p>
-          </div>
-
+          <p className="my-8 text-center font-display text-6xl font-extrabold tabular-nums text-white" aria-live="polite">
+            {pad(hh)}:{pad(mm)}:{pad(ss)}
+          </p>
           <button
             onClick={() => {
-              // ⚡ PASO TÁCTICO: Si el protocolo está activo, guardamos los segundos antes de apagar
-              if (isDeepWorkActive) {
-                syncWorkTime();
-              }
+              if (isDeepWorkActive) syncWorkTime();
               setIsDeepWorkActive(!isDeepWorkActive);
             }}
-            className={`w-full py-5 rounded-2xl font-black text-[10px] uppercase tracking-[0.4em] transition-all ${
-              isDeepWorkActive
-                ? "bg-red-600 text-white shadow-lg"
-                : "bg-white text-black hover:bg-blue-600 hover:text-white"
+            className={`mt-auto w-full rounded-xl py-3 text-sm font-semibold transition ${
+              isDeepWorkActive ? "bg-red-600 text-white hover:bg-red-500" : "bg-white text-black hover:bg-gray-200"
             }`}
           >
-            {isDeepWorkActive
-              ? tL(lang, "DETENER PROTOCOLO", "STOP PROTOCOL")
-              : tL(lang, "INICIAR ENFOQUE", "START FOCUS")}
+            {isDeepWorkActive ? tL(lang, "Terminar y guardar", "Finish and save") : tL(lang, "Empezar enfoque", "Start focus")}
           </button>
         </div>
 
-        {/* --- HERRAMIENTA 2: WEALTH FORGE --- */}
-        <div className="bg-[#080808] border border-white/5 p-10 rounded-[40px] shadow-2xl relative overflow-hidden group transition-all hover:border-amber-500/30">
-          <div className="flex justify-between items-start mb-8 relative z-10">
+        {/* 📈 Calculadora de crecimiento */}
+        <div className="flex flex-col rounded-3xl border border-white/10 bg-[#0b0b0f] p-6 md:p-8">
+          <div className="flex items-start gap-4">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-400/10 text-2xl">📈</div>
             <div>
-              <h4 className="text-xl font-black italic uppercase tracking-tighter text-white">
-                Wealth Forge
-              </h4>
-              <p className="text-[8px] font-black text-amber-500 uppercase tracking-widest mt-1">
-                {tL(lang, "Proyección de Soberanía", "Sovereignty Projection")}
-              </p>
-            </div>
-            <span className="text-2xl">⚛️</span>
-          </div>
-
-          <div className="relative flex items-center justify-center py-6 z-10">
-            <div
-              className="rounded-full bg-gradient-to-tr from-amber-600 to-yellow-300 transition-all duration-700 ease-out shadow-[0_0_60px_rgba(245,158,11,0.3)]"
-              style={{
-                width: `${Math.min(80 + growth * 1.5, 150)}px`,
-                height: `${Math.min(80 + growth * 1.5, 150)}px`,
-                transform: `scale(${1 + capital / 100000})`,
-              }}
-            />
-            <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-              <p className="text-black font-black italic text-[11px]">
-                $
-                {Math.floor(
-                  capital * Math.pow(1 + growth / 100, 5),
-                ).toLocaleString()}
+              <h3 className="font-display text-xl font-bold text-white">{tL(lang, "Calculadora de crecimiento", "Growth calculator")}</h3>
+              <p className="mt-1 text-sm text-gray-400">
+                {tL(lang, "Mira cuánto podría crecer tu dinero con interés compuesto.", "See how much your money could grow with compound interest.")}
               </p>
             </div>
           </div>
-
-          <div className="space-y-4 mt-6 relative z-10">
+          <div className="my-6 text-center">
+            <p className="text-[13px] text-gray-400">{tL(lang, "En {n} años tendrías", "In {n} years you'd have").replace("{n}", String(yrs))}</p>
+            <p className="font-display text-5xl font-extrabold text-amber-300">{money(future)}</p>
+          </div>
+          <label className="block text-[13px] text-gray-400">
+            <span className="flex justify-between">
+              <span>{tL(lang, "Inversión inicial", "Starting amount")}</span>
+              <span className="font-semibold text-white">{money(capital)}</span>
+            </span>
             <input
               type="range"
-              min="100"
-              max="100000"
-              step="100"
-              value={lang === "es" ? capital : `USD ${capital}`}
+              min={100}
+              max={100000}
+              step={100}
+              value={capital}
               onChange={(e) => setCapital(Number(e.target.value))}
-              className="w-full h-1 bg-white/10 rounded-lg appearance-none cursor-pointer accent-amber-500"
+              className="mt-2 w-full accent-amber-400"
             />
-            <div className="flex justify-between text-[8px] font-black text-gray-500 uppercase tracking-widest">
-              <span>Capital: ${capital}</span>
-              <span>{tL(lang, "5 Años", "5 Years")}</span>
-            </div>
-          </div>
+          </label>
+          {setGrowth && (
+            <label className="mt-4 block text-[13px] text-gray-400">
+              <span className="flex justify-between">
+                <span>{tL(lang, "Crecimiento por año", "Growth per year")}</span>
+                <span className="font-semibold text-white">{growth}%</span>
+              </span>
+              <input
+                type="range"
+                min={1}
+                max={50}
+                step={1}
+                value={growth}
+                onChange={(e) => setGrowth(Number(e.target.value))}
+                className="mt-2 w-full accent-amber-400"
+              />
+            </label>
+          )}
+          <p className="mt-4 text-[12px] text-gray-600">
+            {tL(lang, "Es solo una estimación, no una promesa de ganancias.", "This is only an estimate, not a promise of returns.")}
+          </p>
         </div>
       </div>
-      <div className="bg-[#080808] border border-white/5 p-10 rounded-[40px] shadow-2xl relative overflow-hidden transition-all hover:border-purple-500/30">
-        <div className="flex justify-between items-start mb-10 relative z-10">
+
+      {/* 🗺️ Plan de acción con IA */}
+      <div className="rounded-3xl border border-white/10 bg-[#0b0b0f] p-6 md:p-8">
+        <div className="flex items-start gap-4">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-fuchsia-500/10 text-2xl">🗺️</div>
           <div>
-            <h4 className="text-xl font-black italic uppercase tracking-tighter text-white">
-              {tL(lang, "Bóveda de Protocolos", "Protocol Vault")}
-            </h4>
-            <p className="text-[8px] font-black text-purple-500 uppercase tracking-widest mt-1">
-              {tL(lang, "Ingeniería Inversa de Ataque", "Attack Reverse Engineering")}
+            <h3 className="font-display text-xl font-bold text-white">{tL(lang, "Plan de acción con IA", "AI action plan")}</h3>
+            <p className="mt-1 text-sm text-gray-400">
+              {tL(lang, "Elige un tema, cuéntale tu situación y la IA te arma un plan paso a paso.", "Pick a topic, describe your situation and the AI builds a step-by-step plan.")}
             </p>
           </div>
-          <span className="text-2xl">📜</span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8 relative z-10">
-          {[
-            {
-              id: "ventas",
-              label: tL(lang, "Estructura de Ventas", "Sales Structure"),
-              icon: "💰",
-            },
-            {
-              id: "contenido",
-              label: tL(lang, "Matriz de Viralidad", "Virality Matrix"),
-              icon: "📱",
-            },
-            {
-              id: "mindset",
-              label:
-                tL(lang, "Recalibración Mental", "Mental Recalibration"),
-              icon: "🧠",
-            },
-          ].map((p: any) => (
-            <button
-              key={p.id}
-              onClick={() => setSelectedProtocol(p.id)}
-              className={`p-5 rounded-2xl border text-[9px] font-black uppercase tracking-widest transition-all duration-300 ${
-                selectedProtocol === p.id
-                  ? "bg-purple-600 border-purple-400 text-white shadow-[0_0_20px_rgba(168,85,247,0.3)] scale-[1.02]"
-                  : "bg-white/5 border-white/5 text-gray-500 hover:text-white hover:bg-white/10"
-              }`}
-            >
-              <div className="text-xl mb-2">{p.icon}</div>
-              {p.label}
-            </button>
-          ))}
-        </div>
-
-        {selectedProtocol && (
-          <div className="animate-in slide-in-from-top-4 duration-500 relative z-10">
-            <div className="bg-purple-500/5 border border-purple-500/20 rounded-3xl p-8">
-              <label className="text-[7px] font-black text-purple-400 uppercase tracking-[0.3em] mb-4 block">
-                {tL(lang, "Entrada de Datos Operativos", "Operational Data Entry")}
-              </label>
-
-              <div className="flex flex-col w-full gap-4">
-                {/* PANEL DE PROTOCOLOS TÁCTICOS */}
-                <div className="flex flex-wrap gap-2">
-                  {[
-                    {
-                      label: tL(lang, "📦 LOGÍSTICA", "📦 LOGISTICS"),
-                      cmd:
-                        tL(lang, "Solicito estructura de suministros para: ", "Requesting supply structure for: "),
-                    },
-                    {
-                      label: tL(lang, "🧬 BIO-SQUASH", "🧬 BIO-SQUASH"),
-                      cmd:
-                        tL(lang, "Solicito recalibración mental por: ", "Requesting mental recalibration for: "),
-                    },
-                    {
-                      label: tL(lang, "📡 VIRALIDAD", "📡 VIRALITY"),
-                      cmd:
-                        tL(lang, "Analizar matriz de infección viral para: ", "Analyze viral infection matrix for: "),
-                    },
-                    {
-                      label: tL(lang, "⚡ MODO DIOS", "⚡ GOD MODE"),
-                      cmd:
-                        tL(lang, "Ejecutar Protocolo de Inducción Total. Explica detalladamente: 1. Qué es UMBRAL. 2. Cómo usar los 3 módulos (Logística, Bio-Squash, Viralidad). 3. Cómo maximizar los resultados de la Hoja de Ruta. Responde con tono de Inteligencia Táctica Superior.", "Execute Total Induction Protocol. Explain in detail: 1. What is UMBRAL. 2. How to use the 3 modules (Logistics, Bio-Squash, Virality). 3. How to maximize Roadmap results. Respond with a Superior Tactical Intelligence tone."),
-                    },
-                  ].map((btn) => (
-                    <button
-                      key={btn.label}
-                      type="button"
-                      onClick={() => setProtocolInput(btn.cmd)}
-                      className={`text-[9px] tracking-[0.2em] px-3 py-2 rounded-xl font-mono uppercase transition-all duration-300 ${
-                        btn.label === "⚡ MODO DIOS"
-                          ? "bg-amber-500/10 border border-amber-500/50 text-amber-400 shadow-[0_0_15px_rgba(245,158,11,0.2)] hover:bg-amber-500/20 hover:border-amber-400"
-                          : "bg-white/5 border border-purple-500/20 text-purple-300 hover:bg-purple-500/20 hover:border-purple-500"
-                      }`}
-                    >
-                      {btn.label}
-                    </button>
-                  ))}
-                </div>
-
-                {/* TU TEXTAREA ORIGINAL */}
-                <textarea
-                  className="w-full bg-black/40 border border-white/5 rounded-2xl p-6 text-white text-xs italic outline-none focus:border-purple-500/50 transition-all placeholder:text-gray-700"
-                  placeholder={
-                    lang === "es"
-                      ? `Describe el escenario para el protocolo de ${selectedProtocol}...`
-                      : `Describe the scenario for the ${selectedProtocol} protocol...`
-                  }
-                  rows={3}
-                  value={protocolInput}
-                  onChange={(e) => setProtocolInput(e.target.value)}
-                />
-              </div>
+        <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {TOPICS.map((t) => {
+            const on = selectedProtocol === t.id;
+            return (
               <button
-                onClick={handleUnlockRoadmap} // <--- AGREGAMOS ESTO
-                className="mt-6 w-full py-5 bg-purple-600 text-white rounded-2xl font-black text-[10px] uppercase tracking-[0.4em] hover:bg-purple-500 shadow-lg transition-all active:scale-95"
+                key={t.id}
+                type="button"
+                onClick={() => {
+                  setSelectedProtocol(t.id);
+                  if (!protocolInput?.trim()) setProtocolInput(tL(lang, t.exEs, t.exEn));
+                }}
+                className={`flex items-center gap-3 rounded-2xl border px-4 py-4 text-left text-sm font-semibold transition ${
+                  on ? "border-fuchsia-400/50 bg-fuchsia-500/10 text-white" : "border-white/10 text-gray-300 hover:border-white/20 hover:text-white"
+                }`}
               >
-                {tL(lang, "DESBLOQUEAR HOJA DE RUTA", "UNLOCK ROADMAP")}
+                <span className="text-2xl">{t.icon}</span>
+                {tL(lang, t.es, t.en)}
               </button>
-              {/* INSERTA ESTO AQUÍ ABAJO */}
-              {roadmapResult && (
-                <div className="mt-8 animate-in zoom-in-95 duration-500">
-                  <div className="relative group">
-                    <div className="absolute -inset-1 bg-gradient-to-r from-purple-600/40 to-blue-600/40 rounded-2xl blur-md opacity-50"></div>
-                    <div className="relative bg-[#050505] border border-white/10 p-6 rounded-2xl">
-                      <pre className="text-[12px] text-gray-300 font-mono whitespace-pre-wrap italic leading-relaxed">
-                        <span className="text-purple-500 mr-2">{">>>"}</span>
+            );
+          })}
+        </div>
 
-                        {/* CAMBIAMOS ESTO: Ahora mostramos el texto que se escribe poco a poco */}
-                        {displayedText}
+        {topic && (
+          <div className="mt-5 animate-in fade-in duration-300">
+            <textarea
+              className="w-full rounded-2xl border border-white/10 bg-black/50 p-4 text-[15px] text-white outline-none transition placeholder:text-gray-600 focus:border-fuchsia-400/50"
+              placeholder={tL(lang, "Cuéntale tu situación con detalle…", "Describe your situation in detail…")}
+              rows={3}
+              value={protocolInput}
+              onChange={(e) => setProtocolInput(e.target.value)}
+            />
+            <button
+              onClick={handleUnlockRoadmap}
+              disabled={isGenerating || !protocolInput?.trim()}
+              className="mt-3 w-full rounded-xl bg-fuchsia-600 py-3 text-sm font-semibold text-white transition hover:bg-fuchsia-500 disabled:opacity-50"
+            >
+              {isGenerating ? tL(lang, "Creando tu plan…", "Building your plan…") : tL(lang, "Crear mi plan · 1 crédito IA", "Build my plan · 1 AI credit")}
+            </button>
 
-                        {/* El cursor parpadea si está generando O si todavía está escribiendo el texto */}
-                        {(isGenerating || displayedText !== roadmapResult) && (
-                          <span className="inline-block w-2 h-4 bg-purple-500 animate-pulse ml-2 shadow-[0_0_10px_#a855f7]" />
-                        )}
-                      </pre>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
+            {(roadmapResult || isGenerating) && (
+              <div className="mt-5 rounded-2xl border border-fuchsia-400/20 bg-fuchsia-500/[0.04] p-5">
+                {roadmapResult ? (
+                  <p className="whitespace-pre-wrap text-[15px] leading-relaxed text-gray-200">{roadmapResult}</p>
+                ) : (
+                  <p className="animate-pulse text-sm text-gray-400">{tL(lang, "Pensando tu plan…", "Thinking about your plan…")}</p>
+                )}
+              </div>
+            )}
           </div>
         )}
-
-        {/* Fondo de seguridad */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-purple-600/5 blur-[100px] -z-0 pointer-events-none"></div>
       </div>
     </section>
   );

@@ -7542,5 +7542,341 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "Kopiere deinen Einladungslink:",
     "ru": "Скопируйте ссылку-приглашение:",
     "fr": "Copie ton lien d'invitation :"
+  },
+  "Tipo de publicación": {
+    "pt": "Tipo de publicação",
+    "de": "Beitragstyp",
+    "ru": "Тип публикации",
+    "fr": "Type de publication"
+  },
+  "Se activa con la mejora Alpha I del Arsenal": {
+    "pt": "Ativa com a melhoria Alpha I do Arsenal",
+    "de": "Wird mit dem Alpha-I-Upgrade im Arsenal freigeschaltet",
+    "ru": "Открывается улучшением Alpha I в Арсенале",
+    "fr": "S'active avec l'amélioration Alpha I de l'Arsenal"
+  },
+  "Destacar publicación": {
+    "pt": "Destacar publicação",
+    "de": "Beitrag hervorheben",
+    "ru": "Выделить публикацию",
+    "fr": "Mettre en avant la publication"
+  },
+  "por publicar": {
+    "pt": "por publicar",
+    "de": "fürs Posten",
+    "ru": "за публикацию",
+    "fr": "pour publier"
+  },
+  "Filtrar publicaciones": {
+    "pt": "Filtrar publicações",
+    "de": "Beiträge filtern",
+    "ru": "Фильтр публикаций",
+    "fr": "Filtrer les publications"
+  },
+  "Herramientas para avanzar más rápido: IA, enfoque y números.": {
+    "pt": "Ferramentas para avançar mais rápido: IA, foco e números.",
+    "de": "Werkzeuge, um schneller voranzukommen: KI, Fokus und Zahlen.",
+    "ru": "Инструменты, чтобы двигаться быстрее: ИИ, фокус и цифры.",
+    "fr": "Des outils pour avancer plus vite : IA, focus et chiffres."
+  },
+  "Mercado de energía": {
+    "pt": "Mercado de energia",
+    "de": "Energiemarkt",
+    "ru": "Рынок энергии",
+    "fr": "Marché de l'énergie"
+  },
+  "Compra y vende energía (⚡) con otras personas.": {
+    "pt": "Compre e venda energia (⚡) com outras pessoas.",
+    "de": "Kaufe und verkaufe Energie (⚡) mit anderen.",
+    "ru": "Покупайте и продавайте энергию (⚡) с другими людьми.",
+    "fr": "Achète et vends de l'énergie (⚡) avec d'autres personnes."
+  },
+  "Ir al mercado": {
+    "pt": "Ir ao mercado",
+    "de": "Zum Markt",
+    "ru": "На рынок",
+    "fr": "Aller au marché"
+  },
+  "Trabaja sin distracciones. +1⚡ por minuto, hasta 120 al día.": {
+    "pt": "Trabalhe sem distrações. +1⚡ por minuto, até 120 por dia.",
+    "de": "Arbeite ohne Ablenkung. +1⚡ pro Minute, bis zu 120 pro Tag.",
+    "ru": "Работайте без отвлечений. +1⚡ в минуту, до 120 в день.",
+    "fr": "Travaille sans distractions. +1⚡ par minute, jusqu'à 120 par jour."
+  },
+  "Terminar y guardar": {
+    "pt": "Terminar e salvar",
+    "de": "Beenden und speichern",
+    "ru": "Завершить и сохранить",
+    "fr": "Terminer et enregistrer"
+  },
+  "Empezar enfoque": {
+    "pt": "Começar foco",
+    "de": "Fokus starten",
+    "ru": "Начать фокус",
+    "fr": "Démarrer le focus"
+  },
+  "Calculadora de crecimiento": {
+    "pt": "Calculadora de crescimento",
+    "de": "Wachstumsrechner",
+    "ru": "Калькулятор роста",
+    "fr": "Calculateur de croissance"
+  },
+  "Mira cuánto podría crecer tu dinero con interés compuesto.": {
+    "pt": "Veja quanto seu dinheiro poderia crescer com juros compostos.",
+    "de": "Sieh, wie stark dein Geld mit Zinseszins wachsen könnte.",
+    "ru": "Посмотрите, как могут вырасти деньги со сложным процентом.",
+    "fr": "Vois combien ton argent pourrait croître avec les intérêts composés."
+  },
+  "En {n} años tendrías": {
+    "pt": "Em {n} anos você teria",
+    "de": "In {n} Jahren hättest du",
+    "ru": "Через {n} лет у вас было бы",
+    "fr": "Dans {n} ans tu aurais"
+  },
+  "Inversión inicial": {
+    "pt": "Investimento inicial",
+    "de": "Startbetrag",
+    "ru": "Начальная сумма",
+    "fr": "Montant de départ"
+  },
+  "Crecimiento por año": {
+    "pt": "Crescimento por ano",
+    "de": "Wachstum pro Jahr",
+    "ru": "Рост в год",
+    "fr": "Croissance par an"
+  },
+  "Es solo una estimación, no una promesa de ganancias.": {
+    "pt": "É só uma estimativa, não uma promessa de ganhos.",
+    "de": "Nur eine Schätzung, kein Gewinnversprechen.",
+    "ru": "Это лишь оценка, а не обещание прибыли.",
+    "fr": "Ce n'est qu'une estimation, pas une promesse de gains."
+  },
+  "Plan de acción con IA": {
+    "pt": "Plano de ação com IA",
+    "de": "KI-Aktionsplan",
+    "ru": "План действий с ИИ",
+    "fr": "Plan d'action avec l'IA"
+  },
+  "Elige un tema, cuéntale tu situación y la IA te arma un plan paso a paso.": {
+    "pt": "Escolha um tema, conte sua situação e a IA monta um plano passo a passo.",
+    "de": "Wähle ein Thema, beschreibe deine Lage und die KI erstellt einen Schritt-für-Schritt-Plan.",
+    "ru": "Выберите тему, опишите ситуацию — ИИ составит пошаговый план.",
+    "fr": "Choisis un thème, décris ta situation et l'IA te fait un plan étape par étape."
+  },
+  "Cuéntale tu situación con detalle…": {
+    "pt": "Conte sua situação com detalhes…",
+    "de": "Beschreibe deine Situation genau…",
+    "ru": "Опишите ситуацию подробно…",
+    "fr": "Décris ta situation en détail…"
+  },
+  "Creando tu plan…": {
+    "pt": "Criando seu plano…",
+    "de": "Dein Plan wird erstellt…",
+    "ru": "Составляем план…",
+    "fr": "Création de ton plan…"
+  },
+  "Crear mi plan · 1 crédito IA": {
+    "pt": "Criar meu plano · 1 crédito de IA",
+    "de": "Meinen Plan erstellen · 1 KI-Guthaben",
+    "ru": "Составить план · 1 кредит ИИ",
+    "fr": "Créer mon plan · 1 crédit IA"
+  },
+  "Pensando tu plan…": {
+    "pt": "Pensando no seu plano…",
+    "de": "Dein Plan wird durchdacht…",
+    "ru": "Обдумываем план…",
+    "fr": "Réflexion sur ton plan…"
+  },
+  "Todavía no hay publicaciones para analizar. Publica algo primero.": {
+    "pt": "Ainda não há publicações para analisar. Publique algo primeiro.",
+    "de": "Noch keine Beiträge zum Analysieren. Poste zuerst etwas.",
+    "ru": "Пока нечего анализировать. Сначала опубликуйте что-нибудь.",
+    "fr": "Pas encore de publications à analyser. Publie d'abord quelque chose."
+  },
+  "No se pudo conectar. Inténtalo de nuevo.": {
+    "pt": "Não foi possível conectar. Tente de novo.",
+    "de": "Verbindung fehlgeschlagen. Versuch es nochmal.",
+    "ru": "Не удалось подключиться. Попробуйте снова.",
+    "fr": "Connexion impossible. Réessaie."
+  },
+  "Resume de qué se habla en la comunidad y te sugiere qué hacer hoy.": {
+    "pt": "Resume do que se fala na comunidade e sugere o que fazer hoje.",
+    "de": "Fasst zusammen, worüber die Community spricht, und schlägt vor, was du heute tun kannst.",
+    "ru": "Кратко пересказывает, о чём говорит сообщество, и советует, что сделать сегодня.",
+    "fr": "Résume de quoi parle la communauté et te suggère quoi faire aujourd'hui."
+  },
+  "Analizando…": {
+    "pt": "Analisando…",
+    "de": "Wird analysiert…",
+    "ru": "Анализ…",
+    "fr": "Analyse…"
+  },
+  "Analizar de nuevo · 1 crédito IA": {
+    "pt": "Analisar de novo · 1 crédito de IA",
+    "de": "Erneut analysieren · 1 KI-Guthaben",
+    "ru": "Проанализировать снова · 1 кредит ИИ",
+    "fr": "Analyser à nouveau · 1 crédit IA"
+  },
+  "Analizar la comunidad · 1 crédito IA": {
+    "pt": "Analisar a comunidade · 1 crédito de IA",
+    "de": "Community analysieren · 1 KI-Guthaben",
+    "ru": "Проанализировать сообщество · 1 кредит ИИ",
+    "fr": "Analyser la communauté · 1 crédit IA"
+  },
+  "Primero sube al menos un recurso en la pestaña Recursos.": {
+    "pt": "Primeiro envie pelo menos um recurso na aba Recursos.",
+    "de": "Lade zuerst mindestens eine Ressource im Tab Ressourcen hoch.",
+    "ru": "Сначала загрузите хотя бы один материал во вкладке «Материалы».",
+    "fr": "Ajoute d'abord au moins une ressource dans l'onglet Ressources."
+  },
+  "Te quedaste sin créditos de IA. Recarga para seguir usando las herramientas.": {
+    "pt": "Seus créditos de IA acabaram. Recarregue para continuar usando as ferramentas.",
+    "de": "Dein KI-Guthaben ist aufgebraucht. Lade auf, um die Werkzeuge weiter zu nutzen.",
+    "ru": "Кредиты ИИ закончились. Пополните, чтобы пользоваться инструментами.",
+    "fr": "Tu n'as plus de crédits IA. Recharge pour continuer à utiliser les outils."
+  },
+  "No llegó respuesta. Inténtalo de nuevo.": {
+    "pt": "Não chegou resposta. Tente de novo.",
+    "de": "Keine Antwort erhalten. Versuch es nochmal.",
+    "ru": "Ответ не пришёл. Попробуйте снова.",
+    "fr": "Aucune réponse reçue. Réessaie."
+  },
+  "Asesor de precios": {
+    "pt": "Consultor de preços",
+    "de": "Preisberater",
+    "ru": "Советник по ценам",
+    "fr": "Conseiller en prix"
+  },
+  "La IA revisa tus recursos y te sugiere cuánto cobrar y cómo venderlos mejor.": {
+    "pt": "A IA analisa seus recursos e sugere quanto cobrar e como vendê-los melhor.",
+    "de": "Die KI prüft deine Ressourcen und schlägt Preise und bessere Verkaufsideen vor.",
+    "ru": "ИИ изучает ваши материалы и подсказывает цену и как лучше их продавать.",
+    "fr": "L'IA examine tes ressources et te suggère combien demander et comment mieux les vendre."
+  },
+  "Solo tú lo ves": {
+    "pt": "Só você vê",
+    "de": "Nur du siehst das",
+    "ru": "Видите только вы",
+    "fr": "Toi seul le vois"
+  },
+  "Pedir otra sugerencia": {
+    "pt": "Pedir outra sugestão",
+    "de": "Neuen Vorschlag anfordern",
+    "ru": "Получить другой совет",
+    "fr": "Demander une autre suggestion"
+  },
+  "Analizando tus recursos…": {
+    "pt": "Analisando seus recursos…",
+    "de": "Deine Ressourcen werden analysiert…",
+    "ru": "Анализируем ваши материалы…",
+    "fr": "Analyse de tes ressources…"
+  },
+  "Analizar mis recursos · 1 crédito IA": {
+    "pt": "Analisar meus recursos · 1 crédito de IA",
+    "de": "Meine Ressourcen analysieren · 1 KI-Guthaben",
+    "ru": "Проанализировать мои материалы · 1 кредит ИИ",
+    "fr": "Analyser mes ressources · 1 crédit IA"
+  },
+  "Hay muchas consultas en este momento. Inténtalo de nuevo en un minuto.": {
+    "pt": "Há muitas consultas agora. Tente de novo em um minuto.",
+    "de": "Gerade gibt es viele Anfragen. Versuch es in einer Minute erneut.",
+    "ru": "Сейчас много запросов. Попробуйте через минуту.",
+    "fr": "Trop de demandes en ce moment. Réessaie dans une minute."
+  },
+  "No se pudo crear el plan. Revisa tu conexión e inténtalo de nuevo.": {
+    "pt": "Não foi possível criar o plano. Verifique sua conexão e tente de novo.",
+    "de": "Der Plan konnte nicht erstellt werden. Prüfe deine Verbindung und versuch es erneut.",
+    "ru": "Не удалось составить план. Проверьте подключение и попробуйте снова.",
+    "fr": "Impossible de créer le plan. Vérifie ta connexion et réessaie."
+  },
+  "Aporte": {
+    "pt": "Contribuição",
+    "de": "Beitrag",
+    "ru": "Полезное",
+    "fr": "Contribution"
+  },
+  "Logro": {
+    "pt": "Conquista",
+    "de": "Erfolg",
+    "ru": "Достижение",
+    "fr": "Réussite"
+  },
+  "Aportes": {
+    "pt": "Contribuições",
+    "de": "Beiträge",
+    "ru": "Полезное",
+    "fr": "Contributions"
+  },
+  "Preguntas": {
+    "pt": "Perguntas",
+    "de": "Fragen",
+    "ru": "Вопросы",
+    "fr": "Questions"
+  },
+  "Logros": {
+    "pt": "Conquistas",
+    "de": "Erfolge",
+    "ru": "Достижения",
+    "fr": "Réussites"
+  },
+  "Todo": {
+    "pt": "Tudo",
+    "de": "Alle",
+    "ru": "Все",
+    "fr": "Tout"
+  },
+  "Comparte algo que sabes: un consejo, una estrategia o un recurso.": {
+    "pt": "Compartilhe algo que você sabe: uma dica, uma estratégia ou um recurso.",
+    "de": "Teile etwas, das du weißt: einen Tipp, eine Strategie oder eine Ressource.",
+    "ru": "Поделитесь тем, что знаете: советом, стратегией или материалом.",
+    "fr": "Partage quelque chose que tu sais : un conseil, une stratégie ou une ressource."
+  },
+  "Pide ayuda o una opinión a la comunidad.": {
+    "pt": "Peça ajuda ou uma opinião à comunidade.",
+    "de": "Bitte die Community um Hilfe oder ihre Meinung.",
+    "ru": "Попросите у сообщества помощи или мнения.",
+    "fr": "Demande de l'aide ou un avis à la communauté."
+  },
+  "Cuenta un resultado: una venta, una meta cumplida, un avance.": {
+    "pt": "Conte um resultado: uma venda, uma meta cumprida, um avanço.",
+    "de": "Erzähl von einem Ergebnis: einem Verkauf, einem erreichten Ziel, einem Fortschritt.",
+    "ru": "Расскажите о результате: продаже, достигнутой цели, прогрессе.",
+    "fr": "Raconte un résultat : une vente, un objectif atteint, un progrès."
+  },
+  "Vender más": {
+    "pt": "Vender mais",
+    "de": "Mehr verkaufen",
+    "ru": "Продавать больше",
+    "fr": "Vendre plus"
+  },
+  "Crear contenido": {
+    "pt": "Criar conteúdo",
+    "de": "Inhalte erstellen",
+    "ru": "Создавать контент",
+    "fr": "Créer du contenu"
+  },
+  "Enfoque y hábitos": {
+    "pt": "Foco e hábitos",
+    "de": "Fokus und Gewohnheiten",
+    "ru": "Фокус и привычки",
+    "fr": "Focus et habitudes"
+  },
+  "Quiero conseguir mis primeros 10 clientes para: ": {
+    "pt": "Quero conseguir meus primeiros 10 clientes para: ",
+    "de": "Ich will meine ersten 10 Kunden gewinnen für: ",
+    "ru": "Хочу найти первых 10 клиентов для: ",
+    "fr": "Je veux trouver mes 10 premiers clients pour : "
+  },
+  "Dame un plan de contenido de 2 semanas para: ": {
+    "pt": "Me dê um plano de conteúdo de 2 semanas para: ",
+    "de": "Gib mir einen 2-Wochen-Content-Plan für: ",
+    "ru": "Дай план контента на 2 недели для: ",
+    "fr": "Donne-moi un plan de contenu sur 2 semaines pour : "
+  },
+  "Me cuesta ser constante con: ": {
+    "pt": "Tenho dificuldade em ser constante com: ",
+    "de": "Mir fällt es schwer, dranzubleiben bei: ",
+    "ru": "Мне трудно быть последовательным в: ",
+    "fr": "J'ai du mal à être régulier avec : "
   }
 };
