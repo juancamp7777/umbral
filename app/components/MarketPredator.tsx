@@ -37,6 +37,7 @@ export default function MarketPredator() {
       .select("*")
       .eq("owner_id", user.id)
       .neq("outreach_status", "PURGED")
+      .not("published_at", "is", null)
       .order("published_at", { ascending: false, nullsFirst: false })
       .order("created_at", { ascending: false })
       .limit(300);
@@ -78,7 +79,7 @@ export default function MarketPredator() {
         }
         fetchLeads();
       } else if (data.error === "RADAR_SIN_CONFIG") {
-        toast.error(tL(lang, "Primero escribe al menos una señal en la configuración.", "First add at least one signal in the settings."), { id: toastId });
+        toast.error(tL(lang, "Primero cuéntale al radar qué ofreces, abajo en la configuración.", "First tell the radar what you offer, in the settings below."), { id: toastId });
       } else if (data.error === "RATE_LIMIT") {
         toast.error(tL(lang, "Llegaste al máximo de búsquedas por hoy. El radar automático sigue trabajando.", "You reached today's search limit. The automatic radar keeps working."), { id: toastId });
       } else {
@@ -161,8 +162,8 @@ export default function MarketPredator() {
           <p className="mt-1 max-w-xl text-sm text-gray-400">
             {tL(
               lang,
-              "Gente que en los últimos días pidió ayuda o se quejó de otra plataforma, en cualquier idioma. Tú decides a quién escribir.",
-              "People who recently asked for help or complained about another platform, in any language. You decide whom to write to.",
+              "Gente que en los últimos días está buscando lo que tú ofreces, sobre cualquier tema y en cualquier idioma. Tú decides a quién escribir.",
+              "People who in recent days are looking for what you offer, on any topic and in any language. You decide whom to write to.",
             )}
           </p>
           {lastRun && (
@@ -177,6 +178,10 @@ export default function MarketPredator() {
                 .replace("{p}", String(lastRun.dropped_not_post))
                 .replace("{d}", String(lastRun.duplicates))
                 .replace("{c}", String(lastRun.captured))}
+              {lastRun.rejected > 0 &&
+                " " + tL(lang, "La IA descartó {r} porque no encajaban con lo que ofreces.", "The AI discarded {r} that didn't fit your offer.").replace("{r}", String(lastRun.rejected))}
+              {lastRun.errors > 0 &&
+                " " + tL(lang, "Hubo {e} errores técnicos; avísame si se repite.", "There were {e} technical errors; tell me if it repeats.").replace("{e}", String(lastRun.errors))}
             </p>
           )}
         </div>

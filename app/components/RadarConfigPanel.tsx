@@ -28,6 +28,8 @@ export default function RadarConfigPanel() {
   const { lang } = useLang();
   const es = lang === "es";
   const [keywords, setKeywords] = useState("");
+  const [offer, setOffer] = useState("");
+  const [mode, setMode] = useState<"need" | "competitor" | "both">("need");
   const [platforms, setPlatforms] = useState<string[]>(DEFAULT_RADAR_PLATFORMS);
   const [language, setLanguage] = useState("auto");
   const [searchLangs, setSearchLangs] = useState<string[]>(["es", "en"]);
@@ -47,6 +49,8 @@ export default function RadarConfigPanel() {
         .maybeSingle();
       if (data) {
         setKeywords((data.keywords || []).join("\n"));
+        setOffer(data.offer || "");
+        if (data.mode === "competitor" || data.mode === "both" || data.mode === "need") setMode(data.mode);
         if (data.platforms?.length) setPlatforms(data.platforms);
         setLanguage(data.language || "auto");
         if (Array.isArray(data.search_languages) && data.search_languages.length) setSearchLangs(data.search_languages);
@@ -72,6 +76,8 @@ export default function RadarConfigPanel() {
       {
         owner_id: user.id,
         keywords: kwArray,
+        offer: offer.trim().slice(0, 600),
+        mode,
         platforms,
         language,
         search_languages: searchLangs,
@@ -107,15 +113,50 @@ export default function RadarConfigPanel() {
       </div>
 
       <div>
-        <label className={label}>{tL(lang, "¿Qué necesidad buscas? Una señal por línea", "What need are you looking for? One signal per line")}</label>
+        <label className={label}>{tL(lang, "¿Qué ofreces? (sirve para cualquier tema)", "What do you offer? (works for any topic)")}</label>
+        <textarea
+          value={offer}
+          onChange={(e) => setOffer(e.target.value)}
+          rows={3}
+          placeholder={
+            es
+              ? "Ej: Clases de inglés online para profesionales · Coaching de nutrición para mamás · Curso de fotografía con el celular"
+              : "Ex: Online English classes for professionals · Nutrition coaching for moms · Phone photography course"
+          }
+          className={field}
+        />
+      </div>
+
+      <div>
+        <label className={label}>{tL(lang, "¿A quién quieres encontrar?", "Who do you want to find?")}</label>
+        <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
+          {([
+            ["need", "Gente que necesita lo que ofreces", "People who need what you offer"],
+            ["competitor", "Gente que se queja de otra marca o busca alternativa", "People complaining about another brand or seeking an alternative"],
+            ["both", "Las dos cosas", "Both"],
+          ] as const).map(([k, esL, enL]) => (
+            <button
+              key={k}
+              type="button"
+              onClick={() => setMode(k)}
+              className={`rounded-xl border px-4 py-3 text-left text-[13px] transition ${mode === k ? "border-blue-500 bg-blue-600/15 text-white" : "border-white/10 text-gray-400 hover:text-white"}`}
+            >
+              {tL(lang, esL, enL)}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <label className={label}>{tL(lang, "Frases o marcas extra para afinar (opcional, una por línea)", "Extra phrases or brands to refine (optional, one per line)")}</label>
         <textarea
           value={keywords}
           onChange={(e) => setKeywords(e.target.value)}
           rows={5}
           placeholder={
             es
-              ? "alternativa a skool\nharto de las comisiones de hotmart\nbusco curso de fotografía"
-              : "alternative to skool\nfed up with hotmart fees\nlooking for a photography course"
+              ? "no encuentro profesor de inglés\nalternativa a Duolingo\nquiero aprender inglés para el trabajo"
+              : "can't find an English teacher\nalternative to Duolingo\nneed English for work"
           }
           className={field}
         />

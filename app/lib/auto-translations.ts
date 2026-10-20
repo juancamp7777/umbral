@@ -8502,5 +8502,65 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "Japanisch",
     "ru": "Японский",
     "fr": "Japonais"
+  },
+  "Primero cuéntale al radar qué ofreces, abajo en la configuración.": {
+    "pt": "Primeiro diga ao radar o que você oferece, abaixo na configuração.",
+    "de": "Sag dem Radar zuerst, was du anbietest – unten in den Einstellungen.",
+    "ru": "Сначала укажите радару, что вы предлагаете, в настройках ниже.",
+    "fr": "Dis d'abord au radar ce que tu proposes, dans les réglages ci-dessous."
+  },
+  "Gente que en los últimos días está buscando lo que tú ofreces, sobre cualquier tema y en cualquier idioma. Tú decides a quién escribir.": {
+    "pt": "Pessoas que nos últimos dias estão buscando o que você oferece, sobre qualquer tema e em qualquer idioma. Você decide para quem escrever.",
+    "de": "Menschen, die in den letzten Tagen genau das suchen, was du anbietest – zu jedem Thema und in jeder Sprache. Du entscheidest, wem du schreibst.",
+    "ru": "Люди, которые в последние дни ищут то, что вы предлагаете, на любую тему и на любом языке. Вы решаете, кому написать.",
+    "fr": "Des personnes qui, ces derniers jours, cherchent ce que tu proposes, sur n'importe quel sujet et dans n'importe quelle langue. Tu décides à qui écrire."
+  },
+  "La IA descartó {r} porque no encajaban con lo que ofreces.": {
+    "pt": "A IA descartou {r} porque não combinavam com o que você oferece.",
+    "de": "Die KI hat {r} verworfen, weil sie nicht zu deinem Angebot passten.",
+    "ru": "ИИ отклонил {r}, потому что они не подходят под ваше предложение.",
+    "fr": "L'IA en a écarté {r} qui ne correspondaient pas à ton offre."
+  },
+  "Hubo {e} errores técnicos; avísame si se repite.": {
+    "pt": "Houve {e} erros técnicos; me avise se repetir.",
+    "de": "Es gab {e} technische Fehler; sag Bescheid, wenn es sich wiederholt.",
+    "ru": "Технических ошибок: {e}. Сообщите, если повторится.",
+    "fr": "Il y a eu {e} erreurs techniques ; préviens-moi si ça se répète."
+  },
+  "¿Qué ofreces? (sirve para cualquier tema)": {
+    "pt": "O que você oferece? (serve para qualquer tema)",
+    "de": "Was bietest du an? (für jedes Thema)",
+    "ru": "Что вы предлагаете? (подходит для любой темы)",
+    "fr": "Que proposes-tu ? (n'importe quel sujet)"
+  },
+  "¿A quién quieres encontrar?": {
+    "pt": "Quem você quer encontrar?",
+    "de": "Wen möchtest du finden?",
+    "ru": "Кого вы хотите найти?",
+    "fr": "Qui veux-tu trouver ?"
+  },
+  "Frases o marcas extra para afinar (opcional, una por línea)": {
+    "pt": "Frases ou marcas extras para refinar (opcional, uma por linha)",
+    "de": "Zusätzliche Sätze oder Marken zum Verfeinern (optional, eine pro Zeile)",
+    "ru": "Дополнительные фразы или бренды для уточнения (необязательно, по одному в строке)",
+    "fr": "Phrases ou marques en plus pour affiner (facultatif, une par ligne)"
+  },
+  "Gente que necesita lo que ofreces": {
+    "pt": "Pessoas que precisam do que você oferece",
+    "de": "Menschen, die brauchen, was du anbietest",
+    "ru": "Люди, которым нужно то, что вы предлагаете",
+    "fr": "Des personnes qui ont besoin de ce que tu proposes"
+  },
+  "Gente que se queja de otra marca o busca alternativa": {
+    "pt": "Pessoas que reclamam de outra marca ou buscam alternativa",
+    "de": "Menschen, die sich über eine andere Marke beschweren oder eine Alternative suchen",
+    "ru": "Люди, которые жалуются на другой бренд или ищут альтернативу",
+    "fr": "Des personnes qui se plaignent d'une autre marque ou cherchent une alternative"
+  },
+  "Las dos cosas": {
+    "pt": "As duas coisas",
+    "de": "Beides",
+    "ru": "И то, и другое",
+    "fr": "Les deux"
   }
 };
