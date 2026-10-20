@@ -442,7 +442,7 @@ export default function FeedModule({
         {/* --- AQUÍ NACE EL RANKING --- */}
         <aside className="hidden lg:block w-80 sticky top-24">
           <div className="bg-[#080808] border border-white/10 rounded-[40px] p-8 shadow-2xl">
-            <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-blue-500 italic mb-8">
+            <h3 className="font-display text-lg font-bold text-white mb-8">
               {tL(lang, "Ranking de la comunidad", "Community ranking")}
             </h3>
             <p className="-mt-6 mb-6 text-[10px] text-gray-500">

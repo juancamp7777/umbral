@@ -2541,7 +2541,7 @@ async function handleDeleteCommunity() {
           ))}
 
           {/* 🏛️ NODO MAESTRO: CÁMARA DE SOMBRAS (SINCRONÍA AUTOMÁTICA) */}
-          <div className="relative group flex-auto min-w-[160px]">
+          <div className="relative group flex-auto">
             <button
               onClick={() => {
                 const userEnergy = effectiveEnergy;
@@ -2561,12 +2561,10 @@ async function handleDeleteCommunity() {
                   );
                 }
               }}
-              className={`w-full px-6 flex items-center justify-center gap-3 py-4 rounded-2xl font-black uppercase text-[10px] tracking-[0.2em] transition-all duration-500 border relative overflow-hidden ${
-                // ✨ MUTACIÓN AUTOMÁTICA: Si tiene los 5,000⚡ y Pago, se vuelve Morado/Fucsia
-                isAdmin ||
-                effectiveEnergy >= 5000
-                  ? "bg-fuchsia-600/10 border-fuchsia-500/50 text-fuchsia-500 shadow-[0_0_25px_rgba(217,70,239,0.3)] animate-[pulse_4s_infinite]"
-                  : "bg-black border-white/5 text-gray-700 hover:border-purple-500/50 hover:text-white"
+              className={`w-full flex items-center justify-center gap-2 rounded-2xl px-4 py-3 text-[14px] font-semibold transition relative overflow-hidden ${
+                activeTab === "council"
+                  ? "bg-blue-600 text-white shadow-[0_8px_24px_-10px_rgba(147,51,234,0.7)]"
+                  : "text-gray-400 hover:bg-white/5 hover:text-white"
               }`}
             >
               {/* 🌑 LABEL ORIGINAL: Se desvanece al hacer hover solo si el acceso está bloqueado */}
@@ -2580,7 +2578,7 @@ async function handleDeleteCommunity() {
                     : ""
                 }`}
               >
-                {tL(lang, "🌑 CONSEJO", "🌑 COUNCIL")}
+                <span className="text-[15px]">🏛️</span>{tL(lang, "Consejo", "Council")}
               </span>
 
               {/* 🔒 PROTOCOLO DE ADVERTENCIA: Solo aparece si NO tiene la doble llave */}
@@ -2589,19 +2587,8 @@ async function handleDeleteCommunity() {
                 effectiveEnergy >= 5000
               ) && (
                 <>
-                  <div className="absolute inset-0 z-40 flex flex-col items-center justify-center bg-black/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-[2px]">
-                    <span className="text-[7px] font-[1000] text-purple-400 tracking-tighter animate-pulse px-2 text-center leading-none uppercase">
-                      {tL(lang, "Jerarquía Bloqueada", "Hierarchy Locked")}
-                    </span>
-                    <span className="text-[7px] font-[1000] text-emerald-400 tracking-tighter animate-pulse px-2 text-center leading-none mt-1 uppercase">
-                      {tL(lang, "Requisito: 5.000⚡ de actividad", "Requirement: 5,000⚡ of activity")}
-                    </span>
-                  </div>
-
-                  {/* TORMENTA ELÉCTRICA (Cebo visual) */}
-                  <div className="absolute inset-0 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
-                    <div className="absolute inset-0 animate-rayos-morados opacity-40 blur-sm bg-[conic-gradient(from_0deg_at_50%_50%,transparent_0deg,rgba(168,85,247,0.8)_10deg,transparent_20deg,rgba(168,85,247,0.8)_150deg,transparent_180deg)]"></div>
-                    <div className="absolute inset-0 animate-rayos-verdes opacity-40 blur-sm bg-[conic-gradient(from_180deg_at_50%_50%,transparent_0deg,rgba(16,185,129,0.8)_10deg,transparent_20deg,rgba(16,185,129,0.8)_150deg,transparent_180deg)]"></div>
+                  <div className="absolute inset-0 z-40 flex items-center justify-center rounded-2xl bg-[#0b0b10] opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-[13px] font-semibold text-gray-300">
+                    {tL(lang, "🔒 Se abre con 5.000⚡", "🔒 Unlocks at 5,000⚡")}
                   </div>
                 </>
               )}

@@ -7104,5 +7104,17 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "Erstellen",
     "ru": "Создать",
     "fr": "Créer"
+  },
+  "Consejo": {
+    "pt": "Conselho",
+    "de": "Rat",
+    "ru": "Совет",
+    "fr": "Conseil"
+  },
+  "🔒 Se abre con 5.000⚡": {
+    "pt": "🔒 Abre com 5.000⚡",
+    "de": "🔒 Öffnet ab 5.000⚡",
+    "ru": "🔒 Откроется при 5 000⚡",
+    "fr": "🔒 S'ouvre à 5 000⚡"
   }
 };
