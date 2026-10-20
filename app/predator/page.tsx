@@ -29,17 +29,9 @@ export default function PredatorPage() {
   // 🔓 HERRAMIENTA COMPLETA (premium)
   if (isAuthenticated && hasPredator) {
     return (
-      <main className="min-h-screen max-w-6xl mx-auto px-6 py-16 space-y-10">
-        <header className="space-y-2">
-          <h1 className="text-5xl md:text-7xl font-[1000] italic uppercase tracking-tighter text-white flex items-center gap-4">
-            <Search className="w-10 h-10 text-blue-500" /> MarketPredator
-          </h1>
-          <p className="text-[11px] font-black uppercase tracking-[0.4em] text-blue-400">
-            {tL(lang, "Radar de prospección · Matriz Multi-Vector", "Prospecting radar · Multi-Vector Matrix")}
-          </p>
-        </header>
-        <RadarConfigPanel />
+      <main className="min-h-screen max-w-5xl mx-auto px-6 py-16 space-y-8">
         <MarketPredator />
+        <RadarConfigPanel />
       </main>
     );
   }
@@ -67,8 +59,8 @@ export default function PredatorPage() {
         </h1>
         <p className="mt-6 text-gray-400 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
           {es
-            ? "MarketPredator rastrea YouTube, LinkedIn, Reddit, X y más en busca de gente expresando justo el dolor que tú resuelves — y te redacta el primer mensaje, listo para enviar."
-            : "MarketPredator scans YouTube, LinkedIn, Reddit, X and more for people voicing the exact pain you solve — and drafts your first message, ready to send."}
+            ? "MarketPredator escucha conversaciones recientes en todo el mundo y en muchos idiomas, encuentra a la gente que pide justo lo que tú resuelves y te redacta el primer mensaje. Tú decides a quién escribir."
+            : "MarketPredator listens to recent conversations worldwide and in many languages, finds people asking for exactly what you solve, and drafts your first message. You decide whom to write to."}
         </p>
         <div className="mt-8 flex justify-center">
           <button

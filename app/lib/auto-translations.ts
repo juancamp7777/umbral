@@ -8178,5 +8178,329 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "Mein Level und Energie",
     "ru": "Мой уровень и энергия",
     "fr": "Mon niveau et mon énergie"
+  },
+  "hace menos de 1 h": {
+    "pt": "há menos de 1 h",
+    "de": "vor weniger als 1 Std.",
+    "ru": "меньше часа назад",
+    "fr": "il y a moins d'1 h"
+  },
+  "Buscando conversaciones recientes…": {
+    "pt": "Buscando conversas recentes…",
+    "de": "Suche nach aktuellen Gesprächen…",
+    "ru": "Ищем свежие обсуждения…",
+    "fr": "Recherche de conversations récentes…"
+  },
+  "Inicia sesión para usar el radar.": {
+    "pt": "Entre para usar o radar.",
+    "de": "Melde dich an, um den Radar zu nutzen.",
+    "ru": "Войдите, чтобы пользоваться радаром.",
+    "fr": "Connecte-toi pour utiliser le radar."
+  },
+  "{n} clientes nuevos encontrados.": {
+    "pt": "{n} novos clientes encontrados.",
+    "de": "{n} neue Interessenten gefunden.",
+    "ru": "Найдено новых клиентов: {n}.",
+    "fr": "{n} nouveaux prospects trouvés."
+  },
+  "Esta vez no apareció nadie nuevo que valga la pena.": {
+    "pt": "Desta vez não apareceu ninguém novo que valha a pena.",
+    "de": "Diesmal kein lohnender neuer Interessent.",
+    "ru": "На этот раз подходящих новых клиентов нет.",
+    "fr": "Aucun nouveau prospect intéressant cette fois."
+  },
+  "Primero escribe al menos una señal en la configuración.": {
+    "pt": "Primeiro escreva pelo menos um sinal na configuração.",
+    "de": "Gib zuerst mindestens ein Signal in den Einstellungen ein.",
+    "ru": "Сначала добавьте хотя бы один сигнал в настройках.",
+    "fr": "Ajoute d'abord au moins un signal dans les réglages."
+  },
+  "Llegaste al máximo de búsquedas por hoy. El radar automático sigue trabajando.": {
+    "pt": "Você chegou ao máximo de buscas de hoje. O radar automático continua trabalhando.",
+    "de": "Tageslimit erreicht. Der automatische Radar arbeitet weiter.",
+    "ru": "Лимит поисков на сегодня исчерпан. Автоматический радар продолжает работу.",
+    "fr": "Limite de recherches du jour atteinte. Le radar automatique continue."
+  },
+  "El radar se interrumpió. Inténtalo de nuevo.": {
+    "pt": "O radar foi interrompido. Tente de novo.",
+    "de": "Der Radar wurde unterbrochen. Versuch es nochmal.",
+    "ru": "Радар прервался. Попробуйте снова.",
+    "fr": "Le radar s'est interrompu. Réessaie."
+  },
+  "Mensaje copiado. Pégalo y envíalo tú.": {
+    "pt": "Mensagem copiada. Cole e envie você mesmo.",
+    "de": "Nachricht kopiert. Füge sie ein und sende sie selbst.",
+    "ru": "Сообщение скопировано. Вставьте и отправьте сами.",
+    "fr": "Message copié. Colle-le et envoie-le toi-même."
+  },
+  "Descartado. El radar evitará casos parecidos.": {
+    "pt": "Descartado. O radar evitará casos parecidos.",
+    "de": "Verworfen. Der Radar meidet ähnliche Fälle.",
+    "ru": "Отклонено. Радар будет избегать похожих случаев.",
+    "fr": "Écarté. Le radar évitera les cas similaires."
+  },
+  "Gente que en los últimos días pidió ayuda o se quejó de otra plataforma, en cualquier idioma. Tú decides a quién escribir.": {
+    "pt": "Pessoas que nos últimos dias pediram ajuda ou reclamaram de outra plataforma, em qualquer idioma. Você decide para quem escrever.",
+    "de": "Menschen, die in den letzten Tagen um Hilfe gebeten oder sich über eine andere Plattform beschwert haben, in jeder Sprache. Du entscheidest, wem du schreibst.",
+    "ru": "Люди, которые недавно просили помощи или жаловались на другую платформу, на любом языке. Вы решаете, кому написать.",
+    "fr": "Des personnes qui ont récemment demandé de l'aide ou se sont plaintes d'une autre plateforme, dans n'importe quelle langue. Tu décides à qui écrire."
+  },
+  "Última búsqueda: {s} resultados, {o} viejos o sin fecha, {p} no eran conversaciones, {d} repetidos, {c} clientes nuevos.": {
+    "pt": "Última busca: {s} resultados, {o} antigos ou sem data, {p} não eram conversas, {d} repetidos, {c} clientes novos.",
+    "de": "Letzte Suche: {s} Ergebnisse, {o} alt oder ohne Datum, {p} keine Gespräche, {d} doppelt, {c} neue Interessenten.",
+    "ru": "Последний поиск: {s} результатов, {o} старых или без даты, {p} не обсуждения, {d} повторов, {c} новых клиентов.",
+    "fr": "Dernière recherche : {s} résultats, {o} anciens ou sans date, {p} pas des conversations, {d} doublons, {c} nouveaux prospects."
+  },
+  "Buscando…": {
+    "pt": "Buscando…",
+    "de": "Suche…",
+    "ru": "Поиск…",
+    "fr": "Recherche…"
+  },
+  "Buscar ahora": {
+    "pt": "Buscar agora",
+    "de": "Jetzt suchen",
+    "ru": "Искать сейчас",
+    "fr": "Rechercher"
+  },
+  "No hay clientes nuevos por ahora": {
+    "pt": "Não há clientes novos por enquanto",
+    "de": "Gerade keine neuen Interessenten",
+    "ru": "Новых клиентов пока нет",
+    "fr": "Pas de nouveaux prospects pour l'instant"
+  },
+  "Nada aquí todavía": {
+    "pt": "Nada aqui ainda",
+    "de": "Hier ist noch nichts",
+    "ru": "Здесь пока пусто",
+    "fr": "Rien ici pour l'instant"
+  },
+  "Presiona “Buscar ahora” o espera la búsqueda automática de cada día.": {
+    "pt": "Toque em “Buscar agora” ou espere a busca automática diária.",
+    "de": "Drücke „Jetzt suchen“ oder warte auf die tägliche automatische Suche.",
+    "ru": "Нажмите «Искать сейчас» или дождитесь ежедневного автопоиска.",
+    "fr": "Appuie sur « Rechercher » ou attends la recherche automatique quotidienne."
+  },
+  "Encaje": {
+    "pt": "Encaixe",
+    "de": "Passung",
+    "ru": "Совпадение",
+    "fr": "Pertinence"
+  },
+  "Publicado": {
+    "pt": "Publicado",
+    "de": "Gepostet",
+    "ru": "Опубликовано",
+    "fr": "Publié"
+  },
+  "Fecha desconocida": {
+    "pt": "Data desconhecida",
+    "de": "Datum unbekannt",
+    "ru": "Дата неизвестна",
+    "fr": "Date inconnue"
+  },
+  "Contactado": {
+    "pt": "Contatado",
+    "de": "Kontaktiert",
+    "ru": "Связались",
+    "fr": "Contacté"
+  },
+  "Te contestó": {
+    "pt": "Respondeu",
+    "de": "Hat geantwortet",
+    "ru": "Ответил",
+    "fr": "A répondu"
+  },
+  "Se unió": {
+    "pt": "Entrou",
+    "de": "Beigetreten",
+    "ru": "Вступил",
+    "fr": "A rejoint"
+  },
+  "Mensaje sugerido (lo envías tú)": {
+    "pt": "Mensagem sugerida (você envia)",
+    "de": "Vorgeschlagene Nachricht (du sendest sie)",
+    "ru": "Предлагаемое сообщение (отправляете вы)",
+    "fr": "Message suggéré (tu l'envoies)"
+  },
+  "Copiar mensaje y abrir": {
+    "pt": "Copiar mensagem e abrir",
+    "de": "Nachricht kopieren und öffnen",
+    "ru": "Скопировать и открыть",
+    "fr": "Copier le message et ouvrir"
+  },
+  "Ver publicación": {
+    "pt": "Ver publicação",
+    "de": "Beitrag ansehen",
+    "ru": "Открыть публикацию",
+    "fr": "Voir la publication"
+  },
+  "Me contestó": {
+    "pt": "Me respondeu",
+    "de": "Hat mir geantwortet",
+    "ru": "Мне ответили",
+    "fr": "M'a répondu"
+  },
+  "Se unió a mi comunidad": {
+    "pt": "Entrou na minha comunidade",
+    "de": "Ist meiner Community beigetreten",
+    "ru": "Вступил в моё сообщество",
+    "fr": "A rejoint ma communauté"
+  },
+  "Descartar": {
+    "pt": "Descartar",
+    "de": "Verwerfen",
+    "ru": "Отклонить",
+    "fr": "Écarter"
+  },
+  "No me sirve": {
+    "pt": "Não me serve",
+    "de": "Nicht nützlich",
+    "ru": "Не подходит",
+    "fr": "Pas utile"
+  },
+  "No se pudo guardar. Inténtalo de nuevo.": {
+    "pt": "Não foi possível salvar. Tente de novo.",
+    "de": "Speichern fehlgeschlagen. Versuch es nochmal.",
+    "ru": "Не удалось сохранить. Попробуйте снова.",
+    "fr": "Enregistrement impossible. Réessaie."
+  },
+  "¿Qué necesidad buscas? Una señal por línea": {
+    "pt": "Que necessidade você procura? Um sinal por linha",
+    "de": "Welches Bedürfnis suchst du? Ein Signal pro Zeile",
+    "ru": "Какую потребность ищете? Один сигнал на строку",
+    "fr": "Quel besoin cherches-tu ? Un signal par ligne"
+  },
+  "Escríbelas en tu idioma: el radar las traduce y las busca como las escribiría una persona.": {
+    "pt": "Escreva no seu idioma: o radar traduz e busca como uma pessoa escreveria.",
+    "de": "Schreib sie in deiner Sprache: Der Radar übersetzt sie und sucht so, wie ein Mensch schreiben würde.",
+    "ru": "Пишите на своём языке: радар переведёт и будет искать так, как написал бы человек.",
+    "fr": "Écris-les dans ta langue : le radar les traduit et cherche comme une personne l'écrirait."
+  },
+  "Idiomas donde buscar (todo el mundo)": {
+    "pt": "Idiomas para buscar (mundo todo)",
+    "de": "Suchsprachen (weltweit)",
+    "ru": "Языки поиска (весь мир)",
+    "fr": "Langues de recherche (monde entier)"
+  },
+  "Dónde buscar": {
+    "pt": "Onde buscar",
+    "de": "Wo suchen",
+    "ru": "Где искать",
+    "fr": "Où chercher"
+  },
+  "Solo publicaciones de los últimos": {
+    "pt": "Só publicações dos últimos",
+    "de": "Nur Beiträge der letzten",
+    "ru": "Только публикации за последние",
+    "fr": "Seulement les publications des derniers"
+  },
+  "{n} días": {
+    "pt": "{n} dias",
+    "de": "{n} Tage",
+    "ru": "{n} дн.",
+    "fr": "{n} jours"
+  },
+  "El mismo de la publicación": {
+    "pt": "O mesmo da publicação",
+    "de": "Wie im Beitrag",
+    "ru": "Как в публикации",
+    "fr": "Comme la publication"
+  },
+  "Clientes por búsqueda (1–15)": {
+    "pt": "Clientes por busca (1–15)",
+    "de": "Interessenten pro Suche (1–15)",
+    "ru": "Клиентов за поиск (1–15)",
+    "fr": "Prospects par recherche (1–15)"
+  },
+  "Estilo de tus mensajes (opcional)": {
+    "pt": "Estilo das suas mensagens (opcional)",
+    "de": "Stil deiner Nachrichten (optional)",
+    "ru": "Стиль ваших сообщений (необязательно)",
+    "fr": "Style de tes messages (facultatif)"
+  },
+  "Nuevos": {
+    "pt": "Novos",
+    "de": "Neu",
+    "ru": "Новые",
+    "fr": "Nouveaux"
+  },
+  "Contactados": {
+    "pt": "Contatados",
+    "de": "Kontaktiert",
+    "ru": "Связались",
+    "fr": "Contactés"
+  },
+  "Respondieron": {
+    "pt": "Responderam",
+    "de": "Geantwortet",
+    "ru": "Ответили",
+    "fr": "Ont répondu"
+  },
+  "Todos": {
+    "pt": "Todos",
+    "de": "Alle",
+    "ru": "Все",
+    "fr": "Tous"
+  },
+  "Portugués": {
+    "pt": "Português",
+    "de": "Portugiesisch",
+    "ru": "Португальский",
+    "fr": "Portugais"
+  },
+  "Francés": {
+    "pt": "Francês",
+    "de": "Französisch",
+    "ru": "Французский",
+    "fr": "Français"
+  },
+  "Alemán": {
+    "pt": "Alemão",
+    "de": "Deutsch",
+    "ru": "Немецкий",
+    "fr": "Allemand"
+  },
+  "Italiano": {
+    "pt": "Italiano",
+    "de": "Italienisch",
+    "ru": "Итальянский",
+    "fr": "Italien"
+  },
+  "Ruso": {
+    "pt": "Russo",
+    "de": "Russisch",
+    "ru": "Русский",
+    "fr": "Russe"
+  },
+  "Sueco": {
+    "pt": "Sueco",
+    "de": "Schwedisch",
+    "ru": "Шведский",
+    "fr": "Suédois"
+  },
+  "Neerlandés": {
+    "pt": "Holandês",
+    "de": "Niederländisch",
+    "ru": "Нидерландский",
+    "fr": "Néerlandais"
+  },
+  "Polaco": {
+    "pt": "Polonês",
+    "de": "Polnisch",
+    "ru": "Польский",
+    "fr": "Polonais"
+  },
+  "Turco": {
+    "pt": "Turco",
+    "de": "Türkisch",
+    "ru": "Турецкий",
+    "fr": "Turc"
+  },
+  "Japonés": {
+    "pt": "Japonês",
+    "de": "Japanisch",
+    "ru": "Японский",
+    "fr": "Japonais"
   }
 };

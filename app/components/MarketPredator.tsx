@@ -1,216 +1,300 @@
 "use client";
 import { tL } from "@/lib/languages";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { supabase } from "@/lib/supabaseClient";
 import { useLang } from "@/context/LanguageContext";
+import { useAuth } from "@/context/AuthContext";
 import { toast, Toaster } from "sonner";
-import { Search, ShieldAlert, Zap, ExternalLink, Copy, Trash2, Clock } from "lucide-react";
+import { Search, ExternalLink, Copy, Trash2, Zap } from "lucide-react";
+
+// Estados de un cliente. "INFILTRATING" es el valor viejo de "contactado" (se mantiene por compatibilidad).
+const CONTACTED = "INFILTRATING";
+
+function ago(iso: string | null | undefined, lang: string): string {
+  if (!iso) return "";
+  const t = Date.parse(iso);
+  if (isNaN(t)) return "";
+  const h = Math.max(0, Math.round((Date.now() - t) / 3600e3));
+  if (h < 1) return tL(lang, "hace menos de 1 h", "less than 1 h ago");
+  if (h < 24) return tL(lang, "hace {n} h", "{n} h ago").replace("{n}", String(h));
+  const d = Math.round(h / 24);
+  return tL(lang, "hace {n} d", "{n} d ago").replace("{n}", String(d));
+}
 
 export default function MarketPredator() {
   const { lang } = useLang();
-  const es = lang === "es";
+  const { user } = useAuth();
   const [leads, setLeads] = useState<any[]>([]);
   const [scanning, setScanning] = useState(false);
+  const [filter, setFilter] = useState<"new" | "contacted" | "won" | "all">("new");
+  const [lastRun, setLastRun] = useState<any>(null);
 
-  // 1. CARGA ORDENADA Y SIN BASURA
   const fetchLeads = async () => {
+    if (!user?.id) return;
     const { data, error } = await supabase
       .from("tactical_leads")
       .select("*")
-      .neq("outreach_status", "PURGED") // 👈 Oculta los que ya borraste
-      .order("created_at", { ascending: false }); // 👈 Los más recientes primero
-
+      .eq("owner_id", user.id)
+      .neq("outreach_status", "PURGED")
+      .order("published_at", { ascending: false, nullsFirst: false })
+      .order("created_at", { ascending: false })
+      .limit(300);
     if (!error) setLeads(data || []);
   };
 
+  useEffect(() => {
+    fetchLeads();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.id]);
+
   const runRadar = async () => {
     setScanning(true);
-    const toastId = toast.loading(tL(lang, "Sincronizando Matriz Multi-Vector...", "Syncing Multi-Vector Matrix..."));
-
+    const toastId = toast.loading(tL(lang, "Buscando conversaciones recientes…", "Looking for recent conversations…"));
     try {
-      const { data: { session } } = await supabase.auth.getSession();
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
       if (!session) {
-        toast.error(tL(lang, "Firma no detectada. Inicia sesión.", "Signature not detected. Please log in."), { id: toastId });
-        setScanning(false);
+        toast.error(tL(lang, "Inicia sesión para usar el radar.", "Sign in to use the radar."), { id: toastId });
         return;
       }
-
       const res = await fetch("/api/v1/radar/harvest", {
         method: "POST",
-        headers: { "Authorization": `Bearer ${session.access_token}` }
+        headers: { Authorization: `Bearer ${session.access_token}` },
       });
-
-      const data = await res.json();
-
+      const data = await res.json().catch(() => ({}));
       if (data.success) {
-        toast.success(
-          es
-            ? `Operación exitosa: ${data.targets_captured} capturados de ${data.fresh_leads_analyzed} frescos.`
-            : `Operation successful: ${data.targets_captured} captured out of ${data.fresh_leads_analyzed} fresh.`,
-          { id: toastId },
-        );
+        setLastRun(data);
+        if (data.captured > 0) {
+          toast.success(
+            tL(lang, "{n} clientes nuevos encontrados.", "{n} new prospects found.").replace("{n}", String(data.captured)),
+            { id: toastId },
+          );
+        } else {
+          toast.info(tL(lang, "Esta vez no apareció nadie nuevo que valga la pena.", "No worthwhile new prospects this time."), {
+            id: toastId,
+          });
+        }
         fetchLeads();
+      } else if (data.error === "RADAR_SIN_CONFIG") {
+        toast.error(tL(lang, "Primero escribe al menos una señal en la configuración.", "First add at least one signal in the settings."), { id: toastId });
+      } else if (data.error === "RATE_LIMIT") {
+        toast.error(tL(lang, "Llegaste al máximo de búsquedas por hoy. El radar automático sigue trabajando.", "You reached today's search limit. The automatic radar keeps working."), { id: toastId });
       } else {
-        throw new Error(data.error || (tL(lang, "Fallo en la señal", "Signal failure")));
+        toast.error(tL(lang, "El radar se interrumpió. Inténtalo de nuevo.", "The radar was interrupted. Try again."), { id: toastId });
       }
-    } catch (err: any) {
-      toast.error(`${tL(lang, "Error de protocolo", "Protocol error")}: ${err.message}`, { id: toastId });
+    } catch {
+      toast.error(tL(lang, "No se pudo conectar. Inténtalo de nuevo.", "Couldn't connect. Try again."), { id: toastId });
     } finally {
       setScanning(false);
     }
   };
 
+  const setStatus = async (lead: any, status: string) => {
+    setLeads((prev) => prev.map((l) => (l.id === lead.id ? { ...l, outreach_status: status } : l)));
+    const patch: any = { outreach_status: status };
+    if (status === "REPLIED" || status === "JOINED") patch.outcome_at = new Date().toISOString();
+    await supabase.from("tactical_leads").update(patch).eq("id", lead.id);
+  };
+
   const handleContact = async (lead: any) => {
+    const win = window.open("about:blank", "_blank");
     if (lead.bunker_brain_draft) {
-      navigator.clipboard.writeText(lead.bunker_brain_draft);
-      toast.info(tL(lang, "Mensaje copiado. Iniciando exfiltración...", "Message copied. Starting exfiltration..."), {
-        icon: <Copy size={16} className="text-blue-500" />,
-      });
+      try {
+        await navigator.clipboard.writeText(lead.bunker_brain_draft);
+        toast.success(tL(lang, "Mensaje copiado. Pégalo y envíalo tú.", "Message copied. Paste it and send it yourself."));
+      } catch {
+        /* si no deja copiar, igual abrimos la publicación */
+      }
     }
-
-    try {
-      await supabase
-        .from("tactical_leads")
-        .update({ outreach_status: "INFILTRATING" })
-        .eq("id", lead.id);
-
-      setLeads((prev) => prev.map((l) => l.id === lead.id ? { ...l, outreach_status: "INFILTRATING" } : l));
-    } catch (err) {}
-
-    setTimeout(() => { window.open(lead.target_handle, "_blank"); }, 1200);
-  };
-
-  // 🗑️ PROTOCOLO DE PURGA: Desaparece visualmente el lead y lo marca en la DB
-  const handlePurge = async (leadId: string) => {
-    try {
-      setLeads((prev) => prev.filter((l) => l.id !== leadId)); // Eliminar de UI al instante
-
-      // Hacemos "Soft Delete" para que Exa no lo vuelva a meter mañana
-      await supabase
-        .from("tactical_leads")
-        .update({ outreach_status: "PURGED" })
-        .eq("id", leadId);
-
-      toast.success(tL(lang, "Objetivo purgado del radar.", "Target purged from the radar."));
-    } catch (err) {
-      console.error("Error al purgar:", err);
+    if (lead.outreach_status === "PENDING") setStatus(lead, CONTACTED);
+    if (win) {
+      win.opener = null;
+      win.location.href = lead.target_handle;
     }
   };
 
-  useEffect(() => { fetchLeads(); }, []);
+  const handleDiscard = async (lead: any) => {
+    setLeads((prev) => prev.filter((l) => l.id !== lead.id));
+    await supabase.from("tactical_leads").update({ outreach_status: "PURGED" }).eq("id", lead.id);
+    toast.success(tL(lang, "Descartado. El radar evitará casos parecidos.", "Discarded. The radar will avoid similar ones."));
+  };
+
+  const counts = useMemo(
+    () => ({
+      new: leads.filter((l) => l.outreach_status === "PENDING").length,
+      contacted: leads.filter((l) => l.outreach_status === CONTACTED).length,
+      won: leads.filter((l) => l.outreach_status === "REPLIED" || l.outreach_status === "JOINED").length,
+      all: leads.length,
+    }),
+    [leads],
+  );
+
+  const shown = leads.filter((l) =>
+    filter === "all"
+      ? true
+      : filter === "new"
+        ? l.outreach_status === "PENDING"
+        : filter === "contacted"
+          ? l.outreach_status === CONTACTED
+          : l.outreach_status === "REPLIED" || l.outreach_status === "JOINED",
+  );
+
+  const tabs: [typeof filter, string, string, number][] = [
+    ["new", "Nuevos", "New", counts.new],
+    ["contacted", "Contactados", "Contacted", counts.contacted],
+    ["won", "Respondieron", "Replied", counts.won],
+    ["all", "Todos", "All", counts.all],
+  ];
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-1000">
+    <div className="space-y-6">
       <Toaster theme="dark" richColors position="top-right" />
 
-      {/* --- PANEL DE MANDO --- */}
-      <div className="bg-[#0a0a0a] border-2 border-blue-500/20 p-10 rounded-[50px] shadow-2xl relative overflow-hidden group">
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(168,85,247,0.05)_1px,transparent_1px)] bg-[size:100%_4px] pointer-events-none" />
-
-        <div className="relative z-10 flex flex-col md:flex-row justify-between items-center gap-8">
-          <div className="text-center md:text-left">
-            <h2 className="text-4xl font-[1000] italic text-white uppercase tracking-tighter flex items-center gap-4">
-              <Search className={`w-8 h-8 ${scanning ? "animate-spin text-blue-500" : "text-gray-500"}`} />
-              {tL(lang, "PREDADOR_DE_MERCADO", "MARKET_PREDATOR")}
-            </h2>
-            <p className="text-[10px] font-black text-blue-500 uppercase tracking-[0.5em] mt-2 italic">
-              Umbral OS // {tL(lang, "Matriz Multi-Vector", "Multi-Vector Matrix")} v3.0
+      <div className="flex flex-col gap-6 rounded-3xl border border-white/10 bg-[#0b0b0f] p-6 md:flex-row md:items-center md:justify-between md:p-8">
+        <div>
+          <h2 className="flex items-center gap-3 font-display text-3xl font-bold text-white">
+            <Search className={`h-7 w-7 ${scanning ? "animate-pulse text-blue-400" : "text-gray-500"}`} />
+            MarketPredator
+          </h2>
+          <p className="mt-1 max-w-xl text-sm text-gray-400">
+            {tL(
+              lang,
+              "Gente que en los últimos días pidió ayuda o se quejó de otra plataforma, en cualquier idioma. Tú decides a quién escribir.",
+              "People who recently asked for help or complained about another platform, in any language. You decide whom to write to.",
+            )}
+          </p>
+          {lastRun && (
+            <p className="mt-3 text-[13px] text-gray-500">
+              {tL(
+                lang,
+                "Última búsqueda: {s} resultados, {o} viejos o sin fecha, {p} no eran conversaciones, {d} repetidos, {c} clientes nuevos.",
+                "Last search: {s} results, {o} old or undated, {p} weren't conversations, {d} duplicates, {c} new prospects.",
+              )
+                .replace("{s}", String(lastRun.scanned))
+                .replace("{o}", String(lastRun.dropped_old))
+                .replace("{p}", String(lastRun.dropped_not_post))
+                .replace("{d}", String(lastRun.duplicates))
+                .replace("{c}", String(lastRun.captured))}
             </p>
-          </div>
+          )}
+        </div>
+        <button
+          onClick={runRadar}
+          disabled={scanning}
+          className="flex shrink-0 items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-500 disabled:cursor-wait disabled:opacity-60"
+        >
+          <Zap size={16} className={scanning ? "animate-pulse" : ""} />
+          {scanning ? tL(lang, "Buscando…", "Searching…") : tL(lang, "Buscar ahora", "Search now")}
+        </button>
+      </div>
 
+      <div className="flex gap-2 overflow-x-auto pb-1" role="tablist">
+        {tabs.map(([k, es, en, n]) => (
           <button
-            onClick={runRadar} disabled={scanning}
-            className={`px-12 py-6 rounded-[25px] font-[1000] uppercase tracking-[0.4em] text-[11px] transition-all duration-500 flex items-center gap-4 ${
-              scanning ? "bg-white/5 text-gray-600 cursor-wait" : "bg-blue-600 text-white hover:bg-white hover:text-black shadow-[0_0_40px_rgba(147,51,234,0.4)] active:scale-95"
+            key={k}
+            role="tab"
+            aria-selected={filter === k}
+            onClick={() => setFilter(k)}
+            className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition ${
+              filter === k ? "bg-white text-black" : "text-gray-400 hover:bg-white/5 hover:text-white"
             }`}
           >
-            {scanning
-              ? (tL(lang, "RASTREANDO_SECTORES...", "SCANNING_SECTORS..."))
-              : (tL(lang, "EJECUTAR_RADAR_ALPHA", "RUN_ALPHA_RADAR"))}
-            <Zap className={scanning ? "animate-pulse" : ""} size={16} />
+            {tL(lang, es, en)} <span className="ml-1 tabular-nums opacity-60">{n}</span>
           </button>
+        ))}
+      </div>
+
+      {shown.length === 0 ? (
+        <div className="rounded-3xl border border-dashed border-white/10 p-12 text-center">
+          <p className="font-display text-lg font-bold text-white">
+            {filter === "new" ? tL(lang, "No hay clientes nuevos por ahora", "No new prospects right now") : tL(lang, "Nada aquí todavía", "Nothing here yet")}
+          </p>
+          <p className="mt-1 text-sm text-gray-500">
+            {tL(lang, "Presiona “Buscar ahora” o espera la búsqueda automática de cada día.", "Press “Search now” or wait for the daily automatic search.")}
+          </p>
         </div>
-      </div>
-
-      {/* --- LISTA DE OBJETIVOS --- */}
-      <div className="grid gap-6">
-        {leads.length === 0 && !scanning ? (
-          <div className="p-20 border-2 border-dashed border-white/5 rounded-[50px] text-center opacity-20 italic uppercase font-black text-xs tracking-[1em]">
-            {tL(lang, "Bóveda de Objetivos Vacía", "Target Vault Empty")}
-          </div>
-        ) : (
-          leads.map((lead) => (
-            <div key={lead.id} className="bg-[#080808] border border-white/5 p-8 rounded-[40px] flex flex-col lg:flex-row justify-between items-center gap-8 group hover:border-blue-500/40 transition-all duration-500 shadow-xl">
-              <div className="flex-1 space-y-3 w-full">
-                <div className="flex flex-wrap items-center gap-4">
-                  <span className={`px-4 py-1 rounded-full text-[8px] font-black uppercase tracking-widest ${
-                      lead.authority_score > 0.8 ? "bg-emerald-500 text-black shadow-[0_0_15px_#10b981]" : "bg-blue-600 text-white"
-                    }`}
-                  >
-                    {lead.source_platform} // SCORE: {Math.round(lead.authority_score * 100)}
+      ) : (
+        <div className="grid gap-4">
+          {shown.map((lead) => {
+            const when = lead.published_at || null;
+            const ageDays = when ? (Date.now() - Date.parse(when)) / 864e5 : null;
+            const stale = ageDays !== null && ageDays > 7;
+            const score = Math.round((Number(lead.authority_score) || 0) * (Number(lead.authority_score) > 1 ? 10 : 100));
+            return (
+              <article key={lead.id} className="rounded-3xl border border-white/10 bg-[#0b0b0f] p-6 transition hover:border-white/20">
+                <div className="flex flex-wrap items-center gap-2 text-[12px]">
+                  <span className="rounded-full bg-white/5 px-2.5 py-1 font-medium text-gray-300">{lead.source_platform}</span>
+                  <span className={`rounded-full px-2.5 py-1 font-semibold ${score >= 80 ? "bg-emerald-500/15 text-emerald-300" : "bg-blue-600/15 text-blue-200"}`}>
+                    {tL(lang, "Encaje", "Fit")} {Math.min(100, score)}%
                   </span>
-
-                  {lead.authority_score > 0.9 && <ShieldAlert className="text-emerald-500 w-4 h-4 animate-pulse" />}
-
-                  {/* 🕒 RELOJ Y FECHA DE CAPTURA */}
-                  {lead.created_at && (
-                    <div className="flex items-center gap-1 text-gray-500 text-[10px] font-mono bg-white/5 px-2 py-1 rounded-md">
-                      <Clock size={12} />
-                      {new Date(lead.created_at).toLocaleString(tL(lang, "es-ES", "en-US"), { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}
-                    </div>
+                  {when ? (
+                    <span className={`rounded-full px-2.5 py-1 ${stale ? "bg-amber-500/10 text-amber-300" : "bg-white/5 text-gray-400"}`}>
+                      {tL(lang, "Publicado", "Posted")} {ago(when, lang)}
+                    </span>
+                  ) : (
+                    <span className="rounded-full bg-white/5 px-2.5 py-1 text-gray-500">{tL(lang, "Fecha desconocida", "Unknown date")}</span>
                   )}
+                  {lead.post_language && <span className="rounded-full bg-white/5 px-2.5 py-1 uppercase text-gray-400">{lead.post_language}</span>}
+                  {lead.location_country && <span className="rounded-full bg-white/5 px-2.5 py-1 text-gray-400">📍 {lead.location_country}</span>}
+                  {lead.outreach_status === CONTACTED && <span className="rounded-full bg-blue-600/15 px-2.5 py-1 text-blue-200">{tL(lang, "Contactado", "Contacted")}</span>}
+                  {lead.outreach_status === "REPLIED" && <span className="rounded-full bg-emerald-500/15 px-2.5 py-1 text-emerald-300">{tL(lang, "Te contestó", "Replied")}</span>}
+                  {lead.outreach_status === "JOINED" && <span className="rounded-full bg-amber-400/15 px-2.5 py-1 text-amber-300">⭐ {tL(lang, "Se unió", "Joined")}</span>}
                 </div>
 
-                <h4 className="text-xl font-black text-white italic truncate max-w-lg" title={lead.target_handle}>
-                  {lead.target_handle}
-                </h4>
+                {lead.snippet ? (
+                  <blockquote className="mt-4 border-l-2 border-blue-500/50 pl-4 text-[16px] leading-relaxed text-white">“{lead.snippet}”</blockquote>
+                ) : null}
+                <p className="mt-3 text-[14px] text-gray-400">{lead.detected_friction}</p>
 
-                <div className="bg-black/60 p-4 rounded-2xl border border-white/5 italic">
-                  <p className="text-[10px] text-gray-500 uppercase tracking-widest leading-relaxed">
-                    <span className="text-blue-500 mr-2">{tL(lang, "Detectado:", "Detected:")}</span>"{lead.detected_friction}"
-                  </p>
+                {lead.bunker_brain_draft && (
+                  <div className="mt-4 rounded-2xl bg-white/[0.03] p-4">
+                    <p className="text-[12px] font-medium text-gray-500">{tL(lang, "Mensaje sugerido (lo envías tú)", "Suggested message (you send it)")}</p>
+                    <p className="mt-1 whitespace-pre-line text-[14px] leading-relaxed text-gray-200">{lead.bunker_brain_draft}</p>
+                  </div>
+                )}
+
+                <div className="mt-5 flex flex-wrap items-center gap-2">
+                  <button
+                    onClick={() => handleContact(lead)}
+                    className="flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-black transition hover:bg-gray-200"
+                  >
+                    <Copy size={15} /> {tL(lang, "Copiar mensaje y abrir", "Copy message and open")}
+                  </button>
+                  <a
+                    href={lead.target_handle}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 rounded-xl border border-white/10 px-4 py-2.5 text-sm text-gray-300 transition hover:text-white"
+                  >
+                    <ExternalLink size={15} /> {tL(lang, "Ver publicación", "View post")}
+                  </a>
+                  {lead.outreach_status === CONTACTED && (
+                    <>
+                      <button onClick={() => setStatus(lead, "REPLIED")} className="rounded-xl border border-emerald-500/30 px-4 py-2.5 text-sm text-emerald-300 hover:bg-emerald-500/10">
+                        {tL(lang, "Me contestó", "They replied")}
+                      </button>
+                    </>
+                  )}
+                  {lead.outreach_status === "REPLIED" && (
+                    <button onClick={() => setStatus(lead, "JOINED")} className="rounded-xl border border-amber-400/30 px-4 py-2.5 text-sm text-amber-300 hover:bg-amber-400/10">
+                      {tL(lang, "Se unió a mi comunidad", "Joined my community")}
+                    </button>
+                  )}
+                  <button
+                    onClick={() => handleDiscard(lead)}
+                    className="ml-auto flex items-center gap-1.5 rounded-xl px-3 py-2.5 text-sm text-gray-500 transition hover:text-red-400"
+                    title={tL(lang, "Descartar", "Discard")}
+                  >
+                    <Trash2 size={15} /> {tL(lang, "No me sirve", "Not useful")}
+                  </button>
                 </div>
-
-                <div className="bg-blue-600/5 p-4 rounded-2xl border border-blue-500/10 mt-3 group-hover:border-blue-500/30 transition-all">
-                  <p className="text-[9px] font-black text-blue-500 uppercase tracking-[0.3em] mb-2 italic">
-                    {tL(lang, "🤖 Draft Generado por Gemini:", "🤖 Draft Generated by Gemini:")}
-                  </p>
-                  <p className="text-[11px] text-gray-300 leading-relaxed font-mono selection:bg-blue-500/40">
-                    {lead.bunker_brain_draft || (tL(lang, "Esperando respuesta...", "Awaiting response..."))}
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap lg:flex-nowrap gap-3 w-full lg:w-auto mt-4 lg:mt-0">
-                <button
-                  onClick={() => handleContact(lead)}
-                  className={`flex-1 lg:flex-none px-6 py-5 rounded-2xl font-[1000] text-[10px] uppercase tracking-widest transition-all flex items-center justify-center gap-3 shadow-xl ${
-                    lead.outreach_status === "INFILTRATING" ? "bg-emerald-500/10 text-emerald-500 border border-emerald-500/20" : "bg-white text-black hover:bg-blue-600 hover:text-white"
-                  }`}
-                >
-                  {lead.outreach_status === "INFILTRATING"
-                    ? <><ShieldAlert size={14} /> {tL(lang, "INFILTRADO", "INFILTRATED")}</>
-                    : <><Copy size={14} /> {tL(lang, "CONTACTAR", "CONTACT")}</>}
-                </button>
-
-                <a href={lead.target_handle} target="_blank" className="p-5 bg-white/5 border border-white/10 rounded-2xl text-gray-500 hover:text-blue-500 hover:border-blue-500/50 transition-all">
-                  <ExternalLink size={18} />
-                </a>
-
-                {/* 🗑️ BOTÓN DE PURGA */}
-                <button
-                  onClick={() => handlePurge(lead.id)}
-                  className="p-5 bg-red-500/5 border border-red-500/20 rounded-2xl text-red-500 hover:bg-red-500 hover:text-white transition-all flex items-center justify-center group"
-                  title={tL(lang, "Purgar objetivo", "Purge target")}
-                >
-                  <Trash2 size={18} className="group-hover:scale-110 transition-transform" />
-                </button>
-              </div>
-            </div>
-          ))
-        )}
-      </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }
