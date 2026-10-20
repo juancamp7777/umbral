@@ -2,7 +2,7 @@
 import { tL } from "@/lib/languages";
 import React from "react";
 
-const TYPE_ICON: Record<string, string> = { PDF: "📄", LINK: "🔗", VIDEO: "🎬" };
+const TYPE_ICON: Record<string, string> = { PDF: "📂", LINK: "🔗", VIDEO: "🎬" };
 
 export default function ResourcesModule({
   resources,
@@ -147,7 +147,7 @@ export default function ResourcesModule({
       )}
 
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-        {list.map((res: any) => {
+        {list.map((res: any, idx: number) => {
           const linkedProduct = (products || []).find((p: any) => p.id === res.id);
           const currentPrice = Number(linkedProduct ? linkedProduct.price : 0) || 0;
           const energyCost = Number(res.energy_required || 0);
@@ -161,15 +161,20 @@ export default function ResourcesModule({
           return (
             <article
               key={res.id}
-              className="flex flex-col rounded-3xl border border-white/10 bg-[#0b0b0f] p-6 transition hover:border-white/20"
+              className="smoke-card flex flex-col rounded-3xl border border-white/10 bg-[#0b0b0f] p-6 transition hover:border-white/20"
             >
               <div className="flex items-start gap-4">
+                {/* 💨 Carpeta con humo morado/verde en movimiento */}
                 <div
-                  className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-2xl ${
-                    isForbidden ? "bg-white/5" : "bg-blue-600/15"
-                  }`}
+                  className={`smoke-tile ${isForbidden ? "smoke-tile--locked" : ""} h-[72px] w-[72px] shrink-0 rounded-2xl text-[32px]`}
+                  style={{ ["--smoke-delay" as any]: `${-(idx % 5) * 1.7}s` }}
+                  aria-hidden
                 >
-                  {isForbidden ? "🔒" : TYPE_ICON[res.file_type] || "📄"}
+                  <span className="smoke-blob smoke-blob--a" />
+                  <span className="smoke-blob smoke-blob--b" />
+                  <span className="smoke-blob smoke-blob--c" />
+                  <span className="smoke-swirl" />
+                  <span className="smoke-icon">{isForbidden ? "🔒" : TYPE_ICON[res.file_type] || "📂"}</span>
                 </div>
                 <div className="min-w-0 flex-1">
                   <h3 className="font-display text-lg font-bold leading-snug text-white break-words">{res.title}</h3>
