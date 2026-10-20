@@ -2,6 +2,8 @@
 import { tL } from "@/lib/languages";
 import React from "react";
 
+const TYPE_ICON: Record<string, string> = { PDF: "📄", LINK: "🔗", VIDEO: "🎬" };
+
 export default function ResourcesModule({
   resources,
   userEnergy,
@@ -35,321 +37,247 @@ export default function ResourcesModule({
   supabase,
   onOpenResource,
 }: any) {
+  const isOwnerOrAdmin = isAdmin || user?.id === community?.owner_id;
+  const typeLabel = (k: string) =>
+    k === "VIDEO" ? tL(lang, "Video", "Video") : k === "LINK" ? tL(lang, "Enlace", "Link") : tL(lang, "Documento", "Document");
+  const field =
+    "mt-1.5 w-full rounded-xl border border-white/10 bg-black/60 px-4 py-3 text-sm text-white outline-none transition focus:border-blue-500";
+  const list = resources || [];
+
   return (
-    <section className="animate-in fade-in slide-in-from-bottom-8 duration-1000 space-y-16">
-      {/* CABECERA DE LA BÓVEDA (ESTO ES EL HEADER QUE FALTABA) */}
-      {/* CABECERA DE LA BÓVEDA */}
-      <header className="text-center mb-16 relative">
-        <div className="absolute inset-x-0 -top-20 h-40 bg-blue-600/5 blur-[100px] rounded-full -z-10 animate-pulse" />
-        <h3
-          lang="es" // <--- Añade esto aquí también
-          className="relative z-10 text-[12px] font-black uppercase tracking-[0.9em] text-blue-500 mb-2 drop-shadow-[0_0_15px_rgba(168,85,247,0.4)] italic"
-        >
-          {tL(lang, "Bóveda de recursos", "Resource vault")}
-        </h3>
-        <p className="text-gray-600 text-[9px] font-bold uppercase tracking-widest italic opacity-60">
-          {tL(lang, "Protocolos de soberanía", "Sovereignty protocols")}
-        </p>
+    <section className="animate-in fade-in duration-500 space-y-8">
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 className="font-display text-3xl font-bold text-white">{tL(lang, "Recursos", "Resources")}</h2>
+          <p className="mt-1 text-sm text-gray-400">
+            {tL(lang, "Guías, documentos y videos de la comunidad.", "Guides, documents and videos from the community.")}
+          </p>
+        </div>
+        {isOwnerOrAdmin && !isResourceModalOpen && (
+          <button
+            onClick={() => setIsResourceModalOpen(true)}
+            className="rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-500"
+          >
+            + {tL(lang, "Subir recurso", "Upload resource")}
+          </button>
+        )}
       </header>
 
-      {/* CONSOLA DE CARGA (FORMULARIO) */}
-      {(isAdmin || user?.id === community?.owner_id) && (
-        <div className="mb-16 p-[1px] bg-gradient-to-r from-blue-900/20 via-blue-500/20 to-blue-900/20 rounded-[40px]">
-          <div className="bg-[#0a0a0a] p-10 rounded-[39px] border border-white/5 shadow-2xl relative overflow-hidden group">
-            {!isResourceModalOpen ? (
-              <button
-                onClick={() => setIsResourceModalOpen(true)}
-                className="w-full py-8 border-2 border-dashed border-blue-600/20 rounded-3xl text-[11px] font-black text-blue-400 uppercase tracking-[0.5em] hover:bg-blue-600/10 hover:border-blue-500/40 transition-all italic shadow-inner"
-              >
-                ➕{" "}
-                {tL(lang, "+ SUBIR NUEVO PROTOCOLO AL UMBRAL", "+ UPLOAD NEW PROTOCOL TO THRESHOLD")}
-              </button>
-            ) : (
-              <form
-                onSubmit={handleCreateResource}
-                className="space-y-8 animate-in zoom-in duration-300"
-              >
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  <div className="space-y-2">
-                    <label className="text-[8px] font-black text-blue-500 uppercase tracking-widest ml-2">
-                      {tL(lang, "Título del Material", "Material Title")}
-                    </label>
-                    <input
-                      className="bg-black border border-white/10 p-5 rounded-2xl text-xs w-full text-white outline-none focus:border-blue-600 transition-all italic shadow-inner"
-                      placeholder={
-                        tL(lang, "Ej: Manual de Inversión Soberana", "Ex: Sovereign Investment Manual")
-                      }
-                      value={resourceTitle}
-                      onChange={(e) => setResourceTitle(e.target.value)}
-                      required
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-[8px] font-black text-blue-500 uppercase tracking-widest ml-2">
-                      {tL(lang, "Enlace de Transmisión (URL)", "Broadcast Link (URL)")}
-                    </label>
-                    <input
-                      className="bg-black border border-white/10 p-5 rounded-2xl text-xs w-full text-white outline-none focus:border-blue-600 transition-all shadow-inner"
-                      placeholder="https://drive.google.com/..."
-                      value={resourceUrl}
-                      onChange={(e) => setResourceUrl(e.target.value)}
-                      required
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-[8px] font-black text-blue-500 uppercase tracking-widest ml-2">
-                      {tL(lang, "Energía para desbloquear (⚡, 0 = gratis)", "Energy to unlock (⚡, 0 = free)")}
-                    </label>
-                    <input
-                      type="number"
-                      className="bg-black border border-white/10 p-5 rounded-2xl text-xs w-full text-white outline-none focus:border-blue-600 transition-all font-black"
-                      placeholder={
-                        tL(lang, "Energía mínima (Ej: 100)", "Minimum Energy (Ex: 100)")
-                      }
-                      value={energyRequired}
-                      onChange={(e) =>
-                        setEnergyRequired(Number(e.target.value))
-                      }
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-[8px] font-black text-blue-500 uppercase tracking-widest ml-2">
-                      {tL(lang, "Naturaleza del Archivo", "Archive Nature")}
-                    </label>
-                    <select
-                      className="bg-black border border-white/10 p-5 rounded-2xl text-xs w-full text-gray-400 outline-none focus:border-blue-600 transition-all italic cursor-pointer appearance-none"
-                      value={resourceType}
-                      onChange={(e) => setResourceType(e.target.value)}
-                    >
-                      <option value="PDF">
-                        {tL(lang, "DOCUMENTO PDF", "PDF DOCUMENT")}
-                      </option>
-                      <option value="LINK">
-                        {tL(lang, "PORTAL EXTERNO", "EXTERNAL GATEWAY")}
-                      </option>
-                      <option value="VIDEO">
-                        {tL(lang, "TRANSMISIÓN VIDEO", "VIDEO BROADCAST")}
-                      </option>
-                    </select>
-                  </div>
-                </div>
-                <div className="flex gap-4 pt-6 border-t border-white/[0.03]">
-                  <button
-                    type="submit"
-                    className="flex-1 bg-blue-600 text-white py-5 rounded-2xl font-black text-[11px] uppercase tracking-[0.3em] hover:bg-white hover:text-black transition-all"
-                  >
-                    {tL(lang, "Guardar recurso", "Save resource")}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setIsResourceModalOpen(false)}
-                    className="px-10 border border-white/10 rounded-2xl text-[10px] font-black text-gray-500 uppercase hover:text-white transition-all"
-                  >
-                    {tL(lang, "ABORTAR", "ABORT")}
-                  </button>
-                </div>
-              </form>
-            )}
+      {/* Formulario para subir (solo dueño / admin) */}
+      {isOwnerOrAdmin && isResourceModalOpen && (
+        <form
+          onSubmit={handleCreateResource}
+          className="space-y-5 rounded-3xl border border-white/10 bg-white/[0.03] p-6 md:p-8"
+        >
+          <h3 className="font-display text-xl font-bold text-white">{tL(lang, "Nuevo recurso", "New resource")}</h3>
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <label className="block text-[13px] text-gray-400">
+              {tL(lang, "Título", "Title")}
+              <input
+                className={field}
+                placeholder={tL(lang, "Ej: Guía para empezar", "Ex: Getting started guide")}
+                value={resourceTitle}
+                onChange={(e) => setResourceTitle(e.target.value)}
+                required
+              />
+            </label>
+            <label className="block text-[13px] text-gray-400">
+              {tL(lang, "Enlace del archivo (URL)", "File link (URL)")}
+              <input
+                className={field}
+                placeholder="https://drive.google.com/..."
+                value={resourceUrl}
+                onChange={(e) => setResourceUrl(e.target.value)}
+                required
+              />
+            </label>
+            <label className="block text-[13px] text-gray-400">
+              {tL(lang, "Energía para abrir (⚡, 0 = gratis)", "Energy to open (⚡, 0 = free)")}
+              <input
+                type="number"
+                min={0}
+                className={field}
+                value={energyRequired}
+                onChange={(e) => setEnergyRequired(Number(e.target.value))}
+              />
+            </label>
+            <label className="block text-[13px] text-gray-400">
+              {tL(lang, "Tipo", "Type")}
+              <select className={`${field} cursor-pointer`} value={resourceType} onChange={(e) => setResourceType(e.target.value)}>
+                <option value="PDF">{tL(lang, "Documento (PDF)", "Document (PDF)")}</option>
+                <option value="LINK">{tL(lang, "Enlace", "Link")}</option>
+                <option value="VIDEO">{tL(lang, "Video", "Video")}</option>
+              </select>
+            </label>
           </div>
+          <p className="text-[12px] text-gray-500">
+            {tL(lang, "El precio en dinero lo pones después con “Editar nombre y precio”.", "You can set a money price afterwards with “Edit name and price”.")}
+          </p>
+          <div className="flex gap-3">
+            <button
+              type="submit"
+              disabled={isUploadingResource}
+              className="flex-1 rounded-xl bg-blue-600 py-3 text-sm font-semibold text-white transition hover:bg-blue-500 disabled:opacity-50"
+            >
+              {isUploadingResource ? tL(lang, "Guardando…", "Saving…") : tL(lang, "Guardar recurso", "Save resource")}
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsResourceModalOpen(false)}
+              className="rounded-xl border border-white/10 px-6 text-sm text-gray-400 transition hover:text-white"
+            >
+              {tL(lang, "Cancelar", "Cancel")}
+            </button>
+          </div>
+        </form>
+      )}
+
+      {list.length === 0 && (
+        <div className="rounded-3xl border border-dashed border-white/10 p-12 text-center">
+          <p className="text-4xl">📚</p>
+          <p className="mt-3 font-display text-lg font-bold text-white">
+            {tL(lang, "Todavía no hay recursos", "No resources yet")}
+          </p>
+          <p className="mt-1 text-sm text-gray-500">
+            {isOwnerOrAdmin
+              ? tL(lang, "Sube el primero: una guía, un PDF o un video.", "Upload the first one: a guide, a PDF or a video.")
+              : tL(lang, "Cuando el creador suba material, aparecerá aquí.", "When the creator uploads material, it will show up here.")}
+          </p>
         </div>
       )}
 
-      {/* LISTA DE RECURSOS */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {resources.map((res: any) => {
-          const linkedProduct = products.find((p: any) => p.id === res.id);
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        {list.map((res: any) => {
+          const linkedProduct = (products || []).find((p: any) => p.id === res.id);
           const currentPrice = Number(linkedProduct ? linkedProduct.price : 0) || 0;
-          const isBoughtWithEnergy = unlockedResources.includes(res.id);
-
-          // 2. IDENTIFICACIÓN DE AUTORIDAD SOBRE EL PRODUCTO
-          const isOwnerOrAdmin = isAdmin || user?.id === community?.owner_id;
-          const hasBought = userOwnedProducts.includes(res.id);
-          const isFreeResource = !(res.energy_required > 0) && !(currentPrice > 0);
-
-          // 🔒 Bloqueado = todavía no es tuyo y cuesta energía o dinero (el título siempre se ve).
+          const energyCost = Number(res.energy_required || 0);
+          const isBoughtWithEnergy = (unlockedResources || []).includes(res.id);
+          const hasBought = (userOwnedProducts || []).includes(res.id);
+          const isFreeResource = !(energyCost > 0) && !(currentPrice > 0);
           const isForbidden = !isOwnerOrAdmin && !hasBought && !isBoughtWithEnergy && !isFreeResource;
+          const missing = Math.max(0, energyCost - Number(userEnergy || 0));
+          const pct = energyCost > 0 ? Math.min(100, (Number(userEnergy || 0) / energyCost) * 100) : 100;
 
           return (
-            <div
+            <article
               key={res.id}
-              className={`group relative p-[1px] rounded-[40px] transition-all duration-700 ${
-                isForbidden
-                  ? "bg-red-900/10 opacity-40 grayscale"
-                  : "bg-white/10 hover:bg-blue-600/20 hover:scale-[1.02] shadow-2xl"
-              }`}
+              className="flex flex-col rounded-3xl border border-white/10 bg-[#0b0b0f] p-6 transition hover:border-white/20"
             >
-              <div className="bg-[#080808] p-10 rounded-[39px] h-full relative overflow-hidden flex flex-col justify-between border border-white/5">
-                {/* --- CABECERA DEL RECURSO CON HUMO MORADO --- */}
-                <div className="flex items-center gap-6 mb-8 relative z-10">
-                  <div
-                    className={`w-20 h-20 rounded-[25px] flex items-center justify-center text-4xl shadow-2xl transition-all ghost-folder relative ${
-                      isForbidden
-                        ? "bg-red-950/20 text-red-500 opacity-50"
-                        : "bg-purple-900/40 text-purple-400 border border-purple-500/40 shadow-[0_0_40px_rgba(168,85,247,0.3)]"
-                    }`}
-                  >
-                    {/* 💨 CAPAS DE BRUMA DE ULTRATUMBA (Liberadas) */}
-                    {!isForbidden && (
+              <div className="flex items-start gap-4">
+                <div
+                  className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-2xl ${
+                    isForbidden ? "bg-white/5" : "bg-blue-600/15"
+                  }`}
+                >
+                  {isForbidden ? "🔒" : TYPE_ICON[res.file_type] || "📄"}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <h3 className="font-display text-lg font-bold leading-snug text-white break-words">{res.title}</h3>
+                  <div className="mt-2 flex flex-wrap items-center gap-2 text-[12px]">
+                    <span className="rounded-full bg-white/5 px-2.5 py-1 text-gray-400">{typeLabel(res.file_type)}</span>
+                    {isFreeResource ? (
+                      <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 font-medium text-emerald-400">
+                        {tL(lang, "Gratis", "Free")}
+                      </span>
+                    ) : (
                       <>
-                        {/* Capa de fondo expansiva */}
-                        <div
-                          className="bruma-ultratumba"
-                          style={{
-                            animationDelay: "0s",
-                            zIndex: -1,
-                            width: "250%", // Aumentamos el alcance
-                            height: "250%",
-                          }}
-                        ></div>
-                        {/* Capa superior de interferencia */}
-                        <div
-                          className="bruma-ultratumba"
-                          style={{
-                            animationDelay: "2.5s",
-                            transform: "scale(1.3) translate(5px, 5px)",
-                            zIndex: -1,
-                          }}
-                        ></div>
-                        {/* Núcleo de energía neón */}
-                        <div className="absolute inset-0 bg-purple-500/20 blur-2xl animate-pulse"></div>
+                        {currentPrice > 0 && (
+                          <span className="rounded-full bg-white/5 px-2.5 py-1 font-medium text-white">US${currentPrice}</span>
+                        )}
+                        {energyCost > 0 && (
+                          <span className="rounded-full bg-amber-500/10 px-2.5 py-1 font-medium text-amber-300">
+                            ⚡{energyCost.toLocaleString(lang === "en" ? "en-US" : "es-CO")}
+                          </span>
+                        )}
                       </>
                     )}
-
-                    {/* ICONO CON AUTORIDAD VISUAL */}
-                    <span className="relative z-10 drop-shadow-[0_0_20px_rgba(168,85,247,0.9)]">
-                      {isForbidden
-                        ? "🚫"
-                        : res.file_type === "VIDEO"
-                          ? "🎬"
-                          : "📂"}
-                    </span>
+                    {!isForbidden && !isFreeResource && !isOwnerOrAdmin && (
+                      <span className="text-emerald-400">✓ {tL(lang, "Ya es tuyo", "It's yours")}</span>
+                    )}
                   </div>
-                  <div className="flex-1">
-                    <h4
-                      lang="es"
-                      className={`text-base font-black uppercase tracking-widest italic drop-shadow-[0_0_10px_rgba(168,85,247,0.3)] ${
-                        isForbidden ? "text-gray-600" : "text-white"
-                      }`}
-                    >
-                      {res.title}
-                    </h4>
+                </div>
+              </div>
 
-                    {/* LÍNEA 1: BARRA DE ENERGÍA */}
-                    <div className="mt-2 flex items-center gap-3">
-                      <span className="text-[7px] font-black text-blue-500/50 uppercase tracking-[0.2em]">
-                        {res.file_type}
-                      </span>
-                      <div className="h-1 flex-1 bg-white/5 rounded-full overflow-hidden">
-                        <div
-                          className={`h-full transition-all duration-1000 ${isForbidden ? "bg-red-600" : "bg-blue-600"}`}
-                          style={{
-                            // Reemplaza esa línea por esta:
-                            width: `${Math.min(100, (userEnergy / (res.energy_required || 1)) * 100)}%`,
-                          }}
-                        />
-                      </div>
-                      <span className="text-[7px] font-black text-white/40">
-                        {res.energy_required} {t.energyRequired}
-                      </span>
-                    </div>
-                    {/* ⚡ EL SENSOR DE FRECUENCIA REAL */}
-                    <p className="text-[9px] font-black uppercase italic tracking-widest">
-                      {!isForbidden ? (
-                        <span className="text-emerald-500">
-                          ✓ {tL(lang, "Disponible para ti", "Available to you")}
-                        </span>
-                      ) : res.energy_required > 0 && userEnergy < res.energy_required ? (
-                        <span className="text-red-500/60">
-                          {tL(lang, "Te faltan {n} de energía", "You need {n} more energy").replace(
-                            "{n}",
-                            String(Math.max(0, Number(res.energy_required) - Number(userEnergy || 0))),
-                          )}
-                        </span>
-                      ) : (
-                        <span className="text-amber-400/80">🔒 {tL(lang, "Bloqueado", "Locked")}</span>
-                      )}
-                    </p>
+              {/* Progreso de energía cuando aún no alcanza */}
+              {isForbidden && energyCost > 0 && missing > 0 && (
+                <div className="mt-5">
+                  <div className="h-1.5 overflow-hidden rounded-full bg-white/5">
+                    <div className="h-full rounded-full bg-amber-400" style={{ width: `${pct}%` }} />
+                  </div>
+                  <p className="mt-2 text-[12px] text-gray-400">
+                    {tL(lang, "Te faltan {n} ⚡ para abrirlo con energía", "You need {n} more ⚡ to open it with energy").replace(
+                      "{n}",
+                      missing.toLocaleString(lang === "en" ? "en-US" : "es-CO"),
+                    )}
+                  </p>
+                </div>
+              )}
 
-                    {/* LÍNEA 2: LA LLAVE MAESTRA (Sincronizada y con espacio propio) */}
-                    <div className="mt-4">
+              <div className="mt-auto pt-6">
+                {!isForbidden ? (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      if (!user) {
+                        window.location.href = "/login";
+                        return;
+                      }
+                      onOpenResource?.(res);
+                    }}
+                    className="w-full rounded-xl bg-emerald-600 py-3 text-sm font-semibold text-white transition hover:bg-emerald-500"
+                  >
+                    {tL(lang, "Abrir", "Open")} ↗
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      if (!user) {
+                        window.location.href = "/login";
+                        return;
+                      }
+                      setActiveResource({ ...res, price: currentPrice });
+                      setShowPaymentGateway(true);
+                    }}
+                    className="w-full rounded-xl bg-white py-3 text-sm font-semibold text-black transition hover:bg-gray-200"
+                  >
+                    {currentPrice > 0 && energyCost > 0
+                      ? tL(lang, "Desbloquear · ${p} o ⚡{e}", "Unlock · ${p} or ⚡{e}")
+                          .replace("{p}", String(currentPrice))
+                          .replace("{e}", String(energyCost))
+                      : currentPrice > 0
+                        ? tL(lang, "Comprar acceso · ${p}", "Buy access · ${p}").replace("{p}", String(currentPrice))
+                        : tL(lang, "Desbloquear con ⚡{e}", "Unlock with ⚡{e}").replace("{e}", String(energyCost))}
+                  </button>
+                )}
+
+                {isOwnerOrAdmin && (
+                  <div className="mt-4 flex flex-wrap items-start justify-between gap-3 border-t border-white/5 pt-4">
+                    <div className="min-w-0 flex-1">
                       <ResourcePriceConsole
-                        res={res}
+                        res={{ ...res, price: currentPrice }}
                         isAdmin={isAdmin}
                         user={user}
                         community={community}
                         supabase={supabase}
                         lang={lang}
-                        onUpdate={() => {
-                          // Esta función debe refrescar los datos después de recalibrar
-                          window.location.reload();
-                        }}
+                        onUpdate={() => window.location.reload()}
                       />
                     </div>
-                  </div>{" "}
-                  {/* CIERRE flex-1 */}
-                </div>{" "}
-                {/* CIERRE Cabecera */}
-                {/* --- BOTONES DE ACCIÓN --- */}
-                <div className="mt-4 relative z-10">
-                  {/* 🛡️ FILTRO 1: SOBERANÍA TOTAL (Dueño, Admin o Compra confirmada) */}
-                  {!isForbidden ? (
-                    /* ✅ Es tuyo (o es gratis): el servidor entrega el enlace al abrir */
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        if (!user) {
-                          window.location.href = "/login";
-                          return;
-                        }
-                        onOpenResource?.(res);
-                      }}
-                      className={`w-full py-4 rounded-2xl text-[10px] font-black uppercase tracking-[0.25em] flex items-center justify-center gap-2 transition-all shadow-xl ${
-                        isFreeResource && !isOwnerOrAdmin
-                          ? "bg-white text-black hover:bg-blue-600 hover:text-white"
-                          : "bg-emerald-600 text-white hover:bg-white hover:text-black shadow-emerald-900/20"
-                      }`}
-                    >
-                      {tL(lang, "Abrir", "Open")} ↗
-                    </button>
-                  ) : (
-                    /* 🔒 Comprar con dinero y/o desbloquear con energía */
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        setActiveResource({
-                          ...res,
-                          price: currentPrice,
-                        });
-                        setShowPaymentGateway(true);
-                      }}
-                      className="w-full py-4 bg-white/5 hover:bg-white hover:text-black text-white rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] transition-all border border-white/10"
-                    >
-                      {currentPrice > 0 && res.energy_required > 0
-                        ? tL(lang, "Desbloquear · ${p} o ⚡{e}", "Unlock · ${p} or ⚡{e}")
-                            .replace("{p}", String(currentPrice))
-                            .replace("{e}", String(res.energy_required))
-                        : currentPrice > 0
-                          ? tL(lang, "Comprar acceso · ${p}", "Buy access · ${p}").replace("{p}", String(currentPrice))
-                          : tL(lang, "Desbloquear con ⚡{e}", "Unlock with ⚡{e}").replace("{e}", String(res.energy_required))}
-                    </button>
-                  )}
-
-                  {/* 🛡️ BOTÓN DE PURGA INDIVIDUAL */}
-                  {(isAdmin || user?.id === community?.owner_id) && (
                     <button
                       onClick={() => handlePurgeResource(res.id)}
-                      className="w-full mt-3 py-2 bg-transparent border border-red-500/20 text-red-500/40 rounded-xl text-[8px] font-black uppercase tracking-widest hover:bg-red-600 hover:text-white hover:border-transparent transition-all duration-300"
+                      className="mt-3 text-[13px] text-red-400/70 transition hover:text-red-400"
                     >
-                      {tL(lang, "Eliminar recurso", "Delete resource")}
+                      {tL(lang, "Eliminar", "Delete")}
                     </button>
-                  )}
-                </div>
+                  </div>
+                )}
               </div>
-            </div>
+            </article>
           );
         })}
       </div>

@@ -231,79 +231,58 @@ const ResourcePriceConsole = ({
 
   // --- AQUÍ SIGUE EL RESTO DE TU CÓDIGO (BOTÓN ONCLICK, INPUTS, ETC.) ---
 
+  if (!isOwner) return null;
+
+  const field = "w-full rounded-xl border border-white/10 bg-black/60 px-3 py-2 text-sm text-white outline-none focus:border-blue-500";
+
   return (
-    <div className="flex flex-col gap-3 items-end relative z-[100] ml-auto mt-2">
-      {/* SECTOR DE EDICIÓN DE IDENTIDAD */}
-      {/* SECTOR DE EDICIÓN DE IDENTIDAD */}
-      {isOwner && (
-        <div className="flex flex-col items-end gap-1 w-full">
-          <button
-            type="button"
-            onClick={() => setIsEditingName(!isEditingName)}
-            className="text-[7px] font-black text-blue-400/50 uppercase hover:text-blue-400 transition-colors"
-          >
-            {isEditingName
-              ? tL(lang, "[ CERRAR_EDITOR ]", "[ CLOSE_EDITOR ]")
-              : tL(lang, "[ RECALIBRAR_NODO ]", "[ RECALIBRATE_NODE ]")}
-          </button>
-
-          {isEditingName && (
-            <>
-              {" "}
-              {/* ⚡ ESTO ES LO QUE RECONECTA LOS CAMPOS VISUALES */}
-              <input
-                type="text"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                className="bg-black/60 border border-blue-500/30 px-3 py-1 rounded-lg text-[10px] font-black italic text-white outline-none w-full max-w-[200px] focus:border-blue-500 transition-all shadow-inner"
-                placeholder="NUEVO NOMBRE..."
-              />
-              <div className="mt-2 flex items-center gap-2 bg-black/60 border border-purple-500/30 px-3 py-1.5 rounded-full backdrop-blur-md">
-                <span className="text-[6px] font-black text-purple-400/80 uppercase tracking-[0.2em] italic">
-                  {tL(lang, "REQUISITO⚡", "REQUIREMENT⚡")}
-                </span>
-                <input
-                  type="number"
-                  value={energyCost}
-                  onChange={(e) => {
-                    // ⚡ Validación de flujo: permite borrar y escribir sin saltos
-                    const val =
-                      e.target.value === "" ? 0 : parseInt(e.target.value);
-                    setEnergyCost(val);
-                  }}
-                  className="bg-transparent text-[12px] font-black italic text-white outline-none w-10 text-right"
-                />
-              </div>
-            </>
-          )}
-        </div>
-      )}
-
-      {/* CONSOLA DE CAPITAL (BLINDADA PARA EL CERO) */}
-      <div className="flex items-center gap-2 bg-black/60 border border-blue-500/30 px-3 py-1.5 rounded-full backdrop-blur-md">
-        <span className="text-[6px] font-black text-blue-400/80 uppercase tracking-[0.2em] italic">
-          {tL(lang, "VALOR$", "VALUE$")}
-        </span>
-        <div className="flex items-center">
-          <span className="text-[10px] font-black text-blue-500 mr-0.5">$</span>
-          <input
-            type="number"
-            value={price}
-            onChange={(e) => {
-              const val = e.target.value;
-              // El 0 es un número, el campo vacío es 0
-              setPrice(val === "" ? "" : Number(val));
-            }}
-            disabled={!isOwner}
-            className="bg-transparent text-[12px] font-black italic text-white outline-none w-10 text-right"
-          />
-        </div>
-      </div>
-
-      {isOwner && (
+    <div className="mt-3 w-full">
+      {!isEditingName ? (
         <button
           type="button"
-          onClick={async (e) => {
+          onClick={() => setIsEditingName(true)}
+          className="text-[13px] font-medium text-gray-400 underline-offset-4 hover:text-white hover:underline"
+        >
+          ✏️ {tL(lang, "Editar nombre y precio", "Edit name and price")}
+        </button>
+      ) : (
+        <div className="space-y-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+          <label className="block text-[12px] text-gray-400">
+            {tL(lang, "Nombre", "Name")}
+            <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} className={`mt-1 ${field}`} />
+          </label>
+          <div className="grid grid-cols-2 gap-3">
+            <label className="block text-[12px] text-gray-400">
+              {tL(lang, "Precio (US$, 0 = gratis)", "Price (US$, 0 = free)")}
+              <input
+                type="number"
+                min={0}
+                value={price}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setPrice(val === "" ? "" : Number(val));
+                }}
+                className={`mt-1 ${field}`}
+              />
+            </label>
+            <label className="block text-[12px] text-gray-400">
+              {tL(lang, "Energía para abrir (⚡)", "Energy to open (⚡)")}
+              <input
+                type="number"
+                min={0}
+                value={energyCost}
+                onChange={(e) => {
+                  const val = e.target.value === "" ? 0 : parseInt(e.target.value);
+                  setEnergyCost(val);
+                }}
+                className={`mt-1 ${field}`}
+              />
+            </label>
+          </div>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={async (e) => {
             e.preventDefault();
 
             const { createClient } = await import("@supabase/supabase-js");
@@ -343,7 +322,6 @@ const ResourcePriceConsole = ({
 
               if (prodError) {
                 console.error("❌ ERROR EN TABLA PRODUCTOS:", prodError);
-                alert("ERROR COMERCIAL: " + prodError.message);
                 throw prodError;
               }
 
@@ -388,26 +366,31 @@ const ResourcePriceConsole = ({
 
               // ✅ FEEDBACK DIFERENCIADO
               if (finalPrice === 0) {
-                toast.success("🍃 ACTIVO LIBERADO GRATIS Y ENERGÍA FIJADA");
+                toast.success(tL(lang, "Cambios guardados. Ahora es gratis.", "Saved. It is now free."));
               } else {
-                toast.success("⚡ NODO Y PAYPAL SINCRONIZADOS TOTALMENTE");
+                toast.success(tL(lang, "Cambios guardados.", "Changes saved."));
               }
 
               // Recarga limpia para ver los cambios
               window.location.reload();
             } catch (err: any) {
               console.error("Fallo crítico en recalibración:", err);
-              alert(
-                "💥 FALLO DE NÚCLEO AL FIJAR PRECIO: " +
-                  err.message +
-                  "\n\n(Revisa si tienes permisos de Update/Insert en la tabla 'community_products' en Supabase)",
-              );
+              toast.error(tL(lang, "No se pudo guardar. ¿Tienes la verificación en dos pasos activa?", "Could not save. Is two-step verification on?"));
             }
           }}
-          className="px-4 py-1.5 bg-blue-600/20 hover:bg-blue-600 border border-blue-500/40 text-blue-400 hover:text-white rounded-full text-[7px] font-black uppercase tracking-[0.3em] transition-all duration-500 italic shadow-[0_0_20px_rgba(168,85,247,0.2)]"
-        >
-          {tL(lang, "RECALIBRAR_NODO", "RECALIBRATE_NODE")}
-        </button>
+          className="flex-1 rounded-xl bg-blue-600 py-2.5 text-sm font-semibold text-white hover:bg-blue-500"
+            >
+              {tL(lang, "Guardar cambios", "Save changes")}
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsEditingName(false)}
+              className="rounded-xl border border-white/10 px-4 py-2.5 text-sm text-gray-400 hover:text-white"
+            >
+              {tL(lang, "Cancelar", "Cancel")}
+            </button>
+          </div>
+        </div>
       )}
     </div>
   );
@@ -1283,7 +1266,7 @@ export default function CommunityPage() {
   }
   const handlePurgeResource = async (resourceId: string) => {
     const confirmPurge = confirm(
-      tL(lang, "🚨 ¿EJECUTAR PURGA ATÓMICA? (Esta acción es irreversible)", "🚨 EXECUTE ATOMIC PURGE? (This action is irreversible)"),
+      tL(lang, "¿Eliminar este recurso? No se puede deshacer.", "Delete this resource? This cannot be undone."),
     );
 
     if (!confirmPurge) return;
@@ -1318,7 +1301,7 @@ export default function CommunityPage() {
       setResources((prev) => prev.filter((r) => r.id !== resourceId));
 
       toast.success(
-        tL(lang, "💥 NODO EXTERMINADO", "💥 NODE EXTERMINATED"),
+        tL(lang, "Recurso eliminado", "Resource deleted"),
       );
 
       // 🔄 HARD REFRESH PARA MATAR LA CACHÉ DE VERCEL
@@ -1326,7 +1309,7 @@ export default function CommunityPage() {
       window.location.href = window.location.pathname + "?v=" + Date.now();
     } catch (err: any) {
       console.error("Error en purga:", err);
-      alert("💥 FALLO DE AUTORIDAD: " + err.message);
+      toast.error(tL(lang, "No se pudo eliminar. ¿Tienes la verificación en dos pasos activa?", "Could not delete. Is two-step verification on?"));
     }
   };
 
@@ -1347,6 +1330,9 @@ export default function CommunityPage() {
       setEnergyRequired(0); // Reiniciamos el contador
       setIsResourceModalOpen(false);
       loadResources(community.id);
+      toast.success(tL(lang, "Recurso publicado", "Resource published"));
+    } else {
+      toast.error(tL(lang, "No se pudo guardar. ¿Tienes la verificación en dos pasos activa?", "Could not save. Is two-step verification on?"));
     }
     setIsUploadingResource(false);
   }
@@ -1537,7 +1523,7 @@ export default function CommunityPage() {
     }
   };
 async function handleDeleteCommunity() {
-    if (!confirm(tL(lang, "ACCIÓN IRREVERSIBLE: ¿Eliminar umbral?", "IRREVERSIBLE ACTION: Delete threshold?"))) return;
+    if (!confirm(tL(lang, "¿Eliminar esta comunidad? No se puede deshacer.", "Delete this community? This cannot be undone."))) return;
 
     try {
       const { data: { session } } = await supabase.auth.getSession();
@@ -1613,9 +1599,20 @@ async function handleDeleteCommunity() {
   // --- SISTEMA DE EXPANSIÓN DE RED ---
   const generateInviteLink = () => {
     const inviteUrl = `${window.location.origin}/${slug}?ref=${user?.id}`;
-    navigator.clipboard.writeText(inviteUrl);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    const done = () => {
+      toast.success(tL(lang, "Enlace copiado. Compártelo con quien quieras invitar.", "Link copied. Share it with whoever you want to invite."));
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    };
+    // Si el navegador no deja copiar, mostramos el enlace para copiarlo a mano.
+    const fallback = () => window.prompt(tL(lang, "Copia tu enlace de invitación:", "Copy your invite link:"), inviteUrl);
+    try {
+      const p = navigator.clipboard?.writeText(inviteUrl);
+      if (p) p.then(done, fallback);
+      else fallback();
+    } catch {
+      fallback();
+    }
   };
 
   // 📈 Energía que ganó el creador en esta comunidad en los últimos 30 días (de su historial)
@@ -2824,9 +2821,15 @@ async function handleDeleteCommunity() {
             {activeTab === "misiones" && (
               <ErrorSignal>
                 <SkillTreeModule
-                  stats={{ ...stats, totalLikes: effectiveEnergy / 10 }} // ⚡ Sincronizamos con el cálculo real de 5000
                   lang={lang}
-                  executionData={executionData}
+                  user={user}
+                  onGo={(tab: string) => {
+                    setActiveTab(tab);
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }}
+                  onStartFocus={() => setFocusActive(true)}
+                  isFocusActive={isDeepWorkActive}
+                  onInvite={generateInviteLink}
                 />
               </ErrorSignal>
             )}
@@ -2853,13 +2856,7 @@ async function handleDeleteCommunity() {
 
             {activeTab === "miembros" && (
               <ErrorSignal>
-                <MembersModule
-                  posts={posts}
-                  likes={likes}
-                  lang={lang}
-                  getRankInfo={getRankInfo}
-                  community={community}
-                />
+                <MembersModule lang={lang} community={community} user={user} />
               </ErrorSignal>
             )}
           </div>

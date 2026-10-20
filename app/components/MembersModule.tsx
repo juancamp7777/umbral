@@ -1,197 +1,159 @@
 "use client";
 import { tL } from "@/lib/languages";
-import React from "react";
+import React, { useEffect, useMemo, useState } from "react";
+import { supabase } from "../lib/supabaseClient";
+import { levelFor, formatEnergy } from "../lib/levels";
 
-export default function MembersModule({
-  posts,
-  likes,
-  lang,
-  getRankInfo,
-  community,
-}: any) {
-  // Extraemos los autores únicos basados en las transmisiones (posts)
-  const uniqueAuthors = Array.from(new Set(posts.map((p: any) => p.author)));
+type Person = {
+  user_id: string;
+  display_name: string;
+  avatar_url: string | null;
+  xp: number;
+  earned_30d: number;
+  posts: number;
+  is_owner: boolean;
+};
+
+export default function MembersModule({ lang, community, user }: any) {
+  const [people, setPeople] = useState<Person[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [q, setQ] = useState("");
+
+  useEffect(() => {
+    if (!community?.id) return;
+    let alive = true;
+    (async () => {
+      const { data, error } = await supabase.rpc("community_people", { p_community: community.id });
+      if (!alive) return;
+      if (error) {
+        setFailed(true);
+        setPeople([]);
+      } else {
+        setPeople(((data as any[]) || []).map((p) => ({ ...p, xp: Number(p.xp), earned_30d: Number(p.earned_30d) })));
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [community?.id]);
+
+  const shown = useMemo(() => {
+    const term = q.trim().toLowerCase();
+    return (people || []).filter((p) => !term || p.display_name.toLowerCase().includes(term));
+  }, [people, q]);
 
   return (
-    <section className="animate-in fade-in zoom-in duration-1000 space-y-16">
-      {/* INYECCIÓN DE ESTILOS CSS PARA LA VIBRACIÓN ELÉCTRICA */}
-      <style>{`
-      @keyframes electric-shiver {
-        0% { transform: translate(0, 0) scale(1.03); }
-        20% { transform: translate(-1px, 1px) scale(1.031); }
-        40% { transform: translate(-1px, -1px) scale(1.03); }
-        60% { transform: translate(1px, 1px) scale(1.031); }
-        80% { transform: translate(1px, -1px) scale(1.03); }
-        100% { transform: translate(0, 0) scale(1.03); }
-      }
-      @keyframes pulse {
-  0%, 100% { opacity: 0.4; transform: scale(1); }
-  50% { opacity: 0.8; transform: scale(1.05); }
-}
-      .electric-node:hover {
-        animation: electric-shiver 0.08s infinite;
-        border-color: #a855f7 !important;
-        box-shadow: 0 0 40px rgba(168, 85, 247, 0.4), inset 0 0 20px rgba(168, 85, 247, 0.2);
-      }
-    `}</style>
-
-      <header className="text-center mb-24 relative">
-        <div className="absolute inset-x-0 -top-32 h-64 bg-blue-600/5 blur-[120px] rounded-full -z-10 animate-pulse"></div>
-        <h3 className="relative z-10 text-[12px] font-black uppercase tracking-[0.9em] text-blue-500 mb-4 drop-shadow-[0_0_15px_rgba(168,85,247,0.5)] italic">
-          {tL(lang, "Sincronización de la Red", "Network Synchronization")}
-        </h3>
-        <div className="flex items-center justify-center gap-6 text-gray-600 text-[10px] font-bold uppercase tracking-[0.3em] italic">
-          <span className="w-12 h-[1px] bg-gradient-to-r from-transparent to-gray-800"></span>
-          {tL(lang, "Nodos Detectados", "Nodes Detected")}:
-          {Array.from(new Set(posts.map((p: any) => p.author))).length}
-          <span className="w-12 h-[1px] bg-gradient-to-l from-transparent to-gray-800"></span>
+    <section className="animate-in fade-in duration-500 space-y-8">
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 className="font-display text-3xl font-bold text-white">{tL(lang, "Miembros", "Members")}</h2>
+          <p className="mt-1 text-sm text-gray-400">
+            {people === null
+              ? tL(lang, "Cargando…", "Loading…")
+              : tL(lang, "{n} personas en la comunidad", "{n} people in the community").replace("{n}", String(people.length))}
+          </p>
         </div>
+        {(people?.length || 0) > 6 && (
+          <input
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder={tL(lang, "Buscar por nombre", "Search by name")}
+            className="w-full rounded-xl border border-white/10 bg-black/60 px-4 py-2.5 text-sm text-white outline-none focus:border-blue-500 sm:w-64"
+          />
+        )}
       </header>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-        {Array.from(new Set(posts.map((p: any) => p.author))).map(
-          (authorName: any) => {
-            const authorPosts = posts.filter(
-              (p: any) => p.author === authorName,
-            );
+      {!user && (
+        <div className="rounded-3xl border border-dashed border-white/10 p-10 text-center text-sm text-gray-400">
+          {tL(lang, "Inicia sesión para ver a los miembros.", "Sign in to see the members.")}
+        </div>
+      )}
 
-            // 🛡️ SOLO CAMBIA ESTA LÍNEA ESPECÍFICA:
-            const totalLikesForAuthor = authorPosts.reduce(
-              (acc: number, post: any) => acc + (likes?.[post.id] || 0), // <-- El ?. es la clave
-              0,
-            );
-            const authorEnergy = totalLikesForAuthor * 10;
-            const currentRank = getRankInfo(authorEnergy);
-            const isMaster = authorEnergy >= 500;
-            const isStaff =
-              authorName === "Admin" || authorName === community?.owner_name;
+      {user && failed && (
+        <div className="rounded-3xl border border-dashed border-white/10 p-10 text-center text-sm text-gray-400">
+          {tL(lang, "No se pudo cargar la lista. Recarga la página.", "Couldn't load the list. Reload the page.")}
+        </div>
+      )}
 
-            // --- LÓGICA DE RANGO BILINGÜE ---
-            const currentRankLabel = isStaff
-              ? tL(lang, "◈ AUTORIDAD SUPREMA ◈", "◈ SUPREME AUTHORITY ◈")
-              : lang === "es"
-                ? currentRank.title
-                : authorEnergy >= 500
-                  ? "THRESHOLD MASTER"
-                  : authorEnergy >= 100
-                    ? "GUARDIAN"
-                    : "INITIATE";
-            return (
-              <div
-                key={authorName}
-                className={`group relative p-[2px] rounded-[50px] transition-all duration-300 border-2 electric-node ${
-                  isMaster
-                    ? "border-purple-500/50 bg-purple-600/20 shadow-[0_0_50px_rgba(168,85,247,0.2)] scale-[1.03]"
-                    : "border-white/5 bg-white/5 hover:border-purple-500/50"
-                }`}
-              >
-                <div className="bg-[#080808] p-10 rounded-[48px] h-full relative overflow-hidden flex flex-col items-center justify-between">
-                  {/* CAPA DE INTERFERENCIA Y RAYOS */}
-                  <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-[0.03] pointer-events-none"></div>
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity duration-300 bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.5),transparent_70%)]"></div>
+      {user && people === null && (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="h-44 animate-pulse rounded-3xl border border-white/5 bg-white/[0.03]" />
+          ))}
+        </div>
+      )}
 
-                  {/* IDENTIDAD CENTRADA */}
-                  <div className="flex flex-col items-center gap-8 relative z-10 w-full">
-                    <div className="relative">
-                      {/* Aura de trueno permanente al hover */}
-                      <div className="absolute -inset-10 rounded-full blur-3xl opacity-0 group-hover:opacity-40 transition-opacity duration-500 bg-purple-600"></div>
-
-                      <div
-                        className={`relative w-28 h-28 rounded-[40px] flex items-center justify-center text-4xl font-black italic border-2 transition-all duration-700 group-hover:rotate-[10deg] ${
-                          isMaster
-                            ? "bg-purple-950/40 border-purple-400 text-purple-400 shadow-[0_0_30px_rgba(168,85,247,0.6)]"
-                            : "bg-black border-white/10 text-white group-hover:border-purple-500 group-hover:text-purple-400"
-                        }`}
-                      >
-                        {authorName[0].toUpperCase()}
-                        <span className="absolute -top-2 -right-2 text-xl animate-pulse group-hover:text-purple-400">
-                          ⚡
-                        </span>
-                      </div>
-
-                      <div className="absolute -bottom-2 -right-4 bg-white text-black text-[10px] font-black px-3 py-1 rounded-xl rotate-12 shadow-2xl border-b-2 border-gray-300">
-                        LVL {Math.floor(authorEnergy / 50) + 1}
-                      </div>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {shown.map((p) => {
+          const lv = levelFor(p.xp, lang);
+          const isMe = user?.id === p.user_id;
+          return (
+            <article
+              key={p.user_id}
+              className={`rounded-3xl border bg-[#0b0b0f] p-5 transition ${
+                isMe ? "border-blue-500/40" : "border-white/10 hover:border-white/20"
+              }`}
+            >
+              <div className="flex items-center gap-4">
+                <div className="relative shrink-0">
+                  {p.avatar_url ? (
+                    <img src={p.avatar_url} alt="" className="h-14 w-14 rounded-2xl object-cover" />
+                  ) : (
+                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/5 font-display text-xl font-bold text-white">
+                      {(p.display_name || "?").charAt(0).toUpperCase()}
                     </div>
-
-                    {/* NOMBRE DENTRO DEL CUADRO */}
-                    <div className="text-center">
-                      <h4
-                        className={`text-2xl font-black uppercase tracking-tighter italic transition-all duration-300 ${
-                          isMaster
-                            ? "text-purple-400 drop-shadow-[0_0_15px_rgba(168,85,247,0.5)]"
-                            : "text-white group-hover:text-purple-400"
-                        }`}
-                      >
-                        {authorName}
-                      </h4>
-                      <p
-                        className={`text-[9px] font-black uppercase tracking-[0.5em] italic mt-2 ${currentRank.color} group-hover:text-purple-500`}
-                      >
-                        {isStaff
-                          ? tL(lang, "◈ AUTORIDAD SUPREMA ◈", "◈ SUPREME AUTHORITY ◈")
-                          : currentRankLabel}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* BARRA DE PODER MEJORADA */}
-                  <div className="w-full mt-12 relative">
-                    <div className="flex justify-between text-[8px] font-black text-gray-600 uppercase mb-3 tracking-[0.2em] italic">
-                      <span>
-                        {tL(lang, "Sincronía del Enlace", "Link Synchrony")}
+                  )}
+                  <span className="absolute -bottom-1.5 -right-1.5 rounded-lg bg-white px-1.5 py-0.5 text-[11px] font-bold text-black">
+                    {lv.level}
+                  </span>
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-display text-base font-bold text-white">{p.display_name}</p>
+                  <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[12px]">
+                    <span className="text-blue-300">{lv.name}</span>
+                    {p.is_owner && (
+                      <span className="rounded-full bg-amber-500/15 px-2 py-0.5 font-medium text-amber-300">
+                        {tL(lang, "Creador", "Creator")}
                       </span>
-                      <span className="text-white group-hover:text-purple-400">
-                        {authorEnergy} ⚡
-                      </span>
-                    </div>
-                    <div className="h-[4px] w-full bg-white/5 rounded-full overflow-hidden border border-white/5">
-                      <div
-                        className={`h-full transition-all duration-[2000ms] ease-in-out ${
-                          isMaster
-                            ? "bg-purple-500 shadow-[0_0_20px_#a855f7]"
-                            : "bg-blue-600 group-hover:bg-purple-500 group-hover:shadow-[0_0_15px_#a855f7]"
-                        }`}
-                        style={{
-                          width: `${Math.min(100, (authorEnergy / 500) * 100)}%`,
-                        }}
-                      ></div>
-                    </div>
-                  </div>
-
-                  {/* FOOTER STATS */}
-                  <div className="w-full mt-10 pt-8 border-t border-white/[0.03] flex justify-between items-end opacity-20 group-hover:opacity-100 transition-all duration-500">
-                    <div className="flex gap-8">
-                      <div className="flex flex-col">
-                        <span className="text-[7px] font-black text-gray-600 uppercase tracking-widest">
-                          {tL(lang, "Transmisiones", "Transmissions")}
-                        </span>
-                        <span className="text-sm font-black italic text-white">
-                          {authorPosts.length}
-                        </span>
-                      </div>
-                      <div className="flex flex-col">
-                        <span className="text-[7px] font-black text-gray-600 uppercase tracking-widest">
-                          {tL(lang, "Frecuencia", "Frequency")}
-                        </span>
-                        <span className="text-sm font-black italic text-blue-500 group-hover:text-purple-500">
-                          {authorEnergy}
-                        </span>
-                      </div>
-                    </div>
-                    <button className="text-[9px] font-black text-blue-500 uppercase tracking-widest hover:text-white transition-all group/btn flex items-center gap-2">
-                      {tL(lang, "ANALIZAR", "ANALYZE")}{" "}
-                      <span className="group-hover/btn:translate-x-1 transition-transform">
-                        →
-                      </span>
-                    </button>
+                    )}
+                    {isMe && (
+                      <span className="rounded-full bg-blue-600/20 px-2 py-0.5 font-medium text-blue-300">{tL(lang, "Tú", "You")}</span>
+                    )}
                   </div>
                 </div>
               </div>
-            );
-          },
-        )}
+
+              <div className="mt-5">
+                <div className="h-1.5 overflow-hidden rounded-full bg-white/5">
+                  <div className="h-full rounded-full bg-blue-500" style={{ width: `${Math.round(lv.progress * 100)}%` }} />
+                </div>
+                <p className="mt-1.5 text-[11px] text-gray-500">
+                  {lv.next
+                    ? tL(lang, "{xp} XP · siguiente nivel en {next}", "{xp} XP · next level at {next}")
+                        .replace("{xp}", formatEnergy(p.xp, lang))
+                        .replace("{next}", formatEnergy(lv.next, lang))
+                    : tL(lang, "{xp} XP · nivel máximo", "{xp} XP · max level").replace("{xp}", formatEnergy(p.xp, lang))}
+                </p>
+              </div>
+
+              <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-white/5 pt-4">
+                <div>
+                  <dt className="text-[11px] text-gray-500">{tL(lang, "Publicaciones", "Posts")}</dt>
+                  <dd className="text-lg font-semibold text-white">{p.posts}</dd>
+                </div>
+                <div>
+                  <dt className="text-[11px] text-gray-500">{tL(lang, "Ganó aquí (30 días)", "Earned here (30 days)")}</dt>
+                  <dd className="text-lg font-semibold text-amber-300">⚡{formatEnergy(p.earned_30d, lang)}</dd>
+                </div>
+              </dl>
+            </article>
+          );
+        })}
       </div>
+
+      {user && people !== null && !failed && shown.length === 0 && (
+        <p className="text-center text-sm text-gray-500">{tL(lang, "Nadie coincide con esa búsqueda.", "Nobody matches that search.")}</p>
+      )}
     </section>
   );
 }

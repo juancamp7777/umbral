@@ -7116,5 +7116,431 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "🔒 Öffnet ab 5.000⚡",
     "ru": "🔒 Откроется при 5 000⚡",
     "fr": "🔒 S'ouvre à 5 000⚡"
+  },
+  "Video": {
+    "pt": "Vídeo",
+    "de": "Video",
+    "ru": "Видео",
+    "fr": "Vidéo"
+  },
+  "Enlace": {
+    "pt": "Link",
+    "de": "Link",
+    "ru": "Ссылка",
+    "fr": "Lien"
+  },
+  "Documento": {
+    "pt": "Documento",
+    "de": "Dokument",
+    "ru": "Документ",
+    "fr": "Document"
+  },
+  "Guías, documentos y videos de la comunidad.": {
+    "pt": "Guias, documentos e vídeos da comunidade.",
+    "de": "Anleitungen, Dokumente und Videos der Community.",
+    "ru": "Гайды, документы и видео сообщества.",
+    "fr": "Guides, documents et vidéos de la communauté."
+  },
+  "Subir recurso": {
+    "pt": "Enviar recurso",
+    "de": "Ressource hochladen",
+    "ru": "Загрузить материал",
+    "fr": "Ajouter une ressource"
+  },
+  "Nuevo recurso": {
+    "pt": "Novo recurso",
+    "de": "Neue Ressource",
+    "ru": "Новый материал",
+    "fr": "Nouvelle ressource"
+  },
+  "Ej: Guía para empezar": {
+    "pt": "Ex: Guia para começar",
+    "de": "Z. B.: Einstiegsleitfaden",
+    "ru": "Напр.: Гайд для начала",
+    "fr": "Ex : Guide pour débuter"
+  },
+  "Enlace del archivo (URL)": {
+    "pt": "Link do arquivo (URL)",
+    "de": "Link zur Datei (URL)",
+    "ru": "Ссылка на файл (URL)",
+    "fr": "Lien du fichier (URL)"
+  },
+  "Energía para abrir (⚡, 0 = gratis)": {
+    "pt": "Energia para abrir (⚡, 0 = grátis)",
+    "de": "Energie zum Öffnen (⚡, 0 = gratis)",
+    "ru": "Энергия для открытия (⚡, 0 = бесплатно)",
+    "fr": "Énergie pour ouvrir (⚡, 0 = gratuit)"
+  },
+  "Tipo": {
+    "pt": "Tipo",
+    "de": "Typ",
+    "ru": "Тип",
+    "fr": "Type"
+  },
+  "Documento (PDF)": {
+    "pt": "Documento (PDF)",
+    "de": "Dokument (PDF)",
+    "ru": "Документ (PDF)",
+    "fr": "Document (PDF)"
+  },
+  "El precio en dinero lo pones después con “Editar nombre y precio”.": {
+    "pt": "O preço em dinheiro você define depois em “Editar nome e preço”.",
+    "de": "Einen Geldpreis legst du danach über „Name und Preis bearbeiten“ fest.",
+    "ru": "Цену в деньгах можно задать потом через «Изменить название и цену».",
+    "fr": "Le prix en argent se règle ensuite avec « Modifier le nom et le prix »."
+  },
+  "Todavía no hay recursos": {
+    "pt": "Ainda não há recursos",
+    "de": "Noch keine Ressourcen",
+    "ru": "Пока нет материалов",
+    "fr": "Pas encore de ressources"
+  },
+  "Sube el primero: una guía, un PDF o un video.": {
+    "pt": "Envie o primeiro: um guia, um PDF ou um vídeo.",
+    "de": "Lade die erste hoch: eine Anleitung, ein PDF oder ein Video.",
+    "ru": "Загрузите первый: гайд, PDF или видео.",
+    "fr": "Ajoute la première : un guide, un PDF ou une vidéo."
+  },
+  "Cuando el creador suba material, aparecerá aquí.": {
+    "pt": "Quando o criador enviar material, ele aparecerá aqui.",
+    "de": "Sobald der Creator Material hochlädt, erscheint es hier.",
+    "ru": "Когда автор загрузит материалы, они появятся здесь.",
+    "fr": "Quand le créateur ajoutera du contenu, il apparaîtra ici."
+  },
+  "Gratis": {
+    "pt": "Grátis",
+    "de": "Gratis",
+    "ru": "Бесплатно",
+    "fr": "Gratuit"
+  },
+  "Ya es tuyo": {
+    "pt": "Já é seu",
+    "de": "Gehört dir",
+    "ru": "Уже ваше",
+    "fr": "C'est à toi"
+  },
+  "Te faltan {n} ⚡ para abrirlo con energía": {
+    "pt": "Faltam {n} ⚡ para abrir com energia",
+    "de": "Dir fehlen {n} ⚡, um es mit Energie zu öffnen",
+    "ru": "Не хватает {n} ⚡, чтобы открыть за энергию",
+    "fr": "Il te manque {n} ⚡ pour l'ouvrir avec de l'énergie"
+  },
+  "{n} personas en la comunidad": {
+    "pt": "{n} pessoas na comunidade",
+    "de": "{n} Personen in der Community",
+    "ru": "{n} чел. в сообществе",
+    "fr": "{n} personnes dans la communauté"
+  },
+  "Buscar por nombre": {
+    "pt": "Buscar por nome",
+    "de": "Nach Namen suchen",
+    "ru": "Поиск по имени",
+    "fr": "Rechercher par nom"
+  },
+  "Inicia sesión para ver a los miembros.": {
+    "pt": "Entre para ver os membros.",
+    "de": "Melde dich an, um die Mitglieder zu sehen.",
+    "ru": "Войдите, чтобы увидеть участников.",
+    "fr": "Connecte-toi pour voir les membres."
+  },
+  "No se pudo cargar la lista. Recarga la página.": {
+    "pt": "Não foi possível carregar a lista. Recarregue a página.",
+    "de": "Liste konnte nicht geladen werden. Lade die Seite neu.",
+    "ru": "Не удалось загрузить список. Обновите страницу.",
+    "fr": "Impossible de charger la liste. Recharge la page."
+  },
+  "Creador": {
+    "pt": "Criador",
+    "de": "Creator",
+    "ru": "Автор",
+    "fr": "Créateur"
+  },
+  "{xp} XP · siguiente nivel en {next}": {
+    "pt": "{xp} XP · próximo nível em {next}",
+    "de": "{xp} XP · nächstes Level bei {next}",
+    "ru": "{xp} XP · следующий уровень на {next}",
+    "fr": "{xp} XP · niveau suivant à {next}"
+  },
+  "{xp} XP · nivel máximo": {
+    "pt": "{xp} XP · nível máximo",
+    "de": "{xp} XP · höchstes Level",
+    "ru": "{xp} XP · максимальный уровень",
+    "fr": "{xp} XP · niveau maximum"
+  },
+  "Ganó aquí (30 días)": {
+    "pt": "Ganhou aqui (30 dias)",
+    "de": "Hier verdient (30 Tage)",
+    "ru": "Заработано здесь (30 дней)",
+    "fr": "Gagné ici (30 jours)"
+  },
+  "Nadie coincide con esa búsqueda.": {
+    "pt": "Ninguém corresponde a essa busca.",
+    "de": "Niemand passt zu dieser Suche.",
+    "ru": "Никто не найден.",
+    "fr": "Personne ne correspond à cette recherche."
+  },
+  "Publica en la comunidad": {
+    "pt": "Publique na comunidade",
+    "de": "Poste in der Community",
+    "ru": "Опубликуйте в сообществе",
+    "fr": "Publie dans la communauté"
+  },
+  "+10⚡ por publicación · hasta 3 al día": {
+    "pt": "+10⚡ por publicação · até 3 por dia",
+    "de": "+10⚡ pro Beitrag · bis zu 3 pro Tag",
+    "ru": "+10⚡ за публикацию · до 3 в день",
+    "fr": "+10⚡ par publication · jusqu'à 3 par jour"
+  },
+  "Entra a una clase en vivo": {
+    "pt": "Entre em uma aula ao vivo",
+    "de": "Nimm an einem Live-Kurs teil",
+    "ru": "Зайдите на живое занятие",
+    "fr": "Rejoins un cours en direct"
+  },
+  "+50⚡ al quedarte 10 minutos o más": {
+    "pt": "+50⚡ ao ficar 10 minutos ou mais",
+    "de": "+50⚡ ab 10 Minuten Teilnahme",
+    "ru": "+50⚡, если пробыть 10 минут и больше",
+    "fr": "+50⚡ en restant 10 minutes ou plus"
+  },
+  "Ir a la sala": {
+    "pt": "Ir para a sala",
+    "de": "Zum Raum",
+    "ru": "В комнату",
+    "fr": "Aller à la salle"
+  },
+  "Trabaja en Modo Enfoque": {
+    "pt": "Trabalhe no Modo Foco",
+    "de": "Arbeite im Fokusmodus",
+    "ru": "Работайте в режиме фокуса",
+    "fr": "Travaille en Mode Focus"
+  },
+  "+1⚡ por minuto · hasta 120 al día": {
+    "pt": "+1⚡ por minuto · até 120 por dia",
+    "de": "+1⚡ pro Minute · bis zu 120 pro Tag",
+    "ru": "+1⚡ в минуту · до 120 в день",
+    "fr": "+1⚡ par minute · jusqu'à 120 par jour"
+  },
+  "En curso…": {
+    "pt": "Em andamento…",
+    "de": "Läuft…",
+    "ru": "Идёт…",
+    "fr": "En cours…"
+  },
+  "Empezar": {
+    "pt": "Começar",
+    "de": "Starten",
+    "ru": "Начать",
+    "fr": "Commencer"
+  },
+  "Comenta y ayuda a otros": {
+    "pt": "Comente e ajude outros",
+    "de": "Kommentiere und hilf anderen",
+    "ru": "Комментируйте и помогайте",
+    "fr": "Commente et aide les autres"
+  },
+  "+2⚡ por comentario · hasta 10 al día": {
+    "pt": "+2⚡ por comentário · até 10 por dia",
+    "de": "+2⚡ pro Kommentar · bis zu 10 pro Tag",
+    "ru": "+2⚡ за комментарий · до 10 в день",
+    "fr": "+2⚡ par commentaire · jusqu'à 10 par jour"
+  },
+  "Ver publicaciones": {
+    "pt": "Ver publicações",
+    "de": "Beiträge ansehen",
+    "ru": "Смотреть публикации",
+    "fr": "Voir les publications"
+  },
+  "Recibe likes": {
+    "pt": "Receba curtidas",
+    "de": "Bekomme Likes",
+    "ru": "Получайте лайки",
+    "fr": "Reçois des likes"
+  },
+  "+10⚡ por cada like de otra persona · hasta 200 al día": {
+    "pt": "+10⚡ por curtida de outra pessoa · até 200 por dia",
+    "de": "+10⚡ pro Like einer anderen Person · bis zu 200 pro Tag",
+    "ru": "+10⚡ за лайк от другого человека · до 200 в день",
+    "fr": "+10⚡ par like d'une autre personne · jusqu'à 200 par jour"
+  },
+  "Publicar algo útil": {
+    "pt": "Publicar algo útil",
+    "de": "Etwas Nützliches posten",
+    "ru": "Опубликовать что-то полезное",
+    "fr": "Publier quelque chose d'utile"
+  },
+  "Invita a alguien": {
+    "pt": "Convide alguém",
+    "de": "Lade jemanden ein",
+    "ru": "Пригласите кого-нибудь",
+    "fr": "Invite quelqu'un"
+  },
+  "+100⚡ para ti y +50⚡ para quien llega, cuando participa": {
+    "pt": "+100⚡ para você e +50⚡ para quem chega, quando participar",
+    "de": "+100⚡ für dich und +50⚡ für die neue Person, sobald sie mitmacht",
+    "ru": "+100⚡ вам и +50⚡ новичку, когда он проявит активность",
+    "fr": "+100⚡ pour toi et +50⚡ pour la personne invitée, dès qu'elle participe"
+  },
+  "Inicia sesión para ganar energía, subir de nivel y desbloquear medallas.": {
+    "pt": "Entre para ganhar energia, subir de nível e desbloquear medalhas.",
+    "de": "Melde dich an, um Energie zu sammeln, aufzusteigen und Medaillen freizuschalten.",
+    "ru": "Войдите, чтобы зарабатывать энергию, расти в уровне и открывать медали.",
+    "fr": "Connecte-toi pour gagner de l'énergie, monter de niveau et débloquer des médailles."
+  },
+  "te faltan {n} para {name}": {
+    "pt": "faltam {n} para {name}",
+    "de": "noch {n} bis {name}",
+    "ru": "до уровня «{name}» осталось {n}",
+    "fr": "encore {n} pour {name}"
+  },
+  "llegaste al nivel máximo": {
+    "pt": "você chegou ao nível máximo",
+    "de": "du hast das höchste Level erreicht",
+    "ru": "вы достигли максимального уровня",
+    "fr": "tu as atteint le niveau maximum"
+  },
+  "Niveles": {
+    "pt": "Níveis",
+    "de": "Level",
+    "ru": "Уровни",
+    "fr": "Niveaux"
+  },
+  "para gastar": {
+    "pt": "para gastar",
+    "de": "zum Ausgeben",
+    "ru": "на траты",
+    "fr": "à dépenser"
+  },
+  "medallas": {
+    "pt": "medalhas",
+    "de": "Medaillen",
+    "ru": "медалей",
+    "fr": "médailles"
+  },
+  "El Consejo se abre en el nivel {n}": {
+    "pt": "O Conselho abre no nível {n}",
+    "de": "Der Rat öffnet ab Level {n}",
+    "ru": "Совет откроется на уровне {n}",
+    "fr": "Le Conseil s'ouvre au niveau {n}"
+  },
+  "Tienes acceso al Consejo": {
+    "pt": "Você tem acesso ao Conselho",
+    "de": "Du hast Zugang zum Rat",
+    "ru": "У вас есть доступ к Совету",
+    "fr": "Tu as accès au Conseil"
+  },
+  "Misiones de hoy": {
+    "pt": "Missões de hoje",
+    "de": "Heutige Missionen",
+    "ru": "Задания на сегодня",
+    "fr": "Missions du jour"
+  },
+  "Ganaste {a} de {b}⚡ posibles hoy": {
+    "pt": "Você ganhou {a} de {b}⚡ possíveis hoje",
+    "de": "Du hast heute {a} von {b}⚡ möglichen verdient",
+    "ru": "Сегодня заработано {a} из {b}⚡ возможных",
+    "fr": "Tu as gagné {a} sur {b}⚡ possibles aujourd'hui"
+  },
+  "se reinician en {t}": {
+    "pt": "reiniciam em {t}",
+    "de": "Neustart in {t}",
+    "ru": "обновятся через {t}",
+    "fr": "réinitialisation dans {t}"
+  },
+  "Completada por hoy": {
+    "pt": "Concluída por hoje",
+    "de": "Für heute erledigt",
+    "ru": "На сегодня выполнено",
+    "fr": "Terminée pour aujourd'hui"
+  },
+  "Quedan {n}⚡ por ganar": {
+    "pt": "Faltam {n}⚡ para ganhar",
+    "de": "Noch {n}⚡ zu verdienen",
+    "ru": "Осталось заработать {n}⚡",
+    "fr": "Encore {n}⚡ à gagner"
+  },
+  "Sin límite diario": {
+    "pt": "Sem limite diário",
+    "de": "Kein Tageslimit",
+    "ru": "Без дневного лимита",
+    "fr": "Sans limite quotidienne"
+  },
+  "Cada medalla te da +25⚡ al desbloquearla. Son tuyas para siempre.": {
+    "pt": "Cada medalha dá +25⚡ ao ser desbloqueada. São suas para sempre.",
+    "de": "Jede Medaille bringt +25⚡ beim Freischalten. Sie gehören dir für immer.",
+    "ru": "Каждая медаль даёт +25⚡ при открытии. Они ваши навсегда.",
+    "fr": "Chaque médaille rapporte +25⚡ une fois débloquée. Elles sont à toi pour toujours."
+  },
+  "Editar nombre y precio": {
+    "pt": "Editar nome e preço",
+    "de": "Name und Preis bearbeiten",
+    "ru": "Изменить название и цену",
+    "fr": "Modifier le nom et le prix"
+  },
+  "Precio (US$, 0 = gratis)": {
+    "pt": "Preço (US$, 0 = grátis)",
+    "de": "Preis (US$, 0 = gratis)",
+    "ru": "Цена (US$, 0 = бесплатно)",
+    "fr": "Prix (US$, 0 = gratuit)"
+  },
+  "Energía para abrir (⚡)": {
+    "pt": "Energia para abrir (⚡)",
+    "de": "Energie zum Öffnen (⚡)",
+    "ru": "Энергия для открытия (⚡)",
+    "fr": "Énergie pour ouvrir (⚡)"
+  },
+  "Cambios guardados. Ahora es gratis.": {
+    "pt": "Alterações salvas. Agora é grátis.",
+    "de": "Gespeichert. Jetzt ist es gratis.",
+    "ru": "Сохранено. Теперь бесплатно.",
+    "fr": "Enregistré. C'est maintenant gratuit."
+  },
+  "Cambios guardados.": {
+    "pt": "Alterações salvas.",
+    "de": "Änderungen gespeichert.",
+    "ru": "Изменения сохранены.",
+    "fr": "Modifications enregistrées."
+  },
+  "¿Eliminar este recurso? No se puede deshacer.": {
+    "pt": "Excluir este recurso? Não dá para desfazer.",
+    "de": "Diese Ressource löschen? Das kann nicht rückgängig gemacht werden.",
+    "ru": "Удалить этот материал? Это нельзя отменить.",
+    "fr": "Supprimer cette ressource ? C'est irréversible."
+  },
+  "Recurso eliminado": {
+    "pt": "Recurso excluído",
+    "de": "Ressource gelöscht",
+    "ru": "Материал удалён",
+    "fr": "Ressource supprimée"
+  },
+  "No se pudo eliminar. ¿Tienes la verificación en dos pasos activa?": {
+    "pt": "Não foi possível excluir. Você tem a verificação em duas etapas ativa?",
+    "de": "Löschen fehlgeschlagen. Hast du die Zwei-Faktor-Verifizierung aktiv?",
+    "ru": "Не удалось удалить. У вас включена двухэтапная проверка?",
+    "fr": "Suppression impossible. As-tu la vérification en deux étapes activée ?"
+  },
+  "Recurso publicado": {
+    "pt": "Recurso publicado",
+    "de": "Ressource veröffentlicht",
+    "ru": "Материал опубликован",
+    "fr": "Ressource publiée"
+  },
+  "Enlace copiado. Compártelo con quien quieras invitar.": {
+    "pt": "Link copiado. Compartilhe com quem você quiser convidar.",
+    "de": "Link kopiert. Teile ihn mit allen, die du einladen willst.",
+    "ru": "Ссылка скопирована. Отправьте её тем, кого хотите пригласить.",
+    "fr": "Lien copié. Partage-le avec qui tu veux inviter."
+  },
+  "¿Eliminar esta comunidad? No se puede deshacer.": {
+    "pt": "Excluir esta comunidade? Não dá para desfazer.",
+    "de": "Diese Community löschen? Das kann nicht rückgängig gemacht werden.",
+    "ru": "Удалить это сообщество? Это нельзя отменить.",
+    "fr": "Supprimer cette communauté ? C'est irréversible."
+  },
+  "Copia tu enlace de invitación:": {
+    "pt": "Copie seu link de convite:",
+    "de": "Kopiere deinen Einladungslink:",
+    "ru": "Скопируйте ссылку-приглашение:",
+    "fr": "Copie ton lien d'invitation :"
   }
 };
