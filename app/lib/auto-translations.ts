@@ -7878,5 +7878,305 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "Mir fällt es schwer, dranzubleiben bei: ",
     "ru": "Мне трудно быть последовательным в: ",
     "fr": "J'ai du mal à être régulier avec : "
+  },
+  "ahora": {
+    "pt": "agora",
+    "de": "jetzt",
+    "ru": "сейчас",
+    "fr": "maintenant"
+  },
+  "hace {n} min": {
+    "pt": "há {n} min",
+    "de": "vor {n} Min.",
+    "ru": "{n} мин назад",
+    "fr": "il y a {n} min"
+  },
+  "hace {n} h": {
+    "pt": "há {n} h",
+    "de": "vor {n} Std.",
+    "ru": "{n} ч назад",
+    "fr": "il y a {n} h"
+  },
+  "hace {n} d": {
+    "pt": "há {n} d",
+    "de": "vor {n} T.",
+    "ru": "{n} дн. назад",
+    "fr": "il y a {n} j"
+  },
+  "Tamaño de letra": {
+    "pt": "Tamanho da letra",
+    "de": "Schriftgröße",
+    "ru": "Размер текста",
+    "fr": "Taille du texte"
+  },
+  "Destacada por la comunidad": {
+    "pt": "Destaque da comunidade",
+    "de": "Community-Favorit",
+    "ru": "Выбор сообщества",
+    "fr": "Coup de cœur de la communauté"
+  },
+  "Reportar": {
+    "pt": "Denunciar",
+    "de": "Melden",
+    "ru": "Пожаловаться",
+    "fr": "Signaler"
+  },
+  "Editar": {
+    "pt": "Editar",
+    "de": "Bearbeiten",
+    "ru": "Изменить",
+    "fr": "Modifier"
+  },
+  "Borrar": {
+    "pt": "Apagar",
+    "de": "Löschen",
+    "ru": "Удалить",
+    "fr": "Supprimer"
+  },
+  "Clases en vivo, grabaciones y eventos de la comunidad.": {
+    "pt": "Aulas ao vivo, gravações e eventos da comunidade.",
+    "de": "Live-Kurse, Aufzeichnungen und Events der Community.",
+    "ru": "Живые занятия, записи и события сообщества.",
+    "fr": "Cours en direct, enregistrements et événements de la communauté."
+  },
+  "Programar clase": {
+    "pt": "Agendar aula",
+    "de": "Kurs planen",
+    "ru": "Запланировать занятие",
+    "fr": "Programmer un cours"
+  },
+  "Para cobrar la entrada, publica la clase y luego usa “Editar nombre y precio” en su tarjeta.": {
+    "pt": "Para cobrar ingresso, publique a aula e depois use “Editar nome e preço” no cartão dela.",
+    "de": "Um Eintritt zu verlangen, veröffentliche den Kurs und nutze dann „Name und Preis bearbeiten“ auf seiner Karte.",
+    "ru": "Чтобы брать плату за вход, опубликуйте занятие, а затем нажмите «Изменить название и цену» на его карточке.",
+    "fr": "Pour faire payer l'entrée, publie le cours puis utilise « Modifier le nom et le prix » sur sa carte."
+  },
+  "No hay clases programadas": {
+    "pt": "Não há aulas agendadas",
+    "de": "Keine Kurse geplant",
+    "ru": "Нет запланированных занятий",
+    "fr": "Aucun cours programmé"
+  },
+  "Programa la primera: en la sala en vivo de Umbral o con un enlace externo.": {
+    "pt": "Agende a primeira: na sala ao vivo da Umbral ou com um link externo.",
+    "de": "Plane den ersten: im Live-Raum von Umbral oder mit einem externen Link.",
+    "ru": "Запланируйте первое: в живой комнате Umbral или по внешней ссылке.",
+    "fr": "Programme le premier : dans la salle en direct d'Umbral ou avec un lien externe."
+  },
+  "Cuando el creador programe una clase, aparecerá aquí.": {
+    "pt": "Quando o criador agendar uma aula, ela aparecerá aqui.",
+    "de": "Sobald der Creator einen Kurs plant, erscheint er hier.",
+    "ru": "Когда автор запланирует занятие, оно появится здесь.",
+    "fr": "Quand le créateur programmera un cours, il apparaîtra ici."
+  },
+  "Desde": {
+    "pt": "A partir de",
+    "de": "Ab",
+    "ru": "От",
+    "fr": "Dès"
+  },
+  "Te faltan {n} ⚡ de energía para ver esta clase.": {
+    "pt": "Faltam {n} ⚡ de energia para ver esta aula.",
+    "de": "Dir fehlen {n} ⚡ Energie für diesen Kurs.",
+    "ru": "Не хватает {n} ⚡ энергии, чтобы смотреть это занятие.",
+    "fr": "Il te manque {n} ⚡ d'énergie pour voir ce cours."
+  },
+  "Comprar entrada · US${p}": {
+    "pt": "Comprar ingresso · US${p}",
+    "de": "Ticket kaufen · US${p}",
+    "ru": "Купить вход · US${p}",
+    "fr": "Acheter l'entrée · US${p}"
+  },
+  "Eliminar clase": {
+    "pt": "Excluir aula",
+    "de": "Kurs löschen",
+    "ru": "Удалить занятие",
+    "fr": "Supprimer le cours"
+  },
+  "El espacio de los miembros más activos. Aquí se proponen y se votan decisiones de la comunidad.": {
+    "pt": "O espaço dos membros mais ativos. Aqui se propõem e votam decisões da comunidade.",
+    "de": "Der Raum der aktivsten Mitglieder. Hier werden Entscheidungen der Community vorgeschlagen und abgestimmt.",
+    "ru": "Пространство самых активных участников. Здесь предлагают и голосуют за решения сообщества.",
+    "fr": "L'espace des membres les plus actifs. On y propose et vote les décisions de la communauté."
+  },
+  "Pedir ayuda de energía": {
+    "pt": "Pedir ajuda de energia",
+    "de": "Um Energie bitten",
+    "ru": "Попросить энергию",
+    "fr": "Demander un coup de pouce en énergie"
+  },
+  "Si estás empezando o tuviste un tropiezo, explica tu caso y el Consejo vota si te da energía.": {
+    "pt": "Se você está começando ou teve um tropeço, explique seu caso e o Conselho vota se te dá energia.",
+    "de": "Wenn du gerade anfängst oder einen Rückschlag hattest, erklär deinen Fall und der Rat stimmt ab, ob du Energie bekommst.",
+    "ru": "Если вы только начинаете или споткнулись, опишите ситуацию — Совет проголосует, дать ли вам энергию.",
+    "fr": "Si tu débutes ou as eu un coup dur, explique ton cas et le Conseil vote pour t'accorder de l'énergie."
+  },
+  "Hacer una propuesta": {
+    "pt": "Fazer uma proposta",
+    "de": "Vorschlag machen",
+    "ru": "Сделать предложение",
+    "fr": "Faire une proposition"
+  },
+  "Votaciones": {
+    "pt": "Votações",
+    "de": "Abstimmungen",
+    "ru": "Голосования",
+    "fr": "Votes"
+  },
+  "Mira las propuestas abiertas de la comunidad y vota.": {
+    "pt": "Veja as propostas abertas da comunidade e vote.",
+    "de": "Sieh dir offene Vorschläge der Community an und stimme ab.",
+    "ru": "Смотрите открытые предложения сообщества и голосуйте.",
+    "fr": "Consulte les propositions ouvertes de la communauté et vote."
+  },
+  "Ver votaciones": {
+    "pt": "Ver votações",
+    "de": "Abstimmungen ansehen",
+    "ru": "Смотреть голосования",
+    "fr": "Voir les votes"
+  },
+  "Propuesta enviada. El Consejo la va a votar.": {
+    "pt": "Proposta enviada. O Conselho vai votá-la.",
+    "de": "Vorschlag gesendet. Der Rat stimmt darüber ab.",
+    "ru": "Предложение отправлено. Совет проголосует.",
+    "fr": "Proposition envoyée. Le Conseil va la voter."
+  },
+  "No se pudo enviar la propuesta. Puede que todavía no tengas el nivel para proponer.": {
+    "pt": "Não foi possível enviar a proposta. Talvez você ainda não tenha o nível para propor.",
+    "de": "Vorschlag konnte nicht gesendet werden. Vielleicht hast du noch nicht das Level dafür.",
+    "ru": "Не удалось отправить предложение. Возможно, у вас пока недостаточный уровень.",
+    "fr": "Impossible d'envoyer la proposition. Tu n'as peut-être pas encore le niveau pour proposer."
+  },
+  "El Consejo vota tu propuesta": {
+    "pt": "O Conselho vota sua proposta",
+    "de": "Der Rat stimmt über deinen Vorschlag ab",
+    "ru": "Совет голосует за ваше предложение",
+    "fr": "Le Conseil vote ta proposition"
+  },
+  "Ej: Necesito energía para abrir el curso completo": {
+    "pt": "Ex: Preciso de energia para abrir o curso completo",
+    "de": "Z. B.: Ich brauche Energie für den kompletten Kurs",
+    "ru": "Напр.: Мне нужна энергия, чтобы открыть полный курс",
+    "fr": "Ex : J'ai besoin d'énergie pour ouvrir le cours complet"
+  },
+  "¿Por qué la necesitas?": {
+    "pt": "Por que você precisa?",
+    "de": "Warum brauchst du sie?",
+    "ru": "Зачем она вам?",
+    "fr": "Pourquoi en as-tu besoin ?"
+  },
+  "Cuánta energía pides": {
+    "pt": "Quanta energia você pede",
+    "de": "Wie viel Energie",
+    "ru": "Сколько энергии",
+    "fr": "Combien d'énergie"
+  },
+  "Medio": {
+    "pt": "Médio",
+    "de": "Mittel",
+    "ru": "Средне",
+    "fr": "Moyen"
+  },
+  "Grande": {
+    "pt": "Grande",
+    "de": "Groß",
+    "ru": "Много",
+    "fr": "Grand"
+  },
+  "Enviar propuesta": {
+    "pt": "Enviar proposta",
+    "de": "Vorschlag senden",
+    "ru": "Отправить предложение",
+    "fr": "Envoyer la proposition"
+  },
+  "No se pudo publicar el comentario. Inténtalo de nuevo.": {
+    "pt": "Não foi possível publicar o comentário. Tente de novo.",
+    "de": "Kommentar konnte nicht gepostet werden. Versuch es nochmal.",
+    "ru": "Не удалось опубликовать комментарий. Попробуйте снова.",
+    "fr": "Impossible de publier le commentaire. Réessaie."
+  },
+  "¿Borrar este comentario?": {
+    "pt": "Apagar este comentário?",
+    "de": "Diesen Kommentar löschen?",
+    "ru": "Удалить этот комментарий?",
+    "fr": "Supprimer ce commentaire ?"
+  },
+  "Comentario borrado": {
+    "pt": "Comentário apagado",
+    "de": "Kommentar gelöscht",
+    "ru": "Комментарий удалён",
+    "fr": "Commentaire supprimé"
+  },
+  "No se pudo borrar el comentario.": {
+    "pt": "Não foi possível apagar o comentário.",
+    "de": "Kommentar konnte nicht gelöscht werden.",
+    "ru": "Не удалось удалить комментарий.",
+    "fr": "Impossible de supprimer le commentaire."
+  },
+  "Ver menos": {
+    "pt": "Ver menos",
+    "de": "Weniger anzeigen",
+    "ru": "Свернуть",
+    "fr": "Voir moins"
+  },
+  "Ver más": {
+    "pt": "Ver mais",
+    "de": "Mehr anzeigen",
+    "ru": "Показать ещё",
+    "fr": "Voir plus"
+  },
+  "Escribe un comentario…": {
+    "pt": "Escreva um comentário…",
+    "de": "Schreib einen Kommentar…",
+    "ru": "Напишите комментарий…",
+    "fr": "Écris un commentaire…"
+  },
+  "Comentar": {
+    "pt": "Comentar",
+    "de": "Kommentieren",
+    "ru": "Комментировать",
+    "fr": "Commenter"
+  },
+  "Inicia sesión para comentar.": {
+    "pt": "Entre para comentar.",
+    "de": "Melde dich an, um zu kommentieren.",
+    "ru": "Войдите, чтобы комментировать.",
+    "fr": "Connecte-toi pour commenter."
+  },
+  "Tu membresía venció. Tienes {n} días para renovarla sin perder el acceso.": {
+    "pt": "Sua assinatura venceu. Você tem {n} dias para renová-la sem perder o acesso.",
+    "de": "Deine Mitgliedschaft ist abgelaufen. Du hast {n} Tage, um sie ohne Zugangsverlust zu verlängern.",
+    "ru": "Подписка закончилась. У вас {n} дн., чтобы продлить её без потери доступа.",
+    "fr": "Ton abonnement a expiré. Tu as {n} jours pour le renouveler sans perdre l'accès."
+  },
+  "Renovar": {
+    "pt": "Renovar",
+    "de": "Verlängern",
+    "ru": "Продлить",
+    "fr": "Renouveler"
+  },
+  "Admin": {
+    "pt": "Admin",
+    "de": "Admin",
+    "ru": "Админ",
+    "fr": "Admin"
+  },
+  "Miembro": {
+    "pt": "Membro",
+    "de": "Mitglied",
+    "ru": "Участник",
+    "fr": "Membre"
+  },
+  "Mis paneles": {
+    "pt": "Meus painéis",
+    "de": "Meine Bereiche",
+    "ru": "Мои панели",
+    "fr": "Mes tableaux de bord"
+  },
+  "Mi nivel y energía": {
+    "pt": "Meu nível e energia",
+    "de": "Mein Level und Energie",
+    "ru": "Мой уровень и энергия",
+    "fr": "Mon niveau et mon énergie"
   }
 };

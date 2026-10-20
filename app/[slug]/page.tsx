@@ -80,11 +80,13 @@ function Comments({
     if (!error) {
       setNewComment("");
       loadComments();
+    } else {
+      toast.error(tL(lang, "No se pudo publicar el comentario. Inténtalo de nuevo.", "Couldn't post the comment. Try again."));
     }
   }
 
  async function handleDeleteComment(commentId: string) {
-    if (!confirm(tL(lang, "¿Purgar este eco?", "Purge this echo?"))) return;
+    if (!confirm(tL(lang, "¿Borrar este comentario?", "Delete this comment?"))) return;
 
     try {
       const { data: { session } } = await supabase.auth.getSession();
@@ -104,101 +106,84 @@ function Comments({
       const data = await response.json();
 
       if (response.ok) {
-        toast.success(tL(lang, "Eco purgado", "Echo purged"));
+        toast.success(tL(lang, "Comentario borrado", "Comment deleted"));
         loadComments();
       } else {
-        toast.error(data.error || "Error de autoridad");
+        toast.error(tL(lang, "No se pudo borrar el comentario.", "Couldn't delete the comment."));
       }
     } catch (err) {
       console.error("Fallo en purga:", err);
-      toast.error("Error en la matriz de comunicación");
+      toast.error(tL(lang, "No se pudo conectar. Inténtalo de nuevo.", "Couldn't connect. Try again."));
     }
   }
 
   return (
-    <div className="bg-white/[0.02] p-6 rounded-[30px] border border-white/5 mt-6 shadow-[inset_0_0_20px_rgba(0,0,0,0.3)]">
-      <div className="space-y-4 mb-6">
-        {comments.map((c) => {
-          const isMaster = energyPoints >= 500;
-          const isExpanded = expandedId === c.id;
-          const isOwner = user?.id === c.author_id;
-
-          // --- RELOJ GALÁCTICO (PUNTO 3) ---
-          const date = new Date(c.created_at);
-          const phase = tL(lang, "Fase", "Phase");
-          const sync = tL(lang, "Sincronía", "Sync");
-          const orbitalTime = `${phase} ${date.getHours()}.${date.getMinutes()} [${sync} ${date.getDate()}/${date.getMonth() + 1}]`;
-
-          return (
-            <div
-              key={c.id}
-              className="p-4 bg-white/[0.02] border border-white/5 rounded-2xl group/item"
-            >
-              <div className="flex justify-between items-start mb-2">
-                <div className="flex flex-col">
-                  <span
-                    className={`text-[10px] font-black italic uppercase ${isMaster ? "text-purple-400" : "text-blue-400"}`}
-                  >
-                    {c.author}
-                  </span>
-                  {/* EL RELOJ GALÁCTICO EN ACCIÓN */}
-                  <span className="text-[7px] text-blue-500/40 uppercase tracking-[0.2em] font-bold">
-                    {orbitalTime} —{" "}
-                    {tL(lang, "ECO DETECTADO", "ECHO DETECTED")}
-                  </span>
+    <div>
+      {comments.length > 0 && (
+        <ul className="mb-4 space-y-3">
+          {comments.map((c) => {
+            const isOwner = user?.id === c.author_id;
+            const isExpanded = expandedId === c.id;
+            const long = String(c.content || "").length > 220;
+            return (
+              <li key={c.id} className="flex gap-3">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/5 text-[13px] font-bold text-gray-300">
+                  {String(c.author || "?").charAt(0).toUpperCase()}
                 </div>
-
-                <div className="flex gap-3 items-center">
-                  {/* EL OJO (PUNTO 1: RESONANCIA) */}
-                  <button
-                    onClick={() => setExpandedId(isExpanded ? null : c.id)}
-                    className="text-lg hover:scale-125 transition-all opacity-80"
-                  >
-                    {isExpanded ? "👁️‍🗨️" : "👁️"}
-                  </button>
-                  {(isAdmin || isOwner) && (
-                    <button
-                      onClick={() => handleDeleteComment(c.id)}
-                      className="text-[8px] font-black text-red-500/30 hover:text-red-500 uppercase"
-                    >
-                      {tL(lang, "Purgar", "Purge")}
-                    </button>
-                  )}
+                <div className="min-w-0 flex-1 rounded-2xl bg-white/[0.03] px-4 py-3">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <p className="truncate text-[13px] font-semibold text-white">{c.author}</p>
+                    <span className="shrink-0 text-[11px] text-gray-600">
+                      {new Date(c.created_at).toLocaleString(lang === "en" ? "en-US" : "es-CO", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
+                    </span>
+                  </div>
+                  <p className={`mt-1 whitespace-pre-line break-words text-[14px] leading-relaxed text-gray-300 ${long && !isExpanded ? "line-clamp-3" : ""}`}>
+                    {c.content}
+                  </p>
+                  <div className="mt-1 flex gap-4 text-[12px]">
+                    {long && (
+                      <button onClick={() => setExpandedId(isExpanded ? null : c.id)} className="text-gray-500 hover:text-white">
+                        {isExpanded ? tL(lang, "Ver menos", "Show less") : tL(lang, "Ver más", "Show more")}
+                      </button>
+                    )}
+                    {(isAdmin || isOwner) && (
+                      <button onClick={() => handleDeleteComment(c.id)} className="text-red-400/60 hover:text-red-400">
+                        {tL(lang, "Borrar", "Delete")}
+                      </button>
+                    )}
+                  </div>
                 </div>
-              </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
 
-              {/* CONTENIDO QUE SE ABRE CON EL OJO */}
-              <p
-                lang="es" // <--- LA ANTENA DE TRADUCCIÓN PARA COMENTARIOS
-                className={`text-sm text-gray-400 leading-relaxed transition-all duration-500 pl-4 border-l-2 border-white/5 ml-2 ${
-                  isExpanded
-                    ? "line-clamp-none opacity-100 text-blue-100"
-                    : "line-clamp-2 opacity-80"
-                }`}
-              >
-                {c.content}
-              </p>
-            </div>
-          );
-        })}
-      </div>
-
-      <div className="flex gap-2 bg-black/40 p-2 rounded-2xl border border-white/5">
-        <input
-          className="flex-1 bg-transparent px-3 py-2 text-xs text-white outline-none italic"
-          placeholder={
-            tL(lang, "Aportar a la transmisión...", "Contribute to the transmission...")
-          }
-          value={newComment}
-          onChange={(e) => setNewComment(e.target.value)}
-        />
-        <button
-          onClick={handleAddComment}
-          className="bg-white text-black px-5 py-2 rounded-xl font-black text-[10px] uppercase hover:bg-blue-600 hover:text-white transition-all"
-        >
-          OK
-        </button>
-      </div>
+      {user ? (
+        <div className="flex gap-2 rounded-2xl border border-white/10 bg-black/40 p-1.5 focus-within:border-blue-500/40">
+          <input
+            className="flex-1 bg-transparent px-3 py-2 text-[14px] text-white outline-none placeholder:text-gray-600"
+            placeholder={tL(lang, "Escribe un comentario…", "Write a comment…")}
+            value={newComment}
+            onChange={(e) => setNewComment(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                handleAddComment();
+              }
+            }}
+          />
+          <button
+            onClick={handleAddComment}
+            disabled={!newComment.trim()}
+            className="rounded-xl bg-white px-4 py-2 text-[13px] font-semibold text-black transition hover:bg-gray-200 disabled:bg-white/10 disabled:text-gray-500"
+          >
+            {tL(lang, "Comentar", "Comment")}
+          </button>
+        </div>
+      ) : (
+        <p className="text-[13px] text-gray-500">{tL(lang, "Inicia sesión para comentar.", "Sign in to comment.")}</p>
+      )}
     </div>
   );
 }
@@ -1784,10 +1769,9 @@ async function handleDeleteCommunity() {
       />
       {/* 1. PEGA ESTO AQUÍ (PROTOCOLO DE GRACIA) */}
       {accessStatus?.status === "GRACE" && (
-        <div className="fixed top-20 w-full z-[100] bg-blue-600/20 border-b border-blue-500/50 backdrop-blur-xl py-3 px-6 flex justify-between items-center animate-pulse">
-          <p className="text-[9px] font-black uppercase tracking-widest text-blue-400 italic">
-            ⚡ PROTOCOLO DE GRACIA: Tienes {accessStatus.daysLeft} días para
-            renovar tu autoridad.
+        <div className="fixed top-20 w-full z-[100] bg-blue-600/20 border-b border-blue-500/50 backdrop-blur-xl py-3 px-6 flex justify-between items-center">
+          <p className="text-[13px] font-medium text-blue-200">
+            {tL(lang, "Tu membresía venció. Tienes {n} días para renovarla sin perder el acceso.", "Your membership expired. You have {n} days to renew it without losing access.").replace("{n}", String(accessStatus.daysLeft))}
           </p>
           <button
             onClick={() =>
@@ -1795,9 +1779,9 @@ async function handleDeleteCommunity() {
                 `/membership?price=${community?.price}&commId=${community?.id}&slug=${slug}`,
               )
             }
-            className="bg-blue-600 text-white text-[8px] font-black px-4 py-1.5 rounded-full uppercase hover:bg-white hover:text-blue-600 transition-all"
+            className="rounded-full bg-blue-600 px-4 py-1.5 text-[13px] font-semibold text-white transition hover:bg-blue-500"
           >
-            Renovar
+            {tL(lang, "Renovar", "Renew")}
           </button>
         </div>
       )}
@@ -1805,99 +1789,65 @@ async function handleDeleteCommunity() {
       <nav className="fixed top-20 w-full z-[200] bg-transparent flex items-center px-6 justify-between transition-all duration-700 h-20">
         <Link
           href="/"
-          className="text-2xl font-black italic tracking-tighter uppercase hover:text-blue-500 transition-all drop-shadow-[0_0_10px_rgba(168,85,247,0.3)]"
+          className="font-display text-xl font-bold tracking-tight text-white transition hover:text-blue-300"
         >
-          UMBRAL
+          Umbral
         </Link>
 
         <div className="flex items-center gap-6">
-          {/* NODO DE IDENTIDAD: EL BOTÓN QUE ESTABA ESCONDIDO */}
-          <div
+          {/* 👤 Tu cuenta: nombre, rol y energía. Abre tu perfil. */}
+          <button
+            type="button"
             onClick={() => {
-              if (!user) {
-                router.push("/register"); // 👈 Ahora el botón rojo manda al registro
-              } else {
-                setShowProfile(true);
-              }
+              if (!user) router.push("/register");
+              else setShowProfile(true);
             }}
-            className={`cursor-pointer flex items-center gap-4 border px-6 py-2 rounded-full transition-all duration-700 shadow-lg group relative overflow-hidden ${
-              !user
-                ? "bg-red-950/20 border-red-500/40 shadow-red-500/10 cursor-pointer"
-                : isAdmin
-                  ? "bg-purple-950/20 border-purple-500/40 shadow-purple-500/10"
-                  : "bg-blue-950/20 border-blue-500/40 shadow-blue-500/10"
+            className={`flex items-center gap-3 rounded-full border py-1.5 pl-1.5 pr-4 backdrop-blur-xl transition hover:border-white/30 ${
+              !user ? "border-white/15 bg-white text-black" : "border-white/10 bg-black/60 text-white"
             }`}
           >
-            {/* Brillo de neón: El alma de Umbral */}
-            {(isAdmin || isOwner) && (
-              <div
-                className={`absolute inset-0 opacity-20 animate-pulse ${isAdmin ? "bg-purple-500" : "bg-blue-500"}`}
-              />
+            {user ? (
+              <>
+                <span className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-blue-600/25 text-[12px] font-bold">
+                  {user?.user_metadata?.avatar_url ? (
+                    <img src={user.user_metadata.avatar_url} alt="" className="h-full w-full object-cover" />
+                  ) : (
+                    String(user?.user_metadata?.display_name || user?.email || "?").substring(0, 1).toUpperCase()
+                  )}
+                </span>
+                <span className="text-left leading-tight">
+                  <span className="block text-[12px] font-semibold">
+                    {isAdmin ? tL(lang, "Admin", "Admin") : isOwner ? tL(lang, "Creador", "Creator") : tL(lang, "Miembro", "Member")}
+                  </span>
+                  <span className="block text-[11px] text-amber-300">⚡ {formatEnergy(effectiveEnergy, lang)}</span>
+                </span>
+              </>
+            ) : (
+              <span className="px-3 py-1 text-[13px] font-semibold">{tL(lang, "Unirme", "Join")}</span>
             )}
+          </button>
 
-            <div className="relative flex items-center gap-3">
-              <span className="text-[7px] text-gray-500 font-black tracking-[0.2em]">
-                IDENTIDAD:
-              </span>
-              <span
-                className={`text-[8px] font-black uppercase tracking-widest ${
-                  !user
-                    ? "text-red-500 animate-pulse"
-                    : isAdmin
-                      ? "text-purple-400"
-                      : isOwner
-                        ? "text-blue-400"
-                        : "text-white"
-                }`}
+          {user && (
+            <div className="relative group">
+              <button
+                type="button"
+                aria-label={tL(lang, "Mis paneles", "My dashboards")}
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-black/60 text-lg backdrop-blur-xl transition hover:border-white/30"
               >
-                {userRole === "INVITADO"
-                  ? "◈ ACCESO RESTRINGIDO"
-                  : userRoleLabel}
-              </span>
-
-              {/* El Avatar Real (Recuperado) */}
-              <div
-                className={`w-8 h-8 rounded-lg flex items-center justify-center font-black text-xs text-white border transition-all ${isAdmin ? "bg-purple-600/20 border-purple-400/50" : "bg-blue-600/20 border-blue-400/50"}`}
-              >
-                {user?.user_metadata?.avatar_url ? (
-                  <img
-                    src={user.user_metadata.avatar_url}
-                    className="w-full h-full object-cover rounded-lg"
-                  />
-                ) : (
-                  user?.email?.substring(0, 2).toUpperCase()
+                📊
+              </button>
+              <div className="invisible absolute right-0 z-[210] mt-3 w-56 rounded-2xl border border-white/10 bg-[#0b0b0f] p-2 opacity-0 shadow-2xl transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                {(isAdmin || isOwner) && (
+                  <Link href="/creator/dashboard" className="block rounded-xl px-3 py-2.5 text-sm text-white hover:bg-white/5">
+                    {tL(lang, "Panel del creador", "Creator dashboard")}
+                  </Link>
                 )}
+                <Link href="/member/dashboard" className="block rounded-xl px-3 py-2.5 text-sm text-white hover:bg-white/5">
+                  {tL(lang, "Mi nivel y energía", "My level and energy")}
+                </Link>
               </div>
             </div>
-          </div>
-
-          {/* ACCESO RÁPIDO A OPERACIONES */}
-          <div className="relative group">
-            <button className="text-gray-500 hover:text-white transition-colors p-2 bg-white/5 rounded-xl border border-white/5">
-              <span className="text-xl">📊</span>
-            </button>
-
-            <div className="absolute right-0 mt-4 w-60 bg-[#0a0a0a] border border-white/10 rounded-[30px] shadow-[0_40px_80px_rgba(0,0,0,1)] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-[210] p-4 backdrop-blur-3xl border-t-white/20">
-              <Link
-                href="/creator/dashboard"
-                className="flex items-center justify-between p-3 hover:bg-blue-600/10 rounded-xl transition-all group/item text-white mb-1"
-              >
-                <span className="text-[10px] font-bold uppercase tracking-widest">
-                  Operations_
-                </span>
-                <span className="text-blue-500">→</span>
-              </Link>
-              <Link
-                href="/member/dashboard"
-                className="flex items-center justify-between p-3 hover:bg-emerald-600/10 rounded-xl transition-all group/item text-white border border-transparent hover:border-emerald-500/20"
-              >
-                <span className="text-[10px] font-bold uppercase tracking-widest">
-                  Tactical Hub_
-                </span>
-                <span className="text-emerald-500">→</span>
-              </Link>
-            </div>
-          </div>
+          )}
         </div>
       </nav>
       {showProfile && (

@@ -145,30 +145,32 @@ export default function EventsModule({
     typeof window !== "undefined" ? `${window.location.origin}${window.location.pathname}?tab=eventos&live=${ev.id}` : undefined;
 
   return (
-    <section className="animate-in fade-in slide-in-from-bottom-8 duration-1000 space-y-16">
-      {/* --- CABECERA --- */}
-      <header className="text-center mb-16 relative">
-        <div className="absolute inset-x-0 -top-20 h-40 bg-purple-600/5 blur-[100px] rounded-full -z-10 animate-pulse" />
-        <h3 className="relative z-10 text-[12px] font-black uppercase tracking-[0.9em] text-purple-500 mb-2 italic">
-          {tL(lang, "CONVERGENCIAS PROGRAMADAS", "SCHEDULED CONVERGENCES")}
-        </h3>
+    <section className="animate-in fade-in duration-500 space-y-8">
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 className="font-display text-3xl font-bold text-white">{tL(lang, "Clases", "Classes")}</h2>
+          <p className="mt-1 text-sm text-gray-400">
+            {tL(lang, "Clases en vivo, grabaciones y eventos de la comunidad.", "Live classes, recordings and community events.")}
+          </p>
+        </div>
+        {isOwnerOrAdmin && !isEventModalOpen && (
+          <button
+            onClick={() => {
+              setIsEventModalOpen(true);
+              if (!eventLink) setEventLink(LIVE_LINK);
+            }}
+            className="rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-500"
+          >
+            + {tL(lang, "Programar clase", "Schedule a class")}
+          </button>
+        )}
       </header>
 
       {/* --- CONSOLA DE LANZAMIENTO (ADMIN/OWNER) --- */}
-      {isOwnerOrAdmin && (
-        <div className="mb-16 p-[1px] bg-gradient-to-r from-purple-900/20 via-purple-500/20 to-purple-900/20 rounded-[40px]">
-          <div className="bg-[#0a0a0a] p-6 md:p-10 rounded-[39px] border border-white/5 shadow-2xl relative overflow-hidden group">
-            {!isEventModalOpen ? (
-              <button
-                onClick={() => {
-                  setIsEventModalOpen(true);
-                  if (!eventLink) setEventLink(LIVE_LINK);
-                }}
-                className="w-full py-8 border-2 border-dashed border-purple-500/20 rounded-3xl text-[11px] font-black text-purple-400 uppercase tracking-[0.5em] hover:bg-purple-600/10 transition-all italic shadow-inner"
-              >
-                ➕ {tL(lang, "PROGRAMAR UNA CLASE O EVENTO", "SCHEDULE A CLASS OR EVENT")}
-              </button>
-            ) : (
+      {isOwnerOrAdmin && isEventModalOpen && (
+        <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 md:p-8">
+          <div>
+            {(
               <form onSubmit={handleCreateEvent} className="space-y-6 animate-in zoom-in duration-300">
                 {/* Dónde será */}
                 <div className="space-y-2">
@@ -249,7 +251,7 @@ export default function EventsModule({
                   />
                 </div>
                 <p className="text-[12px] leading-relaxed text-white/40">
-                  {tL(lang, "Para cobrar la entrada, publica el evento y luego ponle precio con la consola de precio de la tarjeta.", "To charge for tickets, publish the event and then set a price with the card's price console.")}
+                  {tL(lang, "Para cobrar la entrada, publica la clase y luego usa “Editar nombre y precio” en su tarjeta.", "To charge for tickets, publish the class and then use “Edit name and price” on its card.")}
                 </p>
                 <div className="flex gap-4 pt-2">
                   <button
@@ -274,8 +276,20 @@ export default function EventsModule({
       )}
 
       {/* --- LISTA DE EVENTOS --- */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {events.map((event: any) => {
+      {(!events || events.length === 0) && (
+        <div className="rounded-3xl border border-dashed border-white/10 p-12 text-center">
+          <p className="text-4xl">📅</p>
+          <p className="mt-3 font-display text-lg font-bold text-white">{tL(lang, "No hay clases programadas", "No classes scheduled")}</p>
+          <p className="mt-1 text-sm text-gray-500">
+            {isOwnerOrAdmin
+              ? tL(lang, "Programa la primera: en la sala en vivo de Umbral o con un enlace externo.", "Schedule the first one: in the Umbral live room or with an external link.")
+              : tL(lang, "Cuando el creador programe una clase, aparecerá aquí.", "When the creator schedules a class, it will show up here.")}
+          </p>
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {(events || []).map((event: any) => {
           const kind = kindOf(event);
           const isBoughtWithEnergy = unlockedResources?.includes(event.id);
           const alreadyOwned = userOwnedProducts?.includes(event.id);
@@ -290,27 +304,24 @@ export default function EventsModule({
           const icon = isForbidden ? "🚫" : kind === "recording" || kind === "video" ? "🎬" : kind === "live" ? "🔴" : "📡";
 
           return (
-            <div
-              key={event.id}
-              className={`group relative p-[1px] rounded-[40px] transition-all duration-700 ${isForbidden ? "bg-red-900/10 opacity-40 grayscale" : "bg-white/10 hover:bg-purple-600/20 shadow-2xl"}`}
-            >
-              <div className="bg-[#080808] p-6 md:p-10 rounded-[39px] h-full relative overflow-hidden flex flex-col justify-between border border-white/5">
-                {!isForbidden && (kind === "recording" || kind === "video") && (
+            <div key={event.id} className="smoke-card flex flex-col rounded-3xl border border-white/10 bg-[#0b0b0f] p-6 transition hover:border-white/20">
+              <div className="flex h-full flex-col">
+                <div className="mb-4 flex items-start gap-4">
                   <div
-                    style={{ position: "absolute", inset: 0, background: "radial-gradient(circle, rgba(168,85,247,0.1) 0%, transparent 70%)", zIndex: 0 }}
-                  />
-                )}
-
-                <div className="flex items-center gap-6 mb-6 relative z-10">
-                  <div
-                    className={`w-16 h-16 shrink-0 rounded-[22px] flex items-center justify-center text-3xl shadow-2xl transition-all ${isForbidden ? "bg-red-950/20 text-red-500" : "bg-purple-900/40 text-purple-400 border border-purple-500/40"}`}
+                    className={`smoke-tile ${isForbidden ? "smoke-tile--locked" : ""} h-[64px] w-[64px] shrink-0 rounded-2xl text-[28px]`}
+                    aria-hidden
                   >
-                    <span className="relative z-10">{icon}</span>
+                    <span className="smoke-blob smoke-blob--a" />
+                    <span className="smoke-blob smoke-blob--b" />
+                    <span className="smoke-blob smoke-blob--c" />
+                    <span className="smoke-swirl" />
+                    <span className="smoke-icon">{isForbidden ? "🔒" : icon}</span>
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h4 className={`text-base font-black uppercase tracking-widest italic break-words ${isForbidden ? "text-gray-600" : "text-white"}`}>
-                      {isForbidden ? "LOCKED" : event.title}
-                    </h4>
+                    <p className="text-[12px] font-medium text-gray-400">
+                      📅 {when.toLocaleString(lang === "en" ? "en-US" : "es-CO", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
+                    </p>
+                    <h4 className="mt-1 font-display text-lg font-bold leading-snug text-white break-words">{event.title}</h4>
                     {kind === "live" && !isForbidden && (
                       <p className="mt-1 text-[12px] font-semibold text-emerald-300">
                         {startsIn > 15 * 60 * 1000
@@ -321,31 +332,33 @@ export default function EventsModule({
                     {kind === "recording" && !isForbidden && (
                       <p className="mt-1 text-[12px] font-semibold text-purple-300">{tL(lang, "Grabación con subtítulos en tu idioma", "Recording with captions in your language")}</p>
                     )}
-                    <div className="mt-2 flex items-center gap-3">
-                      <div className="h-1 flex-1 bg-white/5 rounded-full overflow-hidden">
-                        <div
-                          className={`h-full transition-all duration-1000 ${isForbidden ? "bg-red-600" : "bg-purple-600"}`}
-                          style={{ width: `${Math.min(100, (userEnergy / (event.energy_required || 1)) * 100)}%` }}
-                        />
-                      </div>
-                      <span className="text-[7px] font-black text-white/40">{event.energy_required}⚡</span>
+                    <div className="mt-2 flex flex-wrap gap-2 text-[12px]">
+                      {price > 0 ? (
+                        <span className="rounded-full bg-white/5 px-2.5 py-1 font-medium text-white">{tL(lang, "Entrada", "Ticket")} US${price}</span>
+                      ) : Number(event.energy_required || 0) > 0 ? null : (
+                        <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 font-medium text-emerald-400">{tL(lang, "Gratis", "Free")}</span>
+                      )}
+                      {Number(event.energy_required || 0) > 0 && (
+                        <span className="rounded-full bg-amber-500/10 px-2.5 py-1 font-medium text-amber-300">
+                          {tL(lang, "Desde", "From")} ⚡{Number(event.energy_required).toLocaleString(lang === "en" ? "en-US" : "es-CO")}
+                        </span>
+                      )}
                     </div>
                   </div>
                 </div>
 
-                <p className="text-[12px] text-gray-500 mb-6 relative z-10 whitespace-pre-wrap">
-                  {isForbidden
-                    ? tL(lang, "Eleva tu energía o adquiere acceso para ver este evento.", "Raise your energy or get access to see this event.")
-                    : event.description || ""}
-                </p>
-                {price > 0 && (
-                  <div className="mb-6 flex items-center gap-2 bg-black/60 border border-purple-500/30 px-3 py-1.5 rounded-full backdrop-blur-md w-fit">
-                    <span className="text-[10px] font-semibold text-purple-300">{tL(lang, "Entrada", "Ticket")}</span>
-                    <span className="text-[12px] font-black italic text-white">${price}</span>
-                  </div>
+                {(isForbidden || event.description) && (
+                  <p className="mb-5 whitespace-pre-wrap text-[14px] leading-relaxed text-gray-400">
+                    {isForbidden
+                      ? tL(lang, "Te faltan {n} ⚡ de energía para ver esta clase.", "You need {n} more ⚡ energy to see this class.").replace(
+                          "{n}",
+                          String(Math.max(0, Number(event.energy_required || 0) - Number(userEnergy || 0))),
+                        )
+                      : event.description}
+                  </p>
                 )}
                 {isOwnerOrAdmin && ResourcePriceConsole && (
-                  <div className="mt-2 mb-6 relative z-20">
+                  <div className="mb-4">
                     <ResourcePriceConsole
                       res={event}
                       isAdmin={isAdmin}
@@ -358,13 +371,13 @@ export default function EventsModule({
                   </div>
                 )}
 
-                <div className="relative z-10 space-y-3">
+                <div className="mt-auto space-y-3">
                   {canEnter && !isForbidden ? (
                     <>
                       {kind === "live" && (
                         <button
                           onClick={() => setLiveEvent(event)}
-                          className="w-full py-4 bg-emerald-500 text-black rounded-2xl text-[14px] font-semibold hover:bg-emerald-400 transition-all shadow-[0_18px_40px_-18px_rgb(var(--accent-500))]"
+                          className="w-full rounded-xl bg-emerald-500 py-3 text-sm font-semibold text-black transition hover:bg-emerald-400"
                         >
                           {isOwnerOrAdmin ? tL(lang, "Abrir la clase en vivo", "Open the live class") : tL(lang, "Entrar a la clase en vivo", "Join the live class")}
                         </button>
@@ -379,7 +392,7 @@ export default function EventsModule({
                           <button
                             onClick={() => loadVideo(event)}
                             disabled={loadingLink === event.id}
-                            className="w-full py-4 bg-white text-black rounded-2xl text-[13px] font-semibold hover:bg-emerald-500 hover:text-white transition-all disabled:opacity-60"
+                            className="w-full rounded-xl bg-white py-3 text-sm font-semibold text-black transition hover:bg-gray-200 disabled:opacity-60"
                           >
                             {loadingLink === event.id ? tL(lang, "Cargando…", "Loading…") : tL(lang, "Ver el video", "Watch the video")}
                           </button>
@@ -388,7 +401,7 @@ export default function EventsModule({
                         <button
                           onClick={() => openExternal(event)}
                           disabled={loadingLink === event.id}
-                          className="w-full py-4 bg-white text-black rounded-2xl text-[13px] font-semibold hover:bg-emerald-500 hover:text-white transition-all disabled:opacity-60"
+                          className="w-full rounded-xl bg-white py-3 text-sm font-semibold text-black transition hover:bg-gray-200 disabled:opacity-60"
                         >
                           {tL(lang, "Abrir transmisión externa", "Open external stream")}
                         </button>
@@ -405,9 +418,9 @@ export default function EventsModule({
                           setActiveResource({ ...event, price: event.price });
                           setShowPaymentGateway(true);
                         }}
-                        className="w-full py-4 bg-white/5 hover:bg-white hover:text-black text-white rounded-2xl text-[13px] font-semibold transition-all border border-white/10"
+                        className="w-full rounded-xl bg-white py-3 text-sm font-semibold text-black transition hover:bg-gray-200"
                       >
-                        {`${tL(lang, "Comprar entrada", "Buy ticket")} ($${event.price} USD)`}
+                        {tL(lang, "Comprar entrada · US${p}", "Buy ticket · US${p}").replace("{p}", String(event.price))}
                       </button>
                     )
                   )}
@@ -415,14 +428,11 @@ export default function EventsModule({
                   {isOwnerOrAdmin && (
                     <button
                       onClick={() => handlePurgeResource(event.id)}
-                      className="w-full mt-3 py-2 bg-transparent border border-red-500/20 text-red-500/40 rounded-xl text-[8px] font-black uppercase tracking-widest hover:bg-red-600 hover:text-white hover:border-transparent transition-all duration-300"
+                      className="w-full text-center text-[13px] text-red-400/70 transition hover:text-red-400"
                     >
-                      {tL(lang, "PURGAR SUMINISTRO 💀", "PURGE SUPPLY 💀")}
+                      {tL(lang, "Eliminar clase", "Delete class")}
                     </button>
                   )}
-                  <p className="text-center text-[11px] text-gray-500">
-                    {when.toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}
-                  </p>
                 </div>
               </div>
             </div>

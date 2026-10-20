@@ -1,48 +1,53 @@
 "use client";
 import { tL } from "@/lib/languages";
 import React from "react";
+import Link from "next/link";
 
 export default function CouncilModule({ lang, setIsRescateOpen }: any) {
   return (
-    <section className="animate-in fade-in zoom-in duration-700 space-y-12 pb-20 text-center">
-      <header className="mb-16">
-        <h3 className="text-[12px] font-black uppercase tracking-[1em] text-purple-500 mb-2 italic drop-shadow-[0_0_15px_rgba(168,85,247,0.5)]">
-          {tL(lang, "CÁMARA DEL CONSEJO DE SOMBRAS", "SHADOW COUNCIL CHAMBER")}
-        </h3>
-        <p className="text-gray-600 text-[9px] font-bold uppercase tracking-widest italic">
-          {tL(lang, "Solo nodos de autoridad certificada", "Certified authority nodes only")}
+    <section className="animate-in fade-in duration-500 space-y-8 pb-20">
+      <header>
+        <h2 className="font-display text-3xl font-bold text-white">🏛️ {tL(lang, "Consejo", "Council")}</h2>
+        <p className="mt-1 text-sm text-gray-400">
+          {tL(
+            lang,
+            "El espacio de los miembros más activos. Aquí se proponen y se votan decisiones de la comunidad.",
+            "The space for the most active members. This is where community decisions are proposed and voted on.",
+          )}
         </p>
       </header>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {/* 🏛️ MÓDULO: EL BAILOUT FUND */}
-        <div className="bg-[#050505] border-2 border-purple-500/30 p-10 rounded-[50px] relative overflow-hidden group">
-          <div className="absolute inset-0 bg-purple-600/5 blur-[80px] pointer-events-none" />
-          <h4 className="text-xl font-black italic text-white uppercase mb-4 tracking-tighter">
-            Bailout Fund ⚡
-          </h4>
-          <p className="text-[10px] text-gray-500 uppercase font-black tracking-widest mb-8 leading-relaxed">
-            {tL(lang, "Fondo de rescate comunitario. Vota para otorgar préstamos de energía a nuevos nodos.", "Community bailout fund. Vote to grant energy loans to new nodes.")}
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <div className="flex flex-col rounded-3xl border border-amber-400/25 bg-gradient-to-b from-amber-400/[0.06] to-[#0b0b0f] p-6 md:p-8">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-400/15 text-2xl">🤝</div>
+          <h3 className="mt-4 font-display text-xl font-bold text-white">{tL(lang, "Pedir ayuda de energía", "Ask for an energy boost")}</h3>
+          <p className="mt-1 flex-1 text-sm text-gray-400">
+            {tL(
+              lang,
+              "Si estás empezando o tuviste un tropiezo, explica tu caso y el Consejo vota si te da energía.",
+              "If you're just starting or hit a bump, explain your case and the Council votes on giving you energy.",
+            )}
           </p>
           <button
-            onClick={() => setIsRescateOpen(true)} // ⚡ CABLE CONECTADO
-            className="w-full py-4 bg-purple-600 text-white rounded-2xl font-[1000] text-[10px] uppercase tracking-[0.3em] hover:bg-white hover:text-purple-600 transition-all shadow-[0_0_30px_rgba(168,85,247,0.3)]"
+            onClick={() => setIsRescateOpen(true)}
+            className="mt-6 w-full rounded-xl bg-amber-400 py-3 text-sm font-semibold text-black transition hover:bg-amber-300"
           >
-            {tL(lang, "PROPONER_RESCATE", "PROPOSE_BAILOUT")}
+            {tL(lang, "Hacer una propuesta", "Make a proposal")}
           </button>
         </div>
 
-        {/* 📜 MÓDULO: PROTOCOLOS DE GASTO */}
-        <div className="bg-[#050505] border border-white/5 p-10 rounded-[50px] relative">
-          <h4 className="text-xl font-black italic text-white uppercase mb-4 tracking-tighter">
-            Network Directives
-          </h4>
-          <p className="text-[10px] text-gray-400 uppercase font-black tracking-widest mb-8 leading-relaxed">
-            {tL(lang, "Votación del destino del Tributo de Red (5%).", "Network Tribute destination vote (5%).")}
+        <div className="flex flex-col rounded-3xl border border-white/10 bg-[#0b0b0f] p-6 md:p-8">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/5 text-2xl">🗳️</div>
+          <h3 className="mt-4 font-display text-xl font-bold text-white">{tL(lang, "Votaciones", "Votes")}</h3>
+          <p className="mt-1 flex-1 text-sm text-gray-400">
+            {tL(lang, "Mira las propuestas abiertas de la comunidad y vota.", "See the community's open proposals and vote.")}
           </p>
-          <button className="w-full py-4 bg-white/5 border border-white/10 text-gray-600 rounded-2xl font-[1000] text-[10px] uppercase tracking-[0.3em] cursor-not-allowed">
-            {tL(lang, "PRÓXIMAMENTE", "COMING_SOON")}
-          </button>
+          <Link
+            href="/governance"
+            className="mt-6 block w-full rounded-xl bg-white py-3 text-center text-sm font-semibold text-black transition hover:bg-gray-200"
+          >
+            {tL(lang, "Ver votaciones", "See votes")}
+          </Link>
         </div>
       </div>
     </section>
