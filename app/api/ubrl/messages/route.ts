@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { serviceSupabase, isUuid } from "@/lib/live-server";
-import { threadForVisitor } from "@/lib/ubrl";
+import { threadForVisitor, MSG_COLS, withMedia } from "@/lib/ubrl";
 
 export const dynamic = "force-dynamic";
 
@@ -14,10 +14,10 @@ export async function POST(req: Request) {
   const after = Number.isFinite(Number(body?.after)) ? Number(body.after) : 0;
   const { data } = await admin
     .from("ubrl_messages")
-    .select("id, sender, body, created_at")
+    .select(MSG_COLS)
     .eq("thread_id", t.id)
     .gt("id", after)
     .order("id", { ascending: true })
     .limit(100);
-  return NextResponse.json({ status: t.status, messages: data || [] });
+  return NextResponse.json({ status: t.status, messages: await withMedia(admin, data) });
 }

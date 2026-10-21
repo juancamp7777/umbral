@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { serviceSupabase, userFromRequest, isUuid, rateLimited } from "@/lib/live-server";
-import { hashToken, newToken, threadForVisitor, BOT_NAME } from "@/lib/ubrl";
+import { hashToken, newToken, threadForVisitor, BOT_NAME, MSG_COLS, withMedia } from "@/lib/ubrl";
 
 export const dynamic = "force-dynamic";
 
@@ -17,11 +17,11 @@ export async function POST(req: Request) {
       if (t && (t.community_id || null) === communityId && t.status !== "closed") {
         const { data: msgs } = await admin
           .from("ubrl_messages")
-          .select("id, sender, body, created_at")
+          .select(MSG_COLS)
           .eq("thread_id", t.id)
           .order("id", { ascending: true })
           .limit(100);
-        return NextResponse.json({ threadId: t.id, token: body.token, status: t.status, messages: msgs || [] });
+        return NextResponse.json({ threadId: t.id, token: body.token, status: t.status, messages: await withMedia(admin, msgs) });
       }
     }
 
@@ -63,10 +63,10 @@ export async function POST(req: Request) {
     const { data: first } = await admin
       .from("ubrl_messages")
       .insert({ thread_id: t.id, sender: "bot", body: greeting })
-      .select("id, sender, body, created_at")
+      .select(MSG_COLS)
       .single();
 
-    return NextResponse.json({ threadId: t.id, token, status: t.status, messages: first ? [first] : [] });
+    return NextResponse.json({ threadId: t.id, token, status: t.status, messages: await withMedia(admin, first ? [first] : []) });
   } catch (e: any) {
     console.error("UBRL session:", e?.message);
     return NextResponse.json({ error: "ERROR" }, { status: 500 });

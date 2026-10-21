@@ -15,7 +15,39 @@ import { useCommunityChatActive } from "@/lib/ubrl-scope";
  * (sin HTML; los enlaces pasan por isSafeUrl).
  */
 
-export type UbrlMsg = { id: number | string; sender: "visitor" | "bot" | "agent"; body: string; created_at: string; failed?: boolean; pending?: boolean };
+export type UbrlMsg = {
+  id: number | string;
+  sender: "visitor" | "bot" | "agent";
+  body: string;
+  created_at: string;
+  image_url?: string | null;
+  /** Vista previa local de una captura que todavía se está enviando */
+  local_image?: string | null;
+  actions?: { label: string; href: string }[] | null;
+  failed?: boolean;
+  pending?: boolean;
+};
+
+/** Reduce una captura a JPEG de máximo 1600 px (pesa poco y la IA la lee igual de bien). */
+export async function compressImage(file: Blob): Promise<string> {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise<HTMLImageElement>((ok, bad) => {
+      const i = new Image();
+      i.onload = () => ok(i);
+      i.onerror = bad;
+      i.src = url;
+    });
+    const scale = Math.min(1, 1600 / Math.max(img.width, img.height));
+    const c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(img.width * scale));
+    c.height = Math.max(1, Math.round(img.height * scale));
+    c.getContext("2d")!.drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL("image/jpeg", 0.85);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
 
 export function RichText({ text }: { text: string }) {
   return (
@@ -95,8 +127,28 @@ export function MessageList({ messages, lang, viewer, onRetry }: { messages: Ubr
                   mine ? "bg-[var(--brand,#7c3aed)] text-white rounded-br-md" : m.sender === "agent" ? "bg-emerald-500/15 border border-emerald-400/25 text-white rounded-bl-md" : "bg-white/[0.07] border border-white/10 text-white/90 rounded-bl-md"
                 } ${m.pending ? "opacity-60" : ""}`}
               >
-                <RichText text={m.body} />
+                {(m.image_url || m.local_image) && (
+                  <a href={m.image_url || undefined} target="_blank" rel="noopener noreferrer" className="block -mx-1 -mt-0.5 mb-1.5">
+                    <img
+                      src={m.image_url || m.local_image || ""}
+                      alt={tL(lang, "Captura enviada", "Screenshot sent")}
+                      className="rounded-xl max-h-56 w-auto object-contain bg-black/30"
+                    />
+                  </a>
+                )}
+                {m.body !== "📷" && <RichText text={m.body} />}
               </div>
+              {!!m.actions?.length && (
+                <div className="mt-1.5 flex flex-wrap gap-1.5">
+                  {m.actions.map((a, k) =>
+                    a.href.startsWith("/") && !a.href.startsWith("//") ? (
+                      <a key={k} href={a.href} className="px-3 py-1.5 rounded-full text-[12px] font-bold border border-[var(--brand,#7c3aed)]/60 text-violet-100 hover:bg-[var(--brand,#7c3aed)]/20">
+                        {a.label}
+                      </a>
+                    ) : null,
+                  )}
+                </div>
+              )}
               {m.failed && onRetry ? (
                 <button type="button" onClick={() => onRetry(m)} className="mt-1 text-[11px] font-bold text-red-300 underline">
                   {tL(lang, "No se envió. Toca para reintentar.", "Not sent. Tap to retry.")}
@@ -126,6 +178,8 @@ export default function UbrlChat({ communityId = null, communityTitle }: Props) 
   const [status, setStatus] = useState<"bot" | "human" | "closed">("bot");
   const [messages, setMessages] = useState<UbrlMsg[]>([]);
   const [text, setText] = useState("");
+  const [image, setImage] = useState<string | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [typing, setTyping] = useState(false);
   const [error, setError] = useState("");
@@ -213,23 +267,49 @@ export default function UbrlChat({ communityId = null, communityTitle }: Props) 
     } else setUnread(Math.max(0, others - seen.current));
   }, [messages, open]);
 
+  // Escape cierra el panel aunque el foco no esté dentro
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
   }, [messages, typing, open]);
 
-  const send = async (body: string, retryId?: string) => {
+  const pickImage = async (file?: Blob | null) => {
+    if (!file || !file.type?.startsWith("image/")) return;
+    try {
+      setImage(await compressImage(file));
+      setError("");
+    } catch {
+      setError(tL(lang, "No se pudo leer esa imagen. Prueba con otra captura.", "Couldn't read that image. Try another screenshot."));
+    }
+  };
+
+  const send = async (body: string, retryId?: string, retryImage?: string | null) => {
     const clean = body.trim();
-    if (!clean || !threadId || !token || busy) return;
+    const img = retryId ? retryImage || null : image;
+    if ((!clean && !img) || !threadId || !token || busy) return;
     const tempId = retryId || `tmp-${Date.now()}`;
-    setMessages((prev) => mergeMessages(prev.filter((m) => m.id !== tempId), [{ id: tempId, sender: "visitor", body: clean, created_at: new Date().toISOString(), pending: true }]));
-    if (!retryId) setText("");
+    setMessages((prev) =>
+      mergeMessages(prev.filter((m) => m.id !== tempId), [
+        { id: tempId, sender: "visitor", body: clean || "📷", local_image: img, created_at: new Date().toISOString(), pending: true },
+      ]),
+    );
+    if (!retryId) {
+      setText("");
+      setImage(null);
+    }
     setBusy(true);
     if (status === "bot") setTyping(true);
     try {
       const res = await fetch("/api/ubrl/send", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ threadId, token, text: clean, lang }),
+        headers: await authJsonHeaders(),
+        body: JSON.stringify({ threadId, token, text: clean, image: img || undefined, lang }),
       });
       const data = await res.json();
       if (res.status === 409) {
@@ -243,6 +323,7 @@ export default function UbrlChat({ communityId = null, communityTitle }: Props) 
     } catch (e: any) {
       setMessages((prev) => prev.map((m) => (m.id === tempId ? { ...m, pending: false, failed: true } : m)));
       if (e?.message === "RATE_LIMIT") setError(tL(lang, "Vas muy rápido. Espera un momento antes de escribir otra vez.", "You're going too fast. Wait a moment before writing again."));
+      if (e?.message === "BAD_IMAGE") setError(tL(lang, "Esa imagen es muy pesada o no es válida. Manda una captura (JPG o PNG).", "That image is too large or not valid. Send a screenshot (JPG or PNG)."));
     } finally {
       setBusy(false);
       setTyping(false);
@@ -279,7 +360,6 @@ export default function UbrlChat({ communityId = null, communityTitle }: Props) 
           role="dialog"
           aria-label={tL(lang, "Chat de ayuda UBRL", "UBRL help chat")}
           className="fixed z-[7600] inset-0 sm:inset-auto sm:bottom-5 sm:right-5 sm:w-[380px] sm:h-[600px] sm:max-h-[calc(100vh-40px)] flex flex-col bg-[#0b0a12] sm:rounded-3xl border border-white/10 shadow-[0_30px_90px_rgba(0,0,0,0.7)] overflow-hidden"
-          onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
         >
           <header className="relative px-4 py-3.5 flex items-center gap-3 bg-gradient-to-br from-[var(--brand,#7c3aed)] to-[#3b1d7a]">
             <div className="w-10 h-10 rounded-2xl bg-white/15 grid place-items-center font-display font-black text-white" aria-hidden>
@@ -308,7 +388,7 @@ export default function UbrlChat({ communityId = null, communityTitle }: Props) 
 
           <div ref={listRef} className="flex-1 overflow-y-auto px-3.5 py-4" aria-live="polite">
             {!threadId && !error && <p className="text-center text-white/40 text-sm mt-10">{tL(lang, "Abriendo el chat…", "Opening the chat…")}</p>}
-            <MessageList messages={messages} lang={lang} viewer="visitor" onRetry={(m) => send(m.body, String(m.id))} />
+            <MessageList messages={messages} lang={lang} viewer="visitor" onRetry={(m) => send(m.body === "📷" ? "" : m.body, String(m.id), m.local_image)} />
             {typing && (
               <div className="flex items-center gap-2 mb-3" aria-label={tL(lang, "UBRL está escribiendo", "UBRL is typing")}>
                 <div className="w-7 h-7 rounded-full grid place-items-center text-[10px] font-black bg-[var(--brand,#7c3aed)] text-white">U</div>
@@ -340,13 +420,59 @@ export default function UbrlChat({ communityId = null, communityTitle }: Props) 
             </div>
           ) : (
             <form
-              className="p-3 border-t border-white/10 flex items-end gap-2"
+              className="p-3 border-t border-white/10"
               onSubmit={(e) => {
                 e.preventDefault();
                 send(text);
               }}
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={(e) => {
+                e.preventDefault();
+                pickImage(e.dataTransfer.files?.[0]);
+              }}
             >
+              {image && (
+                <div className="mb-2 flex items-center gap-2">
+                  <img src={image} alt={tL(lang, "Captura lista para enviar", "Screenshot ready to send")} className="h-14 w-14 rounded-lg object-cover border border-white/15" />
+                  <span className="text-[12px] text-white/60 flex-1">{tL(lang, "Captura lista. Escribe algo o envíala así.", "Screenshot ready. Add a note or send it as is.")}</span>
+                  <button type="button" onClick={() => setImage(null)} className="text-[12px] font-bold text-white/70 underline">
+                    {tL(lang, "Quitar", "Remove")}
+                  </button>
+                </div>
+              )}
+              <div className="flex items-end gap-2">
+              <input
+                ref={fileRef}
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={(e) => {
+                  pickImage(e.target.files?.[0]);
+                  e.target.value = "";
+                }}
+              />
+              <button
+                type="button"
+                onClick={() => fileRef.current?.click()}
+                disabled={!threadId || busy}
+                aria-label={tL(lang, "Adjuntar captura", "Attach screenshot")}
+                title={tL(lang, "Adjuntar captura (también puedes pegarla con Ctrl+V)", "Attach screenshot (you can also paste it with Ctrl+V)")}
+                className="h-11 w-11 shrink-0 rounded-full border border-white/15 text-white/80 hover:text-white hover:bg-white/5 grid place-items-center disabled:opacity-40"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <circle cx="9" cy="11" r="2" />
+                  <path d="M21 17l-5-5-8 8" />
+                </svg>
+              </button>
               <textarea
+                onPaste={(e) => {
+                  const f = Array.from(e.clipboardData?.files || []).find((x) => x.type.startsWith("image/"));
+                  if (f) {
+                    e.preventDefault();
+                    pickImage(f);
+                  }
+                }}
                 value={text}
                 onChange={(e) => setText(e.target.value.slice(0, 1500))}
                 onKeyDown={(e) => {
@@ -356,14 +482,14 @@ export default function UbrlChat({ communityId = null, communityTitle }: Props) 
                   }
                 }}
                 rows={1}
-                placeholder={tL(lang, "Escribe tu pregunta…", "Type your question…")}
+                placeholder={image ? tL(lang, "¿Qué quieres saber de esta captura?", "What do you want to know about this screenshot?") : tL(lang, "Escribe o pega una captura…", "Type or paste a screenshot…")}
                 aria-label={tL(lang, "Mensaje", "Message")}
                 disabled={!threadId}
                 className="flex-1 resize-none max-h-32 min-h-[44px] px-4 py-3 rounded-2xl bg-white/[0.06] border border-white/10 text-white text-[14px] placeholder:text-white/35 focus:outline-none focus:border-[var(--brand,#7c3aed)]"
               />
               <button
                 type="submit"
-                disabled={!text.trim() || busy || !threadId}
+                disabled={(!text.trim() && !image) || busy || !threadId}
                 aria-label={tL(lang, "Enviar", "Send")}
                 className="h-11 w-11 shrink-0 rounded-full bg-[var(--brand,#7c3aed)] text-white grid place-items-center disabled:opacity-40"
               >
@@ -371,6 +497,7 @@ export default function UbrlChat({ communityId = null, communityTitle }: Props) 
                   <path d="M4 12l16-8-6 16-2-7-8-1z" fill="currentColor" />
                 </svg>
               </button>
+              </div>
             </form>
           )}
           <p className="pb-2 text-center text-[10px] text-white/30">{tL(lang, "UBRL puede equivocarse. Nunca te pedirá contraseñas.", "UBRL can make mistakes. It will never ask for passwords.")}</p>

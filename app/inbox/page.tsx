@@ -23,6 +23,7 @@ type Thread = {
   needs_human: boolean;
   unread_for_agent: number;
   last_message_at: string;
+  handoff_reason?: string | null;
   last?: { sender: string; body: string; created_at: string } | null;
 };
 
@@ -43,7 +44,7 @@ export default function InboxPage() {
   const [denied, setDenied] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const [messages, setMessages] = useState<UbrlMsg[]>([]);
-  const [current, setCurrent] = useState<{ status: string; community_id: string | null; visitor_name: string | null } | null>(null);
+  const [current, setCurrent] = useState<{ status: string; community_id: string | null; visitor_name: string | null; handoff_reason?: string | null; user_id?: string | null } | null>(null);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState("");
@@ -212,7 +213,12 @@ export default function InboxPage() {
                     <button type="button" onClick={() => setActive(null)} className="md:hidden text-white/70 text-sm mr-1" aria-label={tL(lang, "Volver", "Back")}>
                       ←
                     </button>
-                    <p className="font-bold flex-1 min-w-0 truncate">{current?.visitor_name || tL(lang, "Visitante", "Visitor")}</p>
+                    <p className="font-bold flex-1 min-w-0 truncate">
+                      {current?.visitor_name || tL(lang, "Visitante", "Visitor")}
+                      <span className="ml-2 text-[11px] font-normal text-white/45">
+                        {current?.user_id ? tL(lang, "con cuenta", "has an account") : tL(lang, "sin iniciar sesión", "not logged in")}
+                      </span>
+                    </p>
                     {current?.status === "human" && (
                       <button type="button" disabled={busy} onClick={() => run("to_bot")} className="px-3 py-1.5 rounded-full text-[12px] font-bold border border-white/15 hover:bg-white/5">
                         {tL(lang, "Devolver a UBRL", "Hand back to UBRL")}
@@ -222,6 +228,11 @@ export default function InboxPage() {
                       {tL(lang, "Cerrar conversación", "Close conversation")}
                     </button>
                   </header>
+                  {current?.handoff_reason && current.status !== "bot" && (
+                    <div className="mx-4 mt-3 px-3.5 py-2.5 rounded-2xl bg-amber-400/10 border border-amber-300/25 text-[13px] text-amber-100">
+                      <span className="font-bold">{tL(lang, "Resumen de UBRL:", "UBRL summary:")}</span> {current.handoff_reason}
+                    </div>
+                  )}
                   <div ref={listRef} className="flex-1 overflow-y-auto px-4 py-4">
                     <MessageList messages={messages} lang={lang} viewer="agent" />
                   </div>

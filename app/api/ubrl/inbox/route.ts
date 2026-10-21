@@ -14,7 +14,7 @@ export async function GET(req: Request) {
 
   let q = admin
     .from("ubrl_threads")
-    .select("id, community_id, visitor_name, status, needs_human, unread_for_agent, last_message_at, created_at")
+    .select("id, community_id, visitor_name, status, needs_human, unread_for_agent, last_message_at, created_at, handoff_reason")
     .neq("status", "closed")
     .order("needs_human", { ascending: false })
     .order("last_message_at", { ascending: false })

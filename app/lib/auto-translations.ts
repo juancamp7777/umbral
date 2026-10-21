@@ -8862,5 +8862,77 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "Antworten",
     "ru": "Ответить",
     "fr": "Répondre"
+  },
+  "Captura enviada": {
+    "pt": "Captura enviada",
+    "de": "Screenshot gesendet",
+    "ru": "Скриншот отправлен",
+    "fr": "Capture envoyée"
+  },
+  "No se pudo leer esa imagen. Prueba con otra captura.": {
+    "pt": "Não foi possível ler essa imagem. Tente outra captura.",
+    "de": "Dieses Bild konnte nicht gelesen werden. Versuche einen anderen Screenshot.",
+    "ru": "Не удалось прочитать изображение. Попробуйте другой скриншот.",
+    "fr": "Impossible de lire cette image. Essaie une autre capture."
+  },
+  "Esa imagen es muy pesada o no es válida. Manda una captura (JPG o PNG).": {
+    "pt": "Essa imagem é muito pesada ou inválida. Envie uma captura (JPG ou PNG).",
+    "de": "Das Bild ist zu groß oder ungültig. Sende einen Screenshot (JPG oder PNG).",
+    "ru": "Изображение слишком большое или недопустимое. Отправьте скриншот (JPG или PNG).",
+    "fr": "Cette image est trop lourde ou invalide. Envoie une capture (JPG ou PNG)."
+  },
+  "Captura lista para enviar": {
+    "pt": "Captura pronta para enviar",
+    "de": "Screenshot bereit zum Senden",
+    "ru": "Скриншот готов к отправке",
+    "fr": "Capture prête à envoyer"
+  },
+  "Captura lista. Escribe algo o envíala así.": {
+    "pt": "Captura pronta. Escreva algo ou envie assim.",
+    "de": "Screenshot bereit. Schreib etwas dazu oder sende ihn so.",
+    "ru": "Скриншот готов. Добавьте текст или отправьте так.",
+    "fr": "Capture prête. Ajoute un mot ou envoie-la telle quelle."
+  },
+  "Adjuntar captura": {
+    "pt": "Anexar captura",
+    "de": "Screenshot anhängen",
+    "ru": "Прикрепить скриншот",
+    "fr": "Joindre une capture"
+  },
+  "Adjuntar captura (también puedes pegarla con Ctrl+V)": {
+    "pt": "Anexar captura (você também pode colar com Ctrl+V)",
+    "de": "Screenshot anhängen (du kannst ihn auch mit Strg+V einfügen)",
+    "ru": "Прикрепить скриншот (можно также вставить через Ctrl+V)",
+    "fr": "Joindre une capture (tu peux aussi la coller avec Ctrl+V)"
+  },
+  "¿Qué quieres saber de esta captura?": {
+    "pt": "O que você quer saber sobre esta captura?",
+    "de": "Was möchtest du zu diesem Screenshot wissen?",
+    "ru": "Что вы хотите узнать об этом скриншоте?",
+    "fr": "Que veux-tu savoir sur cette capture ?"
+  },
+  "Escribe o pega una captura…": {
+    "pt": "Escreva ou cole uma captura…",
+    "de": "Schreib oder füge einen Screenshot ein…",
+    "ru": "Напишите или вставьте скриншот…",
+    "fr": "Écris ou colle une capture…"
+  },
+  "con cuenta": {
+    "pt": "com conta",
+    "de": "mit Konto",
+    "ru": "есть аккаунт",
+    "fr": "avec compte"
+  },
+  "sin iniciar sesión": {
+    "pt": "sem entrar",
+    "de": "nicht angemeldet",
+    "ru": "не вошёл",
+    "fr": "non connecté"
+  },
+  "Resumen de UBRL:": {
+    "pt": "Resumo do UBRL:",
+    "de": "UBRL-Zusammenfassung:",
+    "ru": "Сводка UBRL:",
+    "fr": "Résumé d'UBRL :"
   }
 };
