@@ -8,6 +8,7 @@ import "@livekit/components-styles/prefabs"; // ✅ ESTE ES VITAL para que el bo
 
 // 🏛️ CROMO GLOBAL (ticker, header fantasma, overlays) — se auto-oculta en la portada "/"
 import SiteChrome from "./components/SiteChrome";
+import UbrlChat from "./components/UbrlChat";
 import MainContainer from "./components/MainContainer";
 import { TenantProvider } from "./context/TenantContext";
 import { getTenant } from "./lib/tenant";
@@ -119,6 +120,9 @@ export default async function RootLayout({
 
               {/* 5. CONTENIDO PRINCIPAL (sin pt-8 en la portada para que el núcleo ocupe todo) */}
               <MainContainer>{children}</MainContainer>
+
+              {/* 💬 UBRL: chat de ayuda de Umbral (en una comunidad, lo reemplaza el de la comunidad) */}
+              <UbrlChat />
             </WalletProvider>
           </AuthProvider>
         </LanguageProvider>

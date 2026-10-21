@@ -376,3 +376,19 @@ body {
   }
   
 }
+
+/* 💬 UBRL: puntos de "escribiendo…" */
+.ubrl-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.6);
+  animation: ubrl-bounce 1s ease-in-out infinite;
+}
+@keyframes ubrl-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ubrl-dot { animation: none; }
+}

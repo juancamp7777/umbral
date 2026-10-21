@@ -241,6 +241,15 @@ export default function Header() {
                   {isAdmin ? tL(lang, "Crear", "Create") : tL(lang, "Fundar", "Found")}
                 </Link>
 
+                {(isAdmin || isCreator) && (
+                  <Link
+                    href="/inbox"
+                    className="text-[10px] font-black text-gray-300 hover:text-white uppercase tracking-widest transition-colors shrink-0"
+                  >
+                    💬 {tL(lang, "Mensajes", "Messages")}
+                  </Link>
+                )}
+
                 {isAdmin && (
                   <Link
                     href="/admin/communities"

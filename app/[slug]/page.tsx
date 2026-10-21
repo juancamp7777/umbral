@@ -35,6 +35,7 @@ import { useWallet } from "@/context/WalletContext";
 import { levelFor, formatEnergy } from "@/lib/levels";
 import { openResource } from "@/lib/open-resource";
 import { REFERRAL_KEY } from "@/context/AuthContext";
+import UbrlCommunityChat from "@/components/UbrlCommunityChat";
 
 // --- COMPONENTE HIJO: COMENTARIOS (Restaurado con borrado y profundidad) ---
 // --- COMPONENTE HIJO: COMENTARIOS (Versión Optimizada) ---
@@ -2975,7 +2976,7 @@ async function handleDeleteCommunity() {
       />
       {/* 🚀 PEGA EL CÓDIGO AQUÍ (Línea exacta antes de </main>) */}
       {user?.email === "juancampos77774444@gmail.com" && (
-        <div className="fixed bottom-8 right-8 z-[999]">
+        <div className="fixed bottom-24 right-6 z-[999]">
           <button
             onClick={executeSystemDiagnostic}
             disabled={isScanning}
@@ -2994,6 +2995,8 @@ async function handleDeleteCommunity() {
           </button>
         </div>
       )}
+      {/* 💬 UBRL: el chat de ayuda de esta comunidad (reemplaza la burbuja de soporte general) */}
+      {community?.id && <UbrlCommunityChat communityId={community.id} communityTitle={community.title} />}
     </main>
   );
 }

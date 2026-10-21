@@ -8604,5 +8604,263 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "Der Radar sucht auf dieser Seite nach aktuellen öffentlichen Gesprächen. Ist sie privat oder braucht ein Login, kommt er nicht hinein.",
     "ru": "Радар будет искать свежие публичные обсуждения на этом сайте. Если сайт закрыт или требует входа, радар туда не попадёт.",
     "fr": "Le radar cherchera des conversations publiques récentes sur ce site. S'il est privé ou demande une connexion, il ne pourra pas y entrer."
+  },
+  "Equipo": {
+    "pt": "Equipe",
+    "de": "Team",
+    "ru": "Команда",
+    "fr": "Équipe"
+  },
+  "Visitante": {
+    "pt": "Visitante",
+    "de": "Besucher",
+    "ru": "Посетитель",
+    "fr": "Visiteur"
+  },
+  "No se envió. Toca para reintentar.": {
+    "pt": "Não foi enviado. Toque para tentar de novo.",
+    "de": "Nicht gesendet. Tippe, um es erneut zu versuchen.",
+    "ru": "Не отправлено. Нажмите, чтобы повторить.",
+    "fr": "Non envoyé. Touche pour réessayer."
+  },
+  "Abriste muchos chats seguidos. Espera unos minutos.": {
+    "pt": "Você abriu muitos chats seguidos. Espere alguns minutos.",
+    "de": "Du hast viele Chats hintereinander geöffnet. Warte ein paar Minuten.",
+    "ru": "Вы открыли слишком много чатов подряд. Подождите несколько минут.",
+    "fr": "Tu as ouvert beaucoup de chats d'affilée. Attends quelques minutes."
+  },
+  "No se pudo abrir el chat. Revisa tu conexión e inténtalo de nuevo.": {
+    "pt": "Não foi possível abrir o chat. Verifique sua conexão e tente de novo.",
+    "de": "Der Chat konnte nicht geöffnet werden. Prüfe deine Verbindung und versuche es erneut.",
+    "ru": "Не удалось открыть чат. Проверьте подключение и попробуйте снова.",
+    "fr": "Impossible d'ouvrir le chat. Vérifie ta connexion et réessaie."
+  },
+  "Vas muy rápido. Espera un momento antes de escribir otra vez.": {
+    "pt": "Você está indo muito rápido. Espere um momento antes de escrever de novo.",
+    "de": "Du bist zu schnell. Warte kurz, bevor du wieder schreibst.",
+    "ru": "Слишком быстро. Подождите немного, прежде чем писать снова.",
+    "fr": "Tu vas trop vite. Attends un instant avant d'écrire à nouveau."
+  },
+  "Esta comunidad": {
+    "pt": "Esta comunidade",
+    "de": "Diese Community",
+    "ru": "Это сообщество",
+    "fr": "Cette communauté"
+  },
+  "Abrir chat de ayuda": {
+    "pt": "Abrir chat de ajuda",
+    "de": "Hilfe-Chat öffnen",
+    "ru": "Открыть чат помощи",
+    "fr": "Ouvrir le chat d'aide"
+  },
+  "¿Dudas? Pregúntale a UBRL": {
+    "pt": "Dúvidas? Pergunte ao UBRL",
+    "de": "Fragen? Frag UBRL",
+    "ru": "Есть вопросы? Спросите UBRL",
+    "fr": "Des questions ? Demande à UBRL"
+  },
+  "Chat de ayuda UBRL": {
+    "pt": "Chat de ajuda UBRL",
+    "de": "UBRL-Hilfe-Chat",
+    "ru": "Чат помощи UBRL",
+    "fr": "Chat d'aide UBRL"
+  },
+  "Te atiende una persona del equipo": {
+    "pt": "Uma pessoa da equipe está te atendendo",
+    "de": "Eine Person aus dem Team hilft dir",
+    "ru": "Вам помогает человек из команды",
+    "fr": "Une personne de l'équipe s'occupe de toi"
+  },
+  "Conversación cerrada": {
+    "pt": "Conversa encerrada",
+    "de": "Gespräch geschlossen",
+    "ru": "Разговор закрыт",
+    "fr": "Conversation fermée"
+  },
+  "Asistente con IA · responde al momento": {
+    "pt": "Assistente com IA · responde na hora",
+    "de": "KI-Assistent · antwortet sofort",
+    "ru": "ИИ-ассистент · отвечает сразу",
+    "fr": "Assistant IA · répond tout de suite"
+  },
+  "Cerrar chat": {
+    "pt": "Fechar chat",
+    "de": "Chat schließen",
+    "ru": "Закрыть чат",
+    "fr": "Fermer le chat"
+  },
+  "Abriendo el chat…": {
+    "pt": "Abrindo o chat…",
+    "de": "Chat wird geöffnet…",
+    "ru": "Открываем чат…",
+    "fr": "Ouverture du chat…"
+  },
+  "UBRL está escribiendo": {
+    "pt": "UBRL está digitando",
+    "de": "UBRL schreibt",
+    "ru": "UBRL печатает",
+    "fr": "UBRL écrit"
+  },
+  "Esta conversación se cerró.": {
+    "pt": "Esta conversa foi encerrada.",
+    "de": "Dieses Gespräch wurde geschlossen.",
+    "ru": "Этот разговор закрыт.",
+    "fr": "Cette conversation a été fermée."
+  },
+  "Empezar una nueva": {
+    "pt": "Começar uma nova",
+    "de": "Neues beginnen",
+    "ru": "Начать новый",
+    "fr": "En commencer une nouvelle"
+  },
+  "Escribe tu pregunta…": {
+    "pt": "Escreva sua pergunta…",
+    "de": "Schreib deine Frage…",
+    "ru": "Напишите свой вопрос…",
+    "fr": "Écris ta question…"
+  },
+  "Mensaje": {
+    "pt": "Mensagem",
+    "de": "Nachricht",
+    "ru": "Сообщение",
+    "fr": "Message"
+  },
+  "UBRL puede equivocarse. Nunca te pedirá contraseñas.": {
+    "pt": "O UBRL pode errar. Ele nunca vai pedir sua senha.",
+    "de": "UBRL kann sich irren. Es wird dich nie nach Passwörtern fragen.",
+    "ru": "UBRL может ошибаться. Он никогда не попросит пароль.",
+    "fr": "UBRL peut se tromper. Il ne te demandera jamais de mot de passe."
+  },
+  "Respuesta enviada.": {
+    "pt": "Resposta enviada.",
+    "de": "Antwort gesendet.",
+    "ru": "Ответ отправлен.",
+    "fr": "Réponse envoyée."
+  },
+  "UBRL vuelve a responder esta conversación.": {
+    "pt": "O UBRL volta a responder esta conversa.",
+    "de": "UBRL beantwortet dieses Gespräch wieder.",
+    "ru": "UBRL снова отвечает в этом разговоре.",
+    "fr": "UBRL reprend cette conversation."
+  },
+  "Conversación cerrada.": {
+    "pt": "Conversa encerrada.",
+    "de": "Gespräch geschlossen.",
+    "ru": "Разговор закрыт.",
+    "fr": "Conversation fermée."
+  },
+  "No se pudo completar. Inténtalo de nuevo.": {
+    "pt": "Não foi possível concluir. Tente de novo.",
+    "de": "Das hat nicht geklappt. Versuche es erneut.",
+    "ru": "Не удалось выполнить. Попробуйте снова.",
+    "fr": "Impossible de terminer. Réessaie."
+  },
+  "Mensajes": {
+    "pt": "Mensagens",
+    "de": "Nachrichten",
+    "ru": "Сообщения",
+    "fr": "Messages"
+  },
+  "Inicia sesión para ver las conversaciones de tus comunidades.": {
+    "pt": "Entre para ver as conversas das suas comunidades.",
+    "de": "Melde dich an, um die Gespräche deiner Communities zu sehen.",
+    "ru": "Войдите, чтобы видеть разговоры ваших сообществ.",
+    "fr": "Connecte-toi pour voir les conversations de tes communautés."
+  },
+  "UBRL responde solo a tus visitantes y miembros. Cuando alguien pide una persona o UBRL no sabe algo, la conversación aparece aquí arriba.": {
+    "pt": "O UBRL responde sozinho aos seus visitantes e membros. Quando alguém pede uma pessoa ou o UBRL não sabe algo, a conversa aparece aqui em cima.",
+    "de": "UBRL antwortet deinen Besuchern und Mitgliedern selbstständig. Wenn jemand nach einer Person fragt oder UBRL etwas nicht weiß, erscheint das Gespräch hier oben.",
+    "ru": "UBRL сам отвечает вашим посетителям и участникам. Когда кто-то просит человека или UBRL чего-то не знает, разговор появляется здесь наверху.",
+    "fr": "UBRL répond seul à tes visiteurs et membres. Quand quelqu'un demande une personne ou qu'UBRL ne sait pas, la conversation apparaît ici en haut."
+  },
+  "Nadie esperando": {
+    "pt": "Ninguém esperando",
+    "de": "Niemand wartet",
+    "ru": "Никто не ждёт",
+    "fr": "Personne n'attend"
+  },
+  "Tu sesión expiró. Vuelve a iniciar sesión.": {
+    "pt": "Sua sessão expirou. Entre novamente.",
+    "de": "Deine Sitzung ist abgelaufen. Melde dich erneut an.",
+    "ru": "Сеанс истёк. Войдите снова.",
+    "fr": "Ta session a expiré. Reconnecte-toi."
+  },
+  "Todavía no hay conversaciones": {
+    "pt": "Ainda não há conversas",
+    "de": "Noch keine Gespräche",
+    "ru": "Пока нет разговоров",
+    "fr": "Pas encore de conversations"
+  },
+  "Cuando alguien escriba en el chat de tu comunidad, la verás aquí.": {
+    "pt": "Quando alguém escrever no chat da sua comunidade, você verá aqui.",
+    "de": "Wenn jemand im Chat deiner Community schreibt, siehst du es hier.",
+    "ru": "Когда кто-то напишет в чат вашего сообщества, вы увидите это здесь.",
+    "fr": "Quand quelqu'un écrira dans le chat de ta communauté, tu le verras ici."
+  },
+  "Soporte de Umbral": {
+    "pt": "Suporte do Umbral",
+    "de": "Umbral-Support",
+    "ru": "Поддержка Umbral",
+    "fr": "Support Umbral"
+  },
+  "Pide una persona": {
+    "pt": "Pede uma pessoa",
+    "de": "Möchte eine Person",
+    "ru": "Просит человека",
+    "fr": "Demande une personne"
+  },
+  "UBRL atiende": {
+    "pt": "UBRL atende",
+    "de": "UBRL kümmert sich",
+    "ru": "Отвечает UBRL",
+    "fr": "UBRL s'en occupe"
+  },
+  "Con el equipo": {
+    "pt": "Com a equipe",
+    "de": "Beim Team",
+    "ru": "С командой",
+    "fr": "Avec l'équipe"
+  },
+  "Elige una conversación para leerla y responder.": {
+    "pt": "Escolha uma conversa para ler e responder.",
+    "de": "Wähle ein Gespräch, um es zu lesen und zu antworten.",
+    "ru": "Выберите разговор, чтобы прочитать и ответить.",
+    "fr": "Choisis une conversation pour la lire et répondre."
+  },
+  "Devolver a UBRL": {
+    "pt": "Devolver ao UBRL",
+    "de": "An UBRL zurückgeben",
+    "ru": "Вернуть UBRL",
+    "fr": "Rendre à UBRL"
+  },
+  "Cerrar conversación": {
+    "pt": "Encerrar conversa",
+    "de": "Gespräch schließen",
+    "ru": "Закрыть разговор",
+    "fr": "Fermer la conversation"
+  },
+  "Escribe para tomar la conversación (UBRL deja de responder)…": {
+    "pt": "Escreva para assumir a conversa (o UBRL para de responder)…",
+    "de": "Schreib, um das Gespräch zu übernehmen (UBRL hört auf zu antworten)…",
+    "ru": "Напишите, чтобы взять разговор (UBRL перестанет отвечать)…",
+    "fr": "Écris pour prendre la conversation (UBRL arrête de répondre)…"
+  },
+  "Escribe tu respuesta…": {
+    "pt": "Escreva sua resposta…",
+    "de": "Schreib deine Antwort…",
+    "ru": "Напишите ответ…",
+    "fr": "Écris ta réponse…"
+  },
+  "Respuesta": {
+    "pt": "Resposta",
+    "de": "Antwort",
+    "ru": "Ответ",
+    "fr": "Réponse"
+  },
+  "Responder": {
+    "pt": "Responder",
+    "de": "Antworten",
+    "ru": "Ответить",
+    "fr": "Répondre"
   }
 };
