@@ -5,6 +5,9 @@ import { useLang, LANGS } from "./context/LanguageContext";
 import { useAuth } from "./context/AuthContext";
 import { tL } from "./lib/languages";
 import FilamentCore from "./components/FilamentCore";
+import TenantHome from "./components/TenantHome";
+import { useTenant } from "./context/TenantContext";
+import { MASTER_TENANT_ID } from "./lib/tenant-constants";
 
 /**
  * Portada de Umbral — nueva skin (núcleo de filamentos de hero).
@@ -20,6 +23,9 @@ export default function Landing() {
   const { isAuthenticated } = useAuth();
   const enterHref = isAuthenticated ? "/explore" : "/login";
   const enterLabel = isAuthenticated ? tL(lang, "Ir a mi panel", "Go to my dashboard") : tL(lang, "Entrar", "Log in");
+  // 🏷️ En el dominio de una marca blanca, la portada es la de esa marca (no la de Umbral)
+  const tenant = useTenant();
+  if (tenant && tenant.id !== MASTER_TENANT_ID) return <TenantHome tenant={tenant} />;
 
   return (
     <>

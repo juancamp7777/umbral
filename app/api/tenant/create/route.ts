@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { isBrandLogoUrl } from "@/lib/brand-logo";
 
 // 🏷️ WHITE-LABEL — alta de tenant para un creador (server-side, service-role).
 // Crea el "Umbral propio" del creador: slug (subdominio), marca y colores.
@@ -67,7 +68,7 @@ export async function POST(req: NextRequest) {
         name: String(name || "Mi Umbral").slice(0, 60),
         brand_primary: hex(brand_primary, "#9333ea"),
         brand_accent: hex(brand_accent, "#10b981"),
-        logo_url: logo_url ? String(logo_url).slice(0, 500) : null,
+        logo_url: isBrandLogoUrl(logo_url) ? String(logo_url) : null,
         status: "active",
         plan: "free",
       })

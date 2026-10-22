@@ -9408,5 +9408,155 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "Manuell hinzugefügt",
     "ru": "Добавлен вручную",
     "fr": "Ajouté à la main"
+  },
+  "Ese archivo no es una imagen válida. Usa PNG, JPG, WEBP o SVG.": {
+    "pt": "Esse arquivo não é uma imagem válida. Use PNG, JPG, WEBP ou SVG.",
+    "de": "Diese Datei ist kein gültiges Bild. Nutze PNG, JPG, WEBP oder SVG.",
+    "ru": "Этот файл не является изображением. Используйте PNG, JPG, WEBP или SVG.",
+    "fr": "Ce fichier n'est pas une image valide. Utilise PNG, JPG, WEBP ou SVG."
+  },
+  "El logo pesa más de 1 MB. Prueba con uno más liviano.": {
+    "pt": "O logo tem mais de 1 MB. Tente um mais leve.",
+    "de": "Das Logo ist größer als 1 MB. Versuche ein kleineres.",
+    "ru": "Логотип больше 1 МБ. Попробуйте файл полегче.",
+    "fr": "Le logo dépasse 1 Mo. Essaie un fichier plus léger."
+  },
+  "Ese SVG trae código o enlaces externos. Expórtalo de nuevo como SVG simple o súbelo en PNG.": {
+    "pt": "Esse SVG contém código ou links externos. Exporte de novo como SVG simples ou envie em PNG.",
+    "de": "Dieses SVG enthält Code oder externe Links. Exportiere es als einfaches SVG oder lade ein PNG hoch.",
+    "ru": "Этот SVG содержит код или внешние ссылки. Экспортируйте как простой SVG или загрузите PNG.",
+    "fr": "Ce SVG contient du code ou des liens externes. Exporte-le en SVG simple ou envoie un PNG."
+  },
+  "Subiste muchos logos seguidos. Espera unos minutos.": {
+    "pt": "Você enviou muitos logos seguidos. Espere alguns minutos.",
+    "de": "Du hast viele Logos hintereinander hochgeladen. Warte ein paar Minuten.",
+    "ru": "Вы загрузили много логотипов подряд. Подождите несколько минут.",
+    "fr": "Tu as envoyé beaucoup de logos d'affilée. Attends quelques minutes."
+  },
+  "Logo guardado.": {
+    "pt": "Logo salvo.",
+    "de": "Logo gespeichert.",
+    "ru": "Логотип сохранён.",
+    "fr": "Logo enregistré."
+  },
+  "No se pudo subir el logo. Inténtalo de nuevo.": {
+    "pt": "Não foi possível enviar o logo. Tente de novo.",
+    "de": "Das Logo konnte nicht hochgeladen werden. Versuche es erneut.",
+    "ru": "Не удалось загрузить логотип. Попробуйте снова.",
+    "fr": "Impossible d'envoyer le logo. Réessaie."
+  },
+  "Logo quitado.": {
+    "pt": "Logo removido.",
+    "de": "Logo entfernt.",
+    "ru": "Логотип удалён.",
+    "fr": "Logo retiré."
+  },
+  "No se pudo quitar el logo.": {
+    "pt": "Não foi possível remover o logo.",
+    "de": "Das Logo konnte nicht entfernt werden.",
+    "ru": "Не удалось убрать логотип.",
+    "fr": "Impossible de retirer le logo."
+  },
+  "Tu logo": {
+    "pt": "Seu logo",
+    "de": "Dein Logo",
+    "ru": "Ваш логотип",
+    "fr": "Ton logo"
+  },
+  "Sobre fondo oscuro": {
+    "pt": "Sobre fundo escuro",
+    "de": "Auf dunklem Hintergrund",
+    "ru": "На тёмном фоне",
+    "fr": "Sur fond sombre"
+  },
+  "Sobre fondo claro": {
+    "pt": "Sobre fundo claro",
+    "de": "Auf hellem Hintergrund",
+    "ru": "На светлом фоне",
+    "fr": "Sur fond clair"
+  },
+  "Subiendo…": {
+    "pt": "Enviando…",
+    "de": "Wird hochgeladen…",
+    "ru": "Загрузка…",
+    "fr": "Envoi…"
+  },
+  "Cambiar logo": {
+    "pt": "Trocar logo",
+    "de": "Logo ändern",
+    "ru": "Сменить логотип",
+    "fr": "Changer le logo"
+  },
+  "Subir logo": {
+    "pt": "Enviar logo",
+    "de": "Logo hochladen",
+    "ru": "Загрузить логотип",
+    "fr": "Envoyer le logo"
+  },
+  "PNG, JPG, WEBP o SVG, máximo 1 MB. También puedes arrastrarlo aquí. Mejor con fondo transparente.": {
+    "pt": "PNG, JPG, WEBP ou SVG, até 1 MB. Também pode arrastar aqui. Melhor com fundo transparente.",
+    "de": "PNG, JPG, WEBP oder SVG, bis 1 MB. Du kannst es auch hierher ziehen. Am besten mit transparentem Hintergrund.",
+    "ru": "PNG, JPG, WEBP или SVG, до 1 МБ. Можно перетащить сюда. Лучше с прозрачным фоном.",
+    "fr": "PNG, JPG, WEBP ou SVG, 1 Mo maximum. Tu peux aussi le glisser ici. Idéal avec un fond transparent."
+  },
+  "Quitar logo": {
+    "pt": "Remover logo",
+    "de": "Logo entfernen",
+    "ru": "Убрать логотип",
+    "fr": "Retirer le logo"
+  },
+  "Ver comunidades": {
+    "pt": "Ver comunidades",
+    "de": "Communities ansehen",
+    "ru": "Смотреть сообщества",
+    "fr": "Voir les communautés"
+  },
+  "Crear mi cuenta gratis": {
+    "pt": "Criar minha conta grátis",
+    "de": "Kostenloses Konto erstellen",
+    "ru": "Создать бесплатный аккаунт",
+    "fr": "Créer mon compte gratuit"
+  },
+  "Ya tengo cuenta": {
+    "pt": "Já tenho conta",
+    "de": "Ich habe schon ein Konto",
+    "ru": "У меня уже есть аккаунт",
+    "fr": "J'ai déjà un compte"
+  },
+  "Muy pronto vas a encontrar aquí las comunidades.": {
+    "pt": "Em breve você encontrará as comunidades aqui.",
+    "de": "Bald findest du hier die Communities.",
+    "ru": "Скоро здесь появятся сообщества.",
+    "fr": "Les communautés apparaîtront ici très bientôt."
+  },
+  "Mostrar el nombre al lado del logo (desmárcalo si tu logo ya trae el nombre)": {
+    "pt": "Mostrar o nome ao lado do logo (desmarque se o logo já tiver o nome)",
+    "de": "Namen neben dem Logo zeigen (abwählen, wenn dein Logo den Namen schon enthält)",
+    "ru": "Показывать название рядом с логотипом (снимите, если название уже в логотипе)",
+    "fr": "Afficher le nom à côté du logo (décoche si ton logo contient déjà le nom)"
+  },
+  "Frase de tu portada": {
+    "pt": "Frase da sua página inicial",
+    "de": "Slogan deiner Startseite",
+    "ru": "Фраза для главной страницы",
+    "fr": "Phrase de ta page d'accueil"
+  },
+  "Aprende trading con una comunidad que sí opera": {
+    "pt": "Aprenda trading com uma comunidade que realmente opera",
+    "de": "Lerne Trading mit einer Community, die wirklich handelt",
+    "ru": "Учитесь трейдингу с сообществом, которое реально торгует",
+    "fr": "Apprends le trading avec une communauté qui trade vraiment"
+  },
+  "Tu logo (PNG, JPG o SVG) lo subes después de crearla, en “Editar marca”.": {
+    "pt": "Você envia seu logo (PNG, JPG ou SVG) depois de criá-la, em “Editar marca”.",
+    "de": "Dein Logo (PNG, JPG oder SVG) lädst du nach dem Erstellen unter „Marke bearbeiten“ hoch.",
+    "ru": "Логотип (PNG, JPG или SVG) загружается после создания, в «Изменить бренд».",
+    "fr": "Tu envoies ton logo (PNG, JPG ou SVG) après l'avoir créée, dans « Modifier la marque »."
+  },
+  "Soporte": {
+    "pt": "Suporte",
+    "de": "Support",
+    "ru": "Поддержка",
+    "fr": "Support"
   }
 };

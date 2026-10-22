@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { serviceSupabase, userFromRequest, isUuid, rateLimited } from "@/lib/live-server";
 import { hashToken, newToken, threadForVisitor, BOT_NAME, MSG_COLS, withMedia } from "@/lib/ubrl";
+import { getTenant, MASTER_TENANT_ID, MASTER_TENANT } from "@/lib/tenant";
 
 export const dynamic = "force-dynamic";
 
@@ -37,6 +38,11 @@ export async function POST(req: Request) {
       title = c.title || "";
     }
 
+    // Marca del dominio: el soporte de una marca blanca le llega a su dueño y UBRL habla con su nombre
+    const tenant = await getTenant().catch(() => MASTER_TENANT);
+    const tenantId = tenant.id !== MASTER_TENANT_ID ? tenant.id : null;
+    const brand = tenantId ? tenant.name : "Umbral";
+
     const user = await userFromRequest(req, admin);
     let name: string | null = null;
     if (user) {
@@ -47,7 +53,7 @@ export async function POST(req: Request) {
     const token = newToken();
     const { data: t, error } = await admin
       .from("ubrl_threads")
-      .insert({ community_id: communityId, token_hash: hashToken(token), user_id: user?.id || null, visitor_name: name })
+      .insert({ community_id: communityId, tenant_id: tenantId, token_hash: hashToken(token), user_id: user?.id || null, visitor_name: name })
       .select("id, status")
       .single();
     if (error || !t) return NextResponse.json({ error: "NO_THREAD" }, { status: 500 });
@@ -55,11 +61,11 @@ export async function POST(req: Request) {
     const en = body?.lang === "en";
     const greeting = en
       ? communityId
-        ? `Hi${name ? `, ${name}` : ""}! I'm ${BOT_NAME}, the assistant for ${title || "this community"}. Ask me anything about the community or about Umbral.`
-        : `Hi${name ? `, ${name}` : ""}! I'm ${BOT_NAME}, Umbral's assistant. How can I help? If needed, I'll pass you to a person on the team.`
+        ? `Hi${name ? `, ${name}` : ""}! I'm ${BOT_NAME}, the assistant for ${title || "this community"}. Ask me anything about the community or about ${brand}.`
+        : `Hi${name ? `, ${name}` : ""}! I'm ${BOT_NAME}, ${brand}'s assistant. How can I help? If needed, I'll pass you to a person on the team.`
       : communityId
-      ? `¡Hola${name ? `, ${name}` : ""}! Soy ${BOT_NAME}, el asistente de ${title || "esta comunidad"}. Pregúntame lo que quieras sobre la comunidad o sobre Umbral.`
-      : `¡Hola${name ? `, ${name}` : ""}! Soy ${BOT_NAME}, el asistente de Umbral. ¿En qué te ayudo? Si hace falta, te paso con una persona del equipo.`;
+      ? `¡Hola${name ? `, ${name}` : ""}! Soy ${BOT_NAME}, el asistente de ${title || "esta comunidad"}. Pregúntame lo que quieras sobre la comunidad o sobre ${brand}.`
+      : `¡Hola${name ? `, ${name}` : ""}! Soy ${BOT_NAME}, el asistente de ${brand}. ¿En qué te ayudo? Si hace falta, te paso con una persona del equipo.`;
     const { data: first } = await admin
       .from("ubrl_messages")
       .insert({ thread_id: t.id, sender: "bot", body: greeting })

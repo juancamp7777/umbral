@@ -11,6 +11,7 @@ import {
   MEDIA_BUCKET,
   parseImage,
   withMedia,
+  brandOf,
 } from "@/lib/ubrl";
 
 export const dynamic = "force-dynamic";
@@ -79,7 +80,7 @@ export async function POST(req: Request) {
         .order("id", { ascending: false })
         .limit(14);
       const history = (hist || []).reverse().map((m: any) => ({ sender: m.sender, body: m.media_path ? `${m.body} [mandó una captura]` : m.body }));
-      const answer = await botReply(admin, t, history, { userId: accountUser, image });
+      const answer = await botReply(admin, t, history, { userId: accountUser, image, brand: await brandOf(admin, t.tenant_id) });
       const rows: any[] = [{ thread_id: t.id, sender: "bot", body: answer.reply, actions: answer.actions?.length ? answer.actions : null }];
       if (answer.handoff) rows.push({ thread_id: t.id, sender: "bot", body: body?.lang === "en" ? HANDOFF_NOTE_EN : HANDOFF_NOTE });
       const { data: bot } = await admin.from("ubrl_messages").insert(rows).select(MSG_COLS);
@@ -93,7 +94,7 @@ export async function POST(req: Request) {
         )
         .eq("id", t.id);
       // Aviso a Juan por Telegram cuando una conversación de soporte pide una persona
-      if (answer.handoff && !t.community_id && process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) {
+      if (answer.handoff && !t.community_id && !t.tenant_id && process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) {
         await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },

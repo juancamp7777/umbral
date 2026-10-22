@@ -5,7 +5,7 @@ import { cache } from "react";
 import { headers } from "next/headers";
 import { createClient } from "@supabase/supabase-js";
 import { WHITE_LABEL } from "./config";
-import { type Tenant, MASTER_TENANT_ID, MASTER_TENANT } from "./tenant-constants";
+import { type Tenant, MASTER_TENANT_ID, MASTER_TENANT, isTenantLive } from "./tenant-constants";
 
 export type { Tenant } from "./tenant-constants";
 export { MASTER_TENANT_ID, MASTER_TENANT } from "./tenant-constants";
@@ -41,7 +41,8 @@ async function fetchTenantByHost(host: string): Promise<Tenant | null> {
     query = supabase.from("tenants").select("*").eq("custom_domain", host).eq("status", "active").maybeSingle();
   }
   const { data } = await query;
-  return (data as Tenant) || null;
+  // Una marca sin pagar o vencida no se muestra: el dominio cae al maestro (Umbral)
+  return data && isTenantLive(data as Tenant) ? (data as Tenant) : null;
 }
 
 // Resuelve el tenant del request actual. Cacheado por request.

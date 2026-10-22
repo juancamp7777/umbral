@@ -83,22 +83,23 @@ export default function Header() {
           
           {/* LADO IZQUIERDO Y CENTRO (shrink-0 es vital para que nada se aplaste) */}
           <div className="flex items-center gap-8 shrink-0">
-            <Link href="/" className="flex items-center gap-2 group shrink-0">
-              <div
-                className={`h-8 w-8 rounded-lg flex items-center justify-center transition-all duration-500 group-hover:rotate-12 border-2 overflow-hidden ${pulseStyles[pulseStatus]}`}
-              >
-                {tenant?.logo_url ? (
-                  <img src={tenant.logo_url} alt={tenant?.name || "Umbral"} className="h-full w-full object-cover" />
-                ) : (
-                  <span className="text-white font-black text-sm">
-                    {(tenant?.name || "U").charAt(0).toUpperCase()}
-                  </span>
-                )}
-              </div>
+            <Link href="/" className="flex items-center gap-2 group shrink-0" aria-label={tenant?.name || "Umbral"}>
+              {tenant?.logo_url ? (
+                // Logo de la marca: se respeta su forma (cuadrado o alargado), sin recortarlo
+                <img src={tenant.logo_url} alt={tenant?.name || "Umbral"} className="h-8 w-auto max-w-[160px] object-contain" />
+              ) : (
+                <div
+                  className={`h-8 w-8 rounded-lg flex items-center justify-center transition-all duration-500 group-hover:rotate-12 border-2 overflow-hidden ${pulseStyles[pulseStatus]}`}
+                >
+                  <span className="text-white font-black text-sm">{(tenant?.name || "U").charAt(0).toUpperCase()}</span>
+                </div>
+              )}
 
-              <span className="text-xl font-bold tracking-tighter bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">
-                {tenant?.name || "Umbral"}
-              </span>
+              {(!tenant?.logo_url || tenant?.show_name !== false) && (
+                <span className="text-xl font-bold tracking-tighter bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">
+                  {tenant?.name || "Umbral"}
+                </span>
+              )}
             </Link>
 
             {/* 🛡️ CIRUGÍA AQUÍ: Quitamos 'hidden' y usamos flex. Todo el nav ahora fluye */}

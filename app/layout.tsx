@@ -11,11 +11,11 @@ import SiteChrome from "./components/SiteChrome";
 import UbrlChat from "./components/UbrlChat";
 import MainContainer from "./components/MainContainer";
 import { TenantProvider } from "./context/TenantContext";
-import { getTenant } from "./lib/tenant";
+import { getTenant, MASTER_TENANT_ID } from "./lib/tenant";
 import { tenantThemeCss } from "./lib/theme";
 import Script from "next/script"; // 🛰️ SISTEMA DE SOPORTE DE SCRIPTS
 
-export const metadata: Metadata = {
+const MASTER_METADATA: Metadata = {
   metadataBase: new URL("https://umbral.network"),
   title: {
     default: "Umbral — Infraestructura descentralizada para arquitectos digitales",
@@ -82,6 +82,26 @@ export const metadata: Metadata = {
     canonical: "https://umbral.network",
   },
 };
+
+/** Título, ícono y vista previa por marca: en el dominio de una marca blanca no aparece "Umbral". */
+export async function generateMetadata(): Promise<Metadata> {
+  const tenant = await getTenant();
+  if (tenant.id === MASTER_TENANT_ID) return MASTER_METADATA;
+  const desc = tenant.tagline || `${tenant.name}: comunidades, clases y recursos.`;
+  const icon = tenant.logo_url || undefined;
+  return {
+    title: { default: tenant.name, template: `%s | ${tenant.name}` },
+    description: desc,
+    applicationName: tenant.name,
+    authors: [{ name: tenant.name }],
+    creator: tenant.name,
+    publisher: tenant.name,
+    robots: { index: true, follow: true },
+    openGraph: { type: "website", siteName: tenant.name, title: tenant.name, description: desc, images: icon ? [{ url: icon }] : undefined },
+    twitter: { card: icon ? "summary" : "summary_large_image", title: tenant.name, description: desc, images: icon ? [icon] : undefined },
+    icons: icon ? { icon, shortcut: icon, apple: icon } : MASTER_METADATA.icons,
+  };
+}
 
 export default async function RootLayout({
   children,

@@ -7,6 +7,7 @@ import { useLang } from "@/context/LanguageContext";
 import { authJsonHeaders } from "@/lib/auth-fetch";
 import { tokenizeText } from "@/lib/ubrl-links";
 import { useCommunityChatActive } from "@/lib/ubrl-scope";
+import { useTenant } from "@/context/TenantContext";
 
 /**
  * 💬 UBRL — chat de ayuda (soporte de Umbral o de una comunidad).
@@ -170,6 +171,7 @@ export default function UbrlChat({ communityId = null, communityTitle }: Props) 
   const { lang } = useLang();
   const pathname = usePathname();
   const communityOpen = useCommunityChatActive();
+  const tenant = useTenant();
   const key = `ubrl:${communityId || "umbral"}`;
 
   const [open, setOpen] = useState(false);
@@ -333,7 +335,7 @@ export default function UbrlChat({ communityId = null, communityTitle }: Props) 
   // Una sola burbuja: en la página de una comunidad manda la de la comunidad
   if (!communityId && (communityOpen || pathname?.startsWith("/inbox") || pathname?.startsWith("/live"))) return null;
 
-  const title = communityId ? communityTitle || tL(lang, "Esta comunidad", "This community") : "Umbral";
+  const title = communityId ? communityTitle || tL(lang, "Esta comunidad", "This community") : tenant?.name || "Umbral";
 
   return (
     <>

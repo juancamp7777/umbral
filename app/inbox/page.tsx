@@ -18,6 +18,7 @@ type Thread = {
   id: string;
   community_id: string | null;
   community_title: string | null;
+  brand_name?: string | null;
   visitor_name: string | null;
   status: "bot" | "human" | "closed";
   needs_human: boolean;
@@ -190,7 +191,7 @@ export default function InboxPage() {
                         </div>
                         <div className="flex items-center gap-1.5 mt-1">
                           <span className="text-[11px] px-2 py-0.5 rounded-full bg-white/[0.07] text-white/70 truncate max-w-[60%]">
-                            {t.community_id ? t.community_title || tL(lang, "Comunidad", "Community") : tL(lang, "Soporte de Umbral", "Umbral support")}
+                            {t.community_id ? t.community_title || tL(lang, "Comunidad", "Community") : t.brand_name ? `${tL(lang, "Soporte", "Support")} · ${t.brand_name}` : tL(lang, "Soporte de Umbral", "Umbral support")}
                           </span>
                           {t.needs_human ? (
                             <span className="text-[11px] px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-200">{tL(lang, "Pide una persona", "Wants a person")}</span>

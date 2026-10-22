@@ -7,6 +7,7 @@ import { supabase } from "@/lib/supabaseClient";
 import { useAuth } from "@/context/AuthContext";
 import { useLang } from "@/context/LanguageContext";
 import { Globe, Palette, Check, Shield, Zap, Users } from "lucide-react";
+import BrandLogoUploader from "@/components/BrandLogoUploader";
 
 // 🎨 Skins de ejemplo para el preview en vivo (marca propia de cada creador)
 const SKINS = [
@@ -116,7 +117,6 @@ export default function WhiteLabelPage() {
   const [slug, setSlug] = useState("");
   const [primary, setPrimary] = useState("#9333ea");
   const [accent, setAccent] = useState("#10b981");
-  const [logo, setLogo] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
@@ -125,19 +125,21 @@ export default function WhiteLabelPage() {
   const [eName, setEName] = useState("");
   const [ePrimary, setEPrimary] = useState("#9333ea");
   const [eAccent, setEAccent] = useState("#10b981");
-  const [eLogo, setELogo] = useState("");
   const [eNucleo, setENucleo] = useState(true);
+  const [eShowName, setEShowName] = useState(true);
+  const [eTagline, setETagline] = useState("");
   const [saving2, setSaving2] = useState(false);
 
   useEffect(() => {
     if (!user?.id) { setChecking(false); return; }
     (async () => {
-      const { data } = await supabase.from("tenants").select("*").eq("owner_id", user.id).maybeSingle();
+      const { data } = await supabase.from("tenants").select("*").eq("owner_id", user.id).neq("plan", "master").maybeSingle();
       setTenant(data || null);
       if (data) {
         setEName(data.name || ""); setEPrimary(data.brand_primary || "#9333ea");
-        setEAccent(data.brand_accent || "#10b981"); setELogo(data.logo_url || "");
+        setEAccent(data.brand_accent || "#10b981");
         setENucleo(data.nucleo_enabled !== false);
+        setEShowName(data.show_name !== false); setETagline(data.tagline || "");
       }
       setChecking(false);
     })();
@@ -155,7 +157,7 @@ export default function WhiteLabelPage() {
       const res = await fetch("/api/tenant/create", {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${session.access_token}` },
-        body: JSON.stringify({ name, slug, brand_primary: primary, brand_accent: accent, logo_url: logo }),
+        body: JSON.stringify({ name, slug, brand_primary: primary, brand_accent: accent }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -167,7 +169,7 @@ export default function WhiteLabelPage() {
           NO_AUTENTICADO: tL(lang, "Inicia sesión primero.", "Log in first."),
         };
         setErr(map[data.error] || data.detail || data.error || "Error");
-        if (data.error === "YA_TIENES_TENANT") { const { data: t } = await supabase.from("tenants").select("*").eq("owner_id", user!.id).maybeSingle(); setTenant(t); }
+        if (data.error === "YA_TIENES_TENANT") { const { data: t } = await supabase.from("tenants").select("*").eq("owner_id", user!.id).neq("plan", "master").maybeSingle(); setTenant(t); }
         setBusy(false);
         return;
       }
@@ -182,7 +184,7 @@ export default function WhiteLabelPage() {
       const res = await fetch("/api/tenant/update", {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${session?.access_token}` },
-        body: JSON.stringify({ name: eName, brand_primary: ePrimary, brand_accent: eAccent, logo_url: eLogo, nucleo_enabled: eNucleo }),
+        body: JSON.stringify({ name: eName, brand_primary: ePrimary, brand_accent: eAccent, nucleo_enabled: eNucleo, show_name: eShowName, tagline: eTagline }),
       });
       const data = await res.json();
       if (res.ok && data.tenant) { setTenant(data.tenant); setEditing(false); }
@@ -299,7 +301,11 @@ export default function WhiteLabelPage() {
         ) : tenant ? (
           <div className="bg-[#0a0a0a] border border-blue-500/20 rounded-[32px] p-8 space-y-5">
             <div className="flex items-center gap-3">
-              <div className="h-9 w-9 rounded-lg grid place-items-center text-white font-black" style={{ background: tenant.brand_primary }}>{(tenant.name || "U").charAt(0)}</div>
+              {tenant.logo_url ? (
+                <img src={tenant.logo_url} alt={tenant.name} className="h-9 max-w-[120px] object-contain" />
+              ) : (
+                <div className="h-9 w-9 rounded-lg grid place-items-center text-white font-black" style={{ background: tenant.brand_primary }}>{(tenant.name || "U").charAt(0)}</div>
+              )}
               <h2 className="text-2xl font-black italic uppercase tracking-tight text-white">{tenant.name}</h2>
               {activeTenant && <span className="ml-auto flex items-center gap-1 text-[10px] font-black uppercase tracking-widest text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded-full"><Check size={12} /> {tL(lang, "Activo", "Active")}</span>}
             </div>
@@ -335,8 +341,18 @@ export default function WhiteLabelPage() {
                   </div>
                 </div>
                 <div>
-                  <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">{tL(lang, "URL de tu logo", "Your logo URL")}</label>
-                  <input value={eLogo} onChange={(e) => setELogo(e.target.value)} placeholder="https://…/logo.png" className="mt-2 w-full bg-black border border-white/10 rounded-2xl p-3 text-sm text-gray-200 focus:border-blue-500/50 outline-none" />
+                  <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">{tL(lang, "Tu logo", "Your logo")}</label>
+                  <div className="mt-2">
+                    <BrandLogoUploader lang={lang} logoUrl={tenant.logo_url || null} name={eName || tenant.name} color={ePrimary} onChange={(t) => t && setTenant(t)} />
+                  </div>
+                </div>
+                <label className="flex items-center gap-3 cursor-pointer select-none">
+                  <input type="checkbox" checked={eShowName} onChange={(e) => setEShowName(e.target.checked)} className="w-4 h-4 accent-emerald-500" />
+                  <span className="text-xs font-bold text-gray-300">{tL(lang, "Mostrar el nombre al lado del logo (desmárcalo si tu logo ya trae el nombre)", "Show the name next to the logo (uncheck it if your logo already includes the name)")}</span>
+                </label>
+                <div>
+                  <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">{tL(lang, "Frase de tu portada", "Your home page tagline")}</label>
+                  <input value={eTagline} onChange={(e) => setETagline(e.target.value.slice(0, 140))} placeholder={tL(lang, "Aprende trading con una comunidad que sí opera", "Learn trading with a community that actually trades")} className="mt-2 w-full bg-black border border-white/10 rounded-2xl p-3 text-sm text-gray-200 focus:border-blue-500/50 outline-none" />
                 </div>
                 <label className="flex items-center gap-3 cursor-pointer select-none">
                   <input type="checkbox" checked={eNucleo} onChange={(e) => setENucleo(e.target.checked)} className="w-4 h-4 accent-emerald-500" />
@@ -384,10 +400,7 @@ export default function WhiteLabelPage() {
                 </div>
               </div>
             </div>
-            <div>
-              <label className="text-[10px] font-black uppercase tracking-widest text-blue-400">{tL(lang, "URL de tu logo (opcional)", "Your logo URL (optional)")}</label>
-              <input value={logo} onChange={(e) => setLogo(e.target.value)} placeholder="https://…/logo.png" className="mt-2 w-full bg-black border border-white/10 rounded-2xl p-4 text-sm text-gray-200 focus:border-blue-500/50 outline-none" />
-            </div>
+            <p className="text-[12px] text-gray-500">{tL(lang, "Tu logo (PNG, JPG o SVG) lo subes después de crearla, en “Editar marca”.", "You upload your logo (PNG, JPG or SVG) after creating it, in “Edit brand”.")}</p>
             {err && <p className="text-[11px] text-red-400 font-bold uppercase tracking-widest">{err}</p>}
             <button onClick={createTenant} disabled={busy || !name || !slug} className="w-full bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 text-black font-black uppercase tracking-widest text-xs px-8 py-4 rounded-2xl transition-all active:scale-95">
               {busy ? (tL(lang, "Creando…", "Creating…")) : (tL(lang, "Crear y activar — $49 / 30 días", "Create & activate — $49 / 30 days"))}
