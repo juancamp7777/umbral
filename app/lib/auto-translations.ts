@@ -9060,5 +9060,353 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "Beendet",
     "ru": "Завершена",
     "fr": "Terminée"
+  },
+  "No se pudo actualizar la lista. Inténtalo de nuevo.": {
+    "pt": "Não foi possível atualizar a lista. Tente de novo.",
+    "de": "Die Liste konnte nicht aktualisiert werden. Versuche es erneut.",
+    "ru": "Не удалось обновить список. Попробуйте снова.",
+    "fr": "Impossible d'actualiser la liste. Réessaie."
+  },
+  "No se pudo mover. Inténtalo de nuevo.": {
+    "pt": "Não foi possível mover. Tente de novo.",
+    "de": "Verschieben fehlgeschlagen. Versuche es erneut.",
+    "ru": "Не удалось переместить. Попробуйте снова.",
+    "fr": "Impossible de déplacer. Réessaie."
+  },
+  "No se pudo agregar. Inténtalo de nuevo.": {
+    "pt": "Não foi possível adicionar. Tente de novo.",
+    "de": "Hinzufügen fehlgeschlagen. Versuche es erneut.",
+    "ru": "Не удалось добавить. Попробуйте снова.",
+    "fr": "Impossible d'ajouter. Réessaie."
+  },
+  "Inicia sesión para ver a tus clientes.": {
+    "pt": "Entre para ver seus clientes.",
+    "de": "Melde dich an, um deine Kunden zu sehen.",
+    "ru": "Войдите, чтобы увидеть своих клиентов.",
+    "fr": "Connecte-toi pour voir tes clients."
+  },
+  "El CRM es para quienes tienen una comunidad. Funda la tuya gratis.": {
+    "pt": "O CRM é para quem tem uma comunidade. Funde a sua grátis.",
+    "de": "Das CRM ist für alle mit einer Community. Gründe deine kostenlos.",
+    "ru": "CRM — для тех, у кого есть сообщество. Создайте своё бесплатно.",
+    "fr": "Le CRM est pour ceux qui ont une communauté. Fonde la tienne gratuitement."
+  },
+  "Fundar mi comunidad": {
+    "pt": "Fundar minha comunidade",
+    "de": "Meine Community gründen",
+    "ru": "Создать моё сообщество",
+    "fr": "Fonder ma communauté"
+  },
+  "Tus clientes por etapa. Llegan solos desde tus comunidades, tus ventas y el chat de UBRL. Arrástralos para moverlos.": {
+    "pt": "Seus clientes por etapa. Chegam sozinhos das suas comunidades, suas vendas e do chat do UBRL. Arraste para movê-los.",
+    "de": "Deine Kunden nach Phase. Sie kommen automatisch aus deinen Communities, Verkäufen und dem UBRL-Chat. Zieh sie, um sie zu verschieben.",
+    "ru": "Ваши клиенты по этапам. Появляются сами из сообществ, продаж и чата UBRL. Перетаскивайте, чтобы перемещать.",
+    "fr": "Tes clients par étape. Ils arrivent seuls depuis tes communautés, tes ventes et le chat UBRL. Glisse-les pour les déplacer."
+  },
+  "Actualizando…": {
+    "pt": "Atualizando…",
+    "de": "Wird aktualisiert…",
+    "ru": "Обновление…",
+    "fr": "Actualisation…"
+  },
+  "Actualizar": {
+    "pt": "Atualizar",
+    "de": "Aktualisieren",
+    "ru": "Обновить",
+    "fr": "Actualiser"
+  },
+  "Editar etapas": {
+    "pt": "Editar etapas",
+    "de": "Phasen bearbeiten",
+    "ru": "Изменить этапы",
+    "fr": "Modifier les étapes"
+  },
+  "Contacto": {
+    "pt": "Contato",
+    "de": "Kontakt",
+    "ru": "Контакт",
+    "fr": "Contact"
+  },
+  "Buscar por nombre, etiqueta o nota…": {
+    "pt": "Buscar por nome, etiqueta ou nota…",
+    "de": "Nach Name, Tag oder Notiz suchen…",
+    "ru": "Поиск по имени, метке или заметке…",
+    "fr": "Chercher par nom, étiquette ou note…"
+  },
+  "Buscar": {
+    "pt": "Buscar",
+    "de": "Suchen",
+    "ru": "Поиск",
+    "fr": "Chercher"
+  },
+  "Todas las comunidades": {
+    "pt": "Todas as comunidades",
+    "de": "Alle Communities",
+    "ru": "Все сообщества",
+    "fr": "Toutes les communautés"
+  },
+  "Para hoy": {
+    "pt": "Para hoje",
+    "de": "Für heute",
+    "ru": "На сегодня",
+    "fr": "Pour aujourd'hui"
+  },
+  "Arrastra aquí": {
+    "pt": "Arraste aqui",
+    "de": "Hierher ziehen",
+    "ru": "Перетащите сюда",
+    "fr": "Glisse ici"
+  },
+  "Agregar etapa": {
+    "pt": "Adicionar etapa",
+    "de": "Phase hinzufügen",
+    "ru": "Добавить этап",
+    "fr": "Ajouter une étape"
+  },
+  "Todavía no hay contactos. Cuando alguien entre a tu comunidad, compre o escriba al chat, aparecerá aquí.": {
+    "pt": "Ainda não há contatos. Quando alguém entrar na sua comunidade, comprar ou escrever no chat, aparecerá aqui.",
+    "de": "Noch keine Kontakte. Wenn jemand deiner Community beitritt, kauft oder im Chat schreibt, erscheint er hier.",
+    "ru": "Контактов пока нет. Когда кто-то вступит в сообщество, купит или напишет в чат, он появится здесь.",
+    "fr": "Pas encore de contacts. Quand quelqu'un rejoint ta communauté, achète ou écrit dans le chat, il apparaîtra ici."
+  },
+  "Agregar contacto": {
+    "pt": "Adicionar contato",
+    "de": "Kontakt hinzufügen",
+    "ru": "Добавить контакт",
+    "fr": "Ajouter un contact"
+  },
+  "Deshacer": {
+    "pt": "Desfazer",
+    "de": "Rückgängig",
+    "ru": "Отменить",
+    "fr": "Annuler"
+  },
+  "No se pudo crear el recordatorio.": {
+    "pt": "Não foi possível criar o lembrete.",
+    "de": "Die Erinnerung konnte nicht erstellt werden.",
+    "ru": "Не удалось создать напоминание.",
+    "fr": "Impossible de créer le rappel."
+  },
+  "No se pudo quitar.": {
+    "pt": "Não foi possível remover.",
+    "de": "Entfernen fehlgeschlagen.",
+    "ru": "Не удалось убрать.",
+    "fr": "Impossible de retirer."
+  },
+  "Compró": {
+    "pt": "Comprou",
+    "de": "Gekauft",
+    "ru": "Купил",
+    "fr": "A acheté"
+  },
+  "Escribió": {
+    "pt": "Escreveu",
+    "de": "Schrieb",
+    "ru": "Написал",
+    "fr": "A écrit"
+  },
+  "Movido a": {
+    "pt": "Movido para",
+    "de": "Verschoben nach",
+    "ru": "Перемещён в",
+    "fr": "Déplacé vers"
+  },
+  "Agregado al CRM": {
+    "pt": "Adicionado ao CRM",
+    "de": "Zum CRM hinzugefügt",
+    "ru": "Добавлен в CRM",
+    "fr": "Ajouté au CRM"
+  },
+  "Compras": {
+    "pt": "Compras",
+    "de": "Käufe",
+    "ru": "Покупки",
+    "fr": "Achats"
+  },
+  "Ha pagado": {
+    "pt": "Já pagou",
+    "de": "Hat bezahlt",
+    "ru": "Оплатил",
+    "fr": "A payé"
+  },
+  "Etapa": {
+    "pt": "Etapa",
+    "de": "Phase",
+    "ru": "Этап",
+    "fr": "Étape"
+  },
+  "Umbral la mueve solo cuando entra o compra. Si la mueves tú, se queda donde la pongas.": {
+    "pt": "O Umbral move sozinho quando a pessoa entra ou compra. Se você mover, fica onde você colocar.",
+    "de": "Umbral verschiebt sie automatisch, wenn sie beitritt oder kauft. Wenn du sie verschiebst, bleibt sie dort.",
+    "ru": "Umbral перемещает сам, когда человек вступает или покупает. Если переместите вы, останется там, где поставили.",
+    "fr": "Umbral la déplace seul quand elle rejoint ou achète. Si tu la déplaces, elle reste où tu la mets."
+  },
+  "Etiquetas": {
+    "pt": "Etiquetas",
+    "de": "Tags",
+    "ru": "Метки",
+    "fr": "Étiquettes"
+  },
+  "Quitar etiqueta": {
+    "pt": "Remover etiqueta",
+    "de": "Tag entfernen",
+    "ru": "Убрать метку",
+    "fr": "Retirer l'étiquette"
+  },
+  "+ etiqueta (VIP, interesado…)": {
+    "pt": "+ etiqueta (VIP, interessado…)",
+    "de": "+ Tag (VIP, interessiert…)",
+    "ru": "+ метка (VIP, интерес…)",
+    "fr": "+ étiquette (VIP, intéressé…)"
+  },
+  "Nueva etiqueta": {
+    "pt": "Nova etiqueta",
+    "de": "Neuer Tag",
+    "ru": "Новая метка",
+    "fr": "Nouvelle étiquette"
+  },
+  "Notas": {
+    "pt": "Notas",
+    "de": "Notizen",
+    "ru": "Заметки",
+    "fr": "Notes"
+  },
+  "Lo que quieras recordar de esta persona…": {
+    "pt": "O que você quiser lembrar desta pessoa…",
+    "de": "Was du dir über diese Person merken willst…",
+    "ru": "Что хотите запомнить об этом человеке…",
+    "fr": "Ce que tu veux retenir sur cette personne…"
+  },
+  "Recordatorios": {
+    "pt": "Lembretes",
+    "de": "Erinnerungen",
+    "ru": "Напоминания",
+    "fr": "Rappels"
+  },
+  "Escribirle para ofrecerle el curso…": {
+    "pt": "Escrever para oferecer o curso…",
+    "de": "Schreib ihr, um den Kurs anzubieten…",
+    "ru": "Написать и предложить курс…",
+    "fr": "Lui écrire pour proposer le cours…"
+  },
+  "Recordatorio": {
+    "pt": "Lembrete",
+    "de": "Erinnerung",
+    "ru": "Напоминание",
+    "fr": "Rappel"
+  },
+  "Ver en Mensajes": {
+    "pt": "Ver em Mensagens",
+    "de": "In Nachrichten ansehen",
+    "ru": "Открыть в сообщениях",
+    "fr": "Voir dans Messages"
+  },
+  "Quitar del CRM": {
+    "pt": "Remover do CRM",
+    "de": "Aus dem CRM entfernen",
+    "ru": "Убрать из CRM",
+    "fr": "Retirer du CRM"
+  },
+  "Historia": {
+    "pt": "Histórico",
+    "de": "Verlauf",
+    "ru": "История",
+    "fr": "Historique"
+  },
+  "Todavía no hay movimientos.": {
+    "pt": "Ainda não há movimentos.",
+    "de": "Noch keine Aktivität.",
+    "ru": "Пока нет действий.",
+    "fr": "Pas encore d'activité."
+  },
+  "No se pudo agregar la etapa.": {
+    "pt": "Não foi possível adicionar a etapa.",
+    "de": "Die Phase konnte nicht hinzugefügt werden.",
+    "ru": "Не удалось добавить этап.",
+    "fr": "Impossible d'ajouter l'étape."
+  },
+  "Mueve primero a las personas de esta etapa.": {
+    "pt": "Mova primeiro as pessoas desta etapa.",
+    "de": "Verschiebe zuerst die Personen in dieser Phase.",
+    "ru": "Сначала переместите людей с этого этапа.",
+    "fr": "Déplace d'abord les personnes de cette étape."
+  },
+  "No se pudo quitar la etapa.": {
+    "pt": "Não foi possível remover a etapa.",
+    "de": "Die Phase konnte nicht entfernt werden.",
+    "ru": "Не удалось убрать этап.",
+    "fr": "Impossible de retirer l'étape."
+  },
+  "Etapas del embudo": {
+    "pt": "Etapas do funil",
+    "de": "Phasen des Funnels",
+    "ru": "Этапы воронки",
+    "fr": "Étapes de l'entonnoir"
+  },
+  "Los cambios se guardan solos.": {
+    "pt": "As alterações são salvas sozinhas.",
+    "de": "Änderungen werden automatisch gespeichert.",
+    "ru": "Изменения сохраняются сами.",
+    "fr": "Les changements s'enregistrent seuls."
+  },
+  "Subir": {
+    "pt": "Subir",
+    "de": "Nach oben",
+    "ru": "Выше",
+    "fr": "Monter"
+  },
+  "Bajar": {
+    "pt": "Descer",
+    "de": "Nach unten",
+    "ru": "Ниже",
+    "fr": "Descendre"
+  },
+  "Color": {
+    "pt": "Cor",
+    "de": "Farbe",
+    "ru": "Цвет",
+    "fr": "Couleur"
+  },
+  "Nombre de la etapa": {
+    "pt": "Nome da etapa",
+    "de": "Name der Phase",
+    "ru": "Название этапа",
+    "fr": "Nom de l'étape"
+  },
+  "Quitar etapa": {
+    "pt": "Remover etapa",
+    "de": "Phase entfernen",
+    "ru": "Убрать этап",
+    "fr": "Retirer l'étape"
+  },
+  "Nueva etapa, por ejemplo: Llamada agendada": {
+    "pt": "Nova etapa, por exemplo: Chamada agendada",
+    "de": "Neue Phase, z. B.: Anruf geplant",
+    "ru": "Новый этап, например: Звонок назначен",
+    "fr": "Nouvelle étape, par exemple : Appel prévu"
+  },
+  "Nueva etapa": {
+    "pt": "Nova etapa",
+    "de": "Neue Phase",
+    "ru": "Новый этап",
+    "fr": "Nouvelle étape"
+  },
+  "Listo": {
+    "pt": "Pronto",
+    "de": "Fertig",
+    "ru": "Готово",
+    "fr": "Terminé"
+  },
+  "Escribió al chat": {
+    "pt": "Escreveu no chat",
+    "de": "Schrieb im Chat",
+    "ru": "Написал в чат",
+    "fr": "A écrit dans le chat"
+  },
+  "Agregado a mano": {
+    "pt": "Adicionado à mão",
+    "de": "Manuell hinzugefügt",
+    "ru": "Добавлен вручную",
+    "fr": "Ajouté à la main"
   }
 };

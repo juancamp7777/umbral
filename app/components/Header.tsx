@@ -252,6 +252,15 @@ export default function Header() {
 
                 {(isAdmin || isCreator) && (
                   <Link
+                    href="/crm"
+                    className="text-[10px] font-black text-gray-300 hover:text-white uppercase tracking-widest transition-colors shrink-0"
+                  >
+                    📇 CRM
+                  </Link>
+                )}
+
+                {(isAdmin || isCreator) && (
+                  <Link
                     href="/inbox"
                     className="text-[10px] font-black text-gray-300 hover:text-white uppercase tracking-widest transition-colors shrink-0"
                   >

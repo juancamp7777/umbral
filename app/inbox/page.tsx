@@ -42,7 +42,12 @@ export default function InboxPage() {
   const [threads, setThreads] = useState<Thread[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [denied, setDenied] = useState(false);
+  // ?thread=<id> abre esa conversación directamente (por ejemplo, desde el CRM)
   const [active, setActive] = useState<string | null>(null);
+  useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get("thread");
+    if (t && /^[0-9a-f-]{36}$/i.test(t)) setActive(t);
+  }, []);
   const [messages, setMessages] = useState<UbrlMsg[]>([]);
   const [current, setCurrent] = useState<{ status: string; community_id: string | null; visitor_name: string | null; handoff_reason?: string | null; user_id?: string | null } | null>(null);
   const [text, setText] = useState("");
