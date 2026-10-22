@@ -3,9 +3,9 @@
 import { ComposableMap, Geographies, Geography, Graticule, Marker, Sphere } from "react-simple-maps";
 
 /**
- * 🗺️ Mapa del radar: dibuja un punto por país con cuántas personas se encontraron ahí.
- * Solo pinta lo que recibe (no consulta nada): así el mapa muestra exactamente la misma lista
- * que se ve al lado, sin desfases.
+ * 🗺️ Mapa del radar: dibuja un punto por país con cuántas personas se encontraron ahí, y en
+ * blanco los nodos conectados ahora. Solo pinta lo que recibe (no consulta nada): así el mapa
+ * muestra exactamente la misma lista que se ve al lado, sin desfases.
  */
 
 const GEO_URL = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
@@ -20,7 +20,18 @@ export type MapPoint = {
   strong?: boolean;
 };
 
-export default function LeadsMap({ points, ariaLabel, className = "" }: { points: MapPoint[]; ariaLabel: string; className?: string }) {
+export default function LeadsMap({
+  points,
+  nodes = [],
+  ariaLabel,
+  className = "",
+}: {
+  points: MapPoint[];
+  /** Nodos conectados ahora (punto blanco en el centro de su país). */
+  nodes?: { lat?: number; lng?: number }[];
+  ariaLabel: string;
+  className?: string;
+}) {
   return (
     <div className={`relative rounded-2xl bg-black/30 border border-white/[0.04] overflow-hidden ${className}`} role="img" aria-label={ariaLabel}>
       <ComposableMap projectionConfig={{ scale: 150 }} style={{ width: "100%", height: "100%" }}>
@@ -42,6 +53,14 @@ export default function LeadsMap({ points, ariaLabel, className = "" }: { points
             </Marker>
           );
         })}
+        {nodes
+          .filter((n) => Number.isFinite(n.lat) && Number.isFinite(n.lng))
+          .map((n, i) => (
+            <Marker key={`node-${i}`} coordinates={[Number(n.lng), Number(n.lat)]}>
+              <circle r={7} fill="#ffffff" className="animate-ping" opacity={0.25} />
+              <circle r={3} fill="#ffffff" />
+            </Marker>
+          ))}
       </ComposableMap>
     </div>
   );

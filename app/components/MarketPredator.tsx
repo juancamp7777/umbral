@@ -9,6 +9,7 @@ import { toast, Toaster } from "sonner";
 import { Search, ExternalLink, Copy, Trash2, Zap } from "lucide-react";
 import LeadsMap, { type MapPoint } from "./LeadsMap";
 import { COUNTRY_CENTROIDS } from "@/lib/radar";
+import { useOnlineNodes } from "@/lib/online-nodes";
 
 // Coordenadas por nombre de país, para leads viejos que guardaron el país pero no el punto.
 const CENTER_BY_NAME = new Map(Object.values(COUNTRY_CENTROIDS).map(([lat, lng, name]) => [name, [lat, lng] as [number, number]]));
@@ -34,6 +35,7 @@ export default function MarketPredator() {
   const [scanning, setScanning] = useState(false);
   const [filter, setFilter] = useState<"new" | "contacted" | "won" | "all">("new");
   const [lastRun, setLastRun] = useState<any>(null);
+  const onlineNodes = useOnlineNodes({ locate: true });
 
   const fetchLeads = async () => {
     if (!user?.id) return;
@@ -249,11 +251,16 @@ export default function MarketPredator() {
               {tL(lang, "{n} en esta lista · {m} en el mapa", "{n} in this list · {m} on the map")
                 .replace("{n}", String(shown.length))
                 .replace("{m}", String(onMap))}
+              <span className="ml-3 inline-flex items-center gap-1.5 text-gray-300">
+                <span aria-hidden className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                {tL(lang, "{k} nodos conectados", "{k} nodes online").replace("{k}", String(Math.max(1, onlineNodes.length)))}
+              </span>
             </p>
           </div>
           <div className="mt-4 grid gap-4 md:grid-cols-[1fr_200px]">
             <LeadsMap
               points={mapPoints}
+              nodes={onlineNodes}
               ariaLabel={tL(lang, "Mapa con el país de cada cliente de esta lista", "Map with the country of each prospect in this list")}
               className="h-[240px] md:h-[320px]"
             />
@@ -278,8 +285,8 @@ export default function MarketPredator() {
           <p className="mt-3 text-[12px] text-gray-500">
             {tL(
               lang,
-              "Verde: encaje alto. Solo ubicamos a quien dice dónde está o publica desde un enlace de su país; al resto no lo adivinamos.",
-              "Green: high fit. We only place people who say where they are or post from a country link; we don't guess the rest.",
+              "Verde: encaje alto. Blanco: nodos conectados ahora. Solo ubicamos a quien dice dónde está o publica desde un enlace de su país; al resto no lo adivinamos.",
+              "Green: high fit. White: nodes online now. We only place people who say where they are or post from a country link; we don't guess the rest.",
             )}
           </p>
         </section>

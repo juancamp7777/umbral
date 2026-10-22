@@ -4,20 +4,23 @@ import React, { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
 import { tL } from "@/lib/languages";
 import LeadsMap, { type MapPoint } from "./LeadsMap";
+import { useOnlineNodes } from "@/lib/online-nodes";
 
 /**
  * 🌍 Mapa público de MarketPredator (página de venta): en qué países encontró el radar gente
  * pidiendo ayuda, sumando los resultados de todos, sin nombres, enlaces ni mensajes
- * (vista anónima radar_map_public).
- * Antes este mapa también ubicaba por IP a cada visitante y compartía su ciudad con los demás
- * ("operadores"), y su contador solo sumaba los puntos con coordenadas: se quitó lo primero y el
- * contador ahora dice exactamente qué cuenta.
+ * (vista anónima radar_map_public), y los nodos conectados ahora (puntos blancos).
+ * Contadores: nodos de caza (todos los clientes encontrados, igual que la cintilla) y nodos
+ * conectados (personas con Umbral abierto ahora). Cada visitante aparece en el centro de su
+ * país, nunca en su ciudad.
  */
 
 type Row = { lat: number; lng: number; hits: number; source_platform: string | null; location_country: string | null };
 
 export default function GlobalTelemetryMap({ lang }: { lang: string }) {
   const [rows, setRows] = useState<Row[] | null>(null);
+  const [hunting, setHunting] = useState<number | null>(null);
+  const nodes = useOnlineNodes({ locate: true });
 
   useEffect(() => {
     let alive = true;
@@ -27,6 +30,9 @@ export default function GlobalTelemetryMap({ lang }: { lang: string }) {
       .then(({ data }) => {
         if (alive) setRows((data as Row[]) || []);
       });
+    supabase.rpc("network_pulse", { p_tenant: null }).then(({ data }) => {
+      if (alive && data) setHunting(Number((data as any).nodos_de_caza) || 0);
+    });
     return () => {
       alive = false;
     };
@@ -57,15 +63,25 @@ export default function GlobalTelemetryMap({ lang }: { lang: string }) {
             {tL(lang, "Lo que el radar ha encontrado, por país. Sin nombres ni mensajes.", "What the radar has found, by country. No names or messages.")}
           </p>
         </div>
-        <div className="text-right">
-          <p className="font-display text-3xl font-bold text-white tabular-nums">{rows === null ? "…" : total}</p>
-          <p className="text-[12px] text-gray-500">{tL(lang, "personas con país conocido", "people with a known country")}</p>
+        <div className="flex gap-8 text-right">
+          <div>
+            <p className="font-display text-3xl font-bold text-blue-400 tabular-nums">{hunting === null ? "…" : String(Math.max(hunting, total)).padStart(2, "0")}</p>
+            <p className="text-[12px] text-gray-500">{tL(lang, "Nodos de caza", "Hunting nodes")}</p>
+          </div>
+          <div className="border-l border-white/10 pl-8">
+            <p className="font-display text-3xl font-bold text-white tabular-nums">
+              <span aria-hidden className="mr-2 inline-block h-2.5 w-2.5 rounded-full bg-emerald-400 align-middle animate-pulse" />
+              {String(Math.max(1, nodes.length)).padStart(2, "0")}
+            </p>
+            <p className="text-[12px] text-gray-500">{tL(lang, "Nodos conectados ahora", "Nodes online now")}</p>
+          </div>
         </div>
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_220px]">
         <LeadsMap
           points={points}
+          nodes={nodes}
           ariaLabel={tL(lang, "Mapa con los países donde el radar encontró personas", "Map of the countries where the radar found people")}
           className="h-[300px] md:h-[420px]"
         />
@@ -103,6 +119,17 @@ export default function GlobalTelemetryMap({ lang }: { lang: string }) {
             </>
           )}
         </div>
+      </div>
+
+      <div className="mt-5 flex flex-wrap justify-center gap-6 text-[12px] text-gray-400">
+        <span className="flex items-center gap-2">
+          <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-blue-400" />
+          {tL(lang, "Gente pidiendo ayuda", "People asking for help")}
+        </span>
+        <span className="flex items-center gap-2">
+          <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-white" />
+          {tL(lang, "Nodo conectado ahora", "Node online now")}
+        </span>
       </div>
     </div>
   );

@@ -9894,5 +9894,209 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "Finde neue Communities.",
     "ru": "Находите новые сообщества.",
     "fr": "Trouve de nouvelles communautés."
+  },
+  "🟢 NUEVO NODO: {u} SE UNIÓ A LA RED": {
+    "pt": "🟢 NOVO NÓ: {u} ENTROU NA REDE",
+    "de": "🟢 NEUER KNOTEN: {u} IST DEM NETZWERK BEIGETRETEN",
+    "ru": "🟢 НОВЫЙ УЗЕЛ: {u} ПРИСОЕДИНИЛСЯ К СЕТИ",
+    "fr": "🟢 NOUVEAU NŒUD : {u} A REJOINT LE RÉSEAU"
+  },
+  "📚 NUEVO RECURSO EN {c}: {t}": {
+    "pt": "📚 NOVO RECURSO EM {c}: {t}",
+    "de": "📚 NEUE RESSOURCE IN {c}: {t}",
+    "ru": "📚 НОВЫЙ МАТЕРИАЛ В {c}: {t}",
+    "fr": "📚 NOUVELLE RESSOURCE DANS {c} : {t}"
+  },
+  "🏆 {u} DESBLOQUEÓ {l}": {
+    "pt": "🏆 {u} DESBLOQUEOU {l}",
+    "de": "🏆 {u} HAT {l} FREIGESCHALTET",
+    "ru": "🏆 {u} ОТКРЫЛ {l}",
+    "fr": "🏆 {u} A DÉBLOQUÉ {l}"
+  },
+  "📉 NODO [{id}] PERDIENDO CAPITAL // JITTER: {j}ms // ESTADO: DISIPACIÓN": {
+    "pt": "📉 NÓ [{id}] PERDENDO CAPITAL // JITTER: {j}ms // ESTADO: DISSIPAÇÃO",
+    "de": "📉 KNOTEN [{id}] VERLIERT KAPITAL // JITTER: {j}ms // STATUS: DRIFT",
+    "ru": "📉 УЗЕЛ [{id}] ТЕРЯЕТ КАПИТАЛ // ДЖИТТЕР: {j}мс // СТАТУС: РАССЕЯНИЕ",
+    "fr": "📉 NŒUD [{id}] PERD DU CAPITAL // JITTER : {j}ms // ÉTAT : DISSIPATION"
+  },
+  "🚨 ALERTA CRÍTICA: NODO [{id}] BLOQUEADO // MOTIVO: {r} // RE-SINCRO: 60MIN": {
+    "pt": "🚨 ALERTA CRÍTICO: NÓ [{id}] BLOQUEADO // MOTIVO: {r} // RE-SINCRONIA: 60MIN",
+    "de": "🚨 KRITISCHER ALARM: KNOTEN [{id}] GESPERRT // GRUND: {r} // NEU-SYNC: 60MIN",
+    "ru": "🚨 КРИТИЧЕСКАЯ ТРЕВОГА: УЗЕЛ [{id}] ЗАБЛОКИРОВАН // ПРИЧИНА: {r} // ПЕРЕСИНХРОНИЗАЦИЯ: 60МИН",
+    "fr": "🚨 ALERTE CRITIQUE : NŒUD [{id}] BLOQUÉ // MOTIF : {r} // RE-SYNCHRO : 60MIN"
+  },
+  "⚠️ SISTEMA: {e}": {
+    "pt": "⚠️ SISTEMA: {e}",
+    "de": "⚠️ SYSTEM: {e}",
+    "ru": "⚠️ СИСТЕМА: {e}",
+    "fr": "⚠️ SYSTÈME : {e}"
+  },
+  "NODOS CONECTADOS": {
+    "pt": "NÓS CONECTADOS",
+    "de": "VERBUNDENE KNOTEN",
+    "ru": "УЗЛЫ В СЕТИ",
+    "fr": "NŒUDS CONNECTÉS"
+  },
+  "NODOS DE CAZA": {
+    "pt": "NÓS DE CAÇA",
+    "de": "JAGDKNOTEN",
+    "ru": "УЗЛЫ ОХОТЫ",
+    "fr": "NŒUDS DE CHASSE"
+  },
+  "COMUNIDADES ACTIVAS": {
+    "pt": "COMUNIDADES ATIVAS",
+    "de": "AKTIVE COMMUNITYS",
+    "ru": "АКТИВНЫЕ СООБЩЕСТВА",
+    "fr": "COMMUNAUTÉS ACTIVES"
+  },
+  "RECURSOS PUBLICADOS": {
+    "pt": "RECURSOS PUBLICADOS",
+    "de": "VERÖFFENTLICHTE RESSOURCEN",
+    "ru": "ОПУБЛИКОВАННЫЕ МАТЕРИАЛЫ",
+    "fr": "RESSOURCES PUBLIÉES"
+  },
+  "Actividad de la red Umbral": {
+    "pt": "Atividade da rede Umbral",
+    "de": "Aktivität im Umbral-Netzwerk",
+    "ru": "Активность сети Umbral",
+    "fr": "Activité du réseau Umbral"
+  },
+  "Nodos de caza": {
+    "pt": "Nós de caça",
+    "de": "Jagdknoten",
+    "ru": "Узлы охоты",
+    "fr": "Nœuds de chasse"
+  },
+  "Nodos conectados ahora": {
+    "pt": "Nós conectados agora",
+    "de": "Jetzt verbundene Knoten",
+    "ru": "Узлы в сети сейчас",
+    "fr": "Nœuds connectés maintenant"
+  },
+  "Gente pidiendo ayuda": {
+    "pt": "Pessoas pedindo ajuda",
+    "de": "Menschen, die um Hilfe bitten",
+    "ru": "Люди, которые просят помощи",
+    "fr": "Des gens qui demandent de l'aide"
+  },
+  "Nodo conectado ahora": {
+    "pt": "Nó conectado agora",
+    "de": "Jetzt verbundener Knoten",
+    "ru": "Узел в сети сейчас",
+    "fr": "Nœud connecté maintenant"
+  },
+  "{k} nodos conectados": {
+    "pt": "{k} nós conectados",
+    "de": "{k} verbundene Knoten",
+    "ru": "Узлов в сети: {k}",
+    "fr": "{k} nœuds connectés"
+  },
+  "Verde: encaje alto. Blanco: nodos conectados ahora. Solo ubicamos a quien dice dónde está o publica desde un enlace de su país; al resto no lo adivinamos.": {
+    "pt": "Verde: alta compatibilidade. Branco: nós conectados agora. Só localizamos quem diz onde está ou publica a partir de um link do seu país; os demais não adivinhamos.",
+    "de": "Grün: hohe Passung. Weiß: jetzt verbundene Knoten. Wir verorten nur, wer sagt, wo er ist, oder über einen Länder-Link postet; den Rest raten wir nicht.",
+    "ru": "Зелёный: высокое совпадение. Белый: узлы в сети сейчас. Мы отмечаем только тех, кто сам указывает, где находится, или публикует со ссылки своей страны; остальных не угадываем.",
+    "fr": "Vert : forte adéquation. Blanc : nœuds connectés maintenant. Nous ne plaçons que ceux qui disent où ils sont ou publient depuis un lien de leur pays ; nous ne devinons pas le reste."
+  },
+  "🏘️ NUEVA COMUNIDAD: {t}": {
+    "pt": "🏘️ NOVA COMUNIDADE: {t}",
+    "de": "🏘️ NEUE COMMUNITY: {t}",
+    "ru": "🏘️ НОВОЕ СООБЩЕСТВО: {t}",
+    "fr": "🏘️ NOUVELLE COMMUNAUTÉ : {t}"
+  },
+  "EN VIVO AHORA": {
+    "pt": "AO VIVO AGORA",
+    "de": "JETZT LIVE",
+    "ru": "СЕЙЧАС В ЭФИРЕ",
+    "fr": "EN DIRECT MAINTENANT"
+  },
+  "EN {m} MIN": {
+    "pt": "EM {m} MIN",
+    "de": "IN {m} MIN",
+    "ru": "ЧЕРЕЗ {m} МИН",
+    "fr": "DANS {m} MIN"
+  },
+  "TU NIVEL": {
+    "pt": "SEU NÍVEL",
+    "de": "DEIN LEVEL",
+    "ru": "ВАШ УРОВЕНЬ",
+    "fr": "TON NIVEAU"
+  },
+  "TE FALTAN {x} PARA EL NIVEL {l}": {
+    "pt": "FALTAM {x} PARA O NÍVEL {l}",
+    "de": "NOCH {x} BIS LEVEL {l}",
+    "ru": "ДО УРОВНЯ {l} ОСТАЛОСЬ {x}",
+    "fr": "ENCORE {x} POUR LE NIVEAU {l}"
+  },
+  "HOY GANASTE +{e}⚡": {
+    "pt": "HOJE VOCÊ GANHOU +{e}⚡",
+    "de": "HEUTE VERDIENT: +{e}⚡",
+    "ru": "СЕГОДНЯ ЗАРАБОТАНО +{e}⚡",
+    "fr": "AUJOURD'HUI TU AS GAGNÉ +{e}⚡"
+  },
+  "HOY AÚN NO GANAS ENERGÍA: PUBLICA, COMENTA O ENTRA A UNA CLASE": {
+    "pt": "HOJE VOCÊ AINDA NÃO GANHOU ENERGIA: PUBLIQUE, COMENTE OU ENTRE NUMA AULA",
+    "de": "HEUTE NOCH KEINE ENERGIE: POSTE, KOMMENTIERE ODER BESUCHE EINEN KURS",
+    "ru": "СЕГОДНЯ ЭНЕРГИИ ЕЩЁ НЕТ: ПУБЛИКУЙТЕ, КОММЕНТИРУЙТЕ ИЛИ ЗАЙДИТЕ НА ЗАНЯТИЕ",
+    "fr": "PAS ENCORE D'ÉNERGIE AUJOURD'HUI : PUBLIE, COMMENTE OU REJOINS UN COURS"
+  },
+  "TIENES {n} CLIENTES NUEVOS EN MARKETPREDATOR": {
+    "pt": "VOCÊ TEM {n} CLIENTES NOVOS NO MARKETPREDATOR",
+    "de": "DU HAST {n} NEUE INTERESSENTEN IN MARKETPREDATOR",
+    "ru": "НОВЫХ КЛИЕНТОВ В MARKETPREDATOR: {n}",
+    "fr": "TU AS {n} NOUVEAUX PROSPECTS DANS MARKETPREDATOR"
+  },
+  "COMISIÓN PENDIENTE CON UMBRAL: ${x}": {
+    "pt": "COMISSÃO PENDENTE COM A UMBRAL: ${x}",
+    "de": "OFFENE GEBÜHR BEI UMBRAL: ${x}",
+    "ru": "КОМИССИЯ К ОПЛАТЕ UMBRAL: ${x}",
+    "fr": "COMMISSION EN ATTENTE AVEC UMBRAL : ${x}"
+  },
+  "CRÉDITOS DE IA": {
+    "pt": "CRÉDITOS DE IA",
+    "de": "KI-CREDITS",
+    "ru": "КРЕДИТЫ ИИ",
+    "fr": "CRÉDITS IA"
+  },
+  "PAÍSES EN EL RADAR": {
+    "pt": "PAÍSES NO RADAR",
+    "de": "LÄNDER IM RADAR",
+    "ru": "СТРАНЫ НА РАДАРЕ",
+    "fr": "PAYS SUR LE RADAR"
+  },
+  "MIEMBROS EN LA RED": {
+    "pt": "MEMBROS NA REDE",
+    "de": "MITGLIEDER IM NETZWERK",
+    "ru": "УЧАСТНИКИ СЕТИ",
+    "fr": "MEMBRES DU RÉSEAU"
+  },
+  "COMUNIDAD MÁS ACTIVA DE LA SEMANA": {
+    "pt": "COMUNIDADE MAIS ATIVA DA SEMANA",
+    "de": "AKTIVSTE COMMUNITY DER WOCHE",
+    "ru": "САМОЕ АКТИВНОЕ СООБЩЕСТВО НЕДЕЛИ",
+    "fr": "COMMUNAUTÉ LA PLUS ACTIVE DE LA SEMAINE"
+  },
+  "PUBLICACIONES HOY": {
+    "pt": "PUBLICAÇÕES HOJE",
+    "de": "BEITRÄGE HEUTE",
+    "ru": "ПУБЛИКАЦИЙ СЕГОДНЯ",
+    "fr": "PUBLICATIONS AUJOURD'HUI"
+  },
+  "VENTAS ESTA SEMANA": {
+    "pt": "VENDAS NESTA SEMANA",
+    "de": "VERKÄUFE DIESE WOCHE",
+    "ru": "ПРОДАЖ ЗА НЕДЕЛЮ",
+    "fr": "VENTES CETTE SEMAINE"
+  },
+  "PRÓXIMA CLASE": {
+    "pt": "PRÓXIMA AULA",
+    "de": "NÄCHSTER KURS",
+    "ru": "СЛЕДУЮЩЕЕ ЗАНЯТИЕ",
+    "fr": "PROCHAIN COURS"
+  },
+  "Actividad de la red {b}": {
+    "pt": "Atividade da rede {b}",
+    "de": "Aktivität im Netzwerk {b}",
+    "ru": "Активность сети {b}",
+    "fr": "Activité du réseau {b}"
   }
 };
