@@ -4,6 +4,7 @@ import { Resend } from "resend";
 import { recordCommissionPayment, settleCreatorSale } from "@/lib/commission-server";
 import { verifyPayPalEvent } from "@/lib/paypal-verify";
 import { ensureCommunityPlan } from "@/lib/paypal-plan";
+import { provisionTenantDomain } from "@/lib/subdomain";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 // Cliente con Service Role para operaciones de balance
@@ -260,7 +261,14 @@ export async function POST(req: NextRequest) {
         anchor.setDate(anchor.getDate() + 30);
         await supabase.from("tenants").update({ plan: "whitelabel", status: "active", plan_expires_at: anchor.toISOString() }).eq("id", tenantId);
         await supabase.from("platform_earnings").insert({ amount, source: "whitelabel_sale", details: `PAYPAL_TX: ${txRef} | White-label 30d tenant ${tenantId}` });
-        await sendTelegram(`🏷️ *WHITE-LABEL ACTIVADO*\nTenant: ${tenantId}\nMonto: $${amount}\nVence: ${anchor.toLocaleDateString()}`);
+        // 🌐 Crear su subdominio (Vercel + Cloudflare). Si faltan permisos, se avisa para hacerlo a mano.
+        const dom = await provisionTenantDomain(supabase, tenantId).catch((e: any) => ({ status: "error", error: String(e?.message || e) }));
+        const { data: tInfo } = await supabase.from("tenants").select("slug").eq("id", tenantId).maybeSingle();
+        const domLine =
+          dom.status === "ready"
+            ? `Dominio: ${tInfo?.slug}.umbral.network ✅`
+            : `⚠️ Falta crear el dominio ${tInfo?.slug}.umbral.network a mano (Cloudflare: CNAME ${tInfo?.slug} → cname.vercel-dns.com, sin proxy; Vercel: agregar el dominio al proyecto). Motivo: ${dom.error || dom.status}`;
+        await sendTelegram(`🏷️ *WHITE-LABEL ACTIVADO*\nTenant: ${tenantId}\nMonto: $${amount}\nVence: ${anchor.toLocaleDateString()}\n${domLine}`);
       }
       return NextResponse.json({ received: true });
     }

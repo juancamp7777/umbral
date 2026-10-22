@@ -177,6 +177,17 @@ export default function WhiteLabelPage() {
     } catch (e: any) { setErr(e.message); setBusy(false); }
   };
 
+  const [domainBusy, setDomainBusy] = useState(false);
+  const retryDomain = async () => {
+    setDomainBusy(true);
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      const res = await fetch("/api/tenant/domain", { method: "POST", headers: { Authorization: `Bearer ${session?.access_token}` } });
+      const data = await res.json();
+      if (data?.tenant) setTenant(data.tenant);
+    } finally { setDomainBusy(false); }
+  };
+
   const saveEdits = async () => {
     setSaving2(true);
     try {
@@ -310,6 +321,22 @@ export default function WhiteLabelPage() {
               {activeTenant && <span className="ml-auto flex items-center gap-1 text-[10px] font-black uppercase tracking-widest text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded-full"><Check size={12} /> {tL(lang, "Activo", "Active")}</span>}
             </div>
             <div className="text-sm text-gray-400 font-mono">{tL(lang, "Tu subdominio", "Your subdomain")}: <span className="text-blue-400">{tenant.slug}.umbral.network</span></div>
+            {activeTenant && (
+              tenant.domain_status === "ready" ? (
+                <a href={`https://${tenant.slug}.umbral.network`} target="_blank" rel="noopener noreferrer" className="inline-block text-sm font-bold text-emerald-300 underline">
+                  {tL(lang, "Abrir mi plataforma ↗", "Open my platform ↗")}
+                </a>
+              ) : (
+                <div className="rounded-2xl border border-amber-300/25 bg-amber-400/5 p-3 text-[13px] text-amber-100 flex flex-wrap items-center gap-3">
+                  <span className="flex-1 min-w-[200px]">
+                    {tL(lang, "Tu dominio se está preparando. Si en unos minutos no abre, toca Reintentar.", "Your domain is being set up. If it doesn't open in a few minutes, tap Try again.")}
+                  </span>
+                  <button type="button" onClick={retryDomain} disabled={domainBusy} className="px-4 py-2 rounded-full bg-amber-300/20 font-bold disabled:opacity-50">
+                    {domainBusy ? tL(lang, "Creando…", "Creating…") : tL(lang, "Reintentar", "Try again")}
+                  </button>
+                </div>
+              )
+            )}
             <div className="flex items-center gap-3">
               <span className="w-8 h-8 rounded-lg border border-white/10" style={{ background: tenant.brand_primary }} />
               <span className="w-8 h-8 rounded-lg border border-white/10" style={{ background: tenant.brand_accent }} />

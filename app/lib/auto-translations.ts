@@ -9630,5 +9630,23 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "Passwort",
     "ru": "Пароль",
     "fr": "Mot de passe"
+  },
+  "Abrir mi plataforma ↗": {
+    "pt": "Abrir minha plataforma ↗",
+    "de": "Meine Plattform öffnen ↗",
+    "ru": "Открыть мою платформу ↗",
+    "fr": "Ouvrir ma plateforme ↗"
+  },
+  "Tu dominio se está preparando. Si en unos minutos no abre, toca Reintentar.": {
+    "pt": "Seu domínio está sendo preparado. Se não abrir em alguns minutos, toque em Tentar de novo.",
+    "de": "Deine Domain wird eingerichtet. Wenn sie in ein paar Minuten nicht öffnet, tippe auf Erneut versuchen.",
+    "ru": "Ваш домен настраивается. Если через пару минут не откроется, нажмите «Повторить».",
+    "fr": "Ton domaine est en préparation. S'il ne s'ouvre pas dans quelques minutes, touche Réessayer."
+  },
+  "Reintentar": {
+    "pt": "Tentar de novo",
+    "de": "Erneut versuchen",
+    "ru": "Повторить",
+    "fr": "Réessayer"
   }
 };
