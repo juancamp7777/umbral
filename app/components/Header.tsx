@@ -1,5 +1,6 @@
 "use client";
 import { tL } from "@/lib/languages";
+import { MASTER_TENANT_ID } from "@/lib/tenant-constants";
 import { useState, useEffect } from "react"; // <--- AGREGAMOS useEffect AQUÍ
 import { supabase } from "../lib/supabaseClient"; // <--- AGREGAMOS ESTE IMPORT (Verifica que la ruta a tu lib sea correcta)
 import Link from "next/link";
@@ -12,6 +13,8 @@ export default function Header() {
   const [showRules, setShowRules] = useState(false);
   const { lang, setLang, t } = useLang();
   const tenant = useTenant(); // 🏷️ WHITE-LABEL: marca del tenant (maestro = "Umbral")
+  // En el dominio de una marca blanca no se muestran las cosas propias de Umbral (vender marca blanca, Dev Hub, manifiesto…)
+  const isMasterBrand = !tenant || tenant.id === MASTER_TENANT_ID;
   // --- INYECCIÓN DE SINCRONÍA ---
   const [pulseStatus, setPulseStatus] = useState<
     "alpha" | "drift" | "critical"
@@ -112,6 +115,7 @@ export default function Header() {
               </Link>
 
               {/* 👑 WHITE-LABEL — "tu propia plataforma" (botón estrella, muy llamativo) */}
+              {isMasterBrand && (
               <Link
                 href="/white-label"
                 className="relative flex items-center gap-2 px-4 py-1.5 rounded-full font-black uppercase tracking-[0.2em] text-[10px] text-black bg-gradient-to-r from-blue-500 to-emerald-400 shadow-[0_0_22px_rgba(147,51,234,0.55)] hover:shadow-[0_0_34px_rgba(16,185,129,0.7)] hover:scale-105 active:scale-95 transition-all shrink-0"
@@ -123,6 +127,7 @@ export default function Header() {
                 <span className="text-sm leading-none">👑</span>
                 {t.navYourOwn}
               </Link>
+              )}
 
               {/* BOTÓN INTELIGENTE: CENTRO DE MANDO */}
               <Link
@@ -158,6 +163,7 @@ export default function Header() {
                 {t.navSupport}
               </Link>
 
+              {isMasterBrand && (
               <Link
                 href="/dev-hub"
                 className="flex items-center gap-2 group px-3 py-1 rounded-full border border-emerald-500/10 hover:border-emerald-500/30 transition-all shrink-0"
@@ -167,8 +173,10 @@ export default function Header() {
                   Dev Hub
                 </span>
               </Link>
+              )}
 
               {/* 🎯 MARKETPREDATOR (herramienta de lujo) */}
+              {isMasterBrand && (
               <Link
                 href="/predator"
                 className="flex items-center gap-2 group px-3 py-1 rounded-full border border-blue-500/30 bg-blue-600/10 hover:bg-blue-600 transition-all shrink-0"
@@ -181,7 +189,9 @@ export default function Header() {
                   MarketPredator
                 </span>
               </Link>
+              )}
 
+              {isMasterBrand && (
               <Link
                 href="/superiority"
                 className="flex items-center gap-2 px-3 py-1 rounded-lg border border-red-500/20 bg-red-500/5 hover:bg-red-500/10 hover:border-red-500/40 transition-all group shrink-0"
@@ -197,13 +207,17 @@ export default function Header() {
                   {t.navManifesto}
                 </span>
               </Link>
+              )}
 
+              {/* Beneficios: recompensas para creadores de Umbral (información pública) */}
+              {isMasterBrand && (
               <Link
                 href="/admin/benefits"
                 className="px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 text-[9px] font-[1000] uppercase tracking-[0.3em] hover:bg-emerald-50 hover:text-white transition-all shadow-[0_0_15px_rgba(16,185,129,0.2)] shrink-0"
               >
                 {t.navBenefits}
               </Link>
+              )}
 
               <button
                 onClick={() => setShowRules(true)}

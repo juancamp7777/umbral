@@ -70,14 +70,14 @@ export default function RegisterPage() {
             <div className="space-y-8 mb-20">
               <div className="inline-block px-6 py-2 border border-blue-500/30 rounded-full bg-blue-500/5 backdrop-blur-md">
                 <span className="text-[11px] font-[1000] uppercase tracking-[0.6em] text-blue-400">
-                  {tL(lang, "PROTOCOLO DE CONEXIÓN: FASE 01", "CONNECTION PROTOCOL: PHASE 01")}
+                  {tL(lang, "Crear cuenta · gratis", "Create account · free")}
                 </span>
               </div>
               <h1 className="text-7xl md:text-9xl font-[1000] tracking-tighter italic uppercase leading-[0.85] transition-all">
-                {t.registerTitle}
+                {tL(lang, "Crea tu cuenta", "Create your account")}
               </h1>
               <p className="text-gray-500 text-sm md:text-xl font-black uppercase tracking-[0.4em] opacity-60 max-w-2xl mx-auto">
-                {t.registerSubtitle}
+                {tL(lang, "¿Qué quieres hacer?", "What do you want to do?")}
               </p>
             </div>
 
@@ -92,10 +92,10 @@ export default function RegisterPage() {
                   👤
                 </div>
                 <h2 className="text-5xl font-[1000] mb-6 uppercase italic tracking-tighter leading-none group-hover:text-blue-400 transition-colors">
-                  {t.memberTitle}
+                  {tL(lang, "Quiero aprender", "I want to learn")}
                 </h2>
                 <p className="text-gray-500 group-hover:text-gray-300 leading-relaxed font-bold uppercase text-[12px] tracking-widest transition-colors">
-                  {t.memberDesc}
+                  {tL(lang, "Entra a comunidades, mira clases y recursos, y participa con otros.", "Join communities, watch classes and resources, and take part with others.")}
                 </p>
                 <div className="mt-8 h-1 w-0 bg-blue-500 group-hover:w-full transition-all duration-700" />
               </button>
@@ -110,10 +110,10 @@ export default function RegisterPage() {
                   🚀
                 </div>
                 <h2 className="text-5xl font-[1000] mb-6 uppercase italic tracking-tighter leading-none group-hover:text-indigo-400 transition-colors">
-                  {t.creatorTitle}
+                  {tL(lang, "Quiero crear mi comunidad", "I want to create my community")}
                 </h2>
                 <p className="text-gray-500 group-hover:text-gray-300 leading-relaxed font-bold uppercase text-[12px] tracking-widest transition-colors">
-                  {t.creatorDesc}
+                  {tL(lang, "Funda tu comunidad gratis, sube tus recursos y vende tus clases.", "Found your community for free, upload your resources and sell your classes.")}
                 </p>
                 <div className="mt-8 h-1 w-0 bg-indigo-500 group-hover:w-full transition-all duration-700" />
               </button>
@@ -125,18 +125,18 @@ export default function RegisterPage() {
             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-blue-500 to-transparent" />
 
             <h2 className="text-4xl font-[1000] italic uppercase tracking-tighter mb-12 text-blue-500">
-              {selectedRole === "creator" ? t.creatorTitle : t.memberTitle}
+              {selectedRole === "creator" ? tL(lang, "Crear mi comunidad", "Create my community") : tL(lang, "Crear mi cuenta", "Create my account")}
             </h2>
 
             <form onSubmit={handleFinalRegister} className="space-y-6">
               <div className="space-y-2 text-left">
                 <label className="text-[9px] font-black text-gray-600 uppercase tracking-[0.3em] ml-4">
-                  Access ID (Email)
+                  {tL(lang, "Correo", "Email")}
                 </label>
                 <input
                   type="email"
-                  placeholder="---@---.---"
-                  className="w-full bg-black border border-white/5 p-6 rounded-3xl text-sm font-bold tracking-widest uppercase focus:border-blue-500 outline-none transition-all placeholder:opacity-20"
+                  placeholder={tL(lang, "tu@correo.com", "you@email.com")}
+                  className="w-full bg-black border border-white/5 p-6 rounded-3xl text-sm font-bold focus:border-blue-500 outline-none transition-all placeholder:opacity-30"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
@@ -144,12 +144,12 @@ export default function RegisterPage() {
               </div>
               <div className="space-y-2 text-left">
                 <label className="text-[9px] font-black text-gray-600 uppercase tracking-[0.3em] ml-4">
-                  Secure Key (Password)
+                  {tL(lang, "Contraseña", "Password")}
                 </label>
                 <input
                   type="password"
                   placeholder="********"
-                  className="w-full bg-black border border-white/5 p-6 rounded-3xl text-sm font-bold tracking-widest uppercase focus:border-blue-500 outline-none transition-all placeholder:opacity-20"
+                  className="w-full bg-black border border-white/5 p-6 rounded-3xl text-sm font-bold focus:border-blue-500 outline-none transition-all placeholder:opacity-30"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
@@ -163,7 +163,7 @@ export default function RegisterPage() {
               >
                 {loading
                   ? ". . ."
-                  : tL(lang, "VINCULAR NODO", "LINK NODE")}
+                  : tL(lang, "Crear mi cuenta", "Create my account")}
               </button>
 
               <button
@@ -171,7 +171,7 @@ export default function RegisterPage() {
                 onClick={() => setStep(1)}
                 className="mt-8 text-[10px] font-black text-gray-600 hover:text-white uppercase tracking-[0.4em] transition-colors"
               >
-                {tL(lang, "← REGRESAR", "← GO BACK")}
+                {tL(lang, "← Volver", "← Back")}
               </button>
             </form>
           </div>

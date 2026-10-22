@@ -9558,5 +9558,77 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "Support",
     "ru": "Поддержка",
     "fr": "Support"
+  },
+  "Te enviamos un correo para confirmar tu cuenta. Después inicia sesión.": {
+    "pt": "Enviamos um e-mail para confirmar sua conta. Depois entre.",
+    "de": "Wir haben dir eine E-Mail zur Bestätigung geschickt. Melde dich danach an.",
+    "ru": "Мы отправили письмо для подтверждения аккаунта. Затем войдите.",
+    "fr": "Nous t'avons envoyé un e-mail pour confirmer ton compte. Connecte-toi ensuite."
+  },
+  "Crear cuenta · gratis": {
+    "pt": "Criar conta · grátis",
+    "de": "Konto erstellen · kostenlos",
+    "ru": "Создать аккаунт · бесплатно",
+    "fr": "Créer un compte · gratuit"
+  },
+  "Crea tu cuenta": {
+    "pt": "Crie sua conta",
+    "de": "Erstelle dein Konto",
+    "ru": "Создайте аккаунт",
+    "fr": "Crée ton compte"
+  },
+  "¿Qué quieres hacer?": {
+    "pt": "O que você quer fazer?",
+    "de": "Was möchtest du tun?",
+    "ru": "Что вы хотите сделать?",
+    "fr": "Que veux-tu faire ?"
+  },
+  "Quiero aprender": {
+    "pt": "Quero aprender",
+    "de": "Ich will lernen",
+    "ru": "Хочу учиться",
+    "fr": "Je veux apprendre"
+  },
+  "Entra a comunidades, mira clases y recursos, y participa con otros.": {
+    "pt": "Entre em comunidades, assista aulas e recursos e participe com outros.",
+    "de": "Tritt Communities bei, sieh dir Kurse und Inhalte an und mach mit.",
+    "ru": "Вступайте в сообщества, смотрите занятия и материалы, общайтесь.",
+    "fr": "Rejoins des communautés, regarde des cours et des ressources, et participe."
+  },
+  "Quiero crear mi comunidad": {
+    "pt": "Quero criar minha comunidade",
+    "de": "Ich will meine Community gründen",
+    "ru": "Хочу создать своё сообщество",
+    "fr": "Je veux créer ma communauté"
+  },
+  "Funda tu comunidad gratis, sube tus recursos y vende tus clases.": {
+    "pt": "Funde sua comunidade grátis, envie seus recursos e venda suas aulas.",
+    "de": "Gründe deine Community kostenlos, lade Inhalte hoch und verkaufe deine Kurse.",
+    "ru": "Создайте сообщество бесплатно, загружайте материалы и продавайте занятия.",
+    "fr": "Fonde ta communauté gratuitement, ajoute tes ressources et vends tes cours."
+  },
+  "Crear mi cuenta": {
+    "pt": "Criar minha conta",
+    "de": "Mein Konto erstellen",
+    "ru": "Создать аккаунт",
+    "fr": "Créer mon compte"
+  },
+  "Correo": {
+    "pt": "E-mail",
+    "de": "E-Mail",
+    "ru": "Почта",
+    "fr": "E-mail"
+  },
+  "tu@correo.com": {
+    "pt": "voce@email.com",
+    "de": "du@email.de",
+    "ru": "ваш@email.com",
+    "fr": "toi@email.fr"
+  },
+  "Contraseña": {
+    "pt": "Senha",
+    "de": "Passwort",
+    "ru": "Пароль",
+    "fr": "Mot de passe"
   }
 };
