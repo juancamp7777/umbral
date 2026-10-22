@@ -5,6 +5,7 @@ import { useLang } from "@/context/LanguageContext";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
 import { initializePaddle, Paddle } from "@paddle/paddle-js";
+import { LEGACY_CRYPTO_LINKS_ENABLED } from "@/lib/config";
 interface PaymentGatewayProps {
   price: number;
   energyCost: number; // <--- INTEGRADO
@@ -192,7 +193,8 @@ export default function PaymentGateway({
               {tL(lang, "Pagar con PayPal", "Pay with PayPal")}
             </button>
 
-            {/* 🦊 BOTÓN 3: METAMASK (HELIO) */}
+            {/* 🦊 BOTÓN 3: METAMASK (HELIO). Escondido hasta que estos pagos se confirmen (ver lib/config). */}
+            {LEGACY_CRYPTO_LINKS_ENABLED && (
             <button
               onClick={() => {
                 const helioBase =
@@ -209,6 +211,7 @@ export default function PaymentGateway({
             >
               <span className="text-sm">🦊</span> MetaMask / Crypto
             </button>
+            )}
           </div>
 
           {/* ⚡ AVISO DE BENEFICIO FISCAL */}

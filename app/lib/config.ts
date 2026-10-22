@@ -23,3 +23,11 @@ export const WHITE_LABEL = true;
 // pago) y un vendedor podía publicar energía que no tenía. Se vuelve a prender cuando exista con
 // depósito en garantía y el historial único de energía.
 export const P2P_MARKET_ENABLED = false;
+
+// 🦊 BOTONES VIEJOS DE METAMASK / HELIO (fundar, nodo extra y productos de los creadores)
+// Escondidos: abren enlaces de pago de Helio que no entregan la compra (el aviso viejo espera un
+// formato que Helio no manda y su token nunca se configuró), así que la persona pagaba y no
+// recibía el acceso. Los productos de Umbral ya cobran con cripto por el camino nuevo, que sí
+// confirma cada cobro (CryptoPayButton). Se vuelven a mostrar cuando estos pagos se confirmen
+// por ese mismo camino.
+export const LEGACY_CRYPTO_LINKS_ENABLED = false;

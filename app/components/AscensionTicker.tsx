@@ -19,7 +19,8 @@ import { levelFor, formatEnergy } from "@/lib/levels";
  *     Los números llevan ▲ con lo nuevo (hoy o esta semana) y se destacan cuando cambian.
  *  3. Lo que acaba de pasar: gente que se une, comunidades y recursos nuevos, logros. Lo que
  *     entra en vivo aparece destacado en negro.
- *  4. Las frases de Umbral.
+ *  4. Las frases de Umbral, con datos reales: el protocolo de sincronía, los clientes potenciales
+ *     del radar que nadie contactó todavía y las rotaciones de gracia (7 días si un pago falla).
  * En una marca blanca solo muestra lo de esa marca (y nada de MarketPredator).
  * Las cifras se refrescan cada minuto y se pausan con la pestaña oculta.
  */
@@ -41,6 +42,10 @@ type Pulse = {
   nodos_de_caza_hoy?: number;
   paises_caza?: number;
   ventas_semana?: number;
+  /** Clientes potenciales del radar que su dueño aún no contactó (solo Umbral). */
+  sin_contactar?: number;
+  /** Personas cuya suscripción venció hace menos de 7 días (están en sus rotaciones de gracia). */
+  en_gracia?: number;
   top_comunidad?: string | null;
   proxima_clase?: { titulo?: string; comunidad?: string; at?: string } | null;
 };
@@ -53,12 +58,6 @@ const RECENT_DAYS = 7;
 const REFRESH_MS = 60_000;
 /** Cuánto se destaca un número que acaba de cambiar. */
 const CHANGED_MS = 8_000;
-
-const DEFAULT_EVENTS = [
-  { es: "PROTOCOLO DE SINCRONÍA: NIVEL DE RED 1.8.4", en: "SYNCHRONY PROTOCOL: NETWORK LEVEL 1.8.4" },
-  { es: "ALERTA: CAPITAL NO RECLAMADO EXCEDE $1,500", en: "ALERT: UNCLAIMED CAPITAL EXCEEDS $1,500" },
-  { es: "SISTEMA: 7 ROTACIONES DE GRACIA ACTIVADAS", en: "SYSTEM: 7 GRACE ROTATIONS ACTIVATED" },
-];
 
 function upper(v: unknown, max = 40): string {
   return String(v || "").slice(0, max).toUpperCase();
@@ -217,6 +216,7 @@ export default function AscensionTicker({ lang }: AscensionTickerProps) {
     communities: n(pulse?.comunidades),
     resources: n(pulse?.recursos),
     leads: n(mine?.leads_nuevos),
+    unclaimed: n(pulse?.sin_contactar),
     energy: n(wallet.energy),
   };
   const watchedKey = JSON.stringify(watched);
@@ -284,8 +284,28 @@ export default function AscensionTicker({ lang }: AscensionTickerProps) {
   }
   // 3. Lo que acaba de pasar
   for (const e of events) items.push({ key: `ev-${e.id}`, text: eventText(e, lang) });
-  // 4. Las frases de Umbral
-  DEFAULT_EVENTS.forEach((e, i) => items.push({ key: `phrase-${i}`, text: tL(lang, e.es, e.en) }));
+  // 4. Las frases de Umbral, con datos reales
+  items.push({ key: "phrase-sync", text: tL(lang, "PROTOCOLO DE SINCRONÍA: NIVEL DE RED 1.8.4", "SYNCHRONY PROTOCOL: NETWORK LEVEL 1.8.4") });
+  const unclaimed = n(pulse?.sin_contactar);
+  if (isMaster && unclaimed > 0) {
+    items.push({
+      key: "unclaimed",
+      text:
+        unclaimed === 1
+          ? tL(lang, "ALERTA: 1 CLIENTE POTENCIAL SIN CONTACTAR EN EL RADAR", "ALERT: 1 PROSPECT NOT CONTACTED YET ON THE RADAR")
+          : tL(lang, "ALERTA: {n} CLIENTES POTENCIALES SIN CONTACTAR EN EL RADAR", "ALERT: {n} PROSPECTS NOT CONTACTED YET ON THE RADAR").replace("{n}", String(unclaimed)),
+    });
+  }
+  const inGrace = n(pulse?.en_gracia);
+  items.push({
+    key: "grace",
+    text:
+      inGrace === 0
+        ? tL(lang, "SISTEMA: 7 ROTACIONES DE GRACIA SI UN PAGO FALLA", "SYSTEM: 7 GRACE ROTATIONS IF A PAYMENT FAILS")
+        : inGrace === 1
+          ? tL(lang, "SISTEMA: 1 NODO EN SUS 7 ROTACIONES DE GRACIA", "SYSTEM: 1 NODE ON ITS 7 GRACE ROTATIONS")
+          : tL(lang, "SISTEMA: {n} NODOS EN SUS 7 ROTACIONES DE GRACIA", "SYSTEM: {n} NODES ON THEIR 7 GRACE ROTATIONS").replace("{n}", String(inGrace)),
+  });
 
   const flashText = flash ? eventText(flash, lang) : null;
   const brandName = isMaster ? "Umbral" : tenant?.name || "Umbral";

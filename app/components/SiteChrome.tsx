@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import FilamentCore from "./FilamentCore";
+import UmbralCodex from "./UmbralCodex";
 import ExecutionPulse from "./ExecutionPulse";
 import LockdownOverlay from "./LockdownOverlay";
 import Header from "./Header";
@@ -9,7 +10,7 @@ import AscensionTicker from "./AscensionTicker";
 import { useLang } from "../context/LanguageContext";
 
 /**
- * Cromo global del sitio: cintilla, header fantasma y overlays.
+ * Cromo global del sitio: cintilla, header fantasma, el Codex y overlays.
  * Se oculta en la portada "/" (que trae su propia navegación limpia).
  * En el resto de páginas funciona exactamente igual que antes.
  */
@@ -27,6 +28,8 @@ export default function SiteChrome() {
         <FilamentCore coreGlow={0.2} />
       </div>
 
+      {/* 🛰️ EL CODEX: abajo a la izquierda, dice qué hay en cada página y qué hace cada botón */}
+      <UmbralCodex />
       <ExecutionPulse />
       <LockdownOverlay />
 

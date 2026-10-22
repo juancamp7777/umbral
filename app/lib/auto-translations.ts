@@ -2479,12 +2479,6 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "ru": "ПОЛНЫЙ КОНТРОЛЬ. БУНКЕР — ВАША ВОЛЯ. НИЧТО НЕ УСКОЛЬЗНЁТ ОТ ВАШЕЙ МОЩИ.",
     "fr": "CONTRÔLE TOTAL. LE BUNKER EST TA VOLONTÉ. RIEN N'ÉCHAPPE À TON POUVOIR."
   },
-  ">>> BIENVENIDA: 5 unidades de energía activas.": {
-    "pt": ">>> BEM-VINDO: 5 unidades de energia ativas.",
-    "de": ">>> WILLKOMMEN: 5 Energieeinheiten aktiv.",
-    "ru": ">>> ДОБРО ПОЖАЛОВАТЬ: 5 единиц энергии активны.",
-    "fr": ">>> BIENVENUE : 5 unités d'énergie actives."
-  },
   "Sincronizando Capital...": {
     "pt": "Sincronizando Capital...",
     "de": "Kapital wird synchronisiert...",
@@ -3805,209 +3799,11 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "ru": "© 2026 Umbral — Суверенная инфраструктура для цифровых архитекторов · umbral.network",
     "fr": "© 2026 Umbral — Infrastructure souveraine pour architectes numériques · umbral.network"
   },
-  "NÚCLEO CENTRAL: Monitoreo de la Colmena.": {
-    "pt": "NÚCLEO CENTRAL: Monitoramento da Colmeia.",
-    "de": "ZENTRALKERN: Überwachung des Schwarms.",
-    "ru": "ЦЕНТРАЛЬНОЕ ЯДРО: Мониторинг улья.",
-    "fr": "NOYAU CENTRAL : Surveillance de la ruche."
-  },
-  "ACADEMIA: Sincronizando conocimientos. Nodo FIAT activo.": {
-    "pt": "ACADEMIA: Sincronizando conhecimentos. Nó FIAT ativo.",
-    "de": "AKADEMIE: Wissen wird synchronisiert. FIAT-Knoten aktiv.",
-    "ru": "АКАДЕМИЯ: Синхронизация знаний. FIAT-узел активен.",
-    "fr": "ACADÉMIE : Synchronisation des connaissances. Nœud FIAT actif."
-  },
-  "EXPLORACIÓN: Analizando Soberanía de Valor Real.": {
-    "pt": "EXPLORAÇÃO: Analisando Soberania de Valor Real.",
-    "de": "ERKUNDUNG: Analysiere Souveränität echten Werts.",
-    "ru": "ИССЛЕДОВАНИЕ: Анализ суверенитета реальной ценности.",
-    "fr": "EXPLORATION : Analyse de la souveraineté de valeur réelle."
-  },
-  "BÓVEDA: Resguardando activos y soberanía Web3.": {
-    "pt": "COFRE: Protegendo ativos e soberania Web3.",
-    "de": "TRESOR: Schütze Vermögenswerte und Web3-Souveränität.",
-    "ru": "ХРАНИЛИЩЕ: Защита активов и суверенитета Web3.",
-    "fr": "COFFRE : Protection des actifs et de la souveraineté Web3."
-  },
-  "ARSENAL: Herramientas de grado-A. Oráculo en línea.": {
-    "pt": "ARSENAL: Ferramentas de grau-A. Oráculo online.",
-    "de": "ARSENAL: Werkzeuge der Spitzenklasse. Orakel online.",
-    "ru": "АРСЕНАЛ: Инструменты класса А. Оракул онлайн.",
-    "fr": "ARSENAL : Outils de grade A. Oracle en ligne."
-  },
-  "MATRIZ: Buscando ineficiencias de mercado.": {
-    "pt": "MATRIZ: Buscando ineficiências de mercado.",
-    "de": "MATRIX: Suche nach Marktineffizienzen.",
-    "ru": "МАТРИЦА: Поиск рыночных неэффективностей.",
-    "fr": "MATRICE : Recherche d'inefficacités du marché."
-  },
-  "TRANSMISIONES: Monitoreando el flujo de datos.": {
-    "pt": "TRANSMISSÕES: Monitorando o fluxo de dados.",
-    "de": "ÜBERTRAGUNGEN: Überwache den Datenfluss.",
-    "ru": "ПЕРЕДАЧИ: Мониторинг потока данных.",
-    "fr": "TRANSMISSIONS : Surveillance du flux de données."
-  },
-  "MISIONES: Ejecutando protocolos operativos.": {
-    "pt": "MISSÕES: Executando protocolos operacionais.",
-    "de": "MISSIONEN: Führe operative Protokolle aus.",
-    "ru": "МИССИИ: Выполнение оперативных протоколов.",
-    "fr": "MISSIONS : Exécution des protocoles opérationnels."
-  },
-  "NODOS: Analizando jerarquía y estatus de red.": {
-    "pt": "NÓS: Analisando hierarquia e status da rede.",
-    "de": "KNOTEN: Analysiere Netzwerkhierarchie und Status.",
-    "ru": "УЗЛЫ: Анализ иерархии и статуса сети.",
-    "fr": "NŒUDS : Analyse de la hiérarchie et du statut du réseau."
-  },
-  "CONSEJO: Accediendo a protocolos de gobernanza.": {
-    "pt": "CONSELHO: Acessando protocolos de governança.",
-    "de": "RAT: Zugriff auf Governance-Protokolle.",
-    "ru": "СОВЕТ: Доступ к протоколам управления.",
-    "fr": "CONSEIL : Accès aux protocoles de gouvernance."
-  },
-  "AUDITORÍA ACTIVA: Escaneando vulnerabilidades en el nodo local. Buscando inyecciones SQL.": {
-    "pt": "AUDITORIA ATIVA: Escaneando vulnerabilidades no nó local. Buscando injeções SQL.",
-    "de": "AKTIVES AUDIT: Scanne den lokalen Knoten auf Schwachstellen. Suche nach SQL-Injections.",
-    "ru": "АКТИВНЫЙ АУДИТ: Сканирование уязвимостей локального узла. Поиск SQL-инъекций.",
-    "fr": "AUDIT ACTIF : Analyse des vulnérabilités du nœud local. Recherche d'injections SQL."
-  },
-  "PROTOCOLO DE PERSISTENCIA: Reforzando muros de fuego. Cifrado RSA-4096 activado.": {
-    "pt": "PROTOCOLO DE PERSISTÊNCIA: Reforçando firewalls. Criptografia RSA-4096 ativada.",
-    "de": "PERSISTENZ-PROTOKOLL: Verstärke Firewalls. RSA-4096-Verschlüsselung aktiviert.",
-    "ru": "ПРОТОКОЛ УСТОЙЧИВОСТИ: Усиление файрволов. Шифрование RSA-4096 активировано.",
-    "fr": "PROTOCOLE DE PERSISTANCE : Renforcement des pare-feu. Chiffrement RSA-4096 activé."
-  },
-  "MONITOR DE SEGURIDAD: Analizando integridad de paquetes y tráfico sospechoso.": {
-    "pt": "MONITOR DE SEGURANÇA: Analisando integridade de pacotes e tráfego suspeito.",
-    "de": "SICHERHEITSMONITOR: Analysiere Paketintegrität und verdächtigen Verkehr.",
-    "ru": "МОНИТОР БЕЗОПАСНОСТИ: Анализ целостности пакетов и подозрительного трафика.",
-    "fr": "MONITEUR DE SÉCURITÉ : Analyse de l'intégrité des paquets et du trafic suspect."
-  },
-  "VINCULANDO NODO FIAT: Estableciendo protocolo seguro.": {
-    "pt": "VINCULANDO NÓ FIAT: Estabelecendo protocolo seguro.",
-    "de": "VERKNÜPFE FIAT-KNOTEN: Stelle sicheres Protokoll her.",
-    "ru": "ПРИВЯЗКА FIAT-УЗЛА: Установка защищённого протокола.",
-    "fr": "LIAISON DU NŒUD FIAT : Établissement d'un protocole sécurisé."
-  },
-  "SISTEMA DE ARSENAL: Cargando herramientas de Grado-A.": {
-    "pt": "SISTEMA DE ARSENAL: Carregando ferramentas de Grau-A.",
-    "de": "ARSENAL-SYSTEM: Lade Werkzeuge der Spitzenklasse.",
-    "ru": "СИСТЕМА АРСЕНАЛА: Загрузка инструментов класса А.",
-    "fr": "SYSTÈME D'ARSENAL : Chargement des outils de grade A."
-  },
-  "SINTONIZANDO FRECUENCIA: Conectando con el pulso de red.": {
-    "pt": "SINTONIZANDO FREQUÊNCIA: Conectando ao pulso da rede.",
-    "de": "FREQUENZ WIRD EINGESTELLT: Verbinde mit dem Netzwerkpuls.",
-    "ru": "НАСТРОЙКА ЧАСТОТЫ: Подключение к пульсу сети.",
-    "fr": "RÉGLAGE DE FRÉQUENCE : Connexion au pouls du réseau."
-  },
-  "ENLACE ESTABLECIDO: Abriendo canales del búnker.": {
-    "pt": "ENLACE ESTABELECIDO: Abrindo canais do búnquer.",
-    "de": "VERBINDUNG HERGESTELLT: Öffne Bunker-Kanäle.",
-    "ru": "СВЯЗЬ УСТАНОВЛЕНА: Открытие каналов бункера.",
-    "fr": "LIAISON ÉTABLIE : Ouverture des canaux du bunker."
-  },
-  "OBJETIVOS DE RED: Cargando protocolos de despliegue.": {
-    "pt": "OBJETIVOS DE REDE: Carregando protocolos de implantação.",
-    "de": "NETZWERKZIELE: Lade Einsatzprotokolle.",
-    "ru": "ЦЕЛИ СЕТИ: Загрузка протоколов развёртывания.",
-    "fr": "OBJECTIFS DU RÉSEAU : Chargement des protocoles de déploiement."
-  },
-  "MAPA DE AUTORIDAD: Visualizando topología de nodos.": {
-    "pt": "MAPA DE AUTORIDADE: Visualizando topologia de nós.",
-    "de": "AUTORITÄTSKARTE: Zeige Knotentopologie.",
-    "ru": "КАРТА АВТОРИТЕТА: Просмотр топологии узлов.",
-    "fr": "CARTE D'AUTORITÉ : Visualisation de la topologie des nœuds."
-  },
-  "CÁMARA DEL CONSEJO: Accediendo al núcleo maestro.": {
-    "pt": "CÂMARA DO CONSELHO: Acessando o núcleo mestre.",
-    "de": "RATSKAMMER: Zugriff auf den Masterkern.",
-    "ru": "ПАЛАТА СОВЕТА: Доступ к главному ядру.",
-    "fr": "CHAMBRE DU CONSEIL : Accès au noyau maître."
-  },
-  "BÓVEDA DE PROTOCOLOS: Asegurando soberanía digital.": {
-    "pt": "COFRE DE PROTOCOLOS: Garantindo soberania digital.",
-    "de": "PROTOKOLL-TRESOR: Sichere digitale Souveränität.",
-    "ru": "ХРАНИЛИЩЕ ПРОТОКОЛОВ: Обеспечение цифрового суверенитета.",
-    "fr": "COFFRE DE PROTOCOLES : Sécurisation de la souveraineté numérique."
-  },
-  "ANALIZANDO CONVERGENCIAS: Detectando brechas de valor.": {
-    "pt": "ANALISANDO CONVERGÊNCIAS: Detectando lacunas de valor.",
-    "de": "ANALYSIERE KONVERGENZEN: Erkenne Wertlücken.",
-    "ru": "АНАЛИЗ СХОЖДЕНИЙ: Обнаружение разрывов ценности.",
-    "fr": "ANALYSE DES CONVERGENCES : Détection d'écarts de valeur."
-  },
-  "EXTRACCIÓN DE DATOS: Descargando manifiesto técnico PDF.": {
-    "pt": "EXTRAÇÃO DE DADOS: Baixando manifesto técnico PDF.",
-    "de": "DATENEXTRAKTION: Lade technisches PDF-Manifest herunter.",
-    "ru": "ИЗВЛЕЧЕНИЕ ДАННЫХ: Загрузка технического PDF-манифеста.",
-    "fr": "EXTRACTION DE DONNÉES : Téléchargement du manifeste technique PDF."
-  },
-  "EXTRACCIÓN DE DATOS: Descargando manifiesto técnico.": {
-    "pt": "EXTRAÇÃO DE DADOS: Baixando manifesto técnico.",
-    "de": "DATENEXTRAKTION: Lade technisches Manifest herunter.",
-    "ru": "ИЗВЛЕЧЕНИЕ ДАННЫХ: Загрузка технического манифеста.",
-    "fr": "EXTRACTION DE DONNÉES : Téléchargement du manifeste technique."
-  },
-  "DATOS ALMACENADOS: El rastro digital ha sido copiado.": {
-    "pt": "DADOS ARMAZENADOS: O rastro digital foi copiado.",
-    "de": "DATEN GESPEICHERT: Die digitale Spur wurde kopiert.",
-    "ru": "ДАННЫЕ СОХРАНЕНЫ: Цифровой след скопирован.",
-    "fr": "DONNÉES STOCKÉES : La trace numérique a été copiée."
-  },
-  "PASARELA DE PAGO: Iniciando protocolo de suscripción.": {
-    "pt": "GATEWAY DE PAGAMENTO: Iniciando protocolo de assinatura.",
-    "de": "ZAHLUNGS-GATEWAY: Starte Abonnement-Protokoll.",
-    "ru": "ПЛАТЁЖНЫЙ ШЛЮЗ: Запуск протокола подписки.",
-    "fr": "PASSERELLE DE PAIEMENT : Démarrage du protocole d'abonnement."
-  },
-  "PASARELA DE PAGO: Iniciando expansión de cuenta.": {
-    "pt": "GATEWAY DE PAGAMENTO: Iniciando expansão de conta.",
-    "de": "ZAHLUNGS-GATEWAY: Starte Kontoerweiterung.",
-    "ru": "ПЛАТЁЖНЫЙ ШЛЮЗ: Запуск расширения аккаунта.",
-    "fr": "PASSERELLE DE PAIEMENT : Démarrage de l'extension du compte."
-  },
-  "RESILIENCIA P2P: Nodo principal comprometido. Activando red de respaldo distribuida.": {
-    "pt": "RESILIÊNCIA P2P: Nó principal comprometido. Ativando rede de backup distribuída.",
-    "de": "P2P-RESILIENZ: Hauptknoten kompromittiert. Aktiviere verteiltes Backup-Netzwerk.",
-    "ru": "P2P-УСТОЙЧИВОСТЬ: Главный узел скомпрометирован. Активация распределённой резервной сети.",
-    "fr": "RÉSILIENCE P2P : Nœud principal compromis. Activation du réseau de secours distribué."
-  },
-  "PROTOCOLO DE CONGELACIÓN: Intento de intrusión detectado. Cifrando activos en búnker frío.": {
-    "pt": "PROTOCOLO DE CONGELAMENTO: Tentativa de intrusão detectada. Criptografando ativos em búnquer frio.",
-    "de": "SPERR-PROTOKOLL: Einbruchsversuch erkannt. Verschlüssele Vermögenswerte im Cold Storage.",
-    "ru": "ПРОТОКОЛ ЗАМОРОЗКИ: Обнаружена попытка вторжения. Шифрование активов в холодном бункере.",
-    "fr": "PROTOCOLE DE GEL : Tentative d'intrusion détectée. Chiffrement des actifs en bunker froid."
-  },
-  "SENTINEL AUDIT: Escaneando perímetros. Buscando inyecciones SQL y Backdoors de tipo Arachnid.": {
-    "pt": "SENTINEL AUDIT: Escaneando perímetros. Buscando injeções SQL e backdoors do tipo Arachnid.",
-    "de": "SENTINEL AUDIT: Scanne Perimeter. Suche nach SQL-Injections und Arachnid-Backdoors.",
-    "ru": "SENTINEL AUDIT: Сканирование периметров. Поиск SQL-инъекций и бэкдоров типа Arachnid.",
-    "fr": "SENTINEL AUDIT : Analyse des périmètres. Recherche d'injections SQL et de portes dérobées Arachnid."
-  },
-  "REPORTE DE ASALTO: Transmitiendo datos del atacante al Arquitecto vía Telegram.": {
-    "pt": "RELATÓRIO DE ATAQUE: Transmitindo dados do atacante ao Arquiteto via Telegram.",
-    "de": "ANGRIFFSBERICHT: Übermittle Angreiferdaten via Telegram an den Architekten.",
-    "ru": "ОТЧЁТ О НАПАДЕНИИ: Передача данных атакующего Архитектору через Telegram.",
-    "fr": "RAPPORT D'ATTAQUE : Transmission des données de l'attaquant à l'Architecte via Telegram."
-  },
   "PROTOCOLO DE SINCRONÍA: NIVEL DE RED 1.8.4": {
     "pt": "PROTOCOLO DE SINCRONIA: NÍVEL DE REDE 1.8.4",
     "de": "SYNCHRONITÄTS-PROTOKOLL: NETZWERKSTUFE 1.8.4",
     "ru": "ПРОТОКОЛ СИНХРОНА: УРОВЕНЬ СЕТИ 1.8.4",
     "fr": "PROTOCOLE DE SYNCHRONIE : NIVEAU RÉSEAU 1.8.4"
-  },
-  "ALERTA: CAPITAL NO RECLAMADO EXCEDE $1,500": {
-    "pt": "ALERTA: CAPITAL NÃO RECLAMADO EXCEDE $1,500",
-    "de": "ALARM: NICHT BEANSPRUCHTES KAPITAL ÜBERSTEIGT $1,500",
-    "ru": "ТРЕВОГА: НЕВОСТРЕБОВАННЫЙ КАПИТАЛ ПРЕВЫШАЕТ $1,500",
-    "fr": "ALERTE : CAPITAL NON RÉCLAMÉ SUPÉRIEUR À 1 500 $"
-  },
-  "SISTEMA: 7 ROTACIONES DE GRACIA ACTIVADAS": {
-    "pt": "SISTEMA: 7 ROTAÇÕES DE GRAÇA ATIVADAS",
-    "de": "SYSTEM: 7 GNADEN-ROTATIONEN AKTIVIERT",
-    "ru": "СИСТЕМА: 7 ОБОРОТОВ МИЛОСТИ АКТИВИРОВАНЫ",
-    "fr": "SYSTÈME : 7 ROTATIONS DE GRÂCE ACTIVÉES"
   },
   "Ir a mi panel": {
     "pt": "Ir para meu painel",
@@ -10428,5 +10224,293 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "Bezahlt: prüfen",
     "ru": "Я оплатил: проверить",
     "fr": "J'ai payé : vérifier"
+  },
+  "COMUNIDAD: Toca una pestaña y te digo qué hay ahí.": {
+    "pt": "COMUNIDADE: Toque numa aba e eu te digo o que tem ali.",
+    "de": "COMMUNITY: Tippe auf einen Tab und ich sage dir, was dort ist.",
+    "ru": "СООБЩЕСТВО: Нажмите на вкладку, и я расскажу, что там.",
+    "fr": "COMMUNAUTÉ : Touche un onglet et je te dis ce qu'il contient."
+  },
+  "EXPLORAR: Comunidades abiertas para unirte.": {
+    "pt": "EXPLORAR: Comunidades abertas para você entrar.",
+    "de": "ENTDECKEN: Offene Communities, denen du beitreten kannst.",
+    "ru": "ОБЗОР: Открытые сообщества, к которым можно присоединиться.",
+    "fr": "EXPLORER : Des communautés ouvertes que tu peux rejoindre."
+  },
+  "MARKETPREDATOR: Gente que está pidiendo ayuda con lo que tú vendes.": {
+    "pt": "MARKETPREDATOR: Pessoas pedindo ajuda com o que você vende.",
+    "de": "MARKETPREDATOR: Menschen, die Hilfe bei dem suchen, was du verkaufst.",
+    "ru": "MARKETPREDATOR: Люди, которые ищут помощь в том, что вы продаёте.",
+    "fr": "MARKETPREDATOR : Des gens qui demandent de l'aide sur ce que tu vends."
+  },
+  "MI PANEL: Tu nivel, tu energía y tus atajos.": {
+    "pt": "MEU PAINEL: Seu nível, sua energia e seus atalhos.",
+    "de": "MEIN BEREICH: Dein Level, deine Energie und deine Abkürzungen.",
+    "ru": "МОЯ ПАНЕЛЬ: Ваш уровень, ваша энергия и быстрые ссылки.",
+    "fr": "MON PANNEAU : Ton niveau, ton énergie et tes raccourcis."
+  },
+  "PANEL DE MIEMBRO: Tu energía, tus comunidades y lo que desbloqueaste.": {
+    "pt": "PAINEL DE MEMBRO: Sua energia, suas comunidades e o que você desbloqueou.",
+    "de": "MITGLIEDERBEREICH: Deine Energie, deine Communities und was du freigeschaltet hast.",
+    "ru": "ПАНЕЛЬ УЧАСТНИКА: Ваша энергия, ваши сообщества и то, что вы открыли.",
+    "fr": "ESPACE MEMBRE : Ton énergie, tes communautés et ce que tu as débloqué."
+  },
+  "PAGO: Lo que compras se activa cuando el pago se confirma.": {
+    "pt": "PAGAMENTO: O que você compra é ativado quando o pagamento é confirmado.",
+    "de": "ZAHLUNG: Was du kaufst, wird aktiviert, sobald die Zahlung bestätigt ist.",
+    "ru": "ОПЛАТА: Покупка включается, когда платёж подтверждён.",
+    "fr": "PAIEMENT : Ton achat s'active dès que le paiement est confirmé."
+  },
+  "MIS COMPRAS: Lo que compraste y en qué estado está.": {
+    "pt": "MINHAS COMPRAS: O que você comprou e em que situação está.",
+    "de": "MEINE KÄUFE: Was du gekauft hast und wie der Stand ist.",
+    "ru": "МОИ ПОКУПКИ: Что вы купили и в каком они статусе.",
+    "fr": "MES ACHATS : Ce que tu as acheté et où ça en est."
+  },
+  "PAGO: Revisando tu pago para activar lo que compraste.": {
+    "pt": "PAGAMENTO: Verificando seu pagamento para ativar o que você comprou.",
+    "de": "ZAHLUNG: Deine Zahlung wird geprüft, um deinen Kauf zu aktivieren.",
+    "ru": "ОПЛАТА: Проверяем ваш платёж, чтобы включить покупку.",
+    "fr": "PAIEMENT : Vérification de ton paiement pour activer ton achat."
+  },
+  "PAGO CANCELADO: Puedes intentarlo de nuevo cuando quieras.": {
+    "pt": "PAGAMENTO CANCELADO: Você pode tentar de novo quando quiser.",
+    "de": "ZAHLUNG ABGEBROCHEN: Du kannst es jederzeit noch einmal versuchen.",
+    "ru": "ОПЛАТА ОТМЕНЕНА: Можно попробовать снова в любое время.",
+    "fr": "PAIEMENT ANNULÉ : Tu peux réessayer quand tu veux."
+  },
+  "CRM: Tus contactos por etapa. Llegan solos desde miembros, compras y el chat.": {
+    "pt": "CRM: Seus contatos por etapa. Chegam sozinhos de membros, compras e do chat.",
+    "de": "CRM: Deine Kontakte nach Phase. Sie kommen von selbst aus Mitgliedern, Käufen und dem Chat.",
+    "ru": "CRM: Ваши контакты по этапам. Они сами приходят из участников, покупок и чата.",
+    "fr": "CRM : Tes contacts par étape. Ils arrivent tout seuls depuis les membres, les achats et le chat."
+  },
+  "MENSAJES: Tus conversaciones.": {
+    "pt": "MENSAGENS: Suas conversas.",
+    "de": "NACHRICHTEN: Deine Unterhaltungen.",
+    "ru": "СООБЩЕНИЯ: Ваши переписки.",
+    "fr": "MESSAGES : Tes conversations."
+  },
+  "PANEL DEL CREADOR: Tus ventas y tu balance.": {
+    "pt": "PAINEL DO CRIADOR: Suas vendas e seu saldo.",
+    "de": "CREATOR-BEREICH: Deine Verkäufe und dein Guthaben.",
+    "ru": "ПАНЕЛЬ АВТОРА: Ваши продажи и баланс.",
+    "fr": "ESPACE CRÉATEUR : Tes ventes et ton solde."
+  },
+  "PRODUCTOS: Ponle precio a tus archivos y carpetas.": {
+    "pt": "PRODUTOS: Coloque preço nos seus arquivos e pastas.",
+    "de": "PRODUKTE: Gib deinen Dateien und Ordnern einen Preis.",
+    "ru": "ПРОДУКТЫ: Назначьте цену своим файлам и папкам.",
+    "fr": "PRODUITS : Mets un prix sur tes fichiers et dossiers."
+  },
+  "NUEVA COMUNIDAD: Crear la tuya es gratis.": {
+    "pt": "NOVA COMUNIDADE: Criar a sua é grátis.",
+    "de": "NEUE COMMUNITY: Deine eigene zu erstellen ist kostenlos.",
+    "ru": "НОВОЕ СООБЩЕСТВО: Создать своё — бесплатно.",
+    "fr": "NOUVELLE COMMUNAUTÉ : Créer la tienne est gratuit."
+  },
+  "MIS PROYECTOS: Tus comunidades y sus dominios.": {
+    "pt": "MEUS PROJETOS: Suas comunidades e seus domínios.",
+    "de": "MEINE PROJEKTE: Deine Communities und ihre Domains.",
+    "ru": "МОИ ПРОЕКТЫ: Ваши сообщества и их домены.",
+    "fr": "MES PROJETS : Tes communautés et leurs domaines."
+  },
+  "MARCA BLANCA: Tu propio Umbral con tu nombre, tu logo y tu dominio.": {
+    "pt": "MARCA BRANCA: Seu próprio Umbral com seu nome, seu logo e seu domínio.",
+    "de": "WHITE LABEL: Dein eigenes Umbral mit deinem Namen, deinem Logo und deiner Domain.",
+    "ru": "БЕЛАЯ МАРКА: Свой Umbral с вашим названием, логотипом и доменом.",
+    "fr": "MARQUE BLANCHE : Ton propre Umbral avec ton nom, ton logo et ton domaine."
+  },
+  "PRECIOS: Crear tu comunidad es gratis.": {
+    "pt": "PREÇOS: Criar sua comunidade é grátis.",
+    "de": "PREISE: Deine Community zu erstellen ist kostenlos.",
+    "ru": "ЦЕНЫ: Создать сообщество — бесплатно.",
+    "fr": "TARIFS : Créer ta communauté est gratuit."
+  },
+  "SECCIÓN X: Cómo se compara {b} con otras plataformas.": {
+    "pt": "SEÇÃO X: Como {b} se compara com outras plataformas.",
+    "de": "BEREICH X: Wie sich {b} mit anderen Plattformen vergleicht.",
+    "ru": "РАЗДЕЛ X: Как {b} выглядит на фоне других платформ.",
+    "fr": "SECTION X : Comment {b} se compare aux autres plateformes."
+  },
+  "SOPORTE: Cuéntanos qué pasó y te respondemos.": {
+    "pt": "SUPORTE: Conte o que aconteceu e nós respondemos.",
+    "de": "SUPPORT: Erzähl uns, was passiert ist, und wir melden uns.",
+    "ru": "ПОДДЕРЖКА: Расскажите, что случилось, и мы ответим.",
+    "fr": "SUPPORT : Raconte-nous ce qui s'est passé et on te répond."
+  },
+  "ACCESO: Entra a tu cuenta de {b}.": {
+    "pt": "ACESSO: Entre na sua conta {b}.",
+    "de": "ANMELDUNG: Melde dich bei deinem {b}-Konto an.",
+    "ru": "ВХОД: Войдите в свой аккаунт {b}.",
+    "fr": "CONNEXION : Accède à ton compte {b}."
+  },
+  "REGISTRO: Crea tu cuenta gratis.": {
+    "pt": "CADASTRO: Crie sua conta grátis.",
+    "de": "REGISTRIERUNG: Erstelle dein kostenloses Konto.",
+    "ru": "РЕГИСТРАЦИЯ: Создайте бесплатный аккаунт.",
+    "fr": "INSCRIPTION : Crée ton compte gratuit."
+  },
+  "SEGUNDO PASO: Confirma que eres tú.": {
+    "pt": "SEGUNDO PASSO: Confirme que é você.",
+    "de": "ZWEITER SCHRITT: Bestätige, dass du es bist.",
+    "ru": "ВТОРОЙ ШАГ: Подтвердите, что это вы.",
+    "fr": "DEUXIÈME ÉTAPE : Confirme que c'est bien toi."
+  },
+  "ADMIN: Panel de administración.": {
+    "pt": "ADMIN: Painel de administração.",
+    "de": "ADMIN: Verwaltungsbereich.",
+    "ru": "АДМИН: Панель управления.",
+    "fr": "ADMIN : Panneau d'administration."
+  },
+  "PRIVACIDAD: Cómo tratamos tus datos.": {
+    "pt": "PRIVACIDADE: Como tratamos seus dados.",
+    "de": "DATENSCHUTZ: Wie wir mit deinen Daten umgehen.",
+    "ru": "КОНФИДЕНЦИАЛЬНОСТЬ: Как мы обращаемся с вашими данными.",
+    "fr": "CONFIDENTIALITÉ : Comment nous traitons tes données."
+  },
+  "TÉRMINOS: Las reglas para usar {b}.": {
+    "pt": "TERMOS: As regras para usar {b}.",
+    "de": "BEDINGUNGEN: Die Regeln für die Nutzung von {b}.",
+    "ru": "УСЛОВИЯ: Правила использования {b}.",
+    "fr": "CONDITIONS : Les règles pour utiliser {b}."
+  },
+  "{b}: Te digo qué hay en cada página y qué hacen sus botones principales.": {
+    "pt": "{b}: Eu te digo o que tem em cada página e o que fazem seus botões principais.",
+    "de": "{b}: Ich sage dir, was auf jeder Seite ist und was ihre wichtigsten Buttons tun.",
+    "ru": "{b}: Я подскажу, что есть на каждой странице и что делают её главные кнопки.",
+    "fr": "{b} : Je te dis ce qu'il y a sur chaque page et ce que font ses boutons principaux."
+  },
+  "PUBLICACIONES: Lo último que compartió la comunidad.": {
+    "pt": "PUBLICAÇÕES: O que a comunidade compartilhou por último.",
+    "de": "BEITRÄGE: Das Neueste, was die Community geteilt hat.",
+    "ru": "ПУБЛИКАЦИИ: Последнее, чем поделилось сообщество.",
+    "fr": "PUBLICATIONS : Les derniers partages de la communauté."
+  },
+  "SALA EN VIVO: La sala de video de la comunidad.": {
+    "pt": "SALA AO VIVO: A sala de vídeo da comunidade.",
+    "de": "LIVE-RAUM: Der Videoraum der Community.",
+    "ru": "ОНЛАЙН-КОМНАТА: Видеокомната сообщества.",
+    "fr": "SALLE EN DIRECT : La salle vidéo de la communauté."
+  },
+  "ARSENAL: Herramientas para avanzar más rápido: IA, enfoque y números.": {
+    "pt": "ARSENAL: Ferramentas para avançar mais rápido: IA, foco e números.",
+    "de": "ARSENAL: Werkzeuge, um schneller voranzukommen: KI, Fokus und Zahlen.",
+    "ru": "АРСЕНАЛ: Инструменты, чтобы двигаться быстрее: ИИ, фокус и цифры.",
+    "fr": "ARSENAL : Des outils pour avancer plus vite : IA, focus et chiffres."
+  },
+  "MISIONES: Tus misiones de hoy y la energía que dan.": {
+    "pt": "MISSÕES: Suas missões de hoje e a energia que elas dão.",
+    "de": "MISSIONEN: Deine Missionen von heute und die Energie, die sie bringen.",
+    "ru": "МИССИИ: Ваши миссии на сегодня и энергия за них.",
+    "fr": "MISSIONS : Tes missions du jour et l'énergie qu'elles rapportent."
+  },
+  "CLASES: Las próximas clases en vivo y las repeticiones.": {
+    "pt": "AULAS: As próximas aulas ao vivo e as gravações.",
+    "de": "KURSE: Die nächsten Live-Kurse und die Aufzeichnungen.",
+    "ru": "ЗАНЯТИЯ: Ближайшие онлайн-занятия и записи.",
+    "fr": "COURS : Les prochains cours en direct et les rediffusions."
+  },
+  "RECURSOS: Los materiales de la comunidad.": {
+    "pt": "RECURSOS: Os materiais da comunidade.",
+    "de": "RESSOURCEN: Die Materialien der Community.",
+    "ru": "МАТЕРИАЛЫ: Учебные материалы сообщества.",
+    "fr": "RESSOURCES : Les supports de la communauté."
+  },
+  "MIEMBROS: Quién forma parte de esta comunidad.": {
+    "pt": "MEMBROS: Quem faz parte desta comunidade.",
+    "de": "MITGLIEDER: Wer zu dieser Community gehört.",
+    "ru": "УЧАСТНИКИ: Кто состоит в этом сообществе.",
+    "fr": "MEMBRES : Qui fait partie de cette communauté."
+  },
+  "CONSEJO: Aquí se proponen y se votan las decisiones de la comunidad. Se abre con 5.000⚡.": {
+    "pt": "CONSELHO: Aqui se propõem e se votam as decisões da comunidade. Abre com 5.000⚡.",
+    "de": "RAT: Hier werden Entscheidungen der Community vorgeschlagen und abgestimmt. Öffnet sich ab 5.000⚡.",
+    "ru": "СОВЕТ: Здесь предлагают решения сообщества и голосуют за них. Открывается с 5 000⚡.",
+    "fr": "CONSEIL : Ici, on propose et on vote les décisions de la communauté. S'ouvre à partir de 5 000⚡."
+  },
+  "PAYPAL: Pagas en PayPal. {b} no ve los datos de tu tarjeta.": {
+    "pt": "PAYPAL: Você paga no PayPal. {b} não vê os dados do seu cartão.",
+    "de": "PAYPAL: Du bezahlst bei PayPal. {b} sieht deine Kartendaten nicht.",
+    "ru": "PAYPAL: Вы платите в PayPal. {b} не видит данные вашей карты.",
+    "fr": "PAYPAL : Tu paies sur PayPal. {b} ne voit pas les données de ta carte."
+  },
+  "CRIPTO: Creando tu cobro. Se confirma solo cuando llega el pago.": {
+    "pt": "CRIPTO: Criando sua cobrança. Só se confirma quando o pagamento chega.",
+    "de": "KRYPTO: Deine Zahlung wird erstellt. Sie gilt erst als bestätigt, wenn das Geld ankommt.",
+    "ru": "КРИПТО: Создаём ваш платёж. Он подтверждается, только когда деньги поступят.",
+    "fr": "CRYPTO : Création de ton paiement. Il n'est confirmé qu'à l'arrivée de l'argent."
+  },
+  "TARJETA: Pagas en la ventana de Paddle. {b} no guarda tu tarjeta.": {
+    "pt": "CARTÃO: Você paga na janela da Paddle. {b} não guarda seu cartão.",
+    "de": "KARTE: Du bezahlst im Paddle-Fenster. {b} speichert deine Karte nicht.",
+    "ru": "КАРТА: Вы платите в окне Paddle. {b} не хранит вашу карту.",
+    "fr": "CARTE : Tu paies dans la fenêtre de Paddle. {b} ne garde pas ta carte."
+  },
+  "ENERGÍA: Usando tu energía (⚡) para desbloquear esto.": {
+    "pt": "ENERGIA: Usando sua energia (⚡) para desbloquear isto.",
+    "de": "ENERGIE: Deine Energie (⚡) wird eingesetzt, um das freizuschalten.",
+    "ru": "ЭНЕРГИЯ: Тратим вашу энергию (⚡), чтобы открыть это.",
+    "fr": "ÉNERGIE : Ton énergie (⚡) sert à débloquer ceci."
+  },
+  "MODO ENFOQUE: +1⚡ por minuto, hasta 120 al día.": {
+    "pt": "MODO FOCO: +1⚡ por minuto, até 120 por dia.",
+    "de": "FOKUS-MODUS: +1⚡ pro Minute, bis zu 120 am Tag.",
+    "ru": "РЕЖИМ ФОКУСА: +1⚡ в минуту, до 120 в день.",
+    "fr": "MODE FOCUS : +1⚡ par minute, jusqu'à 120 par jour."
+  },
+  "DESCARGA: Bajando el archivo a tu equipo.": {
+    "pt": "DOWNLOAD: Baixando o arquivo para o seu dispositivo.",
+    "de": "DOWNLOAD: Die Datei wird auf dein Gerät geladen.",
+    "ru": "ЗАГРУЗКА: Сохраняем файл на ваше устройство.",
+    "fr": "TÉLÉCHARGEMENT : Le fichier s'enregistre sur ton appareil."
+  },
+  "SESIÓN: Cerrando tu sesión en este equipo.": {
+    "pt": "SESSÃO: Encerrando sua sessão neste dispositivo.",
+    "de": "SITZUNG: Du wirst auf diesem Gerät abgemeldet.",
+    "ru": "СЕАНС: Выходим из аккаунта на этом устройстве.",
+    "fr": "SESSION : Déconnexion sur cet appareil."
+  },
+  "ARQUITECTO": {
+    "pt": "ARQUITETO",
+    "de": "ARCHITEKT",
+    "ru": "АРХИТЕКТОР",
+    "fr": "ARCHITECTE"
+  },
+  "Abrir Codex": {
+    "pt": "Abrir o Codex",
+    "de": "Codex öffnen",
+    "ru": "Открыть Codex",
+    "fr": "Ouvrir le Codex"
+  },
+  "ALERTA: 1 CLIENTE POTENCIAL SIN CONTACTAR EN EL RADAR": {
+    "pt": "ALERTA: 1 CLIENTE POTENCIAL SEM CONTATO NO RADAR",
+    "de": "ALARM: 1 INTERESSENT IM RADAR NOCH NICHT KONTAKTIERT",
+    "ru": "ТРЕВОГА: 1 ПОТЕНЦИАЛЬНЫЙ КЛИЕНТ НА РАДАРЕ ЕЩЁ БЕЗ КОНТАКТА",
+    "fr": "ALERTE : 1 PROSPECT PAS ENCORE CONTACTÉ SUR LE RADAR"
+  },
+  "ALERTA: {n} CLIENTES POTENCIALES SIN CONTACTAR EN EL RADAR": {
+    "pt": "ALERTA: {n} CLIENTES POTENCIAIS SEM CONTATO NO RADAR",
+    "de": "ALARM: {n} INTERESSENTEN IM RADAR NOCH NICHT KONTAKTIERT",
+    "ru": "ТРЕВОГА: ПОТЕНЦИАЛЬНЫХ КЛИЕНТОВ НА РАДАРЕ БЕЗ КОНТАКТА: {n}",
+    "fr": "ALERTE : {n} PROSPECTS PAS ENCORE CONTACTÉS SUR LE RADAR"
+  },
+  "SISTEMA: 7 ROTACIONES DE GRACIA SI UN PAGO FALLA": {
+    "pt": "SISTEMA: 7 ROTAÇÕES DE GRAÇA SE UM PAGAMENTO FALHAR",
+    "de": "SYSTEM: 7 GNADEN-ROTATIONEN, FALLS EINE ZAHLUNG FEHLSCHLÄGT",
+    "ru": "СИСТЕМА: 7 ОБОРОТОВ МИЛОСТИ, ЕСЛИ ПЛАТЁЖ НЕ ПРОШЁЛ",
+    "fr": "SYSTÈME : 7 ROTATIONS DE GRÂCE SI UN PAIEMENT ÉCHOUE"
+  },
+  "SISTEMA: 1 NODO EN SUS 7 ROTACIONES DE GRACIA": {
+    "pt": "SISTEMA: 1 NÓ EM SUAS 7 ROTAÇÕES DE GRAÇA",
+    "de": "SYSTEM: 1 KNOTEN IN SEINEN 7 GNADEN-ROTATIONEN",
+    "ru": "СИСТЕМА: 1 УЗЕЛ В СВОИХ 7 ОБОРОТАХ МИЛОСТИ",
+    "fr": "SYSTÈME : 1 NŒUD DANS SES 7 ROTATIONS DE GRÂCE"
+  },
+  "SISTEMA: {n} NODOS EN SUS 7 ROTACIONES DE GRACIA": {
+    "pt": "SISTEMA: {n} NÓS EM SUAS 7 ROTAÇÕES DE GRAÇA",
+    "de": "SYSTEM: {n} KNOTEN IN IHREN 7 GNADEN-ROTATIONEN",
+    "ru": "СИСТЕМА: УЗЛОВ В 7 ОБОРОТАХ МИЛОСТИ: {n}",
+    "fr": "SYSTÈME : {n} NŒUDS DANS LEURS 7 ROTATIONS DE GRÂCE"
   }
 };

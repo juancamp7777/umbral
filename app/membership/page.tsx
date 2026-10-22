@@ -9,6 +9,7 @@ import { useAuth } from "../context/AuthContext";
 import { toast, Toaster } from "sonner";
 import { useLang } from "@/context/LanguageContext";
 import CryptoPayButton from "@/components/CryptoPayButton";
+import { LEGACY_CRYPTO_LINKS_ENABLED } from "@/lib/config";
 
 declare global {
   interface Window {
@@ -329,8 +330,15 @@ function MembershipContent() {
 
       if (paypalButtons.current && containerRef.current && isMounted.current) {
         window.requestAnimationFrame(async () => {
-          await paypalButtons.current.render(containerRef.current);
-          console.log("✅ [BÓVEDA]: Botones manifestados");
+          try {
+            await paypalButtons.current.render(containerRef.current);
+            console.log("✅ [BÓVEDA]: Botones manifestados");
+          } catch (e) {
+            // Si la persona sale de la página (o los botones se rearman) mientras PayPal todavía
+            // los dibuja, PayPal cancela ese dibujo ("zoid destroyed all components"). No afecta
+            // ningún pago: solo se registra, en vez de quedar como error suelto en la página.
+            if (isMounted.current) console.warn("PayPal no terminó de dibujar los botones:", e);
+          }
         });
       }
     } catch (e) { console.warn("Fallo preventivo:", e); }
@@ -474,8 +482,8 @@ function MembershipContent() {
         />
       )}
 
-      {/* METAMASK BOTÓN */}
-      {(searchParams.get("type") === "founding" || searchParams.get("type") === "extra_node") && (
+      {/* METAMASK BOTÓN. Escondido hasta que estos pagos se confirmen (ver lib/config). */}
+      {LEGACY_CRYPTO_LINKS_ENABLED && (searchParams.get("type") === "founding" || searchParams.get("type") === "extra_node") && (
         <button onClick={handleMetaMaskPayment} className="w-full mt-6 group relative p-[1px] rounded-2xl bg-gradient-to-br from-orange-600 via-orange-500 to-amber-600 transition-all duration-500 hover:scale-[1.02] shadow-[0_0_40px_rgba(234,179,8,0.2)] hover:shadow-[0_0_60px_rgba(234,179,8,0.4)] overflow-hidden">
           <div className="flex items-center justify-center gap-4 w-full h-full bg-[#050505] hover:bg-transparent transition-all duration-700 py-5 rounded-2xl px-6 relative overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />

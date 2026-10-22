@@ -2434,6 +2434,7 @@ async function handleDeleteCommunity() {
           {tabs.map((tab) => (
             <button
               key={tab.id}
+              data-codex-tab={tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`flex flex-auto items-center justify-center gap-2 rounded-2xl px-4 py-3 text-[14px] font-semibold transition ${
                 activeTab === tab.id
@@ -2449,6 +2450,7 @@ async function handleDeleteCommunity() {
           {/* 🏛️ NODO MAESTRO: CÁMARA DE SOMBRAS (SINCRONÍA AUTOMÁTICA) */}
           <div className="relative group flex-auto">
             <button
+              data-codex-tab="council"
               onClick={() => {
                 const userEnergy = effectiveEnergy;
                 const hasEnergyAccess = userEnergy >= 5000;
