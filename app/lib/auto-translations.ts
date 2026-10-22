@@ -8934,5 +8934,125 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "UBRL-Zusammenfassung:",
     "ru": "Сводка UBRL:",
     "fr": "Résumé d'UBRL :"
+  },
+  "Membresía": {
+    "pt": "Assinatura",
+    "de": "Mitgliedschaft",
+    "ru": "Членство",
+    "fr": "Abonnement"
+  },
+  "Pago": {
+    "pt": "Pagamento",
+    "de": "Zahlung",
+    "ru": "Платёж",
+    "fr": "Paiement"
+  },
+  "Suscripción": {
+    "pt": "Assinatura recorrente",
+    "de": "Abo",
+    "ru": "Подписка",
+    "fr": "Souscription"
+  },
+  "Pagado": {
+    "pt": "Pago",
+    "de": "Bezahlt",
+    "ru": "Оплачено",
+    "fr": "Payé"
+  },
+  "Pendiente": {
+    "pt": "Pendente",
+    "de": "Ausstehend",
+    "ru": "В ожидании",
+    "fr": "En attente"
+  },
+  "No completado": {
+    "pt": "Não concluído",
+    "de": "Nicht abgeschlossen",
+    "ru": "Не завершено",
+    "fr": "Non finalisé"
+  },
+  "Mis compras": {
+    "pt": "Minhas compras",
+    "de": "Meine Käufe",
+    "ru": "Мои покупки",
+    "fr": "Mes achats"
+  },
+  "Inicia sesión para ver lo que has comprado.": {
+    "pt": "Entre para ver o que você comprou.",
+    "de": "Melde dich an, um deine Käufe zu sehen.",
+    "ru": "Войдите, чтобы увидеть свои покупки.",
+    "fr": "Connecte-toi pour voir tes achats."
+  },
+  "Todo lo que pagaste en Umbral, con su estado y su referencia de pago.": {
+    "pt": "Tudo o que você pagou no Umbral, com status e referência de pagamento.",
+    "de": "Alles, was du auf Umbral bezahlt hast, mit Status und Zahlungsreferenz.",
+    "ru": "Всё, что вы оплатили в Umbral, со статусом и номером платежа.",
+    "fr": "Tout ce que tu as payé sur Umbral, avec son statut et sa référence de paiement."
+  },
+  "Total pagado": {
+    "pt": "Total pago",
+    "de": "Insgesamt bezahlt",
+    "ru": "Всего оплачено",
+    "fr": "Total payé"
+  },
+  "Créditos de IA": {
+    "pt": "Créditos de IA",
+    "de": "KI-Guthaben",
+    "ru": "ИИ-кредиты",
+    "fr": "Crédits IA"
+  },
+  "No activo": {
+    "pt": "Não ativo",
+    "de": "Nicht aktiv",
+    "ru": "Не активно",
+    "fr": "Non actif"
+  },
+  "No se pudieron cargar tus compras. Recarga la página.": {
+    "pt": "Não foi possível carregar suas compras. Recarregue a página.",
+    "de": "Deine Käufe konnten nicht geladen werden. Lade die Seite neu.",
+    "ru": "Не удалось загрузить покупки. Обновите страницу.",
+    "fr": "Impossible de charger tes achats. Recharge la page."
+  },
+  "Todavía no tienes compras": {
+    "pt": "Você ainda não tem compras",
+    "de": "Du hast noch keine Käufe",
+    "ru": "У вас пока нет покупок",
+    "fr": "Tu n'as pas encore d'achats"
+  },
+  "Cuando compres un curso, una clase o una membresía, aparecerá aquí.": {
+    "pt": "Quando você comprar um curso, uma aula ou uma assinatura, aparecerá aqui.",
+    "de": "Wenn du einen Kurs, eine Klasse oder eine Mitgliedschaft kaufst, erscheint sie hier.",
+    "ru": "Когда вы купите курс, занятие или членство, оно появится здесь.",
+    "fr": "Quand tu achèteras un cours, une classe ou un abonnement, il apparaîtra ici."
+  },
+  "hasta": {
+    "pt": "até",
+    "de": "bis",
+    "ru": "до",
+    "fr": "jusqu'au"
+  },
+  "Copiar referencia": {
+    "pt": "Copiar referência",
+    "de": "Referenz kopieren",
+    "ru": "Скопировать номер",
+    "fr": "Copier la référence"
+  },
+  "Copiado ✓": {
+    "pt": "Copiado ✓",
+    "de": "Kopiert ✓",
+    "ru": "Скопировано ✓",
+    "fr": "Copié ✓"
+  },
+  "Ref.": {
+    "pt": "Ref.",
+    "de": "Ref.",
+    "ru": "Номер",
+    "fr": "Réf."
+  },
+  "¿Falta un pago? Abre el chat de UBRL y mándale la captura del comprobante: la revisa al momento.": {
+    "pt": "Falta um pagamento? Abra o chat do UBRL e envie a captura do comprovante: ele verifica na hora.",
+    "de": "Fehlt eine Zahlung? Öffne den UBRL-Chat und schick einen Screenshot des Belegs: Er prüft ihn sofort.",
+    "ru": "Не видите платёж? Откройте чат UBRL и отправьте скриншот квитанции — он проверит сразу.",
+    "fr": "Un paiement manque ? Ouvre le chat UBRL et envoie la capture du reçu : il la vérifie tout de suite."
   }
 };

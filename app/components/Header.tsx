@@ -141,6 +141,15 @@ export default function Header() {
                 </span>
               </Link>
 
+              {user && (
+                <Link
+                  href="/purchases"
+                  className="text-[10px] font-black text-gray-500 hover:text-blue-400 uppercase tracking-widest transition-colors shrink-0"
+                >
+                  {tL(lang, "Mis compras", "My purchases")}
+                </Link>
+              )}
+
               <Link
                 href="/support"
                 className="text-[10px] font-black text-gray-500 hover:text-blue-400 uppercase tracking-widest transition-colors shrink-0"
