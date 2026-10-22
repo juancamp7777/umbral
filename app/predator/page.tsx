@@ -74,9 +74,6 @@ export default function PredatorPage() {
 
       {/* MAPA EN VIVO (gancho público, anonimizado) */}
       <section className="max-w-6xl mx-auto px-6 py-10">
-        <p className="text-center text-[10px] font-black uppercase tracking-[0.4em] text-gray-500 mb-4">
-          {tL(lang, "Inteligencia capturada en tiempo real", "Intelligence captured in real time")}
-        </p>
         <GlobalTelemetryMap lang={lang} />
       </section>
 

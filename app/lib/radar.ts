@@ -119,7 +119,24 @@ export function platformOf(raw: string): string {
   }
 }
 
-// Centro aproximado de cada país (para el mapa). Solo se usa si la persona dijo su país.
+/**
+ * País de la publicación según el enlace, cuando la red lo dice: LinkedIn suele publicar perfiles
+ * y posts bajo el subdominio del país de su autor (co.linkedin.com = Colombia, uk = Reino Unido).
+ * Devuelve el código ISO (solo si está en el mapa) o null. Nunca adivina por el idioma.
+ */
+export function countryFromUrl(raw: string): string | null {
+  try {
+    const host = new URL(raw).hostname.toLowerCase();
+    const m = host.match(/^([a-z]{2})\.linkedin\.com$/);
+    if (!m) return null;
+    const cc = m[1] === "uk" ? "GB" : m[1].toUpperCase();
+    return COUNTRY_CENTROIDS[cc] ? cc : null;
+  } catch {
+    return null;
+  }
+}
+
+// Centro aproximado de cada país (para el mapa). Solo se usa si se sabe el país del autor.
 export const COUNTRY_CENTROIDS: Record<string, [number, number, string]> = {
   AR: [-34.0, -64.0, "Argentina"], AU: [-25.3, 133.8, "Australia"], AT: [47.5, 14.6, "Austria"],
   BE: [50.5, 4.5, "Bélgica"], BO: [-16.3, -63.6, "Bolivia"], BR: [-14.2, -51.9, "Brasil"],

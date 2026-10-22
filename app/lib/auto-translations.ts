@@ -9648,5 +9648,251 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "Erneut versuchen",
     "ru": "Повторить",
     "fr": "Réessayer"
+  },
+  "Cargando tu panel…": {
+    "pt": "Carregando seu painel…",
+    "de": "Dein Dashboard wird geladen…",
+    "ru": "Загружаем вашу панель…",
+    "fr": "Chargement de ton tableau de bord…"
+  },
+  "Crea tu comunidad gratis": {
+    "pt": "Crie sua comunidade grátis",
+    "de": "Erstelle deine Community kostenlos",
+    "ru": "Создайте своё сообщество бесплатно",
+    "fr": "Crée ta communauté gratuitement"
+  },
+  "Con tu cuenta tienes tu panel: tu nivel, tus compras y, si creas una comunidad, tus ventas y clientes.": {
+    "pt": "Com sua conta você tem seu painel: seu nível, suas compras e, se criar uma comunidade, suas vendas e clientes.",
+    "de": "Mit deinem Konto hast du dein Dashboard: dein Level, deine Käufe und, wenn du eine Community erstellst, deine Verkäufe und Kunden.",
+    "ru": "С аккаунтом у вас есть своя панель: уровень, покупки, а если создадите сообщество — продажи и клиенты.",
+    "fr": "Avec ton compte tu as ton tableau de bord : ton niveau, tes achats et, si tu crées une communauté, tes ventes et tes clients."
+  },
+  "Tu nivel, tu comisión con Umbral y atajos a lo que más usas.": {
+    "pt": "Seu nível, sua comissão com a Umbral e atalhos para o que você mais usa.",
+    "de": "Dein Level, deine Gebühr bei Umbral und Abkürzungen zu dem, was du am meisten nutzt.",
+    "ru": "Ваш уровень, ваша комиссия Umbral и быстрые ссылки на то, чем вы пользуетесь чаще всего.",
+    "fr": "Ton niveau, ta commission avec Umbral et des raccourcis vers ce que tu utilises le plus."
+  },
+  "Tu nivel, tu energía y atajos a lo que más usas.": {
+    "pt": "Seu nível, sua energia e atalhos para o que você mais usa.",
+    "de": "Dein Level, deine Energie und Abkürzungen zu dem, was du am meisten nutzt.",
+    "ru": "Ваш уровень, ваша энергия и быстрые ссылки на то, чем вы пользуетесь чаще всего.",
+    "fr": "Ton niveau, ton énergie et des raccourcis vers ce que tu utilises le plus."
+  },
+  "Tu nivel": {
+    "pt": "Seu nível",
+    "de": "Dein Level",
+    "ru": "Ваш уровень",
+    "fr": "Ton niveau"
+  },
+  "Experiencia": {
+    "pt": "Experiência",
+    "de": "Erfahrung",
+    "ru": "Опыт",
+    "fr": "Expérience"
+  },
+  "Avance al siguiente nivel": {
+    "pt": "Progresso para o próximo nível",
+    "de": "Fortschritt zum nächsten Level",
+    "ru": "Прогресс до следующего уровня",
+    "fr": "Progression vers le niveau suivant"
+  },
+  "{x} de {n} de experiencia para el nivel {l}.": {
+    "pt": "{x} de {n} de experiência para o nível {l}.",
+    "de": "{x} von {n} Erfahrung bis Level {l}.",
+    "ru": "{x} из {n} опыта до уровня {l}.",
+    "fr": "{x} sur {n} d'expérience pour le niveau {l}."
+  },
+  "Llegaste al nivel más alto.": {
+    "pt": "Você chegou ao nível mais alto.",
+    "de": "Du hast das höchste Level erreicht.",
+    "ru": "Вы достигли самого высокого уровня.",
+    "fr": "Tu as atteint le niveau le plus haut."
+  },
+  "La experiencia sube con lo que haces: publicar, recibir me gusta, ir a clases en vivo, vender e invitar. Gastar energía no la baja.": {
+    "pt": "A experiência sobe com o que você faz: publicar, receber curtidas, ir a aulas ao vivo, vender e convidar. Gastar energia não a diminui.",
+    "de": "Erfahrung wächst mit dem, was du tust: posten, Likes bekommen, an Live-Kursen teilnehmen, verkaufen und einladen. Energie ausgeben senkt sie nicht.",
+    "ru": "Опыт растёт от ваших действий: публикации, лайки, живые занятия, продажи и приглашения. Трата энергии его не уменьшает.",
+    "fr": "L'expérience augmente avec ce que tu fais : publier, recevoir des j'aime, suivre des cours en direct, vendre et inviter. Dépenser de l'énergie ne la fait pas baisser."
+  },
+  "Tu cuenta": {
+    "pt": "Sua conta",
+    "de": "Dein Konto",
+    "ru": "Ваш аккаунт",
+    "fr": "Ton compte"
+  },
+  "Sección X": {
+    "pt": "Seção X",
+    "de": "Bereich X",
+    "ru": "Раздел X",
+    "fr": "Section X"
+  },
+  "Ya la abriste: cómo se compara Umbral con otras plataformas.": {
+    "pt": "Você já a desbloqueou: como a Umbral se compara a outras plataformas.",
+    "de": "Freigeschaltet: wie sich Umbral mit anderen Plattformen vergleicht.",
+    "ru": "Вы уже открыли его: как Umbral выглядит на фоне других платформ.",
+    "fr": "Tu l'as débloquée : comment Umbral se compare aux autres plateformes."
+  },
+  "Se abre en el nivel {l} ({name}). Te faltan {n} de experiencia.": {
+    "pt": "Abre no nível {l} ({name}). Faltam {n} de experiência.",
+    "de": "Öffnet ab Level {l} ({name}). Dir fehlen noch {n} Erfahrung.",
+    "ru": "Откроется на уровне {l} ({name}). Не хватает {n} опыта.",
+    "fr": "S'ouvre au niveau {l} ({name}). Il te manque {n} d'expérience."
+  },
+  "Abrir Sección X": {
+    "pt": "Abrir Seção X",
+    "de": "Bereich X öffnen",
+    "ru": "Открыть раздел X",
+    "fr": "Ouvrir la Section X"
+  },
+  "Dónde están": {
+    "pt": "Onde estão",
+    "de": "Wo sie sind",
+    "ru": "Где они",
+    "fr": "Où ils sont"
+  },
+  "{n} en esta lista · {m} en el mapa": {
+    "pt": "{n} nesta lista · {m} no mapa",
+    "de": "{n} in dieser Liste · {m} auf der Karte",
+    "ru": "{n} в этом списке · {m} на карте",
+    "fr": "{n} dans cette liste · {m} sur la carte"
+  },
+  "Mapa con el país de cada cliente de esta lista": {
+    "pt": "Mapa com o país de cada cliente desta lista",
+    "de": "Karte mit dem Land jedes Interessenten dieser Liste",
+    "ru": "Карта со страной каждого клиента из этого списка",
+    "fr": "Carte avec le pays de chaque prospect de cette liste"
+  },
+  "Sin país conocido": {
+    "pt": "País desconhecido",
+    "de": "Land unbekannt",
+    "ru": "Страна неизвестна",
+    "fr": "Pays inconnu"
+  },
+  "Verde: encaje alto. Solo ubicamos a quien dice dónde está o publica desde un enlace de su país; al resto no lo adivinamos.": {
+    "pt": "Verde: alta compatibilidade. Só localizamos quem diz onde está ou publica a partir de um link do seu país; os demais não adivinhamos.",
+    "de": "Grün: hohe Passung. Wir verorten nur, wer sagt, wo er ist, oder über einen Länder-Link postet; den Rest raten wir nicht.",
+    "ru": "Зелёный: высокое совпадение. Мы отмечаем только тех, кто сам указывает, где находится, или публикует со ссылки своей страны; остальных не угадываем.",
+    "fr": "Vert : forte adéquation. Nous ne plaçons que ceux qui disent où ils sont ou publient depuis un lien de leur pays ; nous ne devinons pas le reste."
+  },
+  "Dónde está la gente que pide ayuda": {
+    "pt": "Onde está quem está pedindo ajuda",
+    "de": "Wo die Menschen sind, die um Hilfe bitten",
+    "ru": "Где люди, которые просят помощи",
+    "fr": "Où sont les gens qui demandent de l'aide"
+  },
+  "Lo que el radar ha encontrado, por país. Sin nombres ni mensajes.": {
+    "pt": "O que o radar encontrou, por país. Sem nomes nem mensagens.",
+    "de": "Was der Radar gefunden hat, nach Land. Ohne Namen oder Nachrichten.",
+    "ru": "Что нашёл радар, по странам. Без имён и сообщений.",
+    "fr": "Ce que le radar a trouvé, par pays. Sans noms ni messages."
+  },
+  "personas con país conocido": {
+    "pt": "pessoas com país conhecido",
+    "de": "Personen mit bekanntem Land",
+    "ru": "человек с известной страной",
+    "fr": "personnes au pays connu"
+  },
+  "Mapa con los países donde el radar encontró personas": {
+    "pt": "Mapa com os países onde o radar encontrou pessoas",
+    "de": "Karte der Länder, in denen der Radar Menschen gefunden hat",
+    "ru": "Карта стран, где радар нашёл людей",
+    "fr": "Carte des pays où le radar a trouvé des personnes"
+  },
+  "El mapa se llena a medida que el radar encuentra a personas que dicen dónde están.": {
+    "pt": "O mapa vai se enchendo conforme o radar encontra pessoas que dizem onde estão.",
+    "de": "Die Karte füllt sich, sobald der Radar Menschen findet, die sagen, wo sie sind.",
+    "ru": "Карта заполняется по мере того, как радар находит людей, которые указывают, где они.",
+    "fr": "La carte se remplit à mesure que le radar trouve des personnes qui disent où elles sont."
+  },
+  "Países": {
+    "pt": "Países",
+    "de": "Länder",
+    "ru": "Страны",
+    "fr": "Pays"
+  },
+  "Dónde lo publicaron": {
+    "pt": "Onde publicaram",
+    "de": "Wo sie es gepostet haben",
+    "ru": "Где опубликовали",
+    "fr": "Où ils l'ont publié"
+  },
+  "Ventas y estadísticas": {
+    "pt": "Vendas e estatísticas",
+    "de": "Verkäufe und Statistiken",
+    "ru": "Продажи и статистика",
+    "fr": "Ventes et statistiques"
+  },
+  "Lo que vendiste y cómo va tu comunidad.": {
+    "pt": "O que você vendeu e como vai sua comunidade.",
+    "de": "Was du verkauft hast und wie es deiner Community geht.",
+    "ru": "Что вы продали и как идут дела в сообществе.",
+    "fr": "Ce que tu as vendu et comment va ta communauté."
+  },
+  "Tus comunidades y sus enlaces.": {
+    "pt": "Suas comunidades e seus links.",
+    "de": "Deine Communities und ihre Links.",
+    "ru": "Ваши сообщества и их ссылки.",
+    "fr": "Tes communautés et leurs liens."
+  },
+  "Tus contactos, por etapa.": {
+    "pt": "Seus contatos, por etapa.",
+    "de": "Deine Kontakte, nach Phase.",
+    "ru": "Ваши контакты по этапам.",
+    "fr": "Tes contacts, par étape."
+  },
+  "Lo que te escriben en el chat.": {
+    "pt": "O que te escrevem no chat.",
+    "de": "Was dir im Chat geschrieben wird.",
+    "ru": "Что вам пишут в чате.",
+    "fr": "Ce qu'on t'écrit dans le chat."
+  },
+  "Recompensas de creador": {
+    "pt": "Recompensas de criador",
+    "de": "Creator-Belohnungen",
+    "ru": "Награды автора",
+    "fr": "Récompenses de créateur"
+  },
+  "Tu comisión baja mientras más vendes.": {
+    "pt": "Sua comissão diminui quanto mais você vende.",
+    "de": "Deine Gebühr sinkt, je mehr du verkaufst.",
+    "ru": "Чем больше продаёте, тем ниже комиссия.",
+    "fr": "Ta commission baisse à mesure que tu vends plus."
+  },
+  "Crear una comunidad": {
+    "pt": "Criar uma comunidade",
+    "de": "Eine Community erstellen",
+    "ru": "Создать сообщество",
+    "fr": "Créer une communauté"
+  },
+  "Abre otra comunidad, gratis.": {
+    "pt": "Abra outra comunidade, grátis.",
+    "de": "Eröffne eine weitere Community, kostenlos.",
+    "ru": "Откройте ещё одно сообщество бесплатно.",
+    "fr": "Ouvre une autre communauté, gratuitement."
+  },
+  "Lo que pagaste, con su estado y referencia.": {
+    "pt": "O que você pagou, com status e referência.",
+    "de": "Was du bezahlt hast, mit Status und Referenz.",
+    "ru": "Что вы оплатили, со статусом и номером платежа.",
+    "fr": "Ce que tu as payé, avec son statut et sa référence."
+  },
+  "Donde participo": {
+    "pt": "Onde participo",
+    "de": "Wo ich dabei bin",
+    "ru": "Где я участвую",
+    "fr": "Où je participe"
+  },
+  "Las comunidades en las que estás.": {
+    "pt": "As comunidades das quais você faz parte.",
+    "de": "Die Communities, in denen du bist.",
+    "ru": "Сообщества, в которых вы состоите.",
+    "fr": "Les communautés dont tu fais partie."
+  },
+  "Encuentra comunidades nuevas.": {
+    "pt": "Encontre comunidades novas.",
+    "de": "Finde neue Communities.",
+    "ru": "Находите новые сообщества.",
+    "fr": "Trouve de nouvelles communautés."
   }
 };

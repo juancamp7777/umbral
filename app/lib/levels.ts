@@ -44,6 +44,11 @@ export function levelFor(xp: number, lang: string): LevelInfo {
   return { level: i + 1, name: tL(lang, cur.es, cur.en), min: cur.min, next: nxt ? nxt.min : null, progress };
 }
 
+/** Experiencia con la que empieza un nivel (1 = primer nivel). */
+export function minXpForLevel(level: number): number {
+  return LEVELS[Math.max(0, Math.min(LEVELS.length, Math.floor(level)) - 1)]?.min ?? 0;
+}
+
 export function formatEnergy(n: number, lang: string): string {
   try {
     return new Intl.NumberFormat(lang === "es" ? "es-CO" : lang || "en").format(Math.round(Number(n) || 0));

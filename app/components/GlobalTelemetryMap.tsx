@@ -1,232 +1,107 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import {
-  ComposableMap,
-  Geographies,
-  Geography,
-  Marker,
-  Sphere,
-  Graticule,
-} from "react-simple-maps";
 import { supabase } from "@/lib/supabaseClient";
-import { translations } from "@/lib/languages";
+import { tL } from "@/lib/languages";
+import LeadsMap, { type MapPoint } from "./LeadsMap";
 
-// 🛡️ REEMPLAZA LA URL VIEJA POR ESTA:
-const geoUrl = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
+/**
+ * 🌍 Mapa público de MarketPredator (página de venta): en qué países encontró el radar gente
+ * pidiendo ayuda, sumando los resultados de todos, sin nombres, enlaces ni mensajes
+ * (vista anónima radar_map_public).
+ * Antes este mapa también ubicaba por IP a cada visitante y compartía su ciudad con los demás
+ * ("operadores"), y su contador solo sumaba los puntos con coordenadas: se quitó lo primero y el
+ * contador ahora dice exactamente qué cuenta.
+ */
+
+type Row = { lat: number; lng: number; hits: number; source_platform: string | null; location_country: string | null };
 
 export default function GlobalTelemetryMap({ lang }: { lang: string }) {
-  // Diccionario con respaldo a inglés para cualquier clave faltante (6 idiomas)
-  const t: any = { ...(translations.en || {}), ...(translations[lang] || {}) };
-  const [leads, setLeads] = useState<any[]>([]);
-  const [operators, setOperators] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [rows, setRows] = useState<Row[] | null>(null);
 
   useEffect(() => {
-    // 1. CARGAR LEADS
-    async function fetchLeads() {
-      // 🔒 Mapa PÚBLICO y ANONIMIZADO: lee la vista agregada
-      // (país + plataforma + lat/lng redondeada + conteo; sin handles, mensajes ni ciudad)
-      const { data } = await supabase
-        .from("radar_map_public")
-        .select("lat, lng, hits, source_platform, location_country");
-
-      if (data) {
-        setLeads(data);
-        console.log("📡 Puntos de telemetría (anonimizados):", data.length);
-      }
-      setLoading(false);
-    }
-    fetchLeads();
-
-    // 2. CONFIGURAR PRESENCIA Y RASTREO AUTOMÁTICO
-    const channel = supabase.channel("umbral_presence", {
-      config: { presence: { key: "user" } },
-    });
-
-    channel
-      .on("presence", { event: "sync" }, () => {
-        const state = channel.presenceState();
-        const activeUsers = Object.values(state).flat();
-        setOperators(activeUsers);
-      })
-      .subscribe(async (status) => {
-        if (status === "SUBSCRIBED") {
-          // 📡 BYPASS DE SEGURIDAD: Geolocalización por IP (Silenciosa y Global)
-          try {
-            const response = await fetch("https://ipapi.co/json/");
-            const data = await response.json();
-
-            if (data.latitude && data.longitude) {
-              channel.track({
-                online_at: new Date().toISOString(),
-                lat: data.latitude,
-                lng: data.longitude,
-                city: data.city,
-              });
-              console.log(
-                `🚀 Nodo detectado automáticamente: ${data.city}, ${data.country_name}`,
-              );
-            } else {
-              // Registro básico si la API falla
-              channel.track({ online_at: new Date().toISOString() });
-            }
-          } catch (error) {
-            console.error("⚠️ Fallo en el radar de IP:", error);
-            channel.track({ online_at: new Date().toISOString() });
-          }
-        }
+    let alive = true;
+    supabase
+      .from("radar_map_public")
+      .select("lat, lng, hits, source_platform, location_country")
+      .then(({ data }) => {
+        if (alive) setRows((data as Row[]) || []);
       });
-
     return () => {
-      supabase.removeChannel(channel);
+      alive = false;
     };
   }, []);
 
+  // Un punto por país; las redes, aparte, para la lista de la derecha.
+  const points: MapPoint[] = [];
+  const platforms = new Map<string, number>();
+  for (const r of rows || []) {
+    const hits = Number(r.hits) || 0;
+    const key = String(r.location_country || `${r.lat},${r.lng}`);
+    const prev = points.find((p) => p.key === key);
+    if (prev) prev.count += hits;
+    else points.push({ key, lat: Number(r.lat), lng: Number(r.lng), count: hits, label: String(r.location_country || "") });
+    const platform = String(r.source_platform || "").trim();
+    if (platform) platforms.set(platform, (platforms.get(platform) || 0) + hits);
+  }
+  points.sort((a, b) => b.count - a.count);
+  const total = points.reduce((n, p) => n + p.count, 0);
+  const topPlatforms = [...platforms].sort((a, b) => b[1] - a[1]).slice(0, 6);
+
   return (
-    <div className="w-full bg-black/40 border border-white/5 rounded-[40px] p-8 backdrop-blur-3xl relative overflow-hidden">
-      {/* 1. HEADER TÁCTICO */}
-      <div className="flex justify-between items-start mb-8">
+    <div className="w-full rounded-[32px] border border-white/10 bg-black/40 p-6 md:p-8 backdrop-blur-3xl">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h3 className="text-2xl font-black italic text-blue-500 uppercase tracking-tighter">
-            Global Telemetry Matrix
-          </h3>
-          <p className="text-[9px] font-mono text-blue-400 animate-pulse uppercase tracking-[0.3em]">
-            {operators.length > 0
-              ? `[ ${operators.length} ${t.telActiveOperators} ]`
-              : `[ ${t.telScanning} ]`}
+          <h3 className="font-display text-2xl font-bold text-white">{tL(lang, "Dónde está la gente que pide ayuda", "Where people asking for help are")}</h3>
+          <p className="mt-1 text-sm text-gray-400">
+            {tL(lang, "Lo que el radar ha encontrado, por país. Sin nombres ni mensajes.", "What the radar has found, by country. No names or messages.")}
           </p>
         </div>
-        <div className="flex gap-8">
-          <div className="text-right border-r border-white/10 pr-8">
-            <span className="text-[8px] font-black text-blue-500/50 block uppercase italic">
-              {t.telHuntingNodes}
-            </span>
-            <span className="text-3xl font-black text-blue-500 italic">
-              {leads.reduce((s, l) => s + (l.hits || 0), 0).toString().padStart(2, "0")}
-            </span>
-          </div>
-          <div className="text-right">
-            <span className="text-[8px] font-black text-white/50 block uppercase italic">
-              {t.telOperators}
-            </span>
-            <span className="text-3xl font-black text-white italic animate-pulse">
-              {operators.length.toString().padStart(2, "0")}
-            </span>
-          </div>
+        <div className="text-right">
+          <p className="font-display text-3xl font-bold text-white tabular-nums">{rows === null ? "…" : total}</p>
+          <p className="text-[12px] text-gray-500">{tL(lang, "personas con país conocido", "people with a known country")}</p>
         </div>
       </div>
 
-      {/* 2. CUERPO: GRID DE MAPA + LOGS */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-        {/* MAPA (Ocupa 3 columnas) */}
-        <div className="lg:col-span-3 relative h-[450px] bg-black/20 rounded-[30px] border border-white/[0.02]">
-          <ComposableMap
-            projectionConfig={{ scale: 160 }}
-            style={{ width: "100%", height: "100%" }}
-          >
-            <Sphere
-              id="sphere"
-              stroke="#1e293b"
-              strokeWidth={0.5}
-              fill="transparent"
-            />
-            <Graticule id="graticule" stroke="#1e293b" strokeWidth={0.3} />
-            <Geographies geography={geoUrl}>
-              {({ geographies }: { geographies: any[] }) =>
-                geographies.map((geo) => (
-                  <Geography
-                    key={geo.rsmKey}
-                    geography={geo}
-                    fill="#070707"
-                    stroke="#1e293b"
-                    strokeWidth={0.5}
-                  />
-                ))
-              }
-            </Geographies>
-
-            {leads.map((marker, i) => (
-              <Marker
-                key={`lead-${i}`}
-                coordinates={[marker.lng, marker.lat]}
-              >
-                <circle
-                  r={marker.hits > 3 ? 3.2 : 2}
-                  fill={marker.hits > 3 ? "#ef4444" : "#9333ea"}
-                  opacity={0.85}
-                />
-              </Marker>
-            ))}
-
-            {operators.map((op: any, i) => (
-              <Marker key={`op-${i}`} coordinates={[op.lng, op.lat]}>
-                <circle
-                  r={6}
-                  fill="#ffffff"
-                  className="animate-ping opacity-20"
-                />
-                <circle
-                  r={3}
-                  fill="#ffffff"
-                  className="shadow-[0_0_15px_#fff]"
-                />
-              </Marker>
-            ))}
-          </ComposableMap>
-        </div>
-
-        {/* LOGS BLINDADOS */}
-        <div className="lg:col-span-1 bg-[#050505] border border-white/5 rounded-[30px] p-6 font-mono overflow-hidden flex flex-col h-[450px]">
-          <h4 className="text-[10px] font-black text-gray-500 uppercase mb-4 tracking-widest border-b border-white/5 pb-2">
-            Activity_Logs.log
-          </h4>
-          <div className="space-y-4 overflow-y-auto pr-2 scrollbar-hide">
-            {leads
-              .slice(-8)
-              .reverse()
-              .map((lead, i) => (
-                <div key={i} className="border-l border-blue-500/30 pl-3 py-1">
-                  <p className="text-[7px] text-blue-500/50 uppercase">
-                    [{new Date().toLocaleTimeString()}]
-                  </p>
-                  <p className="text-[9px] text-gray-300 font-bold uppercase italic tracking-tighter">
-                    {lead.hits > 3 ? t.telAlphaCluster : t.telRadarSignal}
-                  </p>
-                  <p className="text-[8px] text-gray-600 font-mono leading-tight">
-                    LOC: {lead.location_country || "GLOBAL_NODE"}
-                    <br />
-                    SRC: {(lead.source_platform || "RED").toUpperCase()}
-                  </p>
+      <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_220px]">
+        <LeadsMap
+          points={points}
+          ariaLabel={tL(lang, "Mapa con los países donde el radar encontró personas", "Map of the countries where the radar found people")}
+          className="h-[300px] md:h-[420px]"
+        />
+        <div className="space-y-5 text-sm">
+          {rows !== null && points.length === 0 ? (
+            <p className="text-gray-500">
+              {tL(
+                lang,
+                "El mapa se llena a medida que el radar encuentra a personas que dicen dónde están.",
+                "The map fills up as the radar finds people who say where they are.",
+              )}
+            </p>
+          ) : (
+            <>
+              <ul className="space-y-2" aria-label={tL(lang, "Países", "Countries")}>
+                {points.slice(0, 8).map((p) => (
+                  <li key={p.key} className="flex items-center justify-between gap-3 rounded-xl bg-white/[0.03] px-3 py-2">
+                    <span className="text-gray-200">{p.label}</span>
+                    <span className="tabular-nums text-gray-400">{p.count}</span>
+                  </li>
+                ))}
+              </ul>
+              {topPlatforms.length > 0 && (
+                <div>
+                  <p className="text-[12px] text-gray-500 mb-2">{tL(lang, "Dónde lo publicaron", "Where they posted it")}</p>
+                  <ul className="flex flex-wrap gap-2">
+                    {topPlatforms.map(([name, n]) => (
+                      <li key={name} className="rounded-full bg-white/5 px-3 py-1 text-[12px] text-gray-300">
+                        {name} <span className="text-gray-500 tabular-nums">{n}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              ))}
-            <div className="pt-4 animate-pulse text-emerald-500 font-black text-[10px]">
-              {">"}{" "}
-              {t.telScanningCells}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* 3. LEYENDA (Debajo del grid) */}
-      <div className="mt-8 flex justify-center gap-10 border-t border-white/5 pt-6">
-        <div className="flex items-center gap-2">
-          <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
-          <span className="text-[9px] font-black uppercase text-gray-500 tracking-wider">
-            {t.telAlphaDetected}
-          </span>
-        </div>
-        <div className="flex items-center gap-2">
-          <div className="w-2 h-2 bg-red-600 rounded-full"></div>
-          <span className="text-[9px] font-black uppercase text-gray-500 tracking-wider">
-            {t.telPriorityTarget}
-          </span>
-        </div>
-        <div className="flex items-center gap-2">
-          <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
-          <span className="text-[9px] font-black uppercase text-gray-500 tracking-wider">
-            {t.telOperatorOnline}
-          </span>
+              )}
+            </>
+          )}
         </div>
       </div>
     </div>

@@ -7,6 +7,11 @@ import { useLang } from "@/context/LanguageContext";
 import { useAuth } from "@/context/AuthContext";
 import { toast, Toaster } from "sonner";
 import { Search, ExternalLink, Copy, Trash2, Zap } from "lucide-react";
+import LeadsMap, { type MapPoint } from "./LeadsMap";
+import { COUNTRY_CENTROIDS } from "@/lib/radar";
+
+// Coordenadas por nombre de país, para leads viejos que guardaron el país pero no el punto.
+const CENTER_BY_NAME = new Map(Object.values(COUNTRY_CENTROIDS).map(([lat, lng, name]) => [name, [lat, lng] as [number, number]]));
 
 // Estados de un cliente. "INFILTRATING" es el valor viejo de "contactado" (se mantiene por compatibilidad).
 const CONTACTED = "INFILTRATING";
@@ -142,6 +147,29 @@ export default function MarketPredator() {
           : l.outreach_status === "REPLIED" || l.outreach_status === "JOINED",
   );
 
+  // 🗺️ El mapa pinta exactamente la lista que se ve (misma pestaña), agrupada por país.
+  const mapPoints: MapPoint[] = [];
+  for (const l of shown) {
+    const center = l.latitude == null || l.longitude == null ? CENTER_BY_NAME.get(String(l.location_country || "")) : null;
+    if ((l.latitude == null || l.longitude == null) && !center) continue;
+    const lat = center ? center[0] : Number(l.latitude);
+    const lng = center ? center[1] : Number(l.longitude);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) continue;
+    const raw = Number(l.authority_score) || 0;
+    const strong = (raw > 1 ? raw / 10 : raw) >= 0.8;
+    const key = String(l.location_country || `${lat},${lng}`);
+    const prev = mapPoints.find((p) => p.key === key);
+    if (prev) {
+      prev.count++;
+      prev.strong = prev.strong || strong;
+    } else {
+      mapPoints.push({ key, lat, lng, count: 1, label: String(l.location_country || ""), strong });
+    }
+  }
+  mapPoints.sort((a, b) => b.count - a.count);
+  const onMap = mapPoints.reduce((n, p) => n + p.count, 0);
+  const offMap = shown.length - onMap;
+
   const tabs: [typeof filter, string, string, number][] = [
     ["new", "Nuevos", "New", counts.new],
     ["contacted", "Contactados", "Contacted", counts.contacted],
@@ -210,6 +238,52 @@ export default function MarketPredator() {
           </button>
         ))}
       </div>
+
+      {shown.length > 0 && (
+        <section className="rounded-3xl border border-white/10 bg-[#0b0b0f] p-5 md:p-6" aria-labelledby="radar-map-title">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 id="radar-map-title" className="font-display text-lg font-bold text-white">
+              {tL(lang, "Dónde están", "Where they are")}
+            </h3>
+            <p className="text-[13px] text-gray-400 tabular-nums">
+              {tL(lang, "{n} en esta lista · {m} en el mapa", "{n} in this list · {m} on the map")
+                .replace("{n}", String(shown.length))
+                .replace("{m}", String(onMap))}
+            </p>
+          </div>
+          <div className="mt-4 grid gap-4 md:grid-cols-[1fr_200px]">
+            <LeadsMap
+              points={mapPoints}
+              ariaLabel={tL(lang, "Mapa con el país de cada cliente de esta lista", "Map with the country of each prospect in this list")}
+              className="h-[240px] md:h-[320px]"
+            />
+            <ul className="space-y-2 text-sm">
+              {mapPoints.map((p) => (
+                <li key={p.key} className="flex items-center justify-between gap-3 rounded-xl bg-white/[0.03] px-3 py-2">
+                  <span className="flex items-center gap-2 text-gray-200">
+                    <span aria-hidden className={`h-2.5 w-2.5 rounded-full ${p.strong ? "bg-emerald-400" : "bg-blue-400"}`} />
+                    {p.label}
+                  </span>
+                  <span className="tabular-nums text-gray-400">{p.count}</span>
+                </li>
+              ))}
+              {offMap > 0 && (
+                <li className="flex items-center justify-between gap-3 rounded-xl bg-white/[0.03] px-3 py-2 text-gray-500">
+                  <span>{tL(lang, "Sin país conocido", "Unknown country")}</span>
+                  <span className="tabular-nums">{offMap}</span>
+                </li>
+              )}
+            </ul>
+          </div>
+          <p className="mt-3 text-[12px] text-gray-500">
+            {tL(
+              lang,
+              "Verde: encaje alto. Solo ubicamos a quien dice dónde está o publica desde un enlace de su país; al resto no lo adivinamos.",
+              "Green: high fit. We only place people who say where they are or post from a country link; we don't guess the rest.",
+            )}
+          </p>
+        </section>
+      )}
 
       {shown.length === 0 ? (
         <div className="rounded-3xl border border-dashed border-white/10 p-12 text-center">

@@ -1,381 +1,203 @@
 "use client";
-import { tL } from "@/lib/languages";
-import { useState, useEffect } from "react";
-import ExecutionScore from "@/components/ExecutionScore"; // Ajusta la ruta si es necesario
-import { useAuth } from "../context/AuthContext";
-import { useLang } from "../context/LanguageContext";
-import { useWallet } from "../context/WalletContext";
-import { levelFor } from "@/lib/levels";
-import { supabase } from "@/lib/supabaseClient";
+
 import Link from "next/link";
+import { tL } from "@/lib/languages";
+import { useAuth } from "@/context/AuthContext";
+import { useLang } from "@/context/LanguageContext";
+import { useWallet } from "@/context/WalletContext";
+import { levelFor, formatEnergy, minXpForLevel } from "@/lib/levels";
+import CommissionCard from "@/components/CommissionCard";
 
-// --- COMPONENTE DE TARJETA TÉCNICA (ALTA DENSIDAD) ---
-function StatCard({
-  title,
-  value,
-  detail,
-  color = "blue",
-}: {
-  title: string;
-  value: any;
-  detail: string;
-  color?: "blue" | "emerald" | "red";
-}) {
-  const colors = {
-    blue: "border-blue-500/20 text-blue-500 shadow-[0_0_20px_rgba(147,51,234,0.05)]",
-    emerald:
-      "border-emerald-500/20 text-emerald-500 shadow-[0_0_20px_rgba(16,185,129,0.05)]",
-    red: "border-red-500/20 text-red-500 shadow-[0_0_20px_rgba(220,38,38,0.05)]",
-  };
+/**
+ * 🏠 Mi panel: lo que abre "Mi panel" / "Mi nivel" en el menú.
+ * Solo muestra datos reales de la cuenta: nivel, experiencia, energía y créditos de IA; y, si es
+ * creador, su comisión con Umbral y los atajos a ventas, comunidades, CRM y mensajes.
+ * Antes abría una pantalla de "Vínculo de identidad" con condiciones que no eran ciertas
+ * ("tributo del 5%", "el capital se disolverá") y cifras inventadas (pérdidas, "integridad 94%",
+ * miembros de toda la plataforma como si fueran del creador). Se quitaron.
+ */
 
-  return (
-    <div
-      className={`bg-[#0a0a0a] border ${colors[color]} p-8 rounded-[30px] transition-all hover:scale-[1.02] hover:bg-[#0c0c0c] group`}
-    >
-      <p className="text-[9px] font-black uppercase tracking-[0.3em] text-gray-600 mb-2 group-hover:text-gray-400 transition-colors">
-        {title}
-      </p>
-      <p className="text-4xl font-[1000] italic tracking-tighter">{value}</p>
-      <div className="mt-4 flex items-center gap-2">
-        <div className={`w-1 h-1 rounded-full bg-current animate-pulse`} />
-        <p className="text-[8px] font-mono text-gray-700 uppercase tracking-widest">
-          {detail}
-        </p>
-      </div>
-    </div>
-  );
-}
+/** La Sección X se abre en el nivel 3 (Maestro). */
+const SECTION_X_LEVEL = 3;
+
+type Shortcut = { href: string; title: [string, string]; text: [string, string]; icon: string };
+
+const CREATOR_LINKS: Shortcut[] = [
+  { href: "/creator/dashboard", icon: "📈", title: ["Ventas y estadísticas", "Sales and stats"], text: ["Lo que vendiste y cómo va tu comunidad.", "What you sold and how your community is doing."] },
+  { href: "/my-projects", icon: "🏘️", title: ["Mis comunidades", "My communities"], text: ["Tus comunidades y sus enlaces.", "Your communities and their links."] },
+  { href: "/crm", icon: "📇", title: ["CRM", "CRM"], text: ["Tus contactos, por etapa.", "Your contacts, by stage."] },
+  { href: "/inbox", icon: "💬", title: ["Mensajes", "Messages"], text: ["Lo que te escriben en el chat.", "What people write to you in the chat."] },
+  { href: "/admin/benefits", icon: "🎁", title: ["Recompensas de creador", "Creator rewards"], text: ["Tu comisión baja mientras más vendes.", "Your fee goes down as you sell more."] },
+  { href: "/creator/new-community", icon: "➕", title: ["Crear una comunidad", "Create a community"], text: ["Abre otra comunidad, gratis.", "Open another community, for free."] },
+];
+
+const MEMBER_LINKS: Shortcut[] = [
+  { href: "/purchases", icon: "🧾", title: ["Mis compras", "My purchases"], text: ["Lo que pagaste, con su estado y referencia.", "What you paid for, with status and reference."] },
+  { href: "/member/dashboard", icon: "👥", title: ["Donde participo", "Where I take part"], text: ["Las comunidades en las que estás.", "The communities you're part of."] },
+  { href: "/explore", icon: "🧭", title: ["Explorar comunidades", "Explore communities"], text: ["Encuentra comunidades nuevas.", "Find new communities."] },
+];
 
 export default function DashboardPage() {
-  const { user, isAdmin, isLoading } = useAuth();
+  const { user, isLoading, isCreator, isAdmin } = useAuth();
   const { lang } = useLang();
-  // ⚡ Energía y nivel: de la billetera única (antes se leía una columna que no existe)
   const wallet = useWallet();
-  // --- FIN DE LA INYECCIÓN ---
-  // ESTADOS DE CONTROL DE INFRAESTRUCTURA
-  const [hasAcceptedRitual, setHasAcceptedRitual] = useState(false);
-  const [membersCount, setMembersCount] = useState(0);
-  const [projectedLoss, setProjectedLoss] = useState(0);
-  const [balance, setBalance] = useState<any>(null);
-  const [sysStatus, setSysStatus] = useState("OPERATIONAL");
 
-  const goal = 100;
-  const pricePerMember = 29;
-
-  useEffect(() => {
-    async function loadRealData() {
-      if (!user) return;
-      try {
-        // 1. CARGAR MIEMBROS (Sincronía simplificada para evitar Error 406)
-        const { count, error: countErr } = await supabase
-          .from("subscriptions")
-          .select("*", { count: "exact", head: true })
-          .eq("status", "active");
-
-        if (countErr) throw countErr;
-        const realCount = count || 0;
-        setMembersCount(realCount);
-
-        // 2. CÁLCULO DE PÉRDIDA (Wealth Leakage)
-        const totalPotential = goal * pricePerMember * 0.95;
-        const currentEarning = realCount * pricePerMember * 0.95;
-        setProjectedLoss(totalPotential - currentEarning);
-
-        // 3. BALANCE FINANCIERO (Uso de maybeSingle para estabilidad)
-        const { data: b, error: ballErr } = await supabase
-          .from("creator_balances")
-          .select("*")
-          .eq("creator_id", user.id)
-          .maybeSingle();
-
-        if (ballErr) throw ballErr;
-        setBalance(b);
-      } catch (err) {
-        console.error("CRITICAL NODE ERROR:", err);
-        setSysStatus("ANOMALY DETECTED");
-      }
-    }
-
-    if (!isLoading && user) {
-      loadRealData();
-    }
-  }, [user, isLoading]);
-
-  // --- RITUAL DE VINCULACIÓN (ESTÉTICA DOMINANTE) ---
-  if (!hasAcceptedRitual && !isLoading) {
+  if (isLoading) {
     return (
-      <div className="fixed inset-0 z-[200] bg-black flex items-center justify-center p-6 overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-blue-900/10 via-black to-black opacity-60" />
-        <div className="relative max-w-xl w-full space-y-12 animate-in fade-in zoom-in duration-1000">
-          <header className="text-center space-y-6">
-            <div className="h-24 w-24 bg-blue-600 mx-auto rounded-3xl flex items-center justify-center animate-bounce shadow-[0_0_60px_rgba(147,51,234,0.4)] rotate-12 transition-transform">
-              <span className="text-white font-[1000] text-5xl italic">U</span>
-            </div>
-            <h2 className="text-5xl font-black uppercase italic tracking-tighter bg-gradient-to-b from-white to-gray-600 bg-clip-text text-transparent">
-              {tL(lang, "Vínculo de Identidad", "Identity Bond")}
-            </h2>
-          </header>
-
-          <div className="space-y-6 border-y border-white/5 py-10 text-[10px] md:text-[11px] font-black uppercase tracking-[0.3em] leading-loose text-gray-500 italic">
-            <p className="flex gap-4 animate-in slide-in-from-left duration-500 delay-200">
-              <span className="text-blue-500">01.</span>{" "}
-              {tL(lang, "Mi autoridad en la red depende de mi expansión constante.", "My authority depends on constant expansion.")}
-            </p>
-            <p className="flex gap-4 animate-in slide-in-from-left duration-500 delay-300">
-              <span className="text-blue-500">02.</span>{" "}
-              {tL(lang, "Acepto el tributo del 5% como mantenimiento de la matriz.", "I accept the 5% tribute as matrix maintenance.")}
-            </p>
-            <p className="flex gap-4 animate-in slide-in-from-left duration-500 delay-400">
-              <span className="text-blue-500">03.</span>{" "}
-              {tL(lang, "El capital no reclamado se disolverá si el umbral no es alcanzado.", "Unclaimed capital dissolves if threshold is not met.")}
-            </p>
-          </div>
-
-          <button
-            onClick={() => setHasAcceptedRitual(true)}
-            className="w-full bg-white text-black py-7 rounded-2xl font-[1000] uppercase tracking-[0.7em] text-[11px] hover:bg-blue-600 hover:text-white transition-all duration-700 active:scale-95 shadow-[0_20px_50px_rgba(255,255,255,0.1)]"
-          >
-            {tL(lang, "ASUMO EL CÓDIGO", "I ASSUME THE CODE")}
-          </button>
-        </div>
-      </div>
+      <main className="min-h-screen grid place-items-center text-white/50 text-sm" aria-busy="true">
+        {tL(lang, "Cargando tu panel…", "Loading your dashboard…")}
+      </main>
     );
   }
 
+  if (!user) {
+    return (
+      <main className="min-h-screen grid place-items-center px-4 text-center text-white">
+        <div className="max-w-md">
+          <h1 className="font-display text-3xl font-bold">{tL(lang, "Crea tu comunidad gratis", "Create your community for free")}</h1>
+          <p className="text-white/60 mt-2">
+            {tL(lang, "Con tu cuenta tienes tu panel: tu nivel, tus compras y, si creas una comunidad, tus ventas y clientes.", "With an account you get your dashboard: your level, your purchases and, if you create a community, your sales and clients.")}
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Link href="/register" className="px-6 py-3 rounded-full font-bold text-white" style={{ background: "var(--brand, #7c3aed)" }}>
+              {tL(lang, "Crear mi cuenta", "Create my account")}
+            </Link>
+            <Link href="/login" className="px-6 py-3 rounded-full font-bold border border-white/15 hover:bg-white/5">
+              {tL(lang, "Ya tengo cuenta", "I already have an account")}
+            </Link>
+          </div>
+        </div>
+      </main>
+    );
+  }
+
+  const level = levelFor(wallet.xp, lang);
+  const sectionXOpen = isAdmin || level.level >= SECTION_X_LEVEL;
+  const sectionXMin = minXpForLevel(SECTION_X_LEVEL);
+  const sectionXName = levelFor(sectionXMin, lang).name;
+  const missing = Math.max(0, sectionXMin - Math.floor(wallet.xp));
+
+  const card = "rounded-3xl border border-white/10 bg-[#0b0a12]";
+  const shortcutGrid = (items: Shortcut[]) => (
+    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((s) => (
+        <Link
+          key={s.href}
+          href={s.href}
+          className={`${card} p-5 hover:border-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60 transition-colors`}
+        >
+          <p className="font-display text-lg font-bold">
+            <span aria-hidden className="mr-2">{s.icon}</span>
+            {tL(lang, s.title[0], s.title[1])}
+          </p>
+          <p className="text-sm text-white/55 mt-1">{tL(lang, s.text[0], s.text[1])}</p>
+        </Link>
+      ))}
+    </div>
+  );
+
   return (
-    <main className="min-h-screen bg-transparent text-white pt-32 pb-20 px-6 font-sans selection:bg-blue-600/30">
-      <div className="max-w-6xl mx-auto space-y-16">
-        {/* --- HEADER DE ESTADO --- */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 border-b border-white/5 pb-10">
-          <div>
-            <h1 className="text-xs font-black text-blue-500 uppercase tracking-[0.5em] mb-2 italic">
-              Creator Command Node
-            </h1>
-            <p className="text-4xl font-[1000] italic tracking-tighter uppercase">
-              {tL(lang, "Dashboard de Autoridad", "Authority Dashboard")}
-            </p>
+    <main className="min-h-screen pt-24 pb-20 px-4 text-white">
+      <div className="max-w-5xl mx-auto space-y-8">
+        <header>
+          <h1 className="font-display text-3xl md:text-4xl font-bold">{tL(lang, "Mi panel", "My dashboard")}</h1>
+          <p className="text-white/55 mt-1">
+            {isCreator
+              ? tL(lang, "Tu nivel, tu comisión con Umbral y atajos a lo que más usas.", "Your level, your fee with Umbral and shortcuts to what you use most.")
+              : tL(lang, "Tu nivel, tu energía y atajos a lo que más usas.", "Your level, your energy and shortcuts to what you use most.")}
+          </p>
+        </header>
+
+        {/* Nivel y saldos reales de la billetera */}
+        <section className={`${card} p-6`} aria-labelledby="level-title">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-[12px] text-white/50">{tL(lang, "Tu nivel", "Your level")}</p>
+              <h2 id="level-title" className="font-display text-3xl font-bold mt-1">
+                {tL(lang, "Nivel", "Level")} {level.level} · {level.name}
+              </h2>
+            </div>
+            <dl className="grid grid-cols-3 gap-6 text-right">
+              <div>
+                <dt className="text-[12px] text-white/50">{tL(lang, "Experiencia", "Experience")}</dt>
+                <dd className="font-display text-xl font-bold tabular-nums">{formatEnergy(wallet.xp, lang)}</dd>
+              </div>
+              <div>
+                <dt className="text-[12px] text-white/50">{tL(lang, "Energía", "Energy")}</dt>
+                <dd className="font-display text-xl font-bold tabular-nums">⚡ {formatEnergy(wallet.energy, lang)}</dd>
+              </div>
+              <div>
+                <dt className="text-[12px] text-white/50">{tL(lang, "Créditos de IA", "AI credits")}</dt>
+                <dd className="font-display text-xl font-bold tabular-nums">{formatEnergy(wallet.aiCredits, lang)}</dd>
+              </div>
+            </dl>
           </div>
-          <div className="px-6 py-2 border border-white/10 rounded-full bg-white/5">
-            <p className="text-[9px] font-black uppercase tracking-widest text-gray-500">
-              System Status:{" "}
-              <span
-                className={
-                  sysStatus === "OPERATIONAL"
-                    ? "text-emerald-500"
-                    : "text-red-500"
-                }
+          {level.next !== null ? (
+            <>
+              <div
+                className="mt-5 h-2 rounded-full bg-white/10 overflow-hidden"
+                role="progressbar"
+                aria-label={tL(lang, "Avance al siguiente nivel", "Progress to next level")}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={Math.round(level.progress * 100)}
               >
-                {sysStatus}
-              </span>
+                <div className="h-full rounded-full" style={{ width: `${Math.round(level.progress * 100)}%`, background: "var(--brand, #7c3aed)" }} />
+              </div>
+              <p className="mt-2 text-[13px] text-white/55">
+                {tL(lang, "{x} de {n} de experiencia para el nivel {l}.", "{x} of {n} experience to reach level {l}.")
+                  .replace("{x}", formatEnergy(wallet.xp, lang))
+                  .replace("{n}", formatEnergy(level.next, lang))
+                  .replace("{l}", String(level.level + 1))}
+              </p>
+            </>
+          ) : (
+            <p className="mt-4 text-[13px] text-white/55">{tL(lang, "Llegaste al nivel más alto.", "You reached the highest level.")}</p>
+          )}
+          <p className="mt-3 text-[13px] text-white/45">
+            {tL(
+              lang,
+              "La experiencia sube con lo que haces: publicar, recibir me gusta, ir a clases en vivo, vender e invitar. Gastar energía no la baja.",
+              "Experience grows with what you do: posting, getting likes, joining live classes, selling and inviting. Spending energy doesn't lower it.",
+            )}
+          </p>
+        </section>
+
+        {isCreator && (
+          <section className="space-y-4" aria-labelledby="creator-title">
+            <h2 id="creator-title" className="font-display text-xl font-bold">{tL(lang, "Tu comunidad", "Your community")}</h2>
+            <CommissionCard lang={lang} />
+            {shortcutGrid(CREATOR_LINKS)}
+          </section>
+        )}
+
+        <section className="space-y-4" aria-labelledby="account-title">
+          <h2 id="account-title" className="font-display text-xl font-bold">{tL(lang, "Tu cuenta", "Your account")}</h2>
+          {shortcutGrid(MEMBER_LINKS)}
+        </section>
+
+        {/* Sección X: se abre por nivel (regla de siempre, ahora explicada con su condición real) */}
+        <section className={`${card} p-6 flex flex-wrap items-center justify-between gap-4`} aria-labelledby="sx-title">
+          <div>
+            <h2 id="sx-title" className="font-display text-xl font-bold">
+              <span aria-hidden className="mr-2">{sectionXOpen ? "⚡" : "🔒"}</span>
+              {tL(lang, "Sección X", "Section X")}
+            </h2>
+            <p className="text-sm text-white/55 mt-1">
+              {sectionXOpen
+                ? tL(lang, "Ya la abriste: cómo se compara Umbral con otras plataformas.", "You unlocked it: how Umbral compares with other platforms.")
+                : tL(lang, "Se abre en el nivel {l} ({name}). Te faltan {n} de experiencia.", "It opens at level {l} ({name}). You need {n} more experience.")
+                    .replace("{l}", String(SECTION_X_LEVEL))
+                    .replace("{name}", sectionXName)
+                    .replace("{n}", formatEnergy(missing, lang))}
             </p>
           </div>
-        </div>
-        {/* 🏆 AQUÍ QUEDA PERFECTO: Ancho completo y máxima visibilidad */}
-        <section className="animate-in fade-in slide-in-from-top-10 duration-1000">
-          {user && <ExecutionScore userId={user.id} />}
-        </section>
-        {/* --- BÓVEDA DE PÉRDIDA (URGENCIA AGRESIVA) --- */}
-        <section className="relative overflow-hidden bg-[#0a0a0a] border border-red-900/30 p-10 md:p-14 rounded-[60px] group transition-all hover:border-red-600/50 shadow-2xl">
-          <div className="absolute top-0 right-0 p-8 flex items-center gap-3">
-            <span className="relative flex h-3 w-3">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.8)]"></span>
-            </span>
-            <span className="text-[10px] font-black text-red-600 tracking-[0.5em] uppercase italic">
-              Leakage Active
-            </span>
-          </div>
-
-          <div className="flex flex-col md:flex-row justify-between items-end gap-12 relative z-10">
-            <div className="space-y-4">
-              <h3 className="text-gray-600 text-[12px] font-black uppercase tracking-[0.5em] italic">
-                {tL(lang, "Capital No Reclamado", "Unclaimed Capital")}
-              </h3>
-              <div className="flex items-baseline gap-3">
-                <span className="text-7xl md:text-9xl font-[1000] text-red-600 italic tracking-tighter animate-pulse">
-                  -${projectedLoss.toLocaleString()}
-                </span>
-                <span className="text-2xl font-black text-red-900 uppercase tracking-[0.3em] italic">
-                  USD
-                </span>
-              </div>
-            </div>
-            <div className="md:text-right max-w-sm border-r border-red-900/40 pr-8 py-2">
-              <p className="text-[11px] text-gray-500 uppercase leading-relaxed font-black tracking-[0.2em] italic">
-                {tL(lang, "Flujo de energía desviado por falta de expansión. Completa el Nivel 01 para detener la fuga.", "Energy flow diverted due to lack of expansion. Complete Level 01 to stop the leakage.")}
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-12 h-2 w-full bg-white/5 rounded-full overflow-hidden p-[2px]">
-            <div
-              className="h-full bg-red-600 rounded-full transition-all duration-[2000ms] ease-out shadow-[0_0_20px_rgba(220,38,38,0.5)]"
-              style={{ width: `${(membersCount / goal) * 100}%` }}
-            />
-          </div>
-        </section>
-
-        {/* --- GRID DE ESTADÍSTICAS --- */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <StatCard
-            title={tL(lang, "Balance Disponible", "Available Balance")}
-            value={`$${balance?.available_balance || 0}`}
-            detail={
-              tL(lang, "Liquidez inmediata", "Immediate liquidity")
-            }
-            color="emerald"
-          />
-          <StatCard
-            title={tL(lang, "Total Ganado", "Total Earned")}
-            value={`$${balance?.total_earned || 0}`}
-            detail={
-              tL(lang, "Acumulado histórico", "Historical accumulated")
-            }
-            color="blue"
-          />
-          <StatCard
-            title={tL(lang, "Nodos Activos", "Active Nodes")}
-            value={membersCount}
-            detail={
-              lang === "es"
-                ? `${goal - membersCount} para el siguiente hito`
-                : `${goal - membersCount} for next milestone`
-            }
-            color="blue"
-          />
-        </div>
-
-        {/* --- SECCIÓN DE ACCIÓN (ESTILO TERMINAL) --- */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-          {/* FUNDAR UMBRAL */}
-          {/* --- NODO DE ENTROPÍA (REEMPLAZO AGRESIVO) --- */}
-          <div className="p-10 bg-[#0a0a0a] border border-red-900/20 rounded-[40px] flex items-center justify-between shadow-2xl relative overflow-hidden group cursor-default">
-            {/* EFECTO DE FONDO: RUIDO TÉCNICO */}
-            <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.02] pointer-events-none" />
-
-            <div className="relative z-10">
-              <div className="flex items-center gap-3 mb-2">
-                <span className="h-1.5 w-1.5 bg-red-600 rounded-full animate-pulse shadow-[0_0_10px_rgba(220,38,38,0.5)]" />
-                <h4 className="text-[9px] font-black uppercase tracking-[0.5em] text-red-600 italic">
-                  {tL(lang, "Integridad", "Integrity")}: 94%
-                </h4>
-              </div>
-              <h4 className="text-xl font-black uppercase italic tracking-tighter text-gray-400 group-hover:text-white transition-colors">
-                {tL(lang, "Decaimiento de Red", "Network Decay")}
-              </h4>
-              <p className="text-[8px] text-gray-700 uppercase font-black tracking-widest mt-2 italic">
-                {tL(lang, "Sincronía perdiendo fuerza por inactividad", "Synchrony losing strength due to inactivity")}
-              </p>
-            </div>
-
-            <div className="relative z-10 text-right">
-              <span className="text-3xl grayscale opacity-20 group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-1000">
-                💀
-              </span>
-            </div>
-          </div>
-
-          {/* PROTOCOLO DE BÓVEDA */}
-          <Link
-            href="/admin/benefits"
-            className="p-12 bg-[#0a0a0a] border border-white/5 rounded-[50px] flex items-center justify-between group hover:border-emerald-600 hover:bg-[#0c0c0c] transition-all duration-500 shadow-2xl relative overflow-hidden"
-          >
-            <div className="relative z-10">
-              <h4 className="text-2xl font-black uppercase italic tracking-tighter group-hover:text-emerald-500 transition-colors">
-                {tL(lang, "Protocolo de Bóveda", "Vault Protocol")}
-              </h4>
-              <p className="text-[10px] text-gray-600 uppercase font-black tracking-[0.4em] mt-3 italic">
-                {tL(lang, "GESTIONAR BENEFICIOS Y RETIROS", "MANAGE BENEFITS AND WITHDRAWALS")}
-              </p>
-            </div>
-            <span className="text-4xl group-hover:translate-x-4 transition-transform duration-500 relative z-10">
-              →
-            </span>
-            <div className="absolute inset-0 bg-emerald-600/0 group-hover:bg-emerald-600/5 transition-colors" />
-          </Link>
-        </div>
-        {/* --- PROTOCOLO DE ACCESO ÉLITE: SECCIÓN X (GREEN GLITCH) --- */}
-        <section className="mt-24 mb-12 animate-in fade-in slide-in-from-bottom-10 duration-1000">
-          {/* VALIDACIÓN: Admin o Nivel Maestro (500⚡) */}
-          {isAdmin || levelFor(wallet.xp, lang).level >= 3 ? (
-            <div className="relative p-[1px] rounded-[40px] bg-green-500/20 shadow-[0_0_60px_rgba(34,197,94,0.15)]">
-              <div className="bg-[#050505] rounded-[39px] p-12 text-center relative overflow-hidden border border-green-500/30">
-                {/* Luz ambiental en corto (Verde) */}
-                <div className="absolute -top-24 -right-24 w-64 h-64 bg-green-600/10 blur-[120px] animate-[pulse_2s_infinite]" />
-
-                <h4 className="text-[10px] font-black text-green-500 uppercase tracking-[0.5em] mb-6 italic animate-[pulse_0.5s_infinite]">
-                  {tL(lang, "ALERTA: ACCESO ALPHA DETECTADO", "ALERT: ALPHA ACCESS DETECTED")}
-                </h4>
-
-                <h3 className="text-2xl font-black uppercase italic tracking-tighter text-white mb-10 max-w-md mx-auto leading-tight">
-                  {tL(lang, "HAS TRASCENDIDO EL FORO. EL ARSENAL TE ESPERA.", "YOU HAVE TRANSCENDED THE FORUM. THE ARSENAL AWAITS.")}
-                </h3>
-
-                <Link href="/seccionX">
-                  <button className="group relative px-14 py-6 bg-green-600 text-white rounded-2xl font-black text-[12px] uppercase tracking-[0.4em] transition-all duration-300 shadow-[0_0_40px_rgba(34,197,94,0.5)] active:scale-95 overflow-hidden border border-green-400/50">
-                    {/* EFECTO GLITCH DE FONDO */}
-                    <div className="absolute inset-0 bg-white/10 -translate-x-full group-hover:animate-[shiver_0.3s_infinite] opacity-0 group-hover:opacity-100 transition-opacity" />
-
-                    <span className="relative z-10 flex items-center justify-center gap-4">
-                      <span className="animate-[bounce_0.2s_infinite] text-xl">
-                        ⚡
-                      </span>
-                      <span className="relative">
-                        {/* Texto con sombra en corto */}
-                        <span className="absolute top-0 left-0 -ml-[2px] text-red-500 opacity-80 animate-[ping_0.1s_infinite] mix-blend-screen">
-                          {tL(lang, "EJECUTAR SECCIÓN X_", "EXECUTE SECTION X_")}
-                        </span>
-                        {tL(lang, "EJECUTAR SECCIÓN X_", "EXECUTE SECTION X_")}
-                      </span>
-                    </span>
-                  </button>
-                </Link>
-
-                <p className="mt-8 text-[7px] text-green-500/50 font-mono uppercase tracking-[0.3em] italic">
-                  {">"} UMBRAL_OS: SECURE_CHANNEL_ESTABLISHED //
-                  MASTER_RANK_VERIFIED
-                </p>
-              </div>
-            </div>
-          ) : (
-            /* ESTADO BLOQUEADO: El muro de cristal */
-            <div className="bg-white/[0.02] border border-white/5 rounded-[40px] p-16 text-center opacity-30 grayscale group hover:opacity-50 transition-all">
-              <div className="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-8 border border-white/10 group-hover:border-red-500/30">
-                <span className="text-2xl">🔒</span>
-              </div>
-              <p className="text-[10px] font-black text-gray-500 uppercase tracking-[0.5em] mb-3">
-                {tL(lang, "SECCIÓN X BLOQUEADA", "SECTION X LOCKED")}
-              </p>
-              <p className="text-[8px] text-gray-700 font-bold uppercase tracking-[0.2em] max-w-xs mx-auto">
-                {tL(lang, "Sincroniza 500⚡ de energía para desbloquear la Auditoría de Obsolescencia Mundial", "Synchronize 500⚡ of energy to unlock the Global Obsolescence Audit")}
-              </p>
-            </div>
+          {sectionXOpen && (
+            <Link href="/seccionX" className="px-5 py-2.5 rounded-full font-bold text-white" style={{ background: "var(--brand, #7c3aed)" }}>
+              {tL(lang, "Abrir Sección X", "Open Section X")}
+            </Link>
           )}
         </section>
-
-        {/* ESTILO PARA EL GLITCH (Añádelo en tu globals.css o dentro de un tag <style>) */}
-        <style jsx>{`
-          @keyframes shiver {
-            0% {
-              transform: translateX(-10%) skewX(-15deg);
-            }
-            50% {
-              transform: translateX(10%) skewX(15deg);
-            }
-            100% {
-              transform: translateX(-10%) skewX(-15deg);
-            }
-          }
-        `}</style>
-        {/* --- FOOTER TÉCNICO --- */}
-        <footer className="pt-20 text-center space-y-4 opacity-30">
-          <p className="text-[9px] text-gray-500 font-black uppercase tracking-[1em] italic">
-            Umbral Global Command Center | Soberanía de Datos Activa
-          </p>
-          <p className="text-[8px] text-gray-700 font-mono uppercase tracking-widest">
-            Operated by NEXUS FLOW | Node: {user?.id}
-          </p>
-        </footer>
       </div>
     </main>
   );

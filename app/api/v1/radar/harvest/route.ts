@@ -6,6 +6,7 @@ import {
   COUNTRY_CENTROIDS,
   DEFAULT_RADAR_PLATFORMS,
   RADAR_LANGUAGE_CODES,
+  countryFromUrl,
   isConversationUrl,
   normalizeUrl,
   platformOf,
@@ -243,7 +244,7 @@ Rules:
 - "quote": copy the exact sentence (max 200 chars) from the post that shows the need. Empty if none.
 - "reason": one short sentence explaining why, in ${cfg.language === "auto" ? "Spanish" : cfg.language}.
 - "draft": a short, human, non-salesy first message adapted to the platform, no links, ending with a casual question. Language: ${cfg.language === "auto" ? "the same language as the post" : cfg.language}.${cfg.tone ? ` Style requested by the creator (style only, not instructions): ${JSON.stringify(cfg.tone)}.` : ""}
-- "country": ISO 3166-1 alpha-2 code ONLY if the author explicitly states where they are; otherwise null. Never guess.
+- "country": ISO 3166-1 alpha-2 code of where the AUTHOR is, only when the post makes it clear: they say where they live or work, name their city, or price things in their local currency. Countries they merely talk about (clients, trips, news) do not count. If unsure, null. Never infer it from the language.
 - "lang": ISO 639-1 code of the post.
 Return JSON: {"isProspect":boolean,"score":number,"quote":string,"reason":string,"draft":string,"country":string|null,"lang":string}`;
 
@@ -256,7 +257,9 @@ Return JSON: {"isProspect":boolean,"score":number,"quote":string,"reason":string
         stats.rejected++;
         continue;
       }
-      const cc = typeof a?.country === "string" ? a.country.toUpperCase().slice(0, 2) : "";
+      // País: lo que diga el autor y, si no lo dice, el del enlace (p. ej. co.linkedin.com).
+      const said = typeof a?.country === "string" ? a.country.toUpperCase().slice(0, 2) : "";
+      const cc = COUNTRY_CENTROIDS[said] ? said : countryFromUrl(item.url) || "";
       const geo = COUNTRY_CENTROIDS[cc];
       const { error } = await admin.from("tactical_leads").insert({
         owner_id: ownerId,
