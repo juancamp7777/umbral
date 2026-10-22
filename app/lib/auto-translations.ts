@@ -9054,5 +9054,11 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "Fehlt eine Zahlung? Öffne den UBRL-Chat und schick einen Screenshot des Belegs: Er prüft ihn sofort.",
     "ru": "Не видите платёж? Откройте чат UBRL и отправьте скриншот квитанции — он проверит сразу.",
     "fr": "Un paiement manque ? Ouvre le chat UBRL et envoie la capture du reçu : il la vérifie tout de suite."
+  },
+  "Terminada": {
+    "pt": "Encerrada",
+    "de": "Beendet",
+    "ru": "Завершена",
+    "fr": "Terminée"
   }
 };

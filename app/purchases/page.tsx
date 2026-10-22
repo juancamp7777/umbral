@@ -206,7 +206,15 @@ export default function PurchasesPage() {
                     )}
                   </div>
                   {r.amount != null && <p className="font-display font-bold text-lg">US${r.amount.toFixed(2)}</p>}
-                  {statusChip(r.status)}
+                  {r.kind === "subscription" ? (
+                    r.status === "active" ? (
+                      <span className="px-2.5 py-1 rounded-full text-[12px] font-bold bg-emerald-400/15 text-emerald-200">{tL(lang, "Activa", "Active")}</span>
+                    ) : (
+                      <span className="px-2.5 py-1 rounded-full text-[12px] font-bold bg-white/10 text-white/70">{tL(lang, "Terminada", "Ended")}</span>
+                    )
+                  ) : (
+                    statusChip(r.status)
+                  )}
                 </li>
               ))}
             </ul>
