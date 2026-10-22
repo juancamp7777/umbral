@@ -3,6 +3,8 @@ import { createClient } from "@supabase/supabase-js";
 import crypto from "crypto";
 import { findCreatorSale } from "@/lib/commission-server";
 import { ensureCommunityPlan } from "@/lib/paypal-plan";
+import { loadHelioSettings, settleCryptoCharge, type CryptoChargeRow } from "@/lib/crypto-payments";
+import { rateLimited } from "@/lib/live-server";
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -29,9 +31,75 @@ function verifyHelioSignature(rawBody: string, signature: string): boolean {
   }
 }
 
+function sameSecret(a: string, b: string): boolean {
+  const x = Buffer.from(a);
+  const y = Buffer.from(b);
+  return x.length === y.length && crypto.timingSafeEqual(x, y);
+}
+
+/**
+ * 🪙 Aviso de Helio con su formato real (event "CREATED", transactionObject, chargeToken) para
+ * los cobros de productos de Umbral (crypto_charges). El aviso solo dice "revisa este cobro":
+ * el pago se confirma preguntándole a Helio por ese cobro, así que un aviso falso no entrega nada.
+ * Si guardamos el token del aviso al activarlo, además se exige (Bearer o firma X-Signature).
+ */
+async function handlePaylinkEvent(req: NextRequest, rawBody: string, body: any) {
+  const settings = await loadHelioSettings(supabase);
+  if (settings.webhookToken) {
+    const bearer = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "").trim();
+    const signature = req.headers.get("x-signature") || "";
+    const okBearer = !!bearer && sameSecret(bearer, settings.webhookToken);
+    const expected = crypto.createHmac("sha256", settings.webhookToken).update(rawBody).digest("hex");
+    const okSignature = !!signature && signature.length === expected.length && sameSecret(signature, expected);
+    if (!okBearer && !okSignature) return NextResponse.json({ error: "Firma inválida" }, { status: 401 });
+  }
+  if (rateLimited("helio-webhook", 120, 60_000)) return NextResponse.json({ error: "RATE_LIMIT" }, { status: 429 });
+  if (body?.event && body.event !== "CREATED") return NextResponse.json({ received: true });
+
+  let tx: any = body?.transactionObject || null;
+  if (!tx && typeof body?.transaction === "string") {
+    try {
+      tx = JSON.parse(body.transaction);
+    } catch {
+      tx = null;
+    }
+  }
+  const token = String(body?.chargeToken || "").trim();
+  let row: CryptoChargeRow | null = null;
+  if (token) {
+    const { data } = await supabase.from("crypto_charges").select("*").eq("helio_charge_token", token).maybeSingle();
+    row = (data as CryptoChargeRow) || null;
+  }
+  if (!row) {
+    let ref = "";
+    try {
+      ref = String(JSON.parse(String(tx?.meta?.customerDetails?.additionalJSON || "{}"))?.ref || "");
+    } catch {
+      ref = "";
+    }
+    if (UUID_RE.test(ref)) {
+      const { data } = await supabase.from("crypto_charges").select("*").eq("id", ref).maybeSingle();
+      row = (data as CryptoChargeRow) || null;
+    }
+  }
+  if (!row) return NextResponse.json({ received: true, ignored: "COBRO_DESCONOCIDO" });
+  const result = await settleCryptoCharge(supabase, row);
+  return NextResponse.json({ received: true, status: result.status });
+}
+
 export async function POST(req: NextRequest) {
   try {
     const rawBody = await req.text();
+    // Formato real de Helio (cobros de productos de Umbral). El formato viejo sigue abajo, igual.
+    let peek: any = null;
+    try {
+      peek = JSON.parse(rawBody);
+    } catch {
+      peek = null;
+    }
+    if (peek && (peek.event === "CREATED" || peek.transactionObject || peek.chargeToken)) {
+      return await handlePaylinkEvent(req, rawBody, peek);
+    }
     if (!verifyHelioSignature(rawBody, req.headers.get("x-signature") || "")) {
       console.error(
         process.env.HELIO_WEBHOOK_TOKEN

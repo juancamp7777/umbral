@@ -4,7 +4,7 @@ import { Resend } from "resend";
 import { recordCommissionPayment, settleCreatorSale } from "@/lib/commission-server";
 import { verifyPayPalEvent } from "@/lib/paypal-verify";
 import { ensureCommunityPlan } from "@/lib/paypal-plan";
-import { provisionTenantDomain } from "@/lib/subdomain";
+import { grantAiCredits, grantPredator, grantWhiteLabel } from "@/lib/grants";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 // Cliente con Service Role para operaciones de balance
@@ -215,91 +215,17 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // 🚀 [ UMBRAL_CORE ]: INYECCIÓN DE RECARGA DE ENERGÍA IA
-    if (productId === "IA_ENERGY" && eventType === "PAYMENT.CAPTURE.COMPLETED") {
-      console.log(`⚡ [SISTEMA]: DETECTADA RECARGA DE ENERGÍA PARA USUARIO ${userId}`);
-
-      // 🛡️ Idempotencia propia: el detalle lleva sufijo, así que el chequeo global exacto no lo atrapa.
-      // Evita doble abono de créditos si PayPal reintenta el webhook.
-      const { data: dupEnergy } = await supabase
-        .from("platform_earnings").select("id").eq("source", "ia_energy_sale").ilike("details", `%${txRef}%`).maybeSingle();
-      if (dupEnergy) return NextResponse.json({ received: true });
-
-      let creditsToAdd = 0;
-      if (amount >= 9 && amount < 15) creditsToAdd = 50;
-      else if (amount >= 28 && amount < 40) creditsToAdd = 250;
-      else if (amount >= 98) creditsToAdd = 1000;
-
-      if (creditsToAdd > 0) {
-        const { error: energyError } = await supabase.rpc("increment_credits", {
-          user_id: userId, amount_to_add: creditsToAdd,
-        });
-
-        if (!energyError) {
-          await supabase.from("platform_earnings").insert({
-            amount: amount, source: "ia_energy_sale", details: `PAYPAL_TX: ${txRef} | Recarga IA: ${creditsToAdd} cr. para ${userId}`,
-          });
-
-          await sendTelegram(`⚡ *RECARGA DE ENERGÍA IA*\nUsuario: ${userId}\nCréditos: +${creditsToAdd}\nMonto: $${amount}`);
-          return NextResponse.json({ received: true });
-        } else {
-          console.error("❌ [CRÍTICO]: Error inyectando energía:", energyError.message);
-        }
-      }
-    }
-
-    // 🏷️ [ WHITE-LABEL ]: activa el plan white-label del tenant (30 días)
-    if (productId === "WHITELABEL" && eventType === "PAYMENT.CAPTURE.COMPLETED") {
-      const tenantId = userId; // en WHITELABEL el 2º campo del custom_id es el TENANT id
-      const { data: dupWl } = await supabase
-        .from("platform_earnings").select("id").eq("source", "whitelabel_sale").ilike("details", `%${txRef}%`).maybeSingle();
-      if (dupWl) return NextResponse.json({ received: true });
-      if (amount >= 45 && tenantId) {
-        const { data: tn } = await supabase.from("tenants").select("plan_expires_at").eq("id", tenantId).maybeSingle();
-        const now = new Date();
-        const anchor = tn?.plan_expires_at && new Date(tn.plan_expires_at) > now ? new Date(tn.plan_expires_at) : now;
-        anchor.setDate(anchor.getDate() + 30);
-        await supabase.from("tenants").update({ plan: "whitelabel", status: "active", plan_expires_at: anchor.toISOString() }).eq("id", tenantId);
-        await supabase.from("platform_earnings").insert({ amount, source: "whitelabel_sale", details: `PAYPAL_TX: ${txRef} | White-label 30d tenant ${tenantId}` });
-        // 🌐 Crear su subdominio (Vercel + Cloudflare). Si faltan permisos, se avisa para hacerlo a mano.
-        const dom = await provisionTenantDomain(supabase, tenantId).catch((e: any) => ({ status: "error", error: String(e?.message || e) }));
-        const { data: tInfo } = await supabase.from("tenants").select("slug").eq("id", tenantId).maybeSingle();
-        const domLine =
-          dom.status === "ready"
-            ? `Dominio: ${tInfo?.slug}.umbral.network ✅`
-            : `⚠️ Falta crear el dominio ${tInfo?.slug}.umbral.network a mano (Cloudflare: CNAME ${tInfo?.slug} → cname.vercel-dns.com, sin proxy; Vercel: agregar el dominio al proyecto). Motivo: ${dom.error || dom.status}`;
-        await sendTelegram(`🏷️ *WHITE-LABEL ACTIVADO*\nTenant: ${tenantId}\nMonto: $${amount}\nVence: ${anchor.toLocaleDateString()}\n${domLine}`);
-      }
-      return NextResponse.json({ received: true });
-    }
-
-    // 🎯 [ PREDATOR ]: Desbloqueo de la herramienta de lujo MarketPredator (30 días)
-    if (productId === "PREDATOR" && eventType === "PAYMENT.CAPTURE.COMPLETED") {
-      // Idempotencia propia (el detalle lleva sufijo, el chequeo global exacto no lo atrapa)
-      const { data: dupPred } = await supabase
-        .from("platform_earnings").select("id").eq("source", "predator_sale").ilike("details", `%${txRef}%`).maybeSingle();
-      if (dupPred) return NextResponse.json({ received: true });
-
-      if (amount >= 25) {
-        const { data: prof } = await supabase
-          .from("profiles").select("predator_expires_at").eq("id", userId).maybeSingle();
-        const now = new Date();
-        const anchor =
-          prof?.predator_expires_at && new Date(prof.predator_expires_at) > now
-            ? new Date(prof.predator_expires_at)
-            : now;
-        anchor.setDate(anchor.getDate() + 30);
-        await supabase
-          .from("profiles")
-          .update({ has_predator: true, predator_expires_at: anchor.toISOString() })
-          .eq("id", userId);
-        await supabase.from("platform_earnings").insert({
-          amount: amount, source: "predator_sale",
-          details: `PAYPAL_TX: ${txRef} | MarketPredator 30d para ${userId}`,
-        });
-        await sendTelegram(`🎯 *MARKETPREDATOR DESBLOQUEADO*\nUsuario: ${userId}\nMonto: $${amount}\nVence: ${anchor.toLocaleDateString()}`);
+    // 🎁 Productos propios de Umbral: la entrega vive en lib/grants (la misma para PayPal y cripto).
+    if (eventType === "PAYMENT.CAPTURE.COMPLETED" && (productId === "IA_ENERGY" || productId === "WHITELABEL" || productId === "PREDATOR")) {
+      const ref = `PAYPAL_TX: ${txRef}`;
+      if (productId === "IA_ENERGY") {
+        console.log(`⚡ [SISTEMA]: DETECTADA RECARGA DE ENERGÍA PARA USUARIO ${userId}`);
+        await grantAiCredits(supabase, { userId, amount, ref, via: "PayPal" });
+      } else if (productId === "WHITELABEL") {
+        // En WHITELABEL el 2º campo del custom_id es el id de la marca (tenant).
+        await grantWhiteLabel(supabase, { tenantId: userId, amount, ref, via: "PayPal" });
       } else {
-        console.warn(`⚠️ Pago PREDATOR insuficiente ($${amount}) de ${userId}. No se otorga.`);
+        await grantPredator(supabase, { userId, amount, ref, via: "PayPal" });
       }
       return NextResponse.json({ received: true });
     }

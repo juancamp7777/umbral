@@ -8,6 +8,7 @@ import { supabase } from "@/lib/supabaseClient";
 import { useAuth } from "../context/AuthContext";
 import { toast, Toaster } from "sonner";
 import { useLang } from "@/context/LanguageContext";
+import CryptoPayButton from "@/components/CryptoPayButton";
 
 declare global {
   interface Window {
@@ -460,6 +461,17 @@ function MembershipContent() {
           {tL(lang, "Iniciar sesión", "Log in")}
         </a>
       </div>
+      )}
+
+      {/* 🪙 CRIPTO (productos de Umbral): solo aparece cuando el admin activó los cobros con cripto */}
+      {user && (isPredator || isCredits || isWhiteLabel || isCommission) && (
+        <CryptoPayButton
+          product={isPredator ? "PREDATOR" : isCredits ? "IA_ENERGY" : isWhiteLabel ? "WHITELABEL" : "COMMISSION"}
+          tier={isCredits ? price : undefined}
+          tenantId={isWhiteLabel ? searchParams.get("tenant") : undefined}
+          lang={lang}
+          onPaid={() => router.push(isPredator ? "/predator" : isCredits ? "/dashboard" : isWhiteLabel ? "/white-label" : "/creator/dashboard")}
+        />
       )}
 
       {/* METAMASK BOTÓN */}

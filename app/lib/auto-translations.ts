@@ -10098,5 +10098,335 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "Aktivität im Netzwerk {b}",
     "ru": "Активность сети {b}",
     "fr": "Activité du réseau {b}"
+  },
+  "Los pagos con cripto no están disponibles en este momento.": {
+    "pt": "Os pagamentos com cripto não estão disponíveis no momento.",
+    "de": "Krypto-Zahlungen sind gerade nicht verfügbar.",
+    "ru": "Оплата криптовалютой сейчас недоступна.",
+    "fr": "Les paiements en crypto ne sont pas disponibles pour le moment."
+  },
+  "La pasarela de cripto no respondió. Inténtalo en un momento.": {
+    "pt": "O gateway de cripto não respondeu. Tente de novo em instantes.",
+    "de": "Das Krypto-Gateway hat nicht geantwortet. Versuch es gleich noch einmal.",
+    "ru": "Криптошлюз не ответил. Попробуйте чуть позже.",
+    "fr": "La passerelle crypto n'a pas répondu. Réessaie dans un instant."
+  },
+  "Creaste varios cobros seguidos. Espera unos minutos.": {
+    "pt": "Você criou várias cobranças seguidas. Espere alguns minutos.",
+    "de": "Du hast mehrere Zahlungen hintereinander erstellt. Warte ein paar Minuten.",
+    "ru": "Вы создали несколько платежей подряд. Подождите несколько минут.",
+    "fr": "Tu as créé plusieurs paiements d'affilée. Attends quelques minutes."
+  },
+  "No tienes comisión pendiente.": {
+    "pt": "Você não tem comissão pendente.",
+    "de": "Du hast keine offene Gebühr.",
+    "ru": "У вас нет комиссии к оплате.",
+    "fr": "Tu n'as pas de commission en attente."
+  },
+  "Inicia sesión para pagar.": {
+    "pt": "Entre para pagar.",
+    "de": "Melde dich an, um zu bezahlen.",
+    "ru": "Войдите, чтобы оплатить.",
+    "fr": "Connecte-toi pour payer."
+  },
+  "No se pudo crear el pago con cripto. Inténtalo de nuevo.": {
+    "pt": "Não foi possível criar o pagamento com cripto. Tente de novo.",
+    "de": "Die Krypto-Zahlung konnte nicht erstellt werden. Versuch es noch einmal.",
+    "ru": "Не удалось создать криптоплатёж. Попробуйте ещё раз.",
+    "fr": "Impossible de créer le paiement en crypto. Réessaie."
+  },
+  "red {c}": {
+    "pt": "rede {c}",
+    "de": "Netzwerk {c}",
+    "ru": "сеть {c}",
+    "fr": "réseau {c}"
+  },
+  "Esperando tu pago…": {
+    "pt": "Aguardando seu pagamento…",
+    "de": "Warte auf deine Zahlung…",
+    "ru": "Ждём ваш платёж…",
+    "fr": "En attente de ton paiement…"
+  },
+  "Paga en la pestaña de Helio. Puedes usar {n} u otra moneda: Helio la cambia sola. Cuando termines, esta página se actualiza sola.": {
+    "pt": "Pague na aba da Helio. Você pode usar {n} ou outra moeda: a Helio converte sozinha. Quando terminar, esta página se atualiza sozinha.",
+    "de": "Bezahle im Helio-Tab. Du kannst {n} oder eine andere Münze nutzen: Helio tauscht sie selbst. Danach aktualisiert sich diese Seite von selbst.",
+    "ru": "Оплатите во вкладке Helio. Можно использовать {n} или другую монету: Helio обменяет сама. После оплаты эта страница обновится сама.",
+    "fr": "Paie dans l'onglet Helio. Tu peux utiliser {n} ou une autre crypto : Helio la convertit. Une fois fini, cette page se met à jour toute seule."
+  },
+  "Abrir la página de pago": {
+    "pt": "Abrir a página de pagamento",
+    "de": "Zahlungsseite öffnen",
+    "ru": "Открыть страницу оплаты",
+    "fr": "Ouvrir la page de paiement"
+  },
+  "Ya pagué: revisar ahora": {
+    "pt": "Já paguei: verificar agora",
+    "de": "Ich habe bezahlt: jetzt prüfen",
+    "ru": "Я оплатил: проверить сейчас",
+    "fr": "J'ai payé : vérifier maintenant"
+  },
+  "¡Pago confirmado! Activando lo que compraste…": {
+    "pt": "Pagamento confirmado! Ativando o que você comprou…",
+    "de": "Zahlung bestätigt! Dein Kauf wird aktiviert…",
+    "ru": "Платёж подтверждён! Активируем покупку…",
+    "fr": "Paiement confirmé ! Activation de ton achat…"
+  },
+  "El cobro venció sin pago.": {
+    "pt": "A cobrança venceu sem pagamento.",
+    "de": "Die Zahlung ist ohne Zahlungseingang abgelaufen.",
+    "ru": "Срок платежа истёк без оплаты.",
+    "fr": "Le paiement a expiré sans être réglé."
+  },
+  "Crear otro cobro": {
+    "pt": "Criar outra cobrança",
+    "de": "Neue Zahlung erstellen",
+    "ru": "Создать новый платёж",
+    "fr": "Créer un nouveau paiement"
+  },
+  "Recibimos un pago que no coincide con el cobro (monto o enlace distinto). Lo revisamos a mano y te escribimos por soporte.": {
+    "pt": "Recebemos um pagamento que não bate com a cobrança (valor ou link diferente). Vamos revisar manualmente e te escrevemos pelo suporte.",
+    "de": "Wir haben eine Zahlung erhalten, die nicht zur Forderung passt (anderer Betrag oder Link). Wir prüfen sie von Hand und melden uns über den Support.",
+    "ru": "Мы получили платёж, который не совпадает со счётом (другая сумма или ссылка). Проверим вручную и напишем вам через поддержку.",
+    "fr": "Nous avons reçu un paiement qui ne correspond pas à la demande (montant ou lien différent). Nous le vérifions à la main et t'écrivons via le support."
+  },
+  "Creando el pago…": {
+    "pt": "Criando o pagamento…",
+    "de": "Zahlung wird erstellt…",
+    "ru": "Создаём платёж…",
+    "fr": "Création du paiement…"
+  },
+  "Pagar con cripto": {
+    "pt": "Pagar com cripto",
+    "de": "Mit Krypto bezahlen",
+    "ru": "Оплатить криптовалютой",
+    "fr": "Payer en crypto"
+  },
+  "Faltan las llaves de Helio en Vercel (HELIO_API_KEY y HELIO_API_SECRET).": {
+    "pt": "Faltam as chaves da Helio na Vercel (HELIO_API_KEY e HELIO_API_SECRET).",
+    "de": "Die Helio-Schlüssel fehlen in Vercel (HELIO_API_KEY und HELIO_API_SECRET).",
+    "ru": "В Vercel нет ключей Helio (HELIO_API_KEY и HELIO_API_SECRET).",
+    "fr": "Les clés Helio manquent dans Vercel (HELIO_API_KEY et HELIO_API_SECRET)."
+  },
+  "Helio rechazó las llaves. Revisa que HELIO_API_KEY sea la pública y HELIO_API_SECRET la secreta.": {
+    "pt": "A Helio recusou as chaves. Confira se HELIO_API_KEY é a pública e HELIO_API_SECRET a secreta.",
+    "de": "Helio hat die Schlüssel abgelehnt. Prüfe, ob HELIO_API_KEY der öffentliche und HELIO_API_SECRET der geheime ist.",
+    "ru": "Helio отклонила ключи. Проверьте, что HELIO_API_KEY — публичный, а HELIO_API_SECRET — секретный.",
+    "fr": "Helio a refusé les clés. Vérifie que HELIO_API_KEY est la publique et HELIO_API_SECRET la secrète."
+  },
+  "Helio no respondió. Inténtalo en un momento.": {
+    "pt": "A Helio não respondeu. Tente de novo em instantes.",
+    "de": "Helio hat nicht geantwortet. Versuch es gleich noch einmal.",
+    "ru": "Helio не ответила. Попробуйте чуть позже.",
+    "fr": "Helio n'a pas répondu. Réessaie dans un instant."
+  },
+  "Elige la billetera donde quieres recibir.": {
+    "pt": "Escolha a carteira onde você quer receber.",
+    "de": "Wähle die Wallet, auf der du empfangen willst.",
+    "ru": "Выберите кошелёк для получения.",
+    "fr": "Choisis le portefeuille où tu veux recevoir."
+  },
+  "Esa billetera no puede recibir USDC ni USDT. Elige otra.": {
+    "pt": "Essa carteira não pode receber USDC nem USDT. Escolha outra.",
+    "de": "Diese Wallet kann weder USDC noch USDT empfangen. Wähle eine andere.",
+    "ru": "Этот кошелёк не принимает USDC и USDT. Выберите другой.",
+    "fr": "Ce portefeuille ne peut recevoir ni USDC ni USDT. Choisis-en un autre."
+  },
+  "Helio no creó el enlace de cobro.": {
+    "pt": "A Helio não criou o link de cobrança.",
+    "de": "Helio hat den Zahlungslink nicht erstellt.",
+    "ru": "Helio не создала ссылку на оплату.",
+    "fr": "Helio n'a pas créé le lien de paiement."
+  },
+  "Helio no aceptó el cobro de prueba.": {
+    "pt": "A Helio não aceitou a cobrança de teste.",
+    "de": "Helio hat die Testzahlung nicht angenommen.",
+    "ru": "Helio не приняла тестовый платёж.",
+    "fr": "Helio n'a pas accepté le paiement test."
+  },
+  "Helio no tomó bien el monto de prueba, así que no se activó.": {
+    "pt": "A Helio não entendeu bem o valor de teste, então não foi ativado.",
+    "de": "Helio hat den Testbetrag nicht richtig übernommen, daher wurde nichts aktiviert.",
+    "ru": "Helio неверно приняла тестовую сумму, поэтому оплата не включена.",
+    "fr": "Helio n'a pas bien pris le montant test, donc rien n'a été activé."
+  },
+  "Solo el administrador puede hacer esto.": {
+    "pt": "Só o administrador pode fazer isso.",
+    "de": "Nur der Administrator kann das tun.",
+    "ru": "Это может сделать только администратор.",
+    "fr": "Seul l'administrateur peut faire ça."
+  },
+  "Algo falló. Inténtalo de nuevo.": {
+    "pt": "Algo falhou. Tente de novo.",
+    "de": "Etwas ist schiefgelaufen. Versuch es noch einmal.",
+    "ru": "Что-то пошло не так. Попробуйте ещё раз.",
+    "fr": "Quelque chose a échoué. Réessaie."
+  },
+  "Listo: los cobros con cripto quedaron activos.": {
+    "pt": "Pronto: os pagamentos com cripto estão ativos.",
+    "de": "Fertig: Krypto-Zahlungen sind aktiv.",
+    "ru": "Готово: оплата криптовалютой включена.",
+    "fr": "C'est fait : les paiements en crypto sont actifs."
+  },
+  "Cobros con cripto apagados. El botón ya no se muestra.": {
+    "pt": "Pagamentos com cripto desligados. O botão não aparece mais.",
+    "de": "Krypto-Zahlungen ausgeschaltet. Der Button wird nicht mehr angezeigt.",
+    "ru": "Оплата криптовалютой выключена. Кнопка больше не показывается.",
+    "fr": "Paiements en crypto désactivés. Le bouton n'apparaît plus."
+  },
+  "Solo el administrador puede ver esta página.": {
+    "pt": "Só o administrador pode ver esta página.",
+    "de": "Nur der Administrator kann diese Seite sehen.",
+    "ru": "Эту страницу видит только администратор.",
+    "fr": "Seul l'administrateur peut voir cette page."
+  },
+  "Cobros con cripto": {
+    "pt": "Pagamentos com cripto",
+    "de": "Krypto-Zahlungen",
+    "ru": "Оплата криптовалютой",
+    "fr": "Paiements en crypto"
+  },
+  "Para que tus clientes paguen MarketPredator, créditos de IA, la marca blanca y la comisión con USDC u otras monedas (Helio las cambia solo).": {
+    "pt": "Para que seus clientes paguem MarketPredator, créditos de IA, a marca branca e a comissão com USDC ou outras moedas (a Helio converte sozinha).",
+    "de": "Damit deine Kunden MarketPredator, KI-Credits, das White Label und die Gebühr mit USDC oder anderen Münzen bezahlen können (Helio tauscht sie selbst).",
+    "ru": "Чтобы клиенты могли оплачивать MarketPredator, кредиты ИИ, white label и комиссию в USDC или другой монете (Helio обменяет сама).",
+    "fr": "Pour que tes clients paient MarketPredator, les crédits IA, la marque blanche et la commission en USDC ou autres cryptos (Helio les convertit)."
+  },
+  "Llaves de Helio": {
+    "pt": "Chaves da Helio",
+    "de": "Helio-Schlüssel",
+    "ru": "Ключи Helio",
+    "fr": "Clés Helio"
+  },
+  "Revisando…": {
+    "pt": "Verificando…",
+    "de": "Wird geprüft…",
+    "ru": "Проверяем…",
+    "fr": "Vérification…"
+  },
+  "Llave pública (HELIO_API_KEY)": {
+    "pt": "Chave pública (HELIO_API_KEY)",
+    "de": "Öffentlicher Schlüssel (HELIO_API_KEY)",
+    "ru": "Публичный ключ (HELIO_API_KEY)",
+    "fr": "Clé publique (HELIO_API_KEY)"
+  },
+  "Llave secreta (HELIO_API_SECRET)": {
+    "pt": "Chave secreta (HELIO_API_SECRET)",
+    "de": "Geheimer Schlüssel (HELIO_API_SECRET)",
+    "ru": "Секретный ключ (HELIO_API_SECRET)",
+    "fr": "Clé secrète (HELIO_API_SECRET)"
+  },
+  "Ponlas en Vercel (Settings → Environment Variables, Production) y vuelve a publicar. Te guío paso a paso en el chat.": {
+    "pt": "Coloque-as na Vercel (Settings → Environment Variables, Production) e publique de novo. Eu te guio passo a passo no chat.",
+    "de": "Trage sie in Vercel ein (Settings → Environment Variables, Production) und veröffentliche neu. Ich führe dich im Chat Schritt für Schritt.",
+    "ru": "Добавьте их в Vercel (Settings → Environment Variables, Production) и опубликуйте заново. Я проведу вас по шагам в чате.",
+    "fr": "Ajoute-les dans Vercel (Settings → Environment Variables, Production) et republie. Je te guide pas à pas dans le chat."
+  },
+  "Estado": {
+    "pt": "Status",
+    "de": "Status",
+    "ru": "Состояние",
+    "fr": "État"
+  },
+  "Se recibe en {c} ({n}) en la billetera {w}.": {
+    "pt": "Recebe-se em {c} ({n}) na carteira {w}.",
+    "de": "Empfang in {c} ({n}) auf Wallet {w}.",
+    "ru": "Поступает в {c} ({n}) на кошелёк {w}.",
+    "fr": "Réception en {c} ({n}) sur le portefeuille {w}."
+  },
+  "Aviso automático de Helio: activo.": {
+    "pt": "Aviso automático da Helio: ativo.",
+    "de": "Automatische Helio-Benachrichtigung: aktiv.",
+    "ru": "Автоуведомление Helio: включено.",
+    "fr": "Notification automatique Helio : active."
+  },
+  "Aviso automático de Helio: no quedó; los pagos se confirman cuando el cliente vuelve a la página.": {
+    "pt": "Aviso automático da Helio: não ficou ativo; os pagamentos são confirmados quando o cliente volta à página.",
+    "de": "Automatische Helio-Benachrichtigung: nicht eingerichtet; Zahlungen werden bestätigt, wenn der Kunde zur Seite zurückkehrt.",
+    "ru": "Автоуведомление Helio: не настроено; платежи подтверждаются, когда клиент возвращается на страницу.",
+    "fr": "Notification automatique Helio : non activée ; les paiements sont confirmés quand le client revient sur la page."
+  },
+  "Apagando…": {
+    "pt": "Desligando…",
+    "de": "Wird ausgeschaltet…",
+    "ru": "Выключаем…",
+    "fr": "Désactivation…"
+  },
+  "Apagar cobros con cripto": {
+    "pt": "Desligar pagamentos com cripto",
+    "de": "Krypto-Zahlungen ausschalten",
+    "ru": "Выключить оплату криптовалютой",
+    "fr": "Désactiver les paiements en crypto"
+  },
+  "Todavía no está activo.": {
+    "pt": "Ainda não está ativo.",
+    "de": "Noch nicht aktiv.",
+    "ru": "Пока не включено.",
+    "fr": "Pas encore actif."
+  },
+  "Ver mis billeteras de Helio": {
+    "pt": "Ver minhas carteiras da Helio",
+    "de": "Meine Helio-Wallets anzeigen",
+    "ru": "Показать мои кошельки Helio",
+    "fr": "Voir mes portefeuilles Helio"
+  },
+  "Tu cuenta de Helio no tiene billeteras. Conecta una en Helio y vuelve.": {
+    "pt": "Sua conta da Helio não tem carteiras. Conecte uma na Helio e volte.",
+    "de": "Dein Helio-Konto hat keine Wallets. Verbinde eine in Helio und komm zurück.",
+    "ru": "В вашем аккаунте Helio нет кошельков. Подключите кошелёк в Helio и вернитесь.",
+    "fr": "Ton compte Helio n'a pas de portefeuille. Connectes-en un dans Helio et reviens."
+  },
+  "¿Dónde quieres recibir?": {
+    "pt": "Onde você quer receber?",
+    "de": "Wo möchtest du empfangen?",
+    "ru": "Куда принимать оплату?",
+    "fr": "Où veux-tu recevoir ?"
+  },
+  "Activando y probando con US$1…": {
+    "pt": "Ativando e testando com US$1…",
+    "de": "Wird aktiviert und mit US$1 getestet…",
+    "ru": "Включаем и проверяем на US$1…",
+    "fr": "Activation et test avec 1 US$…"
+  },
+  "Activar cobros con cripto": {
+    "pt": "Ativar pagamentos com cripto",
+    "de": "Krypto-Zahlungen aktivieren",
+    "ru": "Включить оплату криптовалютой",
+    "fr": "Activer les paiements en crypto"
+  },
+  "La prueba de US$1 no cobra nada: se crea y se anula enseguida.": {
+    "pt": "O teste de US$1 não cobra nada: é criado e cancelado na hora.",
+    "de": "Der Test über US$1 kostet nichts: Er wird erstellt und sofort storniert.",
+    "ru": "Тест на US$1 ничего не списывает: платёж создаётся и сразу отменяется.",
+    "fr": "Le test de 1 US$ ne débite rien : il est créé puis annulé aussitôt."
+  },
+  "MarketPredator (30 días)": {
+    "pt": "MarketPredator (30 dias)",
+    "de": "MarketPredator (30 Tage)",
+    "ru": "MarketPredator (30 дней)",
+    "fr": "MarketPredator (30 jours)"
+  },
+  "Marca blanca (30 días)": {
+    "pt": "Marca branca (30 dias)",
+    "de": "White Label (30 Tage)",
+    "ru": "White label (30 дней)",
+    "fr": "Marque blanche (30 jours)"
+  },
+  "cripto": {
+    "pt": "cripto",
+    "de": "Krypto",
+    "ru": "крипто",
+    "fr": "crypto"
+  },
+  "En revisión": {
+    "pt": "Em revisão",
+    "de": "In Prüfung",
+    "ru": "На проверке",
+    "fr": "En vérification"
+  },
+  "Ya pagué: revisar": {
+    "pt": "Já paguei: verificar",
+    "de": "Bezahlt: prüfen",
+    "ru": "Я оплатил: проверить",
+    "fr": "J'ai payé : vérifier"
   }
 };

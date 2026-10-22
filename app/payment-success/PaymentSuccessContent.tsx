@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
 import { useLang } from "@/context/LanguageContext";
+import { authJsonHeaders } from "@/lib/auth-fetch";
 import { motion, AnimatePresence } from "framer-motion";
 
 // --- 🔥 COMPONENTE GLITCH (ADN UMBRAL) ---
@@ -36,6 +37,24 @@ export default function PaymentSuccessContent() {
   const subscriptionId = searchParams.get("subscription_id");
   const isP2P = type === "P2P";
   const themeColor = isP2P ? "#39ff14" : "#9333ea"; // Verde P2P vs Azul Community
+
+  // 🪙 Vuelve de pagar con cripto: se le pide al servidor que confirme ese cobro con Helio.
+  const cryptoId = searchParams.get("crypto");
+  useEffect(() => {
+    if (!cryptoId || !/^[0-9a-f-]{36}$/i.test(cryptoId)) return;
+    let tries = 0;
+    const confirm = async () => {
+      tries++;
+      try {
+        const res = await fetch("/api/crypto/status", { method: "POST", headers: await authJsonHeaders(), body: JSON.stringify({ id: cryptoId }) });
+        const d = await res.json().catch(() => ({}));
+        if (d?.status === "pending" && tries < 10) setTimeout(confirm, 5000);
+      } catch {
+        if (tries < 10) setTimeout(confirm, 5000);
+      }
+    };
+    confirm();
+  }, [cryptoId]);
 
   useEffect(() => {
     const activate = async () => {

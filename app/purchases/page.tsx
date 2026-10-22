@@ -7,6 +7,7 @@ import { useLang } from "@/context/LanguageContext";
 import { useAuth } from "@/context/AuthContext";
 import { useWallet } from "@/context/WalletContext";
 import { supabase } from "@/lib/supabaseClient";
+import { authJsonHeaders } from "@/lib/auth-fetch";
 
 /**
  * 🧾 Mis compras — todo lo que la persona pagó en Umbral, en un solo lugar:
@@ -16,7 +17,7 @@ import { supabase } from "@/lib/supabaseClient";
 
 type Row = {
   key: string;
-  kind: "product" | "membership" | "subscription";
+  kind: "product" | "membership" | "subscription" | "crypto";
   title: string;
   community?: { title: string; slug: string } | null;
   amount: number | null;
@@ -24,6 +25,8 @@ type Row = {
   date: string;
   until?: string | null;
   ref?: string | null;
+  /** Cobro con cripto (para "Revisar pago" mientras espera). */
+  cryptoId?: string;
 };
 
 const PAID = ["completed", "paid", "active", "approved", "succeeded"];
@@ -36,20 +39,31 @@ export default function PurchasesPage() {
   const [rows, setRows] = useState<Row[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [copied, setCopied] = useState<string | null>(null);
+  const [reload, setReload] = useState(0);
+  const [checking, setChecking] = useState<string | null>(null);
 
   useEffect(() => {
     if (!user) return;
     (async () => {
       try {
-        const [pp, pu, su] = await Promise.all([
+        const [pp, pu, su, cc] = await Promise.all([
           supabase.from("purchases_products").select("id, product_id, community_id, price, status, created_at, paypal_order_id, paypal_capture_id").eq("user_id", user.id).order("created_at", { ascending: false }).limit(100),
           supabase.from("purchases").select("id, community_id, product_id, type, status, amount, price, created_at, expires_at, paypal_subscription_id").eq("user_id", user.id).order("created_at", { ascending: false }).limit(100),
           supabase.from("subscriptions").select("id, community_slug, status, provider, started_at, ends_at").eq("user_id", user.id).order("started_at", { ascending: false }).limit(50),
+          supabase.from("crypto_charges").select("id, product, amount_usd, status, created_at, expires_at, tx_signature").eq("user_id", user.id).in("status", ["pending", "paid", "review"]).order("created_at", { ascending: false }).limit(50),
         ]);
         if (pp.error && pu.error && su.error) throw new Error("load");
         const prods = pp.data || [];
         const buys = pu.data || [];
         const subs = su.data || [];
+        // Cobros con cripto: los que esperan pago (sin vencer), los pagados y los que están en revisión.
+        const cryptos = (cc.data || []).filter((r: any) => r.status !== "pending" || Date.parse(r.expires_at) > Date.now());
+        const cryptoTitle: Record<string, string> = {
+          PREDATOR: tL(lang, "MarketPredator (30 días)", "MarketPredator (30 days)"),
+          IA_ENERGY: tL(lang, "Créditos de IA", "AI credits"),
+          WHITELABEL: tL(lang, "Marca blanca (30 días)", "White label (30 days)"),
+          COMMISSION: tL(lang, "Comisión con Umbral", "Fee with Umbral"),
+        };
 
         const cids = Array.from(new Set([...prods, ...buys].map((r: any) => r.community_id).filter(Boolean)));
         const slugs = Array.from(new Set(subs.map((s: any) => s.community_slug).filter(Boolean)));
@@ -85,6 +99,17 @@ export default function PurchasesPage() {
             until: r.expires_at,
             ref: r.paypal_subscription_id || null,
           })),
+          ...cryptos.map((r: any) => ({
+            key: `cc-${r.id}`,
+            kind: "crypto" as const,
+            title: `${cryptoTitle[r.product] || tL(lang, "Pago", "Payment")} · ${tL(lang, "cripto", "crypto")}`,
+            community: null,
+            amount: Number(r.amount_usd),
+            status: String(r.status || ""),
+            date: r.created_at,
+            ref: r.tx_signature || null,
+            cryptoId: r.id,
+          })),
           ...subs.map((s: any) => ({
             key: `su-${s.id}`,
             kind: "subscription" as const,
@@ -103,7 +128,19 @@ export default function PurchasesPage() {
         setRows([]);
       }
     })();
-  }, [user, lang]);
+  }, [user, lang, reload]);
+
+  // "Ya pagué": el servidor le pregunta a Helio por ese cobro y, si está pagado, lo entrega.
+  const checkCrypto = async (id: string) => {
+    setChecking(id);
+    try {
+      await fetch("/api/crypto/status", { method: "POST", headers: await authJsonHeaders(), body: JSON.stringify({ id }) });
+    } catch {
+      /* se ve igual al recargar */
+    }
+    setChecking(null);
+    setReload((n) => n + 1);
+  };
 
   const fmtDate = (v?: string | null) => {
     if (!v) return "";
@@ -115,7 +152,9 @@ export default function PurchasesPage() {
   };
 
   const statusChip = (s: string) =>
-    PAID.includes(s) ? (
+    s === "review" ? (
+      <span className="px-2.5 py-1 rounded-full text-[12px] font-bold bg-amber-400/15 text-amber-200">{tL(lang, "En revisión", "Under review")}</span>
+    ) : PAID.includes(s) ? (
       <span className="px-2.5 py-1 rounded-full text-[12px] font-bold bg-emerald-400/15 text-emerald-200">{tL(lang, "Pagado", "Paid")}</span>
     ) : PENDING.includes(s) ? (
       <span className="px-2.5 py-1 rounded-full text-[12px] font-bold bg-amber-400/15 text-amber-200">{tL(lang, "Pendiente", "Pending")}</span>
@@ -206,6 +245,16 @@ export default function PurchasesPage() {
                     )}
                   </div>
                   {r.amount != null && <p className="font-display font-bold text-lg">US${r.amount.toFixed(2)}</p>}
+                  {r.kind === "crypto" && r.status === "pending" && r.cryptoId && (
+                    <button
+                      type="button"
+                      onClick={() => checkCrypto(r.cryptoId!)}
+                      disabled={checking === r.cryptoId}
+                      className="px-3 py-1.5 rounded-full border border-white/15 text-[12px] font-bold hover:bg-white/5 disabled:opacity-50"
+                    >
+                      {checking === r.cryptoId ? tL(lang, "Revisando…", "Checking…") : tL(lang, "Ya pagué: revisar", "I paid: check")}
+                    </button>
+                  )}
                   {r.kind === "subscription" ? (
                     r.status === "active" ? (
                       <span className="px-2.5 py-1 rounded-full text-[12px] font-bold bg-emerald-400/15 text-emerald-200">{tL(lang, "Activa", "Active")}</span>

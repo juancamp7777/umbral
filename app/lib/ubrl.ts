@@ -74,7 +74,7 @@ const UMBRAL_FACTS = `
 - Los creadores pueden vender recursos, clases y productos. El dinero de cada venta por PayPal le llega directo al creador.
 - Comisión de Umbral: 5% al empezar, 4% después de unos US$2.000 en ventas y 3% después de unos US$10.000. La comisión se acumula en el panel del creador y se paga desde ahí. Si pasa de US$50 o lleva más de 15 días sin pagar, los cobros por PayPal se pausan hasta pagarla.
 - La sala en vivo y la traducción son gratis.
-- Pagos con cripto (USDT/USDC): todavía se están conectando.
+- Pagos con cripto (USDC u otras monedas, con Helio): para MarketPredator, créditos de IA, la marca blanca y la comisión de los creadores, cuando en la página de pago aparece el botón "Pagar con cripto". Los productos y membresías de los creadores todavía se pagan con PayPal. Un pago con cripto se ve en /purchases y, si quedó "Pendiente", el botón "Ya pagué: revisar" lo confirma.
 - Energía (⚡): se gana publicando (+10, hasta 3 al día), comentando (+2, hasta 10 al día), recibiendo likes (+10 por like de otra persona, hasta 200 al día), entrando a una clase en vivo 10 minutos (+50), usando el Modo Enfoque (+1 por minuto, hasta 120 al día), invitando gente (+100 para quien invita y +50 para quien llega, cuando participa) y con medallas (+25 cada una). Sirve para desbloquear recursos y clases.
 - Niveles por XP (energía ganada, nunca baja): Iniciado (0), Guardián (100), Maestro (500), Soberano (1.000), Arquitecto (2.000), Leviatán (5.000), Oráculo (10.000), Singularidad (20.000). El Consejo de una comunidad se abre en el nivel 6.
 - Créditos de IA (para el asistente, el plan de acción y el asesor de precios): paquetes de US$9, US$29 y US$99. Cada consulta usa 1 crédito.
