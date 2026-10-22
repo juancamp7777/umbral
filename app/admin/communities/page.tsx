@@ -54,7 +54,7 @@ export default function AdminCommunitiesPage() {
     // Ajustamos 'creator_id' por 'user_id' según tu captura de Supabase
     const { count, error } = await supabase
       .from("subscriptions")
-      .select("*", { count: "exact", head: true })
+      .select("id", { count: "exact", head: true })
       .eq("user_id", user.id) // <--- Cambiado a user_id
       .eq("status", "active");
 
@@ -80,7 +80,7 @@ export default function AdminCommunitiesPage() {
     // Contamos cuántas comunidades tienen a este usuario como dueño
     const { count, error } = await supabase
       .from("communities")
-      .select("*", { count: "exact", head: true })
+      .select("id", { count: "exact", head: true })
       .eq("owner_id", user.id); // Asegúrate de que la columna sea 'owner_id' o 'creator_id'
 
     if (!error && count !== null) {

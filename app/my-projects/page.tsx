@@ -21,7 +21,7 @@ export default function MyProjectsPage() {
         // Buscamos comunidades donde el ID del usuario coincida con el dueño
         const { data, error } = await supabase
           .from("communities")
-          .select("*")
+          .select("id, title, description, category, is_premium, created_at, slug, owner_id, price, status, paypal_plan_id, helio_link, tenant_id")
           .eq("owner_id", user.id)
           .order("created_at", { ascending: false });
 

@@ -27,7 +27,7 @@ export default function NewCommunityPage() {
       if (!user) return;
       const { count } = await supabase
         .from("communities")
-        .select("*", { count: "exact", head: true })
+        .select("id", { count: "exact", head: true })
         .eq("owner_id", user.id);
       setCommunityCount(count || 0);
     };

@@ -648,6 +648,14 @@ export default function CommunityPage() {
       setPaypalEmail(community.paypal_email);
     }
   }, [community?.paypal_email]);
+
+  // 🔒 El correo de PayPal solo lo ve el dueño (o el admin) para poder editarlo
+  useEffect(() => {
+    if (!community?.id || !user?.id || (community.owner_id !== user.id && !isAdmin)) return;
+    supabase.rpc("my_community_paypal", { p_community: community.id }).then(({ data }) => {
+      if (typeof data === "string" && data) setPaypalEmail(data);
+    });
+  }, [community?.id, community?.owner_id, user?.id, isAdmin]);
   // 🦊 NUEVO: SINCRONIZADOR DE ENLACE WEB3
   useEffect(() => {
     if (community?.helio_link) {
@@ -1005,9 +1013,10 @@ export default function CommunityPage() {
   useEffect(() => {
     async function loadInitialData() {
       if (!slug) return;
+      // El correo de PayPal del creador no viaja con la comunidad: solo su dueño lo lee (my_community_paypal)
       const { data: comm } = await supabase
         .from("communities")
-        .select("*")
+        .select("id, title, description, category, is_premium, created_at, slug, owner_id, price, status, paypal_plan_id, helio_link, tenant_id")
         .eq("slug", slug)
         .single();
 

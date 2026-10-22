@@ -73,10 +73,7 @@ function MembershipContent() {
       if (isOneTimePayment) {
         // ⚡ MODIFICACIÓN CRÍTICA: Si es un pago único de un Producto, 
         // necesitamos buscar el correo del creador ANTES de liberar el seguro (isDataReady)
-        if (isProduct && communityId) {
-            const { data } = await supabase.from("communities").select("paypal_email").eq("id", communityId).maybeSingle();
-            if (data?.paypal_email) setCreatorPaypalEmail(data.paypal_email);
-        }
+        // El destino de la plata lo decide el servidor con la base de datos (el correo del creador ya no se lee aquí)
         if (isCommission) {
           const { data } = await supabase.rpc("my_commission_status");
           setCommissionPending(Number(data?.pending || 0));
@@ -89,12 +86,11 @@ function MembershipContent() {
 
       const { data } = await supabase
         .from("communities")
-        .select("paypal_plan_id, price, title, paypal_email") // 👈 Añadimos paypal_email a la búsqueda
+        .select("paypal_plan_id, price, title")
         .eq("id", communityId)
         .maybeSingle();
 
       if (data && isMounted.current) {
-        if (data.paypal_email) setCreatorPaypalEmail(data.paypal_email); // Guardamos el correo en memoria
 
         if (!data.paypal_plan_id) {
           console.log("⚠️ Discordancia: Generando nuevo contrato en PayPal...");
