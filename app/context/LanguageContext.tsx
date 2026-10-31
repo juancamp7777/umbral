@@ -2,8 +2,8 @@
 
 import { createContext, useContext, useState, useEffect } from "react";
 import { translations } from "@/lib/languages";
+import { isLang, LANG_COOKIE, LANG_COOKIE_MAX_AGE, type Lang } from "@/lib/lang";
 
-type Lang = "es" | "en" | "pt" | "de" | "ru" | "fr";
 export const LANGS: { code: Lang; label: string; flag: string }[] = [
   { code: "es", label: "Español", flag: "🇪🇸" },
   { code: "en", label: "English", flag: "🇬🇧" },
@@ -12,7 +12,6 @@ export const LANGS: { code: Lang; label: string; flag: string }[] = [
   { code: "ru", label: "Русский", flag: "🇷🇺" },
   { code: "fr", label: "Français", flag: "🇫🇷" },
 ];
-const LANG_CODES: Lang[] = ["es", "en", "pt", "de", "ru", "fr"];
 
 const LanguageContext = createContext<{
   lang: Lang;
@@ -24,45 +23,66 @@ const LanguageContext = createContext<{
   t: translations.es,
 });
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLang] = useState<Lang>("es");
-  const [mounted, setMounted] = useState(false);
+/** Guarda la elección en una cookie para que el servidor dibuje las próximas páginas en ese idioma. */
+function rememberLang(lang: Lang) {
+  try {
+    document.cookie = `${LANG_COOKIE}=${lang}; path=/; max-age=${LANG_COOKIE_MAX_AGE}; samesite=lax`;
+  } catch {
+    /* sin cookies: igual funciona en esta visita */
+  }
+}
+
+/**
+ * El idioma llega decidido desde el servidor (URL ?lang=, cookie, país o navegador), así la
+ * página se dibuja completa desde el primer momento: la ve la persona sin esperar y la leen los
+ * buscadores y las IA, que no ejecutan JavaScript.
+ * Si la persona eligió antes un idioma (guardado solo en este navegador), se aplica al cargar y
+ * se pasa a la cookie para las próximas visitas.
+ */
+export function LanguageProvider({
+  children,
+  initialLang = "es",
+  fromUrl = false,
+}: {
+  children: React.ReactNode;
+  initialLang?: Lang;
+  fromUrl?: boolean;
+}) {
+  const [lang, setLang] = useState<Lang>(initialLang);
 
   useEffect(() => {
-    // 1) Si el usuario ya eligió idioma manualmente, respetarlo siempre.
-    const savedLang = localStorage.getItem("umbral_lang") as Lang;
-    if (savedLang && LANG_CODES.includes(savedLang)) {
-      setLang(savedLang);
-      setMounted(true);
-      return;
+    if (fromUrl) return; // la URL pidió un idioma: se respeta en esta visita
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem(LANG_COOKIE);
+    } catch {
+      saved = null;
     }
-    // 2) Primera visita sin preferencia: auto-detectar idioma por IP (país).
-    //    No se persiste: una elección manual posterior tiene prioridad.
-    let done = false;
-    const finish = () => {
-      if (!done) {
-        done = true;
-        setMounted(true);
-      }
-    };
-    fetch("/api/geo")
-      .then((r) => r.json())
-      .then((d) => {
-        if (d && LANG_CODES.includes(d.lang)) setLang(d.lang as Lang);
-      })
-      .catch(() => {})
-      .finally(finish);
-    // Red de seguridad: si el geo tarda, revelar igual a los 700ms.
-    const t = setTimeout(finish, 700);
-    return () => clearTimeout(t);
-  }, []);
+    if (isLang(saved)) {
+      rememberLang(saved);
+      if (saved !== initialLang) setLang(saved);
+    }
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // <html lang> sigue al idioma que se ve (lectores de pantalla, traductores, buscadores)
+  useEffect(() => {
+    try {
+      document.documentElement.lang = lang;
+    } catch {
+      /* nada */
+    }
+  }, [lang]);
 
   const handleSetLang = (newLang: Lang) => {
     setLang(newLang);
-    localStorage.setItem("umbral_lang", newLang);
+    try {
+      localStorage.setItem(LANG_COOKIE, newLang);
+    } catch {
+      /* nada */
+    }
+    rememberLang(newLang);
   };
 
-  // Si no ha montado, devolvemos el idioma por defecto para evitar errores de hidratación
   // Fallback POR-CLAVE: si un idioma no tiene una frase, cae a inglés y luego a español
   // (así nunca queda en blanco mientras se completa el diccionario).
   const base = translations[lang] || {};
@@ -76,7 +96,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     <LanguageContext.Provider
       value={{ lang, setLang: handleSetLang, t: currentT }}
     >
-      {mounted ? children : <div className="bg-transparent min-h-screen" />}
+      {children}
     </LanguageContext.Provider>
   );
 }

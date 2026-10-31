@@ -188,6 +188,12 @@ export default function PricingPage() {
               </div>
             ))}
           </dl>
+          <Link
+            href="/faq"
+            className={`mt-6 inline-flex rounded-lg text-sm font-semibold text-blue-300 underline-offset-4 hover:underline ${focusRing} focus-visible:outline-blue-400`}
+          >
+            {tL(lang, "Ver todas las preguntas frecuentes", "See all frequently asked questions")}
+          </Link>
         </section>
 
         <footer className="mt-20 text-center text-xs text-gray-600">

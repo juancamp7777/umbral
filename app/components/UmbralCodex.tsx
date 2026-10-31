@@ -74,6 +74,8 @@ function pageBriefing(path: string, lang: string, brand: string, isCommunity: bo
       return tL(lang, "MARCA BLANCA: Tu propio Umbral con tu nombre, tu logo y tu dominio.", "WHITE LABEL: Your own Umbral with your name, your logo and your domain.");
     case "pricing":
       return tL(lang, "PRECIOS: Crear tu comunidad es gratis.", "PRICING: Creating your community is free.");
+    case "faq":
+      return tL(lang, "PREGUNTAS FRECUENTES: Lo que más nos preguntan, con respuestas cortas.", "FAQ: What people ask us most, with short answers.");
     case "seccionX":
       return tL(lang, "SECCIÓN X: Cómo se compara {b} con otras plataformas.", "SECTION X: How {b} compares with other platforms.").replace("{b}", brand);
     case "support":

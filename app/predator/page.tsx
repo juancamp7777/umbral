@@ -18,26 +18,14 @@ export default function PredatorPage() {
   const goUnlock = () =>
     router.push(isAuthenticated ? "/membership?type=predator&price=29" : "/register?redirect=/predator");
 
-  if (isLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
-      </div>
-    );
-  }
-
-  // 🔓 HERRAMIENTA COMPLETA (premium)
-  if (isAuthenticated && hasPredator) {
-    return (
-      <main className="min-h-screen max-w-5xl mx-auto px-6 py-16 space-y-8">
-        <MarketPredator />
-        <RadarConfigPanel />
-      </main>
-    );
-  }
+  const spinner = (
+    <div className="min-h-screen flex items-center justify-center">
+      <div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
+    </div>
+  );
 
   // 💎 PRE-LANDING (venta del valor)
-  return (
+  const preLanding = (
     <main className="min-h-screen">
       {/* HERO */}
       <section className="max-w-5xl mx-auto px-6 pt-20 pb-10 text-center">
@@ -153,4 +141,28 @@ export default function PredatorPage() {
       </section>
     </main>
   );
+
+  if (isLoading) {
+    // Mientras se sabe si hay sesión: el servidor (y con él buscadores e IA) dibuja la
+    // presentación; quien ya tiene sesión guardada en este navegador ve el indicador de carga,
+    // sin parpadeo (ver "session-hint" en globals.css y en el layout).
+    return (
+      <>
+        <div className="session-hint-hide">{preLanding}</div>
+        <div className="session-hint-show">{spinner}</div>
+      </>
+    );
+  }
+
+  // 🔓 HERRAMIENTA COMPLETA (premium)
+  if (isAuthenticated && hasPredator) {
+    return (
+      <main className="min-h-screen max-w-5xl mx-auto px-6 py-16 space-y-8">
+        <MarketPredator />
+        <RadarConfigPanel />
+      </main>
+    );
+  }
+
+  return preLanding;
 }

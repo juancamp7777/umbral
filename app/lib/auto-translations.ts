@@ -10512,5 +10512,389 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "SYSTEM: {n} KNOTEN IN IHREN 7 GNADEN-ROTATIONEN",
     "ru": "СИСТЕМА: УЗЛОВ В 7 ОБОРОТАХ МИЛОСТИ: {n}",
     "fr": "SYSTÈME : {n} NŒUDS DANS LEURS 7 ROTATIONS DE GRÂCE"
+  },
+  "¿Qué es Umbral?": {
+    "pt": "O que é o Umbral?",
+    "de": "Was ist Umbral?",
+    "ru": "Что такое Umbral?",
+    "fr": "Qu'est-ce qu'Umbral ?"
+  },
+  "Una plataforma para crear tu comunidad online y vivir de ella: publicaciones, sala en vivo con traducción, clases grabadas, recursos para descargar, misiones y niveles. Vendes tus productos, recursos y clases, y cobras por PayPal. Funciona en español, inglés, portugués, alemán, ruso y francés.": {
+    "pt": "Uma plataforma para criar sua comunidade online e viver dela: publicações, sala ao vivo com tradução, aulas gravadas, recursos para baixar, missões e níveis. Você vende seus produtos, recursos e aulas e recebe pelo PayPal. Funciona em espanhol, inglês, português, alemão, russo e francês.",
+    "de": "Eine Plattform, um deine Online-Community aufzubauen und davon zu leben: Beiträge, Live-Raum mit Übersetzung, aufgezeichnete Kurse, Ressourcen zum Herunterladen, Missionen und Level. Du verkaufst deine Produkte, Ressourcen und Kurse und wirst über PayPal bezahlt. Funktioniert auf Spanisch, Englisch, Portugiesisch, Deutsch, Russisch und Französisch.",
+    "ru": "Платформа, чтобы создать своё онлайн-сообщество и зарабатывать на нём: публикации, онлайн-комната с переводом, записанные занятия, материалы для скачивания, миссии и уровни. Вы продаёте свои продукты, материалы и занятия и получаете оплату через PayPal. Работает на испанском, английском, португальском, немецком, русском и французском.",
+    "fr": "Une plateforme pour créer ta communauté en ligne et en vivre : publications, salle en direct avec traduction, cours enregistrés, ressources à télécharger, missions et niveaux. Tu vends tes produits, ressources et cours, et tu es payé via PayPal. Elle fonctionne en espagnol, anglais, portugais, allemand, russe et français."
+  },
+  "¿Cuánto cuesta crear una comunidad en Umbral?": {
+    "pt": "Quanto custa criar uma comunidade no Umbral?",
+    "de": "Was kostet es, eine Community auf Umbral zu erstellen?",
+    "ru": "Сколько стоит создать сообщество в Umbral?",
+    "fr": "Combien coûte la création d'une communauté sur Umbral ?"
+  },
+  "Nada. Fundar tu comunidad es gratis, sin mensualidad ni costo por miembro. Umbral solo cobra una comisión cuando vendes algo.": {
+    "pt": "Nada. Fundar sua comunidade é grátis, sem mensalidade nem custo por membro. O Umbral só cobra uma comissão quando você vende algo.",
+    "de": "Nichts. Deine Community zu gründen ist kostenlos, ohne Monatsgebühr und ohne Kosten pro Mitglied. Umbral nimmt nur eine Gebühr, wenn du etwas verkaufst.",
+    "ru": "Ничего. Создать сообщество бесплатно: без ежемесячной платы и без оплаты за участников. Umbral берёт комиссию, только когда вы что-то продаёте.",
+    "fr": "Rien. Fonder ta communauté est gratuit, sans abonnement ni coût par membre. Umbral ne prend une commission que lorsque tu vends quelque chose."
+  },
+  "¿Necesito saber programar?": {
+    "pt": "Preciso saber programar?",
+    "de": "Muss ich programmieren können?",
+    "ru": "Нужно ли уметь программировать?",
+    "fr": "Faut-il savoir coder ?"
+  },
+  "No. Creas la comunidad, subes tus recursos y programas tus clases desde el navegador, sin código.": {
+    "pt": "Não. Você cria a comunidade, sobe seus recursos e agenda suas aulas pelo navegador, sem código.",
+    "de": "Nein. Du erstellst die Community, lädst deine Ressourcen hoch und planst deine Kurse im Browser, ohne Code.",
+    "ru": "Нет. Вы создаёте сообщество, загружаете материалы и планируете занятия прямо в браузере, без кода.",
+    "fr": "Non. Tu crées la communauté, tu ajoutes tes ressources et tu programmes tes cours depuis le navigateur, sans code."
+  },
+  "¿Umbral es una alternativa a Skool o Discord?": {
+    "pt": "O Umbral é uma alternativa ao Skool ou ao Discord?",
+    "de": "Ist Umbral eine Alternative zu Skool oder Discord?",
+    "ru": "Umbral — это альтернатива Skool или Discord?",
+    "fr": "Umbral est-il une alternative à Skool ou Discord ?"
+  },
+  "Sí. Como en Skool, tienes publicaciones, clases, recursos y niveles para motivar a tus miembros. En Umbral fundar es gratis y solo pagas una comisión cuando vendes. Además trae sala en vivo con subtítulos y voz traducidos a 13 idiomas, un radar de clientes (MarketPredator) y la opción de tener tu propia marca.": {
+    "pt": "Sim. Como no Skool, você tem publicações, aulas, recursos e níveis para motivar seus membros. No Umbral fundar é grátis e você só paga uma comissão quando vende. Além disso, tem sala ao vivo com legendas e voz traduzidas para 13 idiomas, um radar de clientes (MarketPredator) e a opção de ter sua própria marca.",
+    "de": "Ja. Wie bei Skool hast du Beiträge, Kurse, Ressourcen und Level, um deine Mitglieder zu motivieren. Bei Umbral ist die Gründung kostenlos und du zahlst nur eine Gebühr, wenn du verkaufst. Dazu kommen ein Live-Raum mit Untertiteln und Stimme in 13 Sprachen, ein Kundenradar (MarketPredator) und die Möglichkeit einer eigenen Marke.",
+    "ru": "Да. Как и в Skool, у вас есть публикации, занятия, материалы и уровни, чтобы мотивировать участников. В Umbral создать сообщество бесплатно, а комиссия берётся только с продаж. Кроме того, есть онлайн-комната с субтитрами и голосом, переведёнными на 13 языков, радар клиентов (MarketPredator) и возможность работать под своим брендом.",
+    "fr": "Oui. Comme sur Skool, tu as des publications, des cours, des ressources et des niveaux pour motiver tes membres. Sur Umbral, fonder est gratuit et tu ne paies une commission que quand tu vends. Il y a aussi une salle en direct avec sous-titres et voix traduits en 13 langues, un radar de clients (MarketPredator) et la possibilité d'avoir ta propre marque."
+  },
+  "Cobrar": {
+    "pt": "Receber",
+    "de": "Bezahlt werden",
+    "ru": "Получение оплаты",
+    "fr": "Être payé"
+  },
+  "¿Cómo cobro a mis miembros?": {
+    "pt": "Como cobro dos meus membros?",
+    "de": "Wie berechne ich meinen Mitgliedern etwas?",
+    "ru": "Как брать плату с участников?",
+    "fr": "Comment faire payer mes membres ?"
+  },
+  "Vendes productos, recursos y clases dentro de tu comunidad. Lo que pagan por PayPal te llega directo a tu cuenta de PayPal.": {
+    "pt": "Você vende produtos, recursos e aulas dentro da sua comunidade. O que pagam pelo PayPal cai direto na sua conta do PayPal.",
+    "de": "Du verkaufst Produkte, Ressourcen und Kurse in deiner Community. Was über PayPal bezahlt wird, geht direkt auf dein PayPal-Konto.",
+    "ru": "Вы продаёте продукты, материалы и занятия внутри сообщества. Оплата через PayPal приходит прямо на ваш счёт PayPal.",
+    "fr": "Tu vends des produits, des ressources et des cours dans ta communauté. Ce qui est payé par PayPal arrive directement sur ton compte PayPal."
+  },
+  "¿Qué comisión cobra Umbral?": {
+    "pt": "Qual comissão o Umbral cobra?",
+    "de": "Welche Gebühr nimmt Umbral?",
+    "ru": "Какую комиссию берёт Umbral?",
+    "fr": "Quelle commission prend Umbral ?"
+  },
+  "5% al empezar, 4% después de unos US$2.000 en ventas y 3% después de unos US$10.000. Baja sola. La comisión se va sumando en tu panel de creador y la pagas desde ahí; si pasa de US$50 o lleva más de 15 días sin pagar, tus cobros por PayPal se pausan hasta que la pagas.": {
+    "pt": "5% no começo, 4% depois de uns US$ 2.000 em vendas e 3% depois de uns US$ 10.000. Baixa sozinha. A comissão vai se somando no seu painel de criador e você paga por lá; se passar de US$ 50 ou ficar mais de 15 dias sem pagar, suas cobranças pelo PayPal ficam pausadas até você pagar.",
+    "de": "5 % am Anfang, 4 % nach etwa 2.000 US$ Umsatz und 3 % nach etwa 10.000 US$. Sie sinkt von selbst. Die Gebühr sammelt sich in deinem Creator-Bereich und du bezahlst sie dort; wenn sie 50 US$ übersteigt oder länger als 15 Tage offen ist, werden deine PayPal-Zahlungen pausiert, bis du sie bezahlst.",
+    "ru": "5% в начале, 4% после примерно 2000 долларов продаж и 3% после примерно 10 000. Снижается сама. Комиссия накапливается в панели автора, и вы оплачиваете её оттуда; если она превышает 50 долларов или не оплачена больше 15 дней, приём оплат через PayPal приостанавливается до оплаты.",
+    "fr": "5 % au début, 4 % après environ 2 000 $ US de ventes et 3 % après environ 10 000 $ US. Elle baisse toute seule. La commission s'accumule dans ton espace créateur et tu la paies depuis là ; si elle dépasse 50 $ US ou reste impayée plus de 15 jours, tes paiements PayPal sont suspendus jusqu'à ce que tu la paies."
+  },
+  "¿Entrar a una comunidad cuesta?": {
+    "pt": "Entrar em uma comunidade custa algo?",
+    "de": "Kostet es etwas, einer Community beizutreten?",
+    "ru": "Платно ли вступать в сообщество?",
+    "fr": "Rejoindre une communauté est-il payant ?"
+  },
+  "No. Entrar a las comunidades es gratis; solo pagas lo que cada creador venda.": {
+    "pt": "Não. Entrar nas comunidades é grátis; você só paga o que cada criador vender.",
+    "de": "Nein. Communities beizutreten ist kostenlos; du zahlst nur, was jeder Creator verkauft.",
+    "ru": "Нет. Вступать в сообщества бесплатно; вы платите только за то, что продаёт автор.",
+    "fr": "Non. Rejoindre les communautés est gratuit ; tu paies seulement ce que chaque créateur vend."
+  },
+  "Clases y herramientas": {
+    "pt": "Aulas e ferramentas",
+    "de": "Kurse und Werkzeuge",
+    "ru": "Занятия и инструменты",
+    "fr": "Cours et outils"
+  },
+  "¿Puedo dar clases en vivo?": {
+    "pt": "Posso dar aulas ao vivo?",
+    "de": "Kann ich Live-Kurse geben?",
+    "ru": "Можно ли проводить занятия в прямом эфире?",
+    "fr": "Puis-je donner des cours en direct ?"
+  },
+  "Sí. Cada comunidad tiene una sala en vivo con video, con subtítulos y voz traducidos a 13 idiomas. Las clases quedan grabadas con subtítulos y chat, y puedes programarlas con un enlace para invitar. La sala y la traducción son gratis.": {
+    "pt": "Sim. Cada comunidade tem uma sala ao vivo com vídeo, com legendas e voz traduzidas para 13 idiomas. As aulas ficam gravadas com legendas e chat, e você pode agendá-las com um link de convite. A sala e a tradução são grátis.",
+    "de": "Ja. Jede Community hat einen Live-Videoraum mit Untertiteln und Stimme in 13 Sprachen. Die Kurse werden mit Untertiteln und Chat aufgezeichnet, und du kannst sie mit einem Einladungslink planen. Raum und Übersetzung sind kostenlos.",
+    "ru": "Да. В каждом сообществе есть онлайн-видеокомната с субтитрами и голосом, переведёнными на 13 языков. Занятия записываются с субтитрами и чатом, и их можно запланировать со ссылкой-приглашением. Комната и перевод бесплатны.",
+    "fr": "Oui. Chaque communauté a une salle vidéo en direct, avec sous-titres et voix traduits en 13 langues. Les cours sont enregistrés avec sous-titres et chat, et tu peux les programmer avec un lien d'invitation. La salle et la traduction sont gratuites."
+  },
+  "¿Qué es la energía (⚡)?": {
+    "pt": "O que é a energia (⚡)?",
+    "de": "Was ist Energie (⚡)?",
+    "ru": "Что такое энергия (⚡)?",
+    "fr": "Qu'est-ce que l'énergie (⚡) ?"
+  },
+  "Es la recompensa por participar: se gana publicando, comentando, recibiendo likes, entrando a clases en vivo, usando el Modo Enfoque e invitando gente. Sirve para desbloquear recursos y clases, y te hace subir de nivel.": {
+    "pt": "É a recompensa por participar: você ganha publicando, comentando, recebendo curtidas, entrando em aulas ao vivo, usando o Modo Foco e convidando pessoas. Serve para desbloquear recursos e aulas, e faz você subir de nível.",
+    "de": "Das ist die Belohnung fürs Mitmachen: Du bekommst sie fürs Posten, Kommentieren, für Likes, für Live-Kurse, den Fokus-Modus und Einladungen. Damit schaltest du Ressourcen und Kurse frei, und sie bringt dich ein Level höher.",
+    "ru": "Это награда за участие: она начисляется за публикации, комментарии, лайки, онлайн-занятия, режим фокуса и приглашения. Она открывает материалы и занятия и повышает ваш уровень.",
+    "fr": "C'est la récompense pour participer : tu la gagnes en publiant, en commentant, en recevant des likes, en suivant des cours en direct, avec le Mode focus et en invitant des gens. Elle débloque des ressources et des cours, et te fait monter de niveau."
+  },
+  "¿Qué es MarketPredator?": {
+    "pt": "O que é o MarketPredator?",
+    "de": "Was ist MarketPredator?",
+    "ru": "Что такое MarketPredator?",
+    "fr": "Qu'est-ce que MarketPredator ?"
+  },
+  "Un radar de clientes: busca en internet, en muchos idiomas, a personas que piden lo que tú ofreces y te redacta el primer mensaje. Tú decides a quién escribir. Cuesta US$29 por 30 días.": {
+    "pt": "Um radar de clientes: procura na internet, em muitos idiomas, pessoas que pedem o que você oferece e escreve a primeira mensagem para você. Você decide para quem escrever. Custa US$ 29 por 30 dias.",
+    "de": "Ein Kundenradar: Es sucht im Internet, in vielen Sprachen, nach Menschen, die nach deinem Angebot fragen, und schreibt dir die erste Nachricht. Du entscheidest, wem du schreibst. Es kostet 29 US$ für 30 Tage.",
+    "ru": "Радар клиентов: ищет в интернете на многих языках людей, которым нужно то, что вы предлагаете, и пишет за вас первое сообщение. Кому писать, решаете вы. Стоит 29 долларов за 30 дней.",
+    "fr": "Un radar de clients : il cherche sur internet, dans de nombreuses langues, des personnes qui demandent ce que tu proposes et rédige ton premier message. Tu décides à qui écrire. Il coûte 29 $ US pour 30 jours."
+  },
+  "¿Qué son los créditos de IA?": {
+    "pt": "O que são os créditos de IA?",
+    "de": "Was sind KI-Credits?",
+    "ru": "Что такое кредиты ИИ?",
+    "fr": "Que sont les crédits d'IA ?"
+  },
+  "Sirven para el asistente, el plan de acción y el asesor de precios. Vienen en paquetes de US$9 (50 créditos), US$29 (250) y US$99 (1.000), y cada consulta usa 1 crédito.": {
+    "pt": "Servem para o assistente, o plano de ação e o consultor de preços. Vêm em pacotes de US$ 9 (50 créditos), US$ 29 (250) e US$ 99 (1.000), e cada consulta usa 1 crédito.",
+    "de": "Sie sind für den Assistenten, den Aktionsplan und die Preisberatung. Es gibt Pakete für 9 US$ (50 Credits), 29 US$ (250) und 99 US$ (1.000), und jede Anfrage verbraucht 1 Credit.",
+    "ru": "Они нужны для ассистента, плана действий и советника по ценам. Пакеты: 9 долларов (50 кредитов), 29 (250) и 99 (1000); каждый запрос тратит 1 кредит.",
+    "fr": "Ils servent pour l'assistant, le plan d'action et le conseiller de prix. Ils existent en packs de 9 $ US (50 crédits), 29 $ US (250) et 99 $ US (1 000), et chaque demande utilise 1 crédit."
+  },
+  "Marca propia y confianza": {
+    "pt": "Marca própria e confiança",
+    "de": "Eigene Marke und Vertrauen",
+    "ru": "Свой бренд и доверие",
+    "fr": "Ta propre marque et confiance"
+  },
+  "¿Puedo tener Umbral con mi propia marca y dominio?": {
+    "pt": "Posso ter o Umbral com minha própria marca e domínio?",
+    "de": "Kann ich Umbral mit eigener Marke und Domain nutzen?",
+    "ru": "Можно ли использовать Umbral под своим брендом и доменом?",
+    "fr": "Puis-je avoir Umbral avec ma propre marque et mon domaine ?"
+  },
+  "Sí, con la marca blanca: tu logo, tu nombre y tus colores, en tunombre.umbral.network o en tu propio dominio, y solo con tus comunidades. Cuesta US$49 por 30 días.": {
+    "pt": "Sim, com a marca branca: seu logo, seu nome e suas cores, em seunome.umbral.network ou no seu próprio domínio, e só com suas comunidades. Custa US$ 49 por 30 dias.",
+    "de": "Ja, mit dem White Label: dein Logo, dein Name und deine Farben, auf deinname.umbral.network oder deiner eigenen Domain, nur mit deinen Communities. Es kostet 49 US$ für 30 Tage.",
+    "ru": "Да, с белой маркой: ваш логотип, название и цвета на вашеимя.umbral.network или на вашем домене, и только ваши сообщества. Стоит 49 долларов за 30 дней.",
+    "fr": "Oui, avec la marque blanche : ton logo, ton nom et tes couleurs, sur tonnom.umbral.network ou sur ton propre domaine, avec seulement tes communautés. Elle coûte 49 $ US pour 30 jours."
+  },
+  "¿Es seguro?": {
+    "pt": "É seguro?",
+    "de": "Ist es sicher?",
+    "ru": "Это безопасно?",
+    "fr": "Est-ce sûr ?"
+  },
+  "Para cambiar datos de pago o mover dinero se pide la verificación en dos pasos. Y el dinero de tus ventas no pasa por Umbral: llega directo a tu PayPal.": {
+    "pt": "Para mudar dados de pagamento ou movimentar dinheiro é pedida a verificação em duas etapas. E o dinheiro das suas vendas não passa pelo Umbral: cai direto no seu PayPal.",
+    "de": "Um Zahlungsdaten zu ändern oder Geld zu bewegen, wird die Zwei-Schritt-Verifizierung verlangt. Und das Geld aus deinen Verkäufen läuft nicht über Umbral: Es geht direkt auf dein PayPal.",
+    "ru": "Чтобы изменить платёжные данные или перевести деньги, нужна двухэтапная проверка. А деньги от ваших продаж не проходят через Umbral: они приходят прямо на ваш PayPal.",
+    "fr": "Pour changer les données de paiement ou déplacer de l'argent, la vérification en deux étapes est demandée. Et l'argent de tes ventes ne passe pas par Umbral : il arrive directement sur ton PayPal."
+  },
+  "¿Quién está detrás de Umbral?": {
+    "pt": "Quem está por trás do Umbral?",
+    "de": "Wer steht hinter Umbral?",
+    "ru": "Кто стоит за Umbral?",
+    "fr": "Qui est derrière Umbral ?"
+  },
+  "Umbral lo opera Nexus Flow, en Colombia; su fundador es Juan Sebastián Campos Malaver. Puedes escribir a umbral.communities@gmail.com o usar la página de soporte.": {
+    "pt": "O Umbral é operado pela Nexus Flow, na Colômbia; seu fundador é Juan Sebastián Campos Malaver. Você pode escrever para umbral.communities@gmail.com ou usar a página de suporte.",
+    "de": "Umbral wird von Nexus Flow in Kolumbien betrieben; Gründer ist Juan Sebastián Campos Malaver. Du kannst an umbral.communities@gmail.com schreiben oder die Support-Seite nutzen.",
+    "ru": "Umbral управляет Nexus Flow из Колумбии; основатель — Juan Sebastián Campos Malaver. Можно написать на umbral.communities@gmail.com или воспользоваться страницей поддержки.",
+    "fr": "Umbral est exploité par Nexus Flow, en Colombie ; son fondateur est Juan Sebastián Campos Malaver. Tu peux écrire à umbral.communities@gmail.com ou utiliser la page de support."
+  },
+  "Precios": {
+    "pt": "Preços",
+    "de": "Preise",
+    "ru": "Цены",
+    "fr": "Tarifs"
+  },
+  "Lo que más nos preguntan sobre Umbral: cuánto cuesta, cómo cobras, qué trae y quién está detrás.": {
+    "pt": "O que mais nos perguntam sobre o Umbral: quanto custa, como você recebe, o que inclui e quem está por trás.",
+    "de": "Was uns am häufigsten zu Umbral gefragt wird: was es kostet, wie du bezahlt wirst, was es bietet und wer dahintersteht.",
+    "ru": "О чём нас чаще всего спрашивают про Umbral: сколько стоит, как получать оплату, что в него входит и кто за ним стоит.",
+    "fr": "Ce qu'on nous demande le plus sur Umbral : combien ça coûte, comment tu es payé, ce qu'il inclut et qui est derrière."
+  },
+  "Temas": {
+    "pt": "Temas",
+    "de": "Themen",
+    "ru": "Темы",
+    "fr": "Thèmes"
+  },
+  "¿Te quedó una duda? Escríbenos y te respondemos.": {
+    "pt": "Ficou com alguma dúvida? Escreva para nós e respondemos.",
+    "de": "Noch eine Frage? Schreib uns und wir antworten.",
+    "ru": "Остался вопрос? Напишите нам, и мы ответим.",
+    "fr": "Une question en suspens ? Écris-nous et on te répond."
+  },
+  "Escribir a soporte": {
+    "pt": "Escrever ao suporte",
+    "de": "Support kontaktieren",
+    "ru": "Написать в поддержку",
+    "fr": "Écrire au support"
+  },
+  "Cuánto cuesta crear tu comunidad en Umbral, cómo cobras a tus miembros, qué comisión cobra, clases en vivo con traducción, MarketPredator y marca blanca.": {
+    "pt": "Quanto custa criar sua comunidade no Umbral, como você cobra dos membros, qual comissão ele cobra, aulas ao vivo com tradução, MarketPredator e marca branca.",
+    "de": "Was es kostet, deine Community auf Umbral zu erstellen, wie du Mitgliedern etwas berechnest, welche Gebühr Umbral nimmt, Live-Kurse mit Übersetzung, MarketPredator und White Label.",
+    "ru": "Сколько стоит создать сообщество в Umbral, как брать плату с участников, какую комиссию берёт платформа, онлайн-занятия с переводом, MarketPredator и белая марка.",
+    "fr": "Combien coûte la création de ta communauté sur Umbral, comment faire payer tes membres, quelle commission il prend, cours en direct avec traduction, MarketPredator et marque blanche."
+  },
+  "Plataforma de comunidades online": {
+    "pt": "Plataforma de comunidades online",
+    "de": "Plattform für Online-Communities",
+    "ru": "Платформа для онлайн-сообществ",
+    "fr": "Plateforme de communautés en ligne"
+  },
+  "Plataforma para crear y monetizar comunidades online: publicaciones, sala en vivo con subtítulos y voz traducidos a 13 idiomas, clases grabadas, recursos, misiones y niveles. Fundar es gratis; Umbral cobra una comisión solo cuando el creador vende.": {
+    "pt": "Plataforma para criar e monetizar comunidades online: publicações, sala ao vivo com legendas e voz traduzidas para 13 idiomas, aulas gravadas, recursos, missões e níveis. Fundar é grátis; o Umbral cobra uma comissão só quando o criador vende.",
+    "de": "Plattform, um Online-Communities aufzubauen und zu monetarisieren: Beiträge, Live-Raum mit Untertiteln und Stimme in 13 Sprachen, aufgezeichnete Kurse, Ressourcen, Missionen und Level. Die Gründung ist kostenlos; Umbral nimmt nur eine Gebühr, wenn der Creator verkauft.",
+    "ru": "Платформа для создания и монетизации онлайн-сообществ: публикации, онлайн-комната с субтитрами и голосом на 13 языках, записанные занятия, материалы, миссии и уровни. Создание бесплатно; Umbral берёт комиссию только с продаж автора.",
+    "fr": "Plateforme pour créer et monétiser des communautés en ligne : publications, salle en direct avec sous-titres et voix traduits en 13 langues, cours enregistrés, ressources, missions et niveaux. Fonder est gratuit ; Umbral ne prend une commission que lorsque le créateur vend."
+  },
+  "Energía, niveles, misiones y medallas": {
+    "pt": "Energia, níveis, missões e medalhas",
+    "de": "Energie, Level, Missionen und Abzeichen",
+    "ru": "Энергия, уровни, миссии и медали",
+    "fr": "Énergie, niveaux, missions et médailles"
+  },
+  "Marca blanca con tu dominio": {
+    "pt": "Marca branca com seu domínio",
+    "de": "White Label mit deiner Domain",
+    "ru": "Белая марка с вашим доменом",
+    "fr": "Marque blanche avec ton domaine"
+  },
+  "Gratis, sin mensualidad ni costo por miembro. Comisión por venta: 5%, que baja a 4% y a 3% con las ventas.": {
+    "pt": "Grátis, sem mensalidade nem custo por membro. Comissão por venda: 5%, que cai para 4% e 3% com as vendas.",
+    "de": "Kostenlos, ohne Monatsgebühr und ohne Kosten pro Mitglied. Gebühr pro Verkauf: 5 %, die mit dem Umsatz auf 4 % und 3 % sinkt.",
+    "ru": "Бесплатно, без ежемесячной платы и без оплаты за участников. Комиссия с продажи: 5%, снижается до 4% и 3% с ростом продаж.",
+    "fr": "Gratuit, sans abonnement ni coût par membre. Commission par vente : 5 %, qui baisse à 4 % et 3 % avec les ventes."
+  },
+  "Créditos de IA (50)": {
+    "pt": "Créditos de IA (50)",
+    "de": "KI-Credits (50)",
+    "ru": "Кредиты ИИ (50)",
+    "fr": "Crédits d'IA (50)"
+  },
+  "Créditos de IA (250)": {
+    "pt": "Créditos de IA (250)",
+    "de": "KI-Credits (250)",
+    "ru": "Кредиты ИИ (250)",
+    "fr": "Crédits d'IA (250)"
+  },
+  "Créditos de IA (1.000)": {
+    "pt": "Créditos de IA (1.000)",
+    "de": "KI-Credits (1.000)",
+    "ru": "Кредиты ИИ (1000)",
+    "fr": "Crédits d'IA (1 000)"
+  },
+  "Fundar tu comunidad en Umbral es gratis, sin mensualidad ni costo por miembro. Umbral cobra 5% solo cuando vendes, y baja a 4% y 3% con las ventas.": {
+    "pt": "Fundar sua comunidade no Umbral é grátis, sem mensalidade nem custo por membro. O Umbral cobra 5% só quando você vende, e cai para 4% e 3% com as vendas.",
+    "de": "Deine Community auf Umbral zu gründen ist kostenlos, ohne Monatsgebühr und ohne Kosten pro Mitglied. Umbral nimmt 5 % nur, wenn du verkaufst, und sinkt mit dem Umsatz auf 4 % und 3 %.",
+    "ru": "Создать сообщество в Umbral бесплатно: без ежемесячной платы и без оплаты за участников. Umbral берёт 5% только с продаж, и комиссия снижается до 4% и 3% с ростом продаж.",
+    "fr": "Fonder ta communauté sur Umbral est gratuit, sans abonnement ni coût par membre. Umbral prend 5 % seulement quand tu vends, et la commission baisse à 4 % et 3 % avec les ventes."
+  },
+  "Comunidades abiertas en Umbral para aprender con clases en vivo, cursos grabados y recursos. Entrar es gratis.": {
+    "pt": "Comunidades abertas no Umbral para aprender com aulas ao vivo, cursos gravados e recursos. Entrar é grátis.",
+    "de": "Offene Communities auf Umbral zum Lernen mit Live-Kursen, aufgezeichneten Kursen und Ressourcen. Beitreten ist kostenlos.",
+    "ru": "Открытые сообщества в Umbral, чтобы учиться на онлайн-занятиях, записанных курсах и материалах. Вступление бесплатно.",
+    "fr": "Des communautés ouvertes sur Umbral pour apprendre avec des cours en direct, des cours enregistrés et des ressources. Les rejoindre est gratuit."
+  },
+  "Radar de clientes: busca en internet, en muchos idiomas, a personas que piden lo que tú ofreces y te redacta el primer mensaje. US$29 por 30 días.": {
+    "pt": "Radar de clientes: procura na internet, em muitos idiomas, pessoas que pedem o que você oferece e escreve a primeira mensagem para você. US$ 29 por 30 dias.",
+    "de": "Kundenradar: Es sucht im Internet, in vielen Sprachen, nach Menschen, die nach deinem Angebot fragen, und schreibt dir die erste Nachricht. 29 US$ für 30 Tage.",
+    "ru": "Радар клиентов: ищет в интернете на многих языках людей, которым нужно то, что вы предлагаете, и пишет за вас первое сообщение. 29 долларов за 30 дней.",
+    "fr": "Radar de clients : il cherche sur internet, dans de nombreuses langues, des personnes qui demandent ce que tu proposes et rédige ton premier message. 29 $ US pour 30 jours."
+  },
+  "Marca blanca": {
+    "pt": "Marca branca",
+    "de": "White Label",
+    "ru": "Белая марка",
+    "fr": "Marque blanche"
+  },
+  "Tu propia plataforma de comunidades con tu logo, tu nombre, tus colores y tu dominio, sobre el motor de Umbral. US$49 por 30 días.": {
+    "pt": "Sua própria plataforma de comunidades com seu logo, seu nome, suas cores e seu domínio, com o motor do Umbral. US$ 49 por 30 dias.",
+    "de": "Deine eigene Community-Plattform mit deinem Logo, deinem Namen, deinen Farben und deiner Domain, mit der Technik von Umbral. 49 US$ für 30 Tage.",
+    "ru": "Своя платформа сообществ с вашим логотипом, названием, цветами и доменом на движке Umbral. 49 долларов за 30 дней.",
+    "fr": "Ta propre plateforme de communautés avec ton logo, ton nom, tes couleurs et ton domaine, propulsée par Umbral. 49 $ US pour 30 jours."
+  },
+  "Cuéntanos qué pasó y te respondemos.": {
+    "pt": "Conte o que aconteceu e nós respondemos.",
+    "de": "Erzähl uns, was passiert ist, und wir melden uns.",
+    "ru": "Расскажите, что случилось, и мы ответим.",
+    "fr": "Raconte-nous ce qui s'est passé et on te répond."
+  },
+  "Crea tu cuenta gratis en Umbral para unirte a comunidades o fundar la tuya.": {
+    "pt": "Crie sua conta grátis no Umbral para entrar em comunidades ou fundar a sua.",
+    "de": "Erstelle dein kostenloses Umbral-Konto, um Communities beizutreten oder deine eigene zu gründen.",
+    "ru": "Создайте бесплатный аккаунт Umbral, чтобы вступать в сообщества или создать своё.",
+    "fr": "Crée ton compte gratuit sur Umbral pour rejoindre des communautés ou fonder la tienne."
+  },
+  "Términos": {
+    "pt": "Termos",
+    "de": "Bedingungen",
+    "ru": "Условия",
+    "fr": "Conditions"
+  },
+  "Privacidad": {
+    "pt": "Privacidade",
+    "de": "Datenschutz",
+    "ru": "Конфиденциальность",
+    "fr": "Confidentialité"
+  },
+  "Umbral — Crea y monetiza tu comunidad online gratis": {
+    "pt": "Umbral — Crie e monetize sua comunidade online grátis",
+    "de": "Umbral — Baue deine Online-Community kostenlos auf und verdiene damit",
+    "ru": "Umbral — Создайте и монетизируйте своё онлайн-сообщество бесплатно",
+    "fr": "Umbral — Crée et monétise ta communauté en ligne gratuitement"
+  },
+  "Crea tu comunidad online gratis: clases en vivo con traducción a 13 idiomas, cursos grabados, recursos y misiones. Vende por PayPal; Umbral solo cobra una comisión cuando vendes.": {
+    "pt": "Crie sua comunidade online grátis: aulas ao vivo com tradução para 13 idiomas, cursos gravados, recursos e missões. Venda pelo PayPal; o Umbral só cobra uma comissão quando você vende.",
+    "de": "Erstelle deine Online-Community kostenlos: Live-Kurse mit Übersetzung in 13 Sprachen, aufgezeichnete Kurse, Ressourcen und Missionen. Verkaufe über PayPal; Umbral nimmt nur eine Gebühr, wenn du verkaufst.",
+    "ru": "Создайте онлайн-сообщество бесплатно: онлайн-занятия с переводом на 13 языков, записанные курсы, материалы и миссии. Продавайте через PayPal; Umbral берёт комиссию только с продаж.",
+    "fr": "Crée ta communauté en ligne gratuitement : cours en direct traduits en 13 langues, cours enregistrés, ressources et missions. Vends via PayPal ; Umbral ne prend une commission que quand tu vends."
+  },
+  "crear comunidad online": {
+    "pt": "criar comunidade online",
+    "de": "Online-Community erstellen",
+    "ru": "создать онлайн-сообщество",
+    "fr": "créer une communauté en ligne"
+  },
+  "plataforma de comunidades": {
+    "pt": "plataforma de comunidades",
+    "de": "Community-Plattform",
+    "ru": "платформа сообществ",
+    "fr": "plateforme de communautés"
+  },
+  "alternativa a Skool": {
+    "pt": "alternativa ao Skool",
+    "de": "Skool-Alternative",
+    "ru": "альтернатива Skool",
+    "fr": "alternative à Skool"
+  },
+  "clases en vivo con traducción": {
+    "pt": "aulas ao vivo com tradução",
+    "de": "Live-Kurse mit Übersetzung",
+    "ru": "онлайн-занятия с переводом",
+    "fr": "cours en direct avec traduction"
+  },
+  "vender cursos online": {
+    "pt": "vender cursos online",
+    "de": "Online-Kurse verkaufen",
+    "ru": "продавать онлайн-курсы",
+    "fr": "vendre des cours en ligne"
+  },
+  "marca blanca": {
+    "pt": "marca branca",
+    "de": "White Label",
+    "ru": "белая марка",
+    "fr": "marque blanche"
+  },
+  "Ver todas las preguntas frecuentes": {
+    "pt": "Ver todas as perguntas frequentes",
+    "de": "Alle häufigen Fragen ansehen",
+    "ru": "Все частые вопросы",
+    "fr": "Voir toutes les questions fréquentes"
+  },
+  "PREGUNTAS FRECUENTES: Lo que más nos preguntan, con respuestas cortas.": {
+    "pt": "PERGUNTAS FREQUENTES: O que mais nos perguntam, com respostas curtas.",
+    "de": "HÄUFIGE FRAGEN: Was uns am meisten gefragt wird, mit kurzen Antworten.",
+    "ru": "ЧАСТЫЕ ВОПРОСЫ: О чём нас чаще всего спрашивают, с короткими ответами.",
+    "fr": "QUESTIONS FRÉQUENTES : Ce qu'on nous demande le plus, avec des réponses courtes."
   }
 };

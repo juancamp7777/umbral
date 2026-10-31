@@ -11,7 +11,7 @@
  *  - anon        -> no hay sesión: la página muestra su formulario normal
  */
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabaseClient";
 import { tL } from "@/lib/languages";
@@ -33,15 +33,18 @@ function hasStoredSession(): boolean {
 }
 
 export function useExistingSession() {
-  // Sin sesión guardada -> formulario al instante, sin parpadeos.
-  // (Esta página solo se pinta en el navegador: LanguageProvider no la renderiza en el servidor.)
-  const [status, setStatus] = useState<ExistingSessionStatus>(() =>
-    typeof window !== "undefined" && hasStoredSession() ? "checking" : "anon",
-  );
+  // La página también se dibuja en el servidor, que no ve la sesión guardada en este navegador:
+  // arranca con el formulario (igual en servidor y navegador) y, antes de pintar, pasa a
+  // "revisando" si hay una sesión guardada. Sin sesión guardada, el formulario queda al instante.
+  const [status, setStatus] = useState<ExistingSessionStatus>("anon");
   const [email, setEmail] = useState("");
 
+  useLayoutEffect(() => {
+    if (hasStoredSession()) setStatus("checking");
+  }, []);
+
   useEffect(() => {
-    if (status !== "checking") return;
+    if (!hasStoredSession()) return;
     let alive = true;
     (async () => {
       try {
