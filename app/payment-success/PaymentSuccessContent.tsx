@@ -7,6 +7,7 @@ import { supabase } from "@/lib/supabaseClient";
 import { useLang } from "@/context/LanguageContext";
 import { authJsonHeaders } from "@/lib/auth-fetch";
 import { motion, AnimatePresence } from "framer-motion";
+import PesosReturn from "./PesosReturn";
 
 // --- 🔥 COMPONENTE GLITCH (ADN UMBRAL) ---
 const GlitchText = ({
@@ -71,6 +72,11 @@ export default function PaymentSuccessContent() {
     activate();
   }, [subscriptionId, isP2P]);
 
+  // 🇨🇴 Vuelve de pagar en pesos con Wompi: se muestra cómo quedó ese pago (no el éxito genérico).
+  const pesosId = searchParams.get("pesos");
+  if (pesosId && /^[0-9a-f-]{36}$/i.test(pesosId)) {
+    return <PesosReturn id={pesosId} txId={searchParams.get("id")} />;
+  }
   if (isActivating) {
     return (
       <div className="min-h-screen bg-transparent flex flex-col items-center justify-center relative font-mono selection:bg-[#39ff14] selection:text-black">

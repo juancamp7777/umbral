@@ -9,6 +9,7 @@ import { useAuth } from "../context/AuthContext";
 import { toast, Toaster } from "sonner";
 import { useLang } from "@/context/LanguageContext";
 import CryptoPayButton from "@/components/CryptoPayButton";
+import PesosPayButton from "@/components/PesosPayButton";
 import { LEGACY_CRYPTO_LINKS_ENABLED } from "@/lib/config";
 
 declare global {
@@ -471,6 +472,17 @@ function MembershipContent() {
       </div>
       )}
 
+      {/* 🇨🇴 PESOS (Nequi, PSE o tarjeta con Wompi): solo aparece cuando el admin activó los cobros en pesos */}
+      {user && (isPredator || isCredits || isWhiteLabel || isCommission) && (
+        <PesosPayButton
+          product={isPredator ? "PREDATOR" : isCredits ? "IA_ENERGY" : isWhiteLabel ? "WHITELABEL" : "COMMISSION"}
+          tier={isCredits ? price : undefined}
+          tenantId={isWhiteLabel ? searchParams.get("tenant") : undefined}
+          priceUsd={price}
+          lang={lang}
+          onPaid={() => router.push(isPredator ? "/predator" : isCredits ? "/dashboard" : isWhiteLabel ? "/white-label" : "/creator/dashboard")}
+        />
+      )}
       {/* 🪙 CRIPTO (productos de Umbral): solo aparece cuando el admin activó los cobros con cripto */}
       {user && (isPredator || isCredits || isWhiteLabel || isCommission) && (
         <CryptoPayButton
