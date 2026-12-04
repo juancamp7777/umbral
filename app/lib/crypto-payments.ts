@@ -1,7 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { chargeVerdict, createCharge, getCharge, helioKeys } from "@/lib/helio";
-import { creditsForAmount, grantAiCredits, grantPredator, grantWhiteLabel } from "@/lib/grants";
-import { getCommissionStatus } from "@/lib/commission-server";
+import { grantUmbralProduct } from "@/lib/grants";
+import { priceUmbralProduct, UMBRAL_PRODUCTS, type UmbralProduct } from "@/lib/umbral-products";
 import { sendTelegram } from "@/lib/notify";
 
 /**
@@ -15,8 +15,8 @@ import { sendTelegram } from "@/lib/notify";
  * Cada cobro se entrega una sola vez.
  */
 
-export type CryptoProduct = "PREDATOR" | "IA_ENERGY" | "WHITELABEL" | "COMMISSION";
-export const CRYPTO_PRODUCTS: CryptoProduct[] = ["PREDATOR", "IA_ENERGY", "WHITELABEL", "COMMISSION"];
+export type CryptoProduct = UmbralProduct;
+export const CRYPTO_PRODUCTS: CryptoProduct[] = UMBRAL_PRODUCTS;
 
 export type HelioSettings = {
   enabled?: boolean;
@@ -46,10 +46,7 @@ export type CryptoChargeRow = {
 };
 
 const SETTINGS_KEY = "helio";
-const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const CHARGE_MINUTES = 60;
-const PRICES = { PREDATOR: 29, WHITELABEL: 49 } as const;
-const CREDIT_TIERS = [9, 29, 99];
 
 export async function loadHelioSettings(admin: SupabaseClient): Promise<HelioSettings> {
   const { data } = await admin.from("platform_settings").select("value").eq("key", SETTINGS_KEY).maybeSingle();
@@ -71,35 +68,8 @@ export async function cryptoReady(admin: SupabaseClient): Promise<HelioSettings 
   return s.enabled && s.paylinkId ? s : null;
 }
 
-/** Precio de cada producto, decidido por el servidor (el navegador no pone montos). */
-export async function priceCrypto(
-  admin: SupabaseClient,
-  userId: string,
-  input: { product: string; tier?: unknown; tenantId?: unknown },
-): Promise<{ amount: number; targetId: string | null } | { error: string }> {
-  const product = String(input.product || "").toUpperCase();
-  if (product === "PREDATOR") return { amount: PRICES.PREDATOR, targetId: null };
-  if (product === "IA_ENERGY") {
-    const tier = Number(input.tier);
-    if (!CREDIT_TIERS.includes(tier) || creditsForAmount(tier) <= 0) return { error: "TRAMO_INVALIDO" };
-    return { amount: tier, targetId: null };
-  }
-  if (product === "WHITELABEL") {
-    const tenantId = String(input.tenantId || "");
-    if (!UUID_RE.test(tenantId)) return { error: "MARCA_INVALIDA" };
-    const { data: tn } = await admin.from("tenants").select("id, owner_id, plan").eq("id", tenantId).maybeSingle();
-    if (!tn || tn.plan === "master") return { error: "MARCA_INVALIDA" };
-    if (tn.owner_id && tn.owner_id !== userId) return { error: "MARCA_AJENA" };
-    return { amount: PRICES.WHITELABEL, targetId: tenantId };
-  }
-  if (product === "COMMISSION") {
-    const status = await getCommissionStatus(admin, userId);
-    const pending = Math.round(Number(status?.pending || 0) * 100) / 100;
-    if (!(pending > 0)) return { error: "SIN_COMISION_PENDIENTE" };
-    return { amount: pending, targetId: null };
-  }
-  return { error: "PRODUCTO_INVALIDO" };
-}
+/** Precio de cada producto, decidido por el servidor (el mismo para cripto y para pesos). */
+export const priceCrypto = priceUmbralProduct;
 
 /** Crea el cobro (fila + cobro en Helio) y devuelve la página de pago. */
 export async function startCryptoCharge(
@@ -162,29 +132,17 @@ async function deliver(admin: SupabaseClient, row: CryptoChargeRow): Promise<boo
   let ok = false;
   let reason = "";
   try {
-    if (row.product === "PREDATOR") {
-      const r = await grantPredator(admin, { userId: row.user_id, amount, ref, via: "Cripto" });
-      ok = r.ok;
-      reason = r.reason || "";
-    } else if (row.product === "IA_ENERGY") {
-      const r = await grantAiCredits(admin, { userId: row.user_id, amount, ref, via: "Cripto" });
-      ok = r.ok;
-      reason = r.reason || "";
-    } else if (row.product === "WHITELABEL") {
-      const r = await grantWhiteLabel(admin, { tenantId: String(row.target_id || ""), amount, ref, via: "Cripto" });
-      ok = r.ok;
-      reason = r.reason || "";
-    } else if (row.product === "COMMISSION") {
-      const { error } = await admin
-        .from("creator_commission_ledger")
-        .insert({ creator_id: row.user_id, kind: "paid", amount, tx_ref: `helio-commission:${row.id}` });
-      ok = !error || error.code === "23505";
-      reason = error && error.code !== "23505" ? error.message : "";
-      if (!error) {
-        await admin.from("platform_earnings").insert({ amount, source: "commission_payment", details: ref });
-        await sendTelegram(`💸 *COMISIÓN PAGADA* (Cripto)\nCreador: ${row.user_id}\nMonto: $${amount}`);
-      }
-    }
+    const r = await grantUmbralProduct(admin, {
+      product: row.product,
+      userId: row.user_id,
+      targetId: row.target_id,
+      amountUsd: amount,
+      ref,
+      ledgerRef: `helio-commission:${row.id}`,
+      via: "Cripto",
+    });
+    ok = r.ok;
+    reason = r.reason || "";
   } catch (e: any) {
     ok = false;
     reason = String(e?.message || e);

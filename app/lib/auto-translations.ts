@@ -10896,5 +10896,293 @@ export const AUTO: Record<string, { pt: string; de: string; ru: string; fr: stri
     "de": "HÄUFIGE FRAGEN: Was uns am meisten gefragt wird, mit kurzen Antworten.",
     "ru": "ЧАСТЫЕ ВОПРОСЫ: О чём нас чаще всего спрашивают, с короткими ответами.",
     "fr": "QUESTIONS FRÉQUENTES : Ce qu'on nous demande le plus, avec des réponses courtes."
+  },
+  "Los pagos en pesos no están disponibles en este momento.": {
+    "pt": "Os pagamentos em pesos não estão disponíveis no momento.",
+    "de": "Zahlungen in Pesos sind gerade nicht verfügbar.",
+    "ru": "Оплата в песо сейчас недоступна.",
+    "fr": "Les paiements en pesos ne sont pas disponibles pour le moment."
+  },
+  "Los pagos en pesos todavía están en prueba.": {
+    "pt": "Os pagamentos em pesos ainda estão em teste.",
+    "de": "Zahlungen in Pesos werden noch getestet.",
+    "ru": "Оплата в песо ещё тестируется.",
+    "fr": "Les paiements en pesos sont encore en test."
+  },
+  "El monto es muy bajo para pagarlo en pesos. Usa PayPal.": {
+    "pt": "O valor é baixo demais para pagar em pesos. Use o PayPal.",
+    "de": "Der Betrag ist zu niedrig, um ihn in Pesos zu bezahlen. Nutze PayPal.",
+    "ru": "Сумма слишком мала для оплаты в песо. Используйте PayPal.",
+    "fr": "Le montant est trop faible pour payer en pesos. Utilise PayPal."
+  },
+  "No se pudo crear el pago en pesos. Inténtalo de nuevo.": {
+    "pt": "Não foi possível criar o pagamento em pesos. Tente de novo.",
+    "de": "Die Zahlung in Pesos konnte nicht erstellt werden. Versuche es erneut.",
+    "ru": "Не удалось создать платёж в песо. Попробуйте ещё раз.",
+    "fr": "Impossible de créer le paiement en pesos. Réessaie."
+  },
+  "Paga {m} en la pestaña de Wompi con Nequi, PSE o tarjeta. Cuando termines, esta página se actualiza sola.": {
+    "pt": "Pague {m} na aba do Wompi com Nequi, PSE ou cartão. Quando terminar, esta página se atualiza sozinha.",
+    "de": "Bezahle {m} im Wompi-Tab mit Nequi, PSE oder Karte. Wenn du fertig bist, aktualisiert sich diese Seite von selbst.",
+    "ru": "Оплатите {m} во вкладке Wompi через Nequi, PSE или картой. Когда закончите, эта страница обновится сама.",
+    "fr": "Paie {m} dans l'onglet Wompi avec Nequi, PSE ou carte. Quand tu as fini, cette page se met à jour toute seule."
+  },
+  "El pago no se aprobó. No se te cobró nada.": {
+    "pt": "O pagamento não foi aprovado. Nada foi cobrado.",
+    "de": "Die Zahlung wurde nicht genehmigt. Dir wurde nichts berechnet.",
+    "ru": "Платёж не одобрен. С вас ничего не списано.",
+    "fr": "Le paiement n'a pas été approuvé. Rien ne t'a été débité."
+  },
+  "Pagar en pesos": {
+    "pt": "Pagar em pesos",
+    "de": "In Pesos bezahlen",
+    "ru": "Оплатить в песо",
+    "fr": "Payer en pesos"
+  },
+  "Nequi, PSE o tarjeta": {
+    "pt": "Nequi, PSE ou cartão",
+    "de": "Nequi, PSE oder Karte",
+    "ru": "Nequi, PSE или карта",
+    "fr": "Nequi, PSE ou carte"
+  },
+  "prueba": {
+    "pt": "teste",
+    "de": "Test",
+    "ru": "тест",
+    "fr": "test"
+  },
+  "Revisando tu pago…": {
+    "pt": "Verificando seu pagamento…",
+    "de": "Deine Zahlung wird geprüft…",
+    "ru": "Проверяем ваш платёж…",
+    "fr": "Vérification de ton paiement…"
+  },
+  "Tu pago está en proceso": {
+    "pt": "Seu pagamento está em andamento",
+    "de": "Deine Zahlung wird bearbeitet",
+    "ru": "Ваш платёж обрабатывается",
+    "fr": "Ton paiement est en cours"
+  },
+  "Con PSE o Nequi la confirmación puede tardar unos minutos. No cierres esta página: se actualiza sola.": {
+    "pt": "Com PSE ou Nequi a confirmação pode levar alguns minutos. Não feche esta página: ela se atualiza sozinha.",
+    "de": "Mit PSE oder Nequi kann die Bestätigung ein paar Minuten dauern. Schließ diese Seite nicht: Sie aktualisiert sich von selbst.",
+    "ru": "С PSE или Nequi подтверждение может занять несколько минут. Не закрывайте эту страницу: она обновится сама.",
+    "fr": "Avec PSE ou Nequi, la confirmation peut prendre quelques minutes. Ne ferme pas cette page : elle se met à jour toute seule."
+  },
+  "¡Pago confirmado!": {
+    "pt": "Pagamento confirmado!",
+    "de": "Zahlung bestätigt!",
+    "ru": "Платёж подтверждён!",
+    "fr": "Paiement confirmé !"
+  },
+  "Ya activamos lo que compraste.": {
+    "pt": "Já ativamos o que você comprou.",
+    "de": "Dein Kauf ist jetzt aktiv.",
+    "ru": "Ваша покупка уже активирована.",
+    "fr": "Ton achat est déjà activé."
+  },
+  "Ir a mi compra": {
+    "pt": "Ir para minha compra",
+    "de": "Zu meinem Kauf",
+    "ru": "Перейти к покупке",
+    "fr": "Aller à mon achat"
+  },
+  "El pago no se aprobó": {
+    "pt": "O pagamento não foi aprovado",
+    "de": "Die Zahlung wurde nicht genehmigt",
+    "ru": "Платёж не одобрен",
+    "fr": "Le paiement n'a pas été approuvé"
+  },
+  "No se te cobró nada. Puedes intentarlo de nuevo.": {
+    "pt": "Nada foi cobrado. Você pode tentar de novo.",
+    "de": "Dir wurde nichts berechnet. Du kannst es erneut versuchen.",
+    "ru": "С вас ничего не списано. Можно попробовать ещё раз.",
+    "fr": "Rien ne t'a été débité. Tu peux réessayer."
+  },
+  "Estamos revisando tu pago": {
+    "pt": "Estamos revisando seu pagamento",
+    "de": "Wir prüfen deine Zahlung",
+    "ru": "Мы проверяем ваш платёж",
+    "fr": "Nous vérifions ton paiement"
+  },
+  "Inicia sesión para ver tu compra": {
+    "pt": "Entre para ver sua compra",
+    "de": "Melde dich an, um deinen Kauf zu sehen",
+    "ru": "Войдите, чтобы увидеть покупку",
+    "fr": "Connecte-toi pour voir ton achat"
+  },
+  "No pudimos revisar tu pago": {
+    "pt": "Não conseguimos verificar seu pagamento",
+    "de": "Wir konnten deine Zahlung nicht prüfen",
+    "ru": "Не удалось проверить ваш платёж",
+    "fr": "Nous n'avons pas pu vérifier ton paiement"
+  },
+  "Si pagaste, se confirma solo en unos minutos. Si no aparece, escríbenos por soporte.": {
+    "pt": "Se você pagou, a confirmação chega sozinha em alguns minutos. Se não aparecer, escreva para o suporte.",
+    "de": "Wenn du bezahlt hast, wird es in ein paar Minuten von selbst bestätigt. Wenn nicht, schreib dem Support.",
+    "ru": "Если вы оплатили, подтверждение придёт само через несколько минут. Если нет, напишите в поддержку.",
+    "fr": "Si tu as payé, la confirmation arrive toute seule dans quelques minutes. Sinon, écris au support."
+  },
+  "Ir a soporte": {
+    "pt": "Ir para o suporte",
+    "de": "Zum Support",
+    "ru": "Перейти в поддержку",
+    "fr": "Aller au support"
+  },
+  "Faltan llaves de Wompi en Vercel.": {
+    "pt": "Faltam chaves do Wompi na Vercel.",
+    "de": "In Vercel fehlen Wompi-Schlüssel.",
+    "ru": "В Vercel не хватает ключей Wompi.",
+    "fr": "Il manque des clés Wompi dans Vercel."
+  },
+  "La llave pública y la privada son de ambientes distintos: las dos tienen que ser de prueba o las dos reales.": {
+    "pt": "A chave pública e a privada são de ambientes diferentes: as duas precisam ser de teste ou as duas reais.",
+    "de": "Der öffentliche und der private Schlüssel stammen aus verschiedenen Umgebungen: Beide müssen Test- oder beide Live-Schlüssel sein.",
+    "ru": "Публичный и приватный ключи из разных сред: оба должны быть тестовыми или оба боевыми.",
+    "fr": "La clé publique et la clé privée viennent d'environnements différents : les deux doivent être de test ou les deux réelles."
+  },
+  "Alguna llave no tiene el formato de Wompi (pub_… o prv_…). Revisa que no se hayan cruzado.": {
+    "pt": "Alguma chave não tem o formato do Wompi (pub_… ou prv_…). Verifique se não foram trocadas.",
+    "de": "Ein Schlüssel hat nicht das Wompi-Format (pub_… oder prv_…). Prüfe, ob sie vertauscht wurden.",
+    "ru": "Какой-то ключ не в формате Wompi (pub_… или prv_…). Проверьте, не перепутаны ли они.",
+    "fr": "Une clé n'a pas le format Wompi (pub_… ou prv_…). Vérifie qu'elles n'ont pas été inversées."
+  },
+  "Wompi no reconoció la llave pública.": {
+    "pt": "O Wompi não reconheceu a chave pública.",
+    "de": "Wompi hat den öffentlichen Schlüssel nicht erkannt.",
+    "ru": "Wompi не распознал публичный ключ.",
+    "fr": "Wompi n'a pas reconnu la clé publique."
+  },
+  "Wompi no respondió. Inténtalo en un momento.": {
+    "pt": "O Wompi não respondeu. Tente daqui a pouco.",
+    "de": "Wompi hat nicht geantwortet. Versuche es gleich noch einmal.",
+    "ru": "Wompi не ответил. Попробуйте чуть позже.",
+    "fr": "Wompi n'a pas répondu. Réessaie dans un instant."
+  },
+  "Escribe cuántos pesos vale un dólar (entre {a} y {b}).": {
+    "pt": "Escreva quantos pesos vale um dólar (entre {a} e {b}).",
+    "de": "Gib ein, wie viele Pesos ein Dollar wert ist (zwischen {a} und {b}).",
+    "ru": "Укажите, сколько песо стоит доллар (от {a} до {b}).",
+    "fr": "Indique combien de pesos vaut un dollar (entre {a} et {b})."
+  },
+  "Listo: los cobros en pesos quedaron activos.": {
+    "pt": "Pronto: os pagamentos em pesos estão ativos.",
+    "de": "Fertig: Zahlungen in Pesos sind jetzt aktiv.",
+    "ru": "Готово: оплата в песо включена.",
+    "fr": "C'est fait : les paiements en pesos sont actifs."
+  },
+  "Guardado.": {
+    "pt": "Salvo.",
+    "de": "Gespeichert.",
+    "ru": "Сохранено.",
+    "fr": "Enregistré."
+  },
+  "Cobros en pesos apagados. El botón ya no se muestra.": {
+    "pt": "Pagamentos em pesos desligados. O botão não aparece mais.",
+    "de": "Zahlungen in Pesos ausgeschaltet. Der Button wird nicht mehr angezeigt.",
+    "ru": "Оплата в песо выключена. Кнопка больше не показывается.",
+    "fr": "Paiements en pesos désactivés. Le bouton n'apparaît plus."
+  },
+  "Cobros en pesos": {
+    "pt": "Pagamentos em pesos",
+    "de": "Zahlungen in Pesos",
+    "ru": "Оплата в песо",
+    "fr": "Paiements en pesos"
+  },
+  "Para que tus clientes paguen MarketPredator, créditos de IA, la marca blanca y la comisión con Nequi, PSE o tarjeta, en pesos. Usa Wompi, la pasarela de Bancolombia.": {
+    "pt": "Para que seus clientes paguem MarketPredator, créditos de IA, a marca branca e a comissão com Nequi, PSE ou cartão, em pesos colombianos. Usa o Wompi, o gateway do Bancolombia.",
+    "de": "Damit deine Kunden MarketPredator, KI-Credits, das White Label und die Gebühr mit Nequi, PSE oder Karte in kolumbianischen Pesos bezahlen können. Es nutzt Wompi, das Zahlungsgateway von Bancolombia.",
+    "ru": "Чтобы ваши клиенты оплачивали MarketPredator, ИИ-кредиты, white label и комиссию через Nequi, PSE или картой в колумбийских песо. Используется Wompi, платёжный шлюз Bancolombia.",
+    "fr": "Pour que tes clients paient MarketPredator, les crédits IA, la marque blanche et la commission avec Nequi, PSE ou carte, en pesos colombiens. Ça passe par Wompi, la passerelle de Bancolombia."
+  },
+  "Llaves de Wompi": {
+    "pt": "Chaves do Wompi",
+    "de": "Wompi-Schlüssel",
+    "ru": "Ключи Wompi",
+    "fr": "Clés Wompi"
+  },
+  "Son llaves de prueba: no se mueve plata y solo tú ves el botón para probar.": {
+    "pt": "São chaves de teste: nenhum dinheiro se move e só você vê o botão para testar.",
+    "de": "Das sind Testschlüssel: Es fließt kein Geld, und nur du siehst den Button zum Testen.",
+    "ru": "Это тестовые ключи: деньги не двигаются, и кнопку для проверки видите только вы.",
+    "fr": "Ce sont des clés de test : aucun argent ne bouge et toi seul vois le bouton pour tester."
+  },
+  "Son llaves reales: los pagos son de verdad.": {
+    "pt": "São chaves reais: os pagamentos são de verdade.",
+    "de": "Das sind Live-Schlüssel: Die Zahlungen sind echt.",
+    "ru": "Это боевые ключи: платежи настоящие.",
+    "fr": "Ce sont des clés réelles : les paiements sont réels."
+  },
+  "Dirección de avisos": {
+    "pt": "Endereço de avisos",
+    "de": "Adresse für Benachrichtigungen",
+    "ru": "Адрес для уведомлений",
+    "fr": "Adresse des notifications"
+  },
+  "Pégala en Wompi como URL de eventos, tanto en pruebas como en producción.": {
+    "pt": "Cole no Wompi como URL de eventos, tanto em teste quanto em produção.",
+    "de": "Füge sie in Wompi als Event-URL ein, sowohl für Tests als auch für die Produktion.",
+    "ru": "Вставьте его в Wompi как URL событий — и для тестов, и для продакшена.",
+    "fr": "Colle-la dans Wompi comme URL d'événements, en test comme en production."
+  },
+  "Copiada": {
+    "pt": "Copiada",
+    "de": "Kopiert",
+    "ru": "Скопировано",
+    "fr": "Copiée"
+  },
+  "Copiar": {
+    "pt": "Copiar",
+    "de": "Kopieren",
+    "ru": "Копировать",
+    "fr": "Copier"
+  },
+  "Cambiaron las llaves (de prueba a reales o al revés). Vuelve a activarlo.": {
+    "pt": "As chaves mudaram (de teste para reais ou ao contrário). Ative de novo.",
+    "de": "Die Schlüssel haben sich geändert (von Test zu Live oder umgekehrt). Aktiviere es erneut.",
+    "ru": "Ключи изменились (с тестовых на боевые или наоборот). Включите снова.",
+    "fr": "Les clés ont changé (de test à réelles ou l'inverse). Réactive-le."
+  },
+  "Pesos por dólar": {
+    "pt": "Pesos por dólar",
+    "de": "Pesos pro Dollar",
+    "ru": "Песо за доллар",
+    "fr": "Pesos par dollar"
+  },
+  "MarketPredator (US$29) quedaría en {p}.": {
+    "pt": "O MarketPredator (US$29) ficaria em {p}.",
+    "de": "MarketPredator (US$29) würde {p} kosten.",
+    "ru": "MarketPredator (US$29) будет стоить {p}.",
+    "fr": "MarketPredator (US$29) coûterait {p}."
+  },
+  "Guardar pesos por dólar": {
+    "pt": "Salvar pesos por dólar",
+    "de": "Pesos pro Dollar speichern",
+    "ru": "Сохранить курс песо за доллар",
+    "fr": "Enregistrer les pesos par dollar"
+  },
+  "Apagar cobros en pesos": {
+    "pt": "Desligar pagamentos em pesos",
+    "de": "Zahlungen in Pesos ausschalten",
+    "ru": "Выключить оплату в песо",
+    "fr": "Désactiver les paiements en pesos"
+  },
+  "Comprobando con Wompi…": {
+    "pt": "Verificando com o Wompi…",
+    "de": "Wird mit Wompi geprüft…",
+    "ru": "Проверяем через Wompi…",
+    "fr": "Vérification avec Wompi…"
+  },
+  "Activar cobros en pesos": {
+    "pt": "Ativar pagamentos em pesos",
+    "de": "Zahlungen in Pesos aktivieren",
+    "ru": "Включить оплату в песо",
+    "fr": "Activer les paiements en pesos"
+  },
+  "Falta preparar la base de datos para los cobros en pesos. Avísame en el chat.": {
+    "pt": "Falta preparar o banco de dados para os pagamentos em pesos. Me avise no chat.",
+    "de": "Die Datenbank ist für Zahlungen in Pesos noch nicht bereit. Sag mir im Chat Bescheid.",
+    "ru": "База данных ещё не готова к оплате в песо. Напишите мне в чате.",
+    "fr": "La base de données n'est pas encore prête pour les paiements en pesos. Préviens-moi dans le chat."
   }
 };

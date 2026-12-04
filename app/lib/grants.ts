@@ -103,3 +103,36 @@ export async function grantWhiteLabel(admin: SupabaseClient, input: { tenantId: 
   await sendTelegram(`🏷️ *WHITE-LABEL ACTIVADO* (${input.via})\nTenant: ${input.tenantId}\nMonto: $${input.amount}\nVence: ${until.toLocaleDateString()}\n${domLine}`);
   return { ok: true };
 }
+
+/**
+ * Entrega cualquiera de los productos de Umbral ya pagado (cripto o pesos). `ref` evita entregar
+ * dos veces; `ledgerRef` es la referencia única del pago de comisión en creator_commission_ledger.
+ */
+export async function grantUmbralProduct(
+  admin: SupabaseClient,
+  input: {
+    product: string;
+    userId: string;
+    targetId: string | null;
+    amountUsd: number;
+    ref: string;
+    ledgerRef: string;
+    via: string;
+  },
+): Promise<GrantResult> {
+  const { product, userId, amountUsd: amount, ref, via } = input;
+  if (product === "PREDATOR") return grantPredator(admin, { userId, amount, ref, via });
+  if (product === "IA_ENERGY") return grantAiCredits(admin, { userId, amount, ref, via });
+  if (product === "WHITELABEL") return grantWhiteLabel(admin, { tenantId: String(input.targetId || ""), amount, ref, via });
+  if (product === "COMMISSION") {
+    const { error } = await admin
+      .from("creator_commission_ledger")
+      .insert({ creator_id: userId, kind: "paid", amount, tx_ref: input.ledgerRef });
+    if (error?.code === "23505") return { ok: true, already: true };
+    if (error) return { ok: false, reason: error.message };
+    await admin.from("platform_earnings").insert({ amount, source: "commission_payment", details: ref });
+    await sendTelegram(`💸 *COMISIÓN PAGADA* (${via})\nCreador: ${userId}\nMonto: $${amount}`);
+    return { ok: true };
+  }
+  return { ok: false, reason: "PRODUCTO_INVALIDO" };
+}
